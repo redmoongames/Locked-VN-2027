@@ -1,0 +1,809 @@
+{
+  "anchor" : {
+    "x" : 72,
+    "y" : 140
+  },
+  "atlas" : "hoshi-all-poses.png",
+  "frameHeight" : 144,
+  "frameWidth" : 144,
+  "frames" : [
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 0
+      },
+      "file" : "poses/01-point-at-viewer.png",
+      "group" : "original",
+      "id" : "point-at-viewer",
+      "sourceCell" : 1
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 0
+      },
+      "file" : "poses/02-crossed-arms.png",
+      "group" : "original",
+      "id" : "crossed-arms",
+      "sourceCell" : 2
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 0
+      },
+      "file" : "poses/03-profile-hands-low.png",
+      "group" : "original",
+      "id" : "profile-hands-low",
+      "sourceCell" : 3
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 0
+      },
+      "file" : "poses/04-lean-hands-behind.png",
+      "group" : "original",
+      "id" : "lean-hands-behind",
+      "sourceCell" : 4
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 0
+      },
+      "file" : "poses/05-casual-presentation.png",
+      "group" : "original",
+      "id" : "casual-presentation",
+      "sourceCell" : 5
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 0
+      },
+      "file" : "poses/06-wide-peace.png",
+      "group" : "original",
+      "id" : "wide-peace",
+      "sourceCell" : 6
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 144
+      },
+      "file" : "poses/07-hand-on-hip.png",
+      "group" : "original",
+      "id" : "hand-on-hip",
+      "sourceCell" : 7
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 144
+      },
+      "file" : "poses/08-write-in-journal.png",
+      "group" : "original",
+      "id" : "write-in-journal",
+      "sourceCell" : 8
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 144
+      },
+      "file" : "poses/09-backpack-glance.png",
+      "group" : "original",
+      "id" : "backpack-glance",
+      "sourceCell" : 9
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 144
+      },
+      "file" : "poses/10-pinched-fingers.png",
+      "group" : "original",
+      "id" : "pinched-fingers",
+      "sourceCell" : 10
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 144
+      },
+      "file" : "poses/11-temple-and-cup.png",
+      "group" : "original",
+      "id" : "temple-and-cup",
+      "sourceCell" : 11
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 144
+      },
+      "file" : "poses/12-profile-hand-on-belly.png",
+      "group" : "original",
+      "id" : "profile-hand-on-belly",
+      "sourceCell" : 12
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 288
+      },
+      "file" : "poses/13-hand-on-hip-front.png",
+      "group" : "original",
+      "id" : "hand-on-hip-front",
+      "sourceCell" : 13
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 288
+      },
+      "file" : "poses/14-lean-on-chair.png",
+      "group" : "original",
+      "id" : "lean-on-chair",
+      "sourceCell" : 14
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 288
+      },
+      "file" : "poses/15-seated-finger-to-cheek.png",
+      "group" : "original",
+      "id" : "seated-finger-to-cheek",
+      "sourceCell" : 15
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 288
+      },
+      "file" : "poses/16-side-finger-at-chin.png",
+      "group" : "original",
+      "id" : "side-finger-at-chin",
+      "sourceCell" : 16
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 288
+      },
+      "file" : "poses/17-hold-small-bead.png",
+      "group" : "original",
+      "id" : "hold-small-bead",
+      "sourceCell" : 17
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 288
+      },
+      "file" : "poses/18-finger-to-temple.png",
+      "group" : "original",
+      "id" : "finger-to-temple",
+      "sourceCell" : 18
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 432
+      },
+      "file" : "poses/19-hands-on-collarbones.png",
+      "group" : "original",
+      "id" : "hands-on-collarbones",
+      "sourceCell" : 19
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 432
+      },
+      "file" : "poses/20-cupped-cheeks.png",
+      "group" : "original",
+      "id" : "cupped-cheeks",
+      "sourceCell" : 20
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 432
+      },
+      "file" : "poses/21-clenched-fist.png",
+      "group" : "original",
+      "id" : "clenched-fist",
+      "sourceCell" : 21
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 432
+      },
+      "file" : "poses/22-phone-in-both-hands.png",
+      "group" : "original",
+      "id" : "phone-in-both-hands",
+      "sourceCell" : 22
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 432
+      },
+      "file" : "poses/23-stretch-behind-head.png",
+      "group" : "original",
+      "id" : "stretch-behind-head",
+      "sourceCell" : 23
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 432
+      },
+      "file" : "poses/24-rub-forearm.png",
+      "group" : "original",
+      "id" : "rub-forearm",
+      "sourceCell" : 24
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 576
+      },
+      "file" : "poses/25-profile-bent-wrist.png",
+      "group" : "original",
+      "id" : "profile-bent-wrist",
+      "sourceCell" : 25
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 576
+      },
+      "file" : "poses/26-seated-crossed-legs.png",
+      "group" : "original",
+      "id" : "seated-crossed-legs",
+      "sourceCell" : 26
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 576
+      },
+      "file" : "poses/27-lean-arm-across-chest.png",
+      "group" : "original",
+      "id" : "lean-arm-across-chest",
+      "sourceCell" : 27
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 576
+      },
+      "file" : "poses/28-seated-arms-on-knees.png",
+      "group" : "original",
+      "id" : "seated-arms-on-knees",
+      "sourceCell" : 28
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 576
+      },
+      "file" : "poses/29-point-at-booklet.png",
+      "group" : "original",
+      "id" : "point-at-booklet",
+      "sourceCell" : 29
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 576
+      },
+      "file" : "poses/30-shade-eyes.png",
+      "group" : "original",
+      "id" : "shade-eyes",
+      "sourceCell" : 30
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 720
+      },
+      "file" : "poses/31-carry-papers.png",
+      "group" : "original",
+      "id" : "carry-papers",
+      "sourceCell" : 31
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 720
+      },
+      "file" : "poses/32-point-sideways.png",
+      "group" : "original",
+      "id" : "point-sideways",
+      "sourceCell" : 32
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 720
+      },
+      "file" : "poses/33-hands-behind-neck.png",
+      "group" : "original",
+      "id" : "hands-behind-neck",
+      "sourceCell" : 33
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 720
+      },
+      "file" : "poses/34-laced-fingers.png",
+      "group" : "original",
+      "id" : "laced-fingers",
+      "sourceCell" : 34
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 720
+      },
+      "file" : "poses/35-thoughtful-chin.png",
+      "group" : "original",
+      "id" : "thoughtful-chin",
+      "sourceCell" : 35
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 720
+      },
+      "file" : "poses/36-small-peace-sign.png",
+      "group" : "original",
+      "id" : "small-peace-sign",
+      "sourceCell" : 36
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 864
+      },
+      "file" : "poses/37-fist-and-hip-tilt.png",
+      "group" : "original",
+      "id" : "fist-and-hip-tilt",
+      "sourceCell" : 37
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 864
+      },
+      "file" : "poses/38-idle-arms-low.png",
+      "group" : "original",
+      "id" : "idle-arms-low",
+      "sourceCell" : 38
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 864
+      },
+      "file" : "poses/39-splayed-fingers.png",
+      "group" : "original",
+      "id" : "splayed-fingers",
+      "sourceCell" : 39
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 864
+      },
+      "file" : "poses/40-reach-downward.png",
+      "group" : "original",
+      "id" : "reach-downward",
+      "sourceCell" : 40
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 864
+      },
+      "file" : "poses/41-hands-on-both-hips.png",
+      "group" : "original",
+      "id" : "hands-on-both-hips",
+      "sourceCell" : 41
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 864
+      },
+      "file" : "poses/42-read-paper.png",
+      "group" : "original",
+      "id" : "read-paper",
+      "sourceCell" : 42
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 1008
+      },
+      "file" : "poses/43-shrug.png",
+      "group" : "reactions",
+      "id" : "shrug",
+      "sourceCell" : 1
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 1008
+      },
+      "file" : "poses/44-stop-palm.png",
+      "group" : "reactions",
+      "id" : "stop-palm",
+      "sourceCell" : 2
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 1008
+      },
+      "file" : "poses/45-belly-laugh.png",
+      "group" : "reactions",
+      "id" : "belly-laugh",
+      "sourceCell" : 3
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 1008
+      },
+      "file" : "poses/46-flinch.png",
+      "group" : "reactions",
+      "id" : "flinch",
+      "sourceCell" : 4
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 1008
+      },
+      "file" : "poses/47-stage-whisper.png",
+      "group" : "reactions",
+      "id" : "stage-whisper",
+      "sourceCell" : 5
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 1008
+      },
+      "file" : "poses/48-plead.png",
+      "group" : "reactions",
+      "id" : "plead",
+      "sourceCell" : 6
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 1152
+      },
+      "file" : "poses/49-celebrate.png",
+      "group" : "movement",
+      "id" : "celebrate",
+      "sourceCell" : 1
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 1152
+      },
+      "file" : "poses/50-theatrical-bow.png",
+      "group" : "movement",
+      "id" : "theatrical-bow",
+      "sourceCell" : 2
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 1152
+      },
+      "file" : "poses/51-call-out.png",
+      "group" : "movement",
+      "id" : "call-out",
+      "sourceCell" : 3
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 1152
+      },
+      "file" : "poses/52-stumble.png",
+      "group" : "movement",
+      "id" : "stumble",
+      "sourceCell" : 4
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 1152
+      },
+      "file" : "poses/53-tiptoe.png",
+      "group" : "movement",
+      "id" : "tiptoe",
+      "sourceCell" : 5
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 1152
+      },
+      "file" : "poses/54-open-welcome.png",
+      "group" : "movement",
+      "id" : "open-welcome",
+      "sourceCell" : 6
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 1296
+      },
+      "file" : "poses/55-invite-to-dance.png",
+      "group" : "date",
+      "id" : "invite-to-dance",
+      "sourceCell" : 1
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 1296
+      },
+      "file" : "poses/56-waltz-twirl.png",
+      "group" : "date",
+      "id" : "waltz-twirl",
+      "sourceCell" : 2
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 1296
+      },
+      "file" : "poses/57-one-knee-proposal.png",
+      "group" : "date",
+      "id" : "one-knee-proposal",
+      "sourceCell" : 3
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 1296
+      },
+      "file" : "poses/58-pat-seat.png",
+      "group" : "date",
+      "id" : "pat-seat",
+      "sourceCell" : 4
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 1296
+      },
+      "file" : "poses/59-hug-knees.png",
+      "group" : "date",
+      "id" : "hug-knees",
+      "sourceCell" : 5
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 1296
+      },
+      "file" : "poses/60-rose-petals.png",
+      "group" : "date",
+      "id" : "rose-petals",
+      "sourceCell" : 6
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 0,
+        "y" : 1440
+      },
+      "file" : "poses/61-air-kiss.png",
+      "group" : "romance",
+      "id" : "air-kiss",
+      "sourceCell" : 1
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 144,
+        "y" : 1440
+      },
+      "file" : "poses/62-hand-heart.png",
+      "group" : "romance",
+      "id" : "hand-heart",
+      "sourceCell" : 2
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 288,
+        "y" : 1440
+      },
+      "file" : "poses/63-rose.png",
+      "group" : "romance",
+      "id" : "rose",
+      "sourceCell" : 3
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 432,
+        "y" : 1440
+      },
+      "file" : "poses/64-gift.png",
+      "group" : "romance",
+      "id" : "gift",
+      "sourceCell" : 4
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 576,
+        "y" : 1440
+      },
+      "file" : "poses/65-heart-cushion.png",
+      "group" : "romance",
+      "id" : "heart-cushion",
+      "sourceCell" : 5
+    },
+    {
+      "atlased" : {
+        "height" : 144,
+        "width" : 144,
+        "x" : 720,
+        "y" : 1440
+      },
+      "file" : "poses/66-shy.png",
+      "group" : "romance",
+      "id" : "shy",
+      "sourceCell" : 6
+    }
+  ],
+  "height" : 1584,
+  "recommendedScreenOrigin" : {
+    "x" : 88,
+    "y" : 0
+  },
+  "width" : 864
+}

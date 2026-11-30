@@ -1,0 +1,14 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "wall_modules_16",
+  "tilewidth": 16,
+  "tileheight": 16,
+  "tilecount": 15,
+  "columns": 15,
+  "image": "wall_modules_16.png",
+  "imagewidth": 240,
+  "imageheight": 16,
+  "margin": 0,
+  "spacing": 0
+}

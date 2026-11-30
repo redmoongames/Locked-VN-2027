@@ -1,0 +1,14 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "comparison_640",
+  "tilewidth": 32,
+  "tileheight": 32,
+  "tilecount": 64,
+  "columns": 8,
+  "image": "tiles.png",
+  "imagewidth": 256,
+  "imageheight": 256,
+  "margin": 0,
+  "spacing": 0
+}

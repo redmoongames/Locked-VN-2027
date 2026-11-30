@@ -1,0 +1,7 @@
+{
+  "type": "tileset", "version": "1.10", "name": "pixel_lands_interiors",
+  "tilewidth": 16, "tileheight": 16, "tilecount": 176, "columns": 16,
+  "image": "../third_party/pixel_lands/interiors_demo.png", "imagewidth": 256, "imageheight": 176,
+  "margin": 0, "spacing": 0,
+  "properties": [{"name": "palette_map", "type": "string", "value": "palettes/pixel_lands_night.json"}]
+}

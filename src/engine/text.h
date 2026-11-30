@@ -26,8 +26,8 @@ class TextRenderer {
   TextRenderer& operator=(const TextRenderer&) = delete;
 
   bool init(const std::string& regular, const std::string& black);
-  TTF_Font* regular(int size);
-  TTF_Font* black(int size);
+  TTF_Font* regular(int size, bool pixel = false);
+  TTF_Font* black(int size, bool pixel = false);
 
   float measure(TTF_Font* font, std::string_view text) const;
   TextLayout layout(TTF_Font* font, std::string_view text, float maxWidth);
@@ -38,10 +38,13 @@ class TextRenderer {
                  Color color);
 
  private:
-  TTF_Font* open(const std::string& path, int size);
+  TTF_Font* font_at(std::unordered_map<int, TTF_Font*>& fonts, const std::string& path, int size,
+                    bool pixel);
   std::string pathRegular_, pathBlack_;
   std::unordered_map<int, TTF_Font*> regular_;
   std::unordered_map<int, TTF_Font*> black_;
+  std::unordered_map<int, TTF_Font*> pixelRegular_;
+  std::unordered_map<int, TTF_Font*> pixelBlack_;
   struct Cached {
     SDL_Texture* tex = nullptr;
     float w = 0, h = 0;

@@ -1,0 +1,14 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "mansion_composition",
+  "tilewidth": 32,
+  "tileheight": 32,
+  "tilecount": 64,
+  "columns": 8,
+  "image": "mansion_composition.png",
+  "imagewidth": 256,
+  "imageheight": 256,
+  "margin": 0,
+  "spacing": 0
+}

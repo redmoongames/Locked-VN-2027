@@ -1,0 +1,14 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "dev_essentials_medieval_moonlit",
+  "tilewidth": 16,
+  "tileheight": 16,
+  "tilecount": 800,
+  "columns": 50,
+  "image": "medieval_moonlit.png",
+  "imagewidth": 800,
+  "imageheight": 256,
+  "margin": 0,
+  "spacing": 0
+}

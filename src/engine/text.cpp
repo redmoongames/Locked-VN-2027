@@ -11,8 +11,9 @@ std::string key_for(TTF_Font* font, std::string_view text) {
 }  // namespace
 
 TextRenderer::~TextRenderer() {
-  for (auto& e : regular_) TTF_CloseFont(e.second);
-  for (auto& e : black_) TTF_CloseFont(e.second);
+  for (auto* fonts : {&regular_, &black_, &pixelRegular_, &pixelBlack_}) {
+    for (auto& e : *fonts) TTF_CloseFont(e.second);
+  }
   for (auto& e : cache_) {
     if (e.second.tex) SDL_DestroyTexture(e.second.tex);
   }
@@ -28,30 +29,26 @@ bool TextRenderer::init(const std::string& regular, const std::string& black) {
   return true;
 }
 
-TTF_Font* TextRenderer::open(const std::string& path, int size) {
+TTF_Font* TextRenderer::font_at(std::unordered_map<int, TTF_Font*>& fonts, const std::string& path,
+                                int size, bool pixel) {
+  auto it = fonts.find(size);
+  if (it != fonts.end()) return it->second;
   TTF_Font* font = TTF_OpenFont(path.c_str(), static_cast<float>(size));
   if (!font) {
     log_warn("font not found: %s (%s)", path.c_str(), SDL_GetError());
-    return nullptr;
+  } else {
+    TTF_SetFontHinting(font, pixel ? TTF_HINTING_MONO : TTF_HINTING_LIGHT);
   }
-  TTF_SetFontHinting(font, TTF_HINTING_LIGHT);
+  fonts[size] = font;
   return font;
 }
 
-TTF_Font* TextRenderer::regular(int size) {
-  auto it = regular_.find(size);
-  if (it != regular_.end()) return it->second;
-  TTF_Font* f = open(pathRegular_, size);
-  regular_[size] = f;
-  return f;
+TTF_Font* TextRenderer::regular(int size, bool pixel) {
+  return font_at(pixel ? pixelRegular_ : regular_, pathRegular_, size, pixel);
 }
 
-TTF_Font* TextRenderer::black(int size) {
-  auto it = black_.find(size);
-  if (it != black_.end()) return it->second;
-  TTF_Font* f = open(pathBlack_, size);
-  black_[size] = f;
-  return f;
+TTF_Font* TextRenderer::black(int size, bool pixel) {
+  return font_at(pixel ? pixelBlack_ : black_, pathBlack_, size, pixel);
 }
 
 float TextRenderer::measure(TTF_Font* font, std::string_view text) const {
@@ -131,7 +128,9 @@ void TextRenderer::draw_line(SDL_Renderer* r, TTF_Font* font, std::string_view t
       cache_.clear();
     }
     SDL_Color c{color.r, color.g, color.b, color.a};
-    SDL_Surface* surf = TTF_RenderText_Blended(font, text.data(), text.size(), c);
+    SDL_Surface* surf = TTF_GetFontHinting(font) == TTF_HINTING_MONO
+        ? TTF_RenderText_Solid(font, text.data(), text.size(), c)
+        : TTF_RenderText_Blended(font, text.data(), text.size(), c);
     if (!surf) return;
     SDL_Texture* tex = SDL_CreateTextureFromSurface(r, surf);
     Cached cached;

@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key>
-  <string>Взаперти</string>
+  <string>@bundle_display_name@</string>
   <key>CFBundleDisplayName</key>
-  <string>Взаперти</string>
+  <string>@bundle_display_name@</string>
   <key>CFBundleIdentifier</key>
-  <string>com.redmoongames.locked-vn-2027</string>
+  <string>@bundle_identifier@</string>
   <key>CFBundleVersion</key>
   <string>@PROJECT_VERSION@</string>
   <key>CFBundleShortVersionString</key>
@@ -21,7 +21,7 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>ru</string>
   <key>LSMinimumSystemVersion</key>
-  <string>11.0</string>
+  <string>@bundle_minimum_macos@</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.games</string>
   <key>NSHighResolutionCapable</key>

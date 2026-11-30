@@ -1,0 +1,244 @@
+<div id="locked-mansion-layout">
+  <div class="viz-row mansion-controls" role="group" aria-label="Маршрут по главам">
+    <button class="btn" type="button" data-phase="plan" aria-pressed="true">План</button>
+    <button class="btn" type="button" data-phase="first" aria-pressed="false">Хоши</button>
+    <button class="btn" type="button" data-phase="return" aria-pressed="false">Обратный ход</button>
+    <button class="btn" type="button" data-phase="second" aria-pressed="false">Мари</button>
+    <button class="btn" type="button" data-phase="third" aria-pressed="false">Альпина</button>
+    <button class="btn" type="button" data-phase="final" aria-pressed="false">Финал</button>
+  </div>
+  <svg class="mansion-plan" role="img" aria-labelledby="locked-mansion-title locked-mansion-desc">
+    <title id="locked-mansion-title">План особняка «Взаперти»</title>
+    <desc id="locked-mansion-desc">На запад от холла — столовая Мари, на восток — спальня Хоши, на север — архив Альпины. Служебный ход соединяет спальню с холлом.</desc>
+  </svg>
+  <div class="viz-row text-small mansion-legend" aria-label="Условные обозначения">
+    <span><i class="legend-void" aria-hidden="true"></i> Пустота</span>
+    <span><i class="legend-wall" aria-hidden="true"></i> Стена</span>
+    <span><i class="legend-floor" aria-hidden="true"></i> Пол и проём</span>
+    <span><i class="legend-line"></i> Маршрут</span>
+    <span><i class="legend-gate"></i> Закрыто</span>
+    <span><i class="legend-point"></i> Точка сцены</span>
+    <span>1 клетка = 16 px</span>
+  </div>
+  <p class="mansion-detail" aria-live="polite"></p>
+  <div class="viz-row text-small mansion-legend mansion-npcs" aria-label="Персонажи"></div>
+  <details>
+    <summary>Мебель и предметы по комнатам</summary>
+    <div class="mansion-inventory"></div>
+  </details>
+</div>
+
+<style>
+  #locked-mansion-layout {
+    display: grid;
+    gap: calc(var(--font-size-base, 14px) * .55);
+    --plan-route: #0c51a7;
+    --plan-gate: #8d2929;
+    --plan-outline: #f1f1f1;
+  }
+  #locked-mansion-layout .mansion-plan { display: block; width: 100%; }
+  #locked-mansion-layout .mansion-label {
+    font-family: inherit;
+    fill: #f7f7f7;
+    paint-order: stroke;
+    stroke: #171717;
+    stroke-linejoin: round;
+    stroke-width: 3px;
+  }
+  #locked-mansion-layout .mansion-npc-label { fill: #fff; }
+  #locked-mansion-layout .mansion-inventory { display: grid; gap: .55em; margin-top: .55em; }
+  #locked-mansion-layout .mansion-inventory h3 { margin-bottom: .2em; }
+  #locked-mansion-layout .mansion-legend { color: var(--muted-foreground); }
+  #locked-mansion-layout .mansion-legend span { display: inline-flex; gap: .3em; align-items: center; }
+  #locked-mansion-layout .mansion-legend i { width: .9em; height: .55em; display: inline-block; }
+  #locked-mansion-layout .mansion-legend .legend-void { background: #101010; }
+  #locked-mansion-layout .mansion-legend .legend-wall { background: #414141; }
+  #locked-mansion-layout .mansion-legend .legend-floor { background: #c6c6c6; }
+  #locked-mansion-layout .mansion-npcs i {
+    width: .65em;
+    height: .65em;
+    transform: rotate(45deg);
+  }
+  #locked-mansion-layout .mansion-legend .legend-line { border-top: 2px solid var(--plan-route); height: 0; }
+  #locked-mansion-layout .mansion-legend .legend-gate { border-top: 2px dashed var(--plan-gate); height: 0; }
+  #locked-mansion-layout .mansion-legend .legend-point {
+    border: 1.5px solid var(--plan-route);
+    height: .55em;
+    width: .55em;
+    border-radius: 50%;
+  }
+</style>
+
+<script type="application/json" id="locked-mansion-data">
+{"floors":[["mari",1,12,14,11],["hall",16,12,15,11],["hoshi",32,11,15,12],["alpina",17,2,10,8],["mari_door",15,17,1,2],["hoshi_door",31,19,1,2],["archive_door",21,10,2,2],["service",28,8,6,2],["service",28,10,2,2],["service",32,10,2,1]],"furniture":[[2,13,5,1,"Кухонная стойка","#a66f57","mari"],[6,17,3,2,"Карточный стол","#ce9956","mari"],[18,12,3,4,"Лестница","#7668a0","hall"],[24,12,2,2,"Часы","#e0bb68","hall"],[39,15,1,3,"Ширма","#658aa1","hoshi"],[42,14,3,2,"Кровать","#63a492","hoshi"],[18,2,8,1,"Архивные полки","#84624d","alpina"],[20,5,4,2,"Письменный стол","#a56b76","alpina"],[29,22,1,1,"Зеркало","#70a4ba","hall"]],"props":[[22,16,2,6,"Потёртая дорожка от входа","#a49a7f","hall","floor"],[17,21,1,1,"Зонтичница с тростью","#ad8a50","hall","object"],[16,12,1,1,"Консоль с гостевой книгой","#ad8a50","hall","object"],[19.25,14.25,0.5,0.5,"Лампа под лестницей","#ad8a50","hall","object"],[18,22,3,1,"Скамья у входа","#ad8a50","hall","object"],[16,20,0.5,2,"Настенная вешалка с одним пальто","#ad8a50","hall","object"],[26,12,1.5,0.5,"Два старых портрета в одинаковых рамах","#ad8a50","hall","object"],[30.25,22.25,0.5,0.5,"Бра у зеркала","#ad8a50","hall","object"],[8.25,18.25,0.5,0.5,"Колода с портретами","#a54e5b","mari","object"],[6.25,17.25,0.5,0.5,"Лампа над карточным столом","#e5c4a0","mari","object"],[4.125,13.25,0.75,0.5,"Два блюдца на стойке","#e5c4a0","mari","object"],[6,19,1,1,"Отодвинутый стул","#a54e5b","mari","object"],[4,15,7,6,"Бордовый ковёр под карточным столом","#a58188","mari","floor"],[9,12,4,2,"Высокий буфет со стеклянными дверцами","#a54e5b","mari","object"],[9.5,13.5,2,0.5,"Парадный сервиз за стеклом","#e5c4a0","mari","object"],[5.5,13.25,0.5,0.5,"Сложенные салфетки на стойке","#a54e5b","mari","object"],[2,20,1,1,"Запасной стул у стены","#a54e5b","mari","object"],[7.25,17.25,0.5,0.5,"Мятая коробка из-под колоды","#a54e5b","mari","object"],[39,12,1,1,"Закрытый ящик со снимками","#478a89","hoshi","object"],[45,14,1,1,"Тумбочка","#478a89","hoshi","object"],[45.25,14.5,0.5,0.5,"Чашка остывшего чая","#798aaf","hoshi","object"],[42,11,2,0.5,"Задёрнутая штора","#798aaf","hoshi","object"],[42.25,16.25,0.5,0.5,"Тапочки у кровати","#798aaf","hoshi","object"],[41,16,5,4,"Прикроватный коврик","#8aa3a0","hoshi","floor"],[35,11,3,2,"Высокий шкаф с приоткрытой дверцей","#478a89","hoshi","object"],[36.5,12.5,0.75,0.5,"Кардиган на ручке шкафа","#798aaf","hoshi","object"],[42.5,15,2,0.75,"Смятое покрывало","#798aaf","hoshi","object"],[45,22,2,1,"Прикрытый чемодан","#478a89","hoshi","object"],[34,16,2,2,"Низкое кресло с пледом","#478a89","hoshi","object"],[34.25,17.5,0.75,0.5,"Книга, оставленная раскрытой","#798aaf","hoshi","object"],[19.25,2.25,1.5,0.5,"Подписанные папки","#d7bd93","alpina","object"],[23.25,5.25,0.5,0.5,"Диктофон","#8d709f","alpina","object"],[21.25,6.25,0.5,0.5,"Сложенная записка Хоши","#d7bd93","alpina","object"],[18,3,1,1,"Коробка с плёнками","#8d709f","alpina","object"],[21,7,2,3,"Узкая архивная дорожка","#a19aaa","alpina","floor"],[17,5,1,3,"Высокая картотека у западной стены","#8d709f","alpina","object"],[26.5,3,0.5,2.5,"Доска с датами и вырезками","#d7bd93","alpina","object"],[20.25,5.25,0.5,0.5,"Настольная лампа с зелёным абажуром","#478a89","alpina","object"],[21.25,5.25,1,0.5,"Раскрытый журнал попыток","#d7bd93","alpina","object"],[29,8,3.5,0.25,"Старая труба вдоль стены","#757d77","service","object"],[32.5,8.25,1,0.5,"Настенные крючки с тряпкой","#757d77","service","object"]],"npcs":[{"id":"mari_npc","name":"Мари","letter":"М","x":7,"y":16,"facing":"восток","approach":"mari","place":"У северного края карточного стола","phases":["plan","second"],"colour":"#8b2846"},{"id":"hoshi_npc","name":"Хоши","letter":"Х","x":44,"y":17,"facing":"запад","approach":"hoshi","place":"У изножья кровати, за ширмой","phases":["plan","first"],"colour":"#285c7b"},{"id":"hoshi_npc","name":"Хоши","letter":"Х","x":34,"y":11,"facing":"запад","approach":"latch","place":"У щеколды со стороны спальни","phases":["return"],"colour":"#285c7b"},{"id":"alpina_npc","name":"Альпина","letter":"А","x":23,"y":13,"facing":"юг","approach":"clock","place":"У часов при первой встрече","phases":["plan","first"],"colour":"#564585"},{"id":"alpina_npc","name":"Альпина","letter":"А","x":22,"y":4,"facing":"восток","approach":"alpina_archive","place":"За письменным столом в своей главе","phases":["plan","third"],"colour":"#564585"}],"rooms":{"hall":"Холл","mari":"Столовая Мари","hoshi":"Спальня Хоши","alpina":"Архив Альпины","service":"Служебный ход"},"walls":[[0,12],[0,13],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[0,20],[0,21],[0,22],[1,11],[1,23],[2,11],[2,23],[3,11],[3,23],[4,11],[4,23],[5,11],[5,23],[6,11],[6,23],[7,11],[7,23],[8,11],[8,23],[9,11],[9,23],[10,11],[10,23],[11,11],[11,23],[12,11],[12,23],[13,11],[13,23],[14,11],[14,23],[15,12],[15,13],[15,14],[15,15],[15,16],[15,19],[15,20],[15,21],[15,22],[16,2],[16,3],[16,4],[16,5],[16,6],[16,7],[16,8],[16,9],[16,11],[16,23],[17,1],[17,10],[17,11],[17,23],[18,1],[18,10],[18,11],[18,23],[19,1],[19,10],[19,11],[19,23],[20,1],[20,10],[20,11],[20,23],[21,1],[21,23],[22,1],[22,23],[23,1],[23,10],[23,11],[23,23],[24,1],[24,10],[24,11],[24,23],[25,1],[25,10],[25,11],[25,23],[26,1],[26,10],[26,11],[26,23],[27,2],[27,3],[27,4],[27,5],[27,6],[27,7],[27,8],[27,9],[27,10],[27,11],[27,23],[28,7],[28,23],[29,7],[29,23],[30,7],[30,10],[30,11],[30,23],[31,7],[31,10],[31,11],[31,12],[31,13],[31,14],[31,15],[31,16],[31,17],[31,18],[31,21],[31,22],[32,7],[32,23],[33,7],[33,23],[34,8],[34,9],[34,10],[34,23],[35,10],[35,23],[36,10],[36,23],[37,10],[37,23],[38,10],[38,23],[39,10],[39,23],[40,10],[40,23],[41,10],[41,23],[42,10],[42,23],[43,10],[43,23],[44,10],[44,23],[45,10],[45,23],[46,10],[46,23],[47,11],[47,12],[47,13],[47,14],[47,15],[47,16],[47,17],[47,18],[47,19],[47,20],[47,21],[47,22]],"colours":{"void":"#101010","wall":"#414141","floor":"#c6c6c6"},"gates":[["west",15.5,17,0,2],["east",31.5,19,0,2],["archive",21,11.5,2,0],["service",32,10.5,2,0],["false",22,23,2,0],["final",27,23,2,0]],"gateLabels":{"west":"Арка в столовую","east":"Проём в спальню","archive":"Архив открывается в главе Альпины","service":"Щеколда со стороны спальни","false":"Входная дверь остаётся запертой","final":"Дверь появляется после трёх прощаний"},"labels":[[7.6,11.2,"Столовая","Столовая Мари"],[19.3,21.8,"Холл","Холл"],[40.3,10.25,"Спальня","Спальня Хоши"],[22,1.05,"Архив","Архив Альпины"],[31,7.15,"Ход","Служебный ход"],[23,24.3,"Вход","Входная дверь"]],"phases":{"plan":{"open":["west","east"],"summary":"48 × 24 клетки · один этаж","paths":[],"points":[]},"first":{"open":["west","east"],"summary":"Входная дверь → часы → Хоши → ящик со снимками → щеколда.","seconds":"12,8","paths":[[[23,17],[23,18],[23,19],[23,20],[23,21],[22,22]],[[22,22],[22,21],[22,20],[22,19],[22,18],[22,17],[22,16],[22,15],[23,14]],[[23,14],[24,14],[25,14],[26,15],[27,16],[28,17],[29,18],[30,19],[31,19],[32,19],[33,19],[34,19],[35,19],[36,19],[37,19],[38,19],[39,19],[40,19],[41,19],[42,18],[43,17]],[[43,17],[42,17],[41,16],[41,15],[40,14],[39,13]],[[39,13],[38,13],[37,13],[36,13],[35,13],[34,13],[34,12],[33,11]]],"points":[[23,17,"Макс просыпается"],[22,22,"Обычная входная дверь"],[23,14,"Альпина у часов"],[43,17,"Подход к Хоши слева"],[39,13,"Ящик со снимками"],[33,11,"Щеколда"]]},"return":{"open":["west","east","service"],"summary":"Хоши открывает щеколду из спальни. Служебный ход выводит к часам.","seconds":"3,7","paths":[[[33,11],[33,10],[32,9],[31,9],[30,9],[29,9],[29,10],[29,11],[28,12],[27,13],[26,14],[25,14],[24,14],[23,14]]],"points":[[33,11,"Дверь со стороны спальни"],[23,14,"Возвращение в холл"]]},"second":{"open":["west","east","service"],"summary":"Мари → обход карточного стола → оборот портрета → холл.","seconds":"9,5","paths":[[[23,17],[22,17],[21,17],[20,17],[19,17],[18,17],[17,17],[16,17],[15,17],[14,17],[13,17],[12,17],[11,17],[10,17],[9,16],[8,16]],[[8,16],[9,16],[9,17],[9,18],[9,19],[8,19]],[[8,19],[9,19],[10,19],[11,19],[12,19],[13,19],[14,18],[15,18],[16,17],[17,17],[18,17],[19,17],[20,17],[21,16],[22,15],[23,14]]],"points":[[23,17,"Пробуждение в холле"],[8,16,"Подход к Мари справа"],[8,19,"Портретная колода"],[23,14,"Возвращение в холл"]]},"third":{"open":["west","east","service","archive"],"summary":"Часы → Альпина за столом → диктофон → записка Хоши → холл.","seconds":"7,6","paths":[[[23,17],[23,16],[23,15],[23,14]],[[23,14],[23,13],[22,12],[22,11],[22,10],[22,9],[23,8],[24,7],[24,6],[24,5],[24,4],[23,4]],[[23,4],[24,4],[24,5],[24,6]],[[24,6],[24,7],[23,7],[22,7],[21,7]],[[21,7],[21,8],[21,9],[21,10],[21,11],[21,12],[22,13],[23,14]]],"points":[[23,17,"Пробуждение в холле"],[23,14,"Часы у лестницы"],[23,4,"Разговор с Альпиной"],[24,6,"Записи Альпины"],[21,7,"Записка Хоши"]]},"final":{"open":["west","east","service","archive","final"],"summary":"После трёх прощаний у зеркала появляется новая дверь.","seconds":"2,5","paths":[[[23,14],[23,15],[23,16],[23,17],[24,18],[25,19],[26,20],[26,21],[27,22]]],"points":[[23,14,"Возвращение к часам"],[27,22,"Новая дверь у зеркала"]]}}}
+</script>
+
+<script>
+(() => {
+  const root = document.getElementById("locked-mansion-layout");
+  const map = root.querySelector(".mansion-plan");
+  const detail = root.querySelector(".mansion-detail");
+  const desc = root.querySelector("desc");
+  const npcKey = root.querySelector(".mansion-npcs");
+  const inventory = root.querySelector(".mansion-inventory");
+  const buttons = [...root.querySelectorAll("button[data-phase]")];
+  const data = JSON.parse(document.getElementById("locked-mansion-data").textContent);
+  const floorProps = data.props.filter(item => item[7] === "floor");
+  const roomObjects = [...data.furniture, ...data.props.filter(item => item[7] !== "floor")];
+  const knownPhase = phase => Object.hasOwn(data.phases, phase);
+  const stored = window.openai?.widgetState?.modelContent?.phase;
+  let activePhase = knownPhase(stored) ? stored : "plan";
+  const ns = "http://www.w3.org/2000/svg";
+  const e = (tag, attrs, parent) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+    parent.append(node);
+    return node;
+  };
+
+  function render() {
+    const width = Math.round(map.getBoundingClientRect().width);
+    if (!width) return;
+    const unit = (width - 10) / 48;
+    const height = Math.ceil(24 * unit + 24);
+    const x = t => unit * t + 5;
+    const y = t => unit * t + 5;
+    map.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    map.setAttribute("height", height);
+    map.querySelector(".mansion-geometry")?.remove();
+    const scene = e("g", {class: "mansion-geometry"}, map);
+    const phases = data.phases[activePhase];
+
+    const defs = e("defs", {}, scene);
+    const grid = e("pattern", {id: "locked-floor-grid", width: unit, height: unit,
+      x: 5, y: 5, patternUnits: "userSpaceOnUse"}, defs);
+    e("path", {d: `M0 ${unit}V0H${unit}`, stroke: "#777", "stroke-opacity": .42, fill: "none"}, grid);
+    const arrow = e("marker", {id: "locked-route-tip", viewBox: "0 0 7 8",
+      refX: 6, refY: 4, markerWidth: 7, markerHeight: 8, markerUnits: "userSpaceOnUse",
+      orient: "auto"}, defs);
+    e("path", {d: "M1 1L6 4L1 7", fill: "none", stroke: "var(--plan-route)",
+      "stroke-width": 1.5, "stroke-linecap": "round"}, arrow);
+
+    e("rect", {x: x(0), y: y(0), width: unit * 48, height: unit * 24, fill: data.colours.void}, scene);
+    for (const [tx, ty] of data.walls) {
+      e("rect", {x: x(tx), y: y(ty), width: unit, height: unit, fill: data.colours.wall}, scene);
+    }
+    for (const [, tx, ty, tw, th] of data.floors) {
+      e("rect", {x: x(tx), y: y(ty), width: unit * tw, height: unit * th, fill: data.colours.floor}, scene);
+    }
+    for (const [tx, ty, tw, th, name, colour] of floorProps) {
+      e("rect", {x: x(tx), y: y(ty), width: unit * tw,
+        height: unit * th, fill: colour, "data-tooltip": name}, scene);
+    }
+    e("rect", {x: x(0), y: y(0), width: unit * 48, height: unit * 24,
+      fill: "url(#locked-floor-grid)", "pointer-events": "none"}, scene);
+    for (const [tx, ty, tw, th, name, colour] of roomObjects) {
+      e("rect", {x: x(tx) + .4, y: y(ty) + .4, width: unit * tw - .8,
+        height: unit * th - .8, fill: colour, "data-tooltip": name}, scene);
+    }
+
+    for (const [gate, tx, ty, tw, th] of data.gates) {
+      if (gate === "final" && activePhase !== "final") continue;
+      const open = phases.open.includes(gate);
+      e("path", {d: `M${x(tx)} ${y(ty)}l${unit * tw} ${unit * th}`, fill: "none",
+        stroke: gate === "final" ? "var(--plan-route)" : open ? "#858585" : "var(--plan-gate)",
+        "stroke-width": open && gate !== "final" ? 1 : 2.5, "stroke-dasharray": open ? "none" : "4 3",
+        "data-tooltip": data.gateLabels[gate]}, scene);
+    }
+
+    for (const points of phases.paths) {
+      const coords = points.map(([tx, ty]) => [x(tx + .5), y(ty + .5)]);
+      const d = coords.map(([px, py], i) => `${i ? "L" : "M"}${px} ${py}`).join("");
+      e("path", {d, fill: "none", stroke: "var(--plan-outline)", "stroke-width": 5,
+        "stroke-linejoin": "round", "stroke-linecap": "round"}, scene);
+      e("path", {d, fill: "none", stroke: "var(--plan-route)", "stroke-width": 2.3,
+        "stroke-linejoin": "round", "stroke-linecap": "round",
+        "pointer-events": "none"}, scene);
+      const middle = Math.max(1, Math.floor(coords.length / 2));
+      const [ax, ay] = coords[middle - 1];
+      const [bx, by] = coords[middle];
+      e("line", {x1: ax, y1: ay, x2: bx, y2: by, stroke: "var(--plan-route)",
+        "stroke-width": 1, "marker-end": "url(#locked-route-tip)", "pointer-events": "none"}, scene);
+    }
+
+    for (const [tx, ty, label] of phases.points) {
+      e("circle", {cx: x(tx + .5), cy: y(ty + .5), r: Math.max(3, unit * .26),
+        fill: "var(--plan-outline)", stroke: "var(--plan-route)", "stroke-width": 1.8,
+        "data-tooltip": label}, scene);
+    }
+
+    const activeNpcs = data.npcs.filter(npc => npc.phases.includes(activePhase));
+    for (const npc of activeNpcs) {
+      const cx = x(npc.x + .5);
+      const cy = y(npc.y + .5);
+      const showLetter = unit >= 12;
+      const radius = showLetter ? Math.min(9, unit * .55) : Math.max(3, unit * .44);
+      e("polygon", {
+        points: `${cx},${cy - radius} ${cx + radius},${cy} ${cx},${cy + radius} ${cx - radius},${cy}`,
+        fill: npc.colour, stroke: "var(--plan-outline)", "stroke-width": 1,
+        "data-tooltip": `${npc.name}. ${npc.place}. Смотрит на ${npc.facing}.`
+      }, scene);
+      if (showLetter) {
+        e("text", {x: cx, y: cy, class: "text-small mansion-npc-label", "text-anchor": "middle",
+          "dominant-baseline": "central", "pointer-events": "none"}, scene).textContent = npc.letter;
+      }
+    }
+
+    for (const [tx, ty, short, full] of data.labels) {
+      e("text", {x: x(tx), y: y(ty), class: "mansion-label", "text-anchor": "middle",
+        "dominant-baseline": "middle", "pointer-events": "none"}, scene).textContent =
+        width < 500 ? short : full;
+    }
+
+    detail.textContent = phases.seconds ? `${phases.summary} · ≈ ${phases.seconds} с ходьбы` : phases.summary;
+    desc.textContent = [phases.summary, ...activeNpcs.map(npc => `${npc.name}. ${npc.place}.`)].join(" ");
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.phase === activePhase));
+    }
+  }
+
+  function legendItem(name, colour) {
+    const item = document.createElement("span");
+    const swatch = document.createElement("i");
+    swatch.setAttribute("aria-hidden", "true");
+    swatch.style.backgroundColor = colour;
+    item.append(swatch, document.createTextNode(name));
+    return item;
+  }
+
+  const characterLabels = new Map(data.npcs.map(({name, colour}) => [name, colour]));
+  for (const [name, colour] of characterLabels) {
+    const label = name === "Альпина" ? "Альпина у часов и в архиве" : name;
+    npcKey.append(legendItem(label, colour));
+  }
+  for (const [room, title] of Object.entries(data.rooms)) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const items = document.createElement("div");
+    items.className = "viz-row text-small mansion-legend";
+    for (const [, , , , name, colour, place] of [...data.furniture, ...data.props]) {
+      if (place === room) items.append(legendItem(name, colour));
+    }
+    section.append(heading, items);
+    inventory.append(section);
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      activePhase = button.dataset.phase;
+      render();
+      window.openai?.setWidgetState?.({modelContent: {phase: activePhase}})?.catch(() => {});
+    });
+  }
+  window.addEventListener("openai:set_globals", event => {
+    const phase = event.detail?.globals?.widgetState?.modelContent?.phase;
+    if (knownPhase(phase) && phase !== activePhase) {
+      activePhase = phase;
+      render();
+    }
+  });
+  new ResizeObserver(render).observe(map);
+  render();
+})();
+</script>

@@ -25,6 +25,7 @@ class Assets {
 
   // Returns nullptr and logs once when a texture is missing.
   SDL_Texture* texture(std::string_view rel);
+  SDL_Texture* texture_remapped(std::string_view rel, std::string_view paletteRel);
   SDL_Texture* texture_any(std::string_view relNoExt0, std::string_view relNoExt1 = {});
   bool has_texture(std::string_view rel);
 

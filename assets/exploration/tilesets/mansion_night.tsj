@@ -1,0 +1,14 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "mansion_night",
+  "tilewidth": 32,
+  "tileheight": 32,
+  "tilecount": 32,
+  "columns": 8,
+  "image": "mansion_night.png",
+  "imagewidth": 256,
+  "imageheight": 128,
+  "margin": 0,
+  "spacing": 0
+}

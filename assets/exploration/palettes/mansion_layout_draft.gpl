@@ -1,0 +1,30 @@
+GIMP Palette
+Name: Mansion layout draft
+Columns: 8
+ 16  16  16   void
+ 65  65  65   wall
+198 198 198   floor
+166 111  87   counter
+206 153  86   table
+118 104 160   stairs
+224 187 104   clock
+101 138 161   shadow-screen
+ 99 164 146   bed
+132  98  77   shelves
+165 107 118   rolltop
+112 164 186   mirror
+173 138  80   hall_prop
+164 154 127   hall_rug
+165  78  91   mari_prop
+229 196 160   mari_dish
+ 71 138 137   hoshi_prop
+121 138 175   hoshi_textile
+141 112 159   alpina_prop
+215 189 147   alpina_paper
+165 129 136   mari_rug
+138 163 160   hoshi_rug
+161 154 170   alpina_rug
+117 125 119   service_prop
+139  40  70   mari_npc
+ 40  92 123   hoshi_npc
+ 86  69 133   alpina_npc

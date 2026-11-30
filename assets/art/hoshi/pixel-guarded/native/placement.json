@@ -1,0 +1,30 @@
+{
+  "logicalCanvas": {
+    "width": 320,
+    "height": 180
+  },
+  "frameSize": {
+    "width": 100,
+    "height": 176
+  },
+  "anchor": {
+    "x": 50,
+    "y": 176
+  },
+  "centeredTopLeft": {
+    "x": 110,
+    "y": 4
+  },
+  "mansionDialogueTopLeft": {
+    "x": 158,
+    "y": 4
+  },
+  "textureFilter": "nearest",
+  "sprites": [
+    "02-pick-vest-hem.png",
+    "03-pendant-grip.png",
+    "04-small-apology.png",
+    "05-tote-shield.png",
+    "06-hesitate-to-speak.png"
+  ]
+}

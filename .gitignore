@@ -20,3 +20,10 @@ compile_commands.json
 
 # local app bundles and zips
 /dist/
+
+# Local prototype art packs and exports made from their source sprites.
+/assets/exploration/third_party/
+/assets/exploration/characters/mari_idle.png
+/assets/exploration/characters/max_mana_strike.png
+/assets/exploration/moonlit_furniture/*_moonlit.png
+/docs/previews/max_strike.gif

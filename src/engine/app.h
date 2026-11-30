@@ -41,6 +41,7 @@ class App {
   void end_frame();
   bool screenshot(const std::string& path);
   void toggle_fullscreen();
+  void set_pixel_perfect(bool enabled, int nativeW = 480, int nativeH = 270);
   bool fullscreen() const { return fullscreen_; }
 
  private:
@@ -52,6 +53,8 @@ class App {
   SDL_Texture* target_ = nullptr;
   Frame frame_;
   bool fullscreen_ = false;
+  bool pixelPerfect_ = false;
+  int nativeW_ = 480, nativeH_ = 270;
   int winW_ = 1280, winH_ = 720;
 };
 

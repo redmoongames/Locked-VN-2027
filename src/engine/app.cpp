@@ -1,6 +1,7 @@
 #include "engine/app.h"
 
 #include <algorithm>
+#include <cmath>
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
@@ -53,6 +54,11 @@ Rect App::viewport() const {
   int pw = 0, ph = 0;
   SDL_GetWindowSizeInPixels(window_, &pw, &ph);
   if (pw <= 0 || ph <= 0) return {0, 0, kVirtualWidth, kVirtualHeight};
+  if (pixelPerfect_) {
+    const int s = std::max(1, std::min(pw / nativeW_, ph / nativeH_));
+    const int w = nativeW_ * s, h = nativeH_ * s;
+    return {float((pw-w)/2), float((ph-h)/2), float(w), float(h)};
+  }
   const float scale = std::min(static_cast<float>(pw) / kVirtualWidth,
                                static_cast<float>(ph) / kVirtualHeight);
   const float w = kVirtualWidth * scale;
@@ -69,6 +75,13 @@ void App::map_mouse(float wx, float wy, float* vx, float* vy) const {
   const Rect vp = viewport();
   *vx = (wx * sx - vp.x) / vp.w * kVirtualWidth;
   *vy = (wy * sy - vp.y) / vp.h * kVirtualHeight;
+}
+
+void App::set_pixel_perfect(bool enabled, int nativeW, int nativeH) {
+  pixelPerfect_ = enabled;
+  nativeW_ = std::max(1, nativeW); nativeH_ = std::max(1, nativeH);
+  SDL_SetTextureScaleMode(target_, enabled ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
+  SDL_SetWindowMinimumSize(window_, enabled ? nativeW_ : 1, enabled ? nativeH_ : 1);
 }
 
 void App::toggle_fullscreen() {
@@ -128,6 +141,10 @@ void App::pump() {
         break;
     }
   }
+  // Keep the cursor position available on frames without a mouse event too.
+  float mouseX=0, mouseY=0;
+  SDL_GetMouseState(&mouseX,&mouseY);
+  map_mouse(mouseX,mouseY,&frame_.mouseX,&frame_.mouseY);
 }
 
 void App::begin_frame() {

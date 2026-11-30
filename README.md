@@ -22,6 +22,24 @@ a single native executable.
 ![Choice](docs/screenshots/choice.png)
 ![Settings](docs/screenshots/settings.png)
 
+## Pixel mansion preview
+
+Explore the mansion and its basement, talk to Hoshi and Mari, and spend memory
+orbs on repairs. The standalone app in [GitHub Releases](https://github.com/redmoongames/Locked-VN-2027/releases)
+opens the mansion with the pixel interface and supports Apple Silicon and Intel
+Macs running macOS 12 or later.
+
+```bash
+./build/macos/locked --mansion-props --pixel-ui
+```
+
+Move with WASD or the arrow keys, interact with E, talk and advance dialogue
+with Enter, and strike with Space. The public checkout includes the project’s
+original exploration sprites. Older comparison modes that require external
+art packs are documented in [docs](docs/exploration_comparison.md).
+
+![Pixel mansion](docs/screenshots/pixel_mansion.png)
+
 ## Build
 
 Requirements: CMake ≥ 3.24, a C++20 compiler, SDL3 + SDL3_ttf.

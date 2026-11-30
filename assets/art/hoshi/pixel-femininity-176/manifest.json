@@ -1,0 +1,564 @@
+{
+  "anchor" : {
+    "x" : 160,
+    "y" : 176
+  },
+  "atlas" : "hoshi-femininity-176-sheet.png",
+  "frameHeight" : 176,
+  "frameWidth" : 320,
+  "frames" : [
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 0,
+        "y" : 0
+      },
+      "file" : "poses/01-crossed-knee-stance.png",
+      "group" : "gestures",
+      "id" : "crossed-knee-stance",
+      "sourceCell" : 1,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 108,
+        "x" : 119,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 320,
+        "y" : 0
+      },
+      "file" : "poses/02-adjust-earring.png",
+      "group" : "gestures",
+      "id" : "adjust-earring",
+      "sourceCell" : 2,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 93,
+        "x" : 110,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 640,
+        "y" : 0
+      },
+      "file" : "poses/03-listen-forward.png",
+      "group" : "gestures",
+      "id" : "listen-forward",
+      "sourceCell" : 3,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 96,
+        "x" : 118,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 960,
+        "y" : 0
+      },
+      "file" : "poses/04-wrist-behind-back.png",
+      "group" : "gestures",
+      "id" : "wrist-behind-back",
+      "sourceCell" : 4,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 80,
+        "x" : 117,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1280,
+        "y" : 0
+      },
+      "file" : "poses/05-shh-sign.png",
+      "group" : "gestures",
+      "id" : "shh-sign",
+      "sourceCell" : 5,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 100,
+        "x" : 121,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1600,
+        "y" : 0
+      },
+      "file" : "poses/06-side-lean-ledge.png",
+      "group" : "gestures",
+      "id" : "side-lean-ledge",
+      "sourceCell" : 6,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 135,
+        "x" : 126,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 0,
+        "y" : 176
+      },
+      "file" : "poses/07-curtsy.png",
+      "group" : "movement",
+      "id" : "curtsy",
+      "sourceCell" : 1,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 84,
+        "x" : 118,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 320,
+        "y" : 176
+      },
+      "file" : "poses/08-sidestep.png",
+      "group" : "movement",
+      "id" : "sidestep",
+      "sourceCell" : 2,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 148,
+        "x" : 86,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 640,
+        "y" : 176
+      },
+      "file" : "poses/09-pivot-on-toe.png",
+      "group" : "movement",
+      "id" : "pivot-on-toe",
+      "sourceCell" : 3,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 80,
+        "x" : 120,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 960,
+        "y" : 176
+      },
+      "file" : "poses/10-lower-to-floor.png",
+      "group" : "movement",
+      "id" : "lower-to-floor",
+      "sourceCell" : 4,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 216,
+        "x" : 52,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1280,
+        "y" : 176
+      },
+      "file" : "poses/11-reach-on-tiptoes.png",
+      "group" : "movement",
+      "id" : "reach-on-tiptoes",
+      "sourceCell" : 5,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 66,
+        "x" : 127,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1600,
+        "y" : 176
+      },
+      "file" : "poses/12-hold-raised-ankle.png",
+      "group" : "movement",
+      "id" : "hold-raised-ankle",
+      "sourceCell" : 6,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 99,
+        "x" : 111,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 0,
+        "y" : 352
+      },
+      "file" : "poses/13-small-wave.png",
+      "group" : "everyday",
+      "id" : "small-wave",
+      "sourceCell" : 1,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 105,
+        "x" : 105,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 320,
+        "y" : 352
+      },
+      "file" : "poses/14-adjust-cuff.png",
+      "group" : "everyday",
+      "id" : "adjust-cuff",
+      "sourceCell" : 2,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 134,
+        "x" : 113,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 640,
+        "y" : 352
+      },
+      "file" : "poses/15-peek-around-corner.png",
+      "group" : "everyday",
+      "id" : "peek-around-corner",
+      "sourceCell" : 3,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 133,
+        "x" : 113,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 960,
+        "y" : 352
+      },
+      "file" : "poses/16-hand-at-nape.png",
+      "group" : "everyday",
+      "id" : "hand-at-nape",
+      "sourceCell" : 4,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 102,
+        "x" : 100,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1280,
+        "y" : 352
+      },
+      "file" : "poses/17-self-hug.png",
+      "group" : "everyday",
+      "id" : "self-hug",
+      "sourceCell" : 5,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 97,
+        "x" : 112,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1600,
+        "y" : 352
+      },
+      "file" : "poses/18-palms-by-shoulder.png",
+      "group" : "everyday",
+      "id" : "palms-by-shoulder",
+      "sourceCell" : 6,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 99,
+        "x" : 116,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 0,
+        "y" : 528
+      },
+      "file" : "poses/19-backstep.png",
+      "group" : "steps",
+      "id" : "backstep",
+      "sourceCell" : 1,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 88,
+        "x" : 116,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 320,
+        "y" : 528
+      },
+      "file" : "poses/20-step-up.png",
+      "group" : "steps",
+      "id" : "step-up",
+      "sourceCell" : 2,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 111,
+        "x" : 105,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 640,
+        "y" : 528
+      },
+      "file" : "poses/21-arabesque.png",
+      "group" : "steps",
+      "id" : "arabesque",
+      "sourceCell" : 3,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 196,
+        "x" : 62,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 960,
+        "y" : 528
+      },
+      "file" : "poses/22-reach-low-lunge.png",
+      "group" : "steps",
+      "id" : "reach-low-lunge",
+      "sourceCell" : 4,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 242,
+        "x" : 39,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1280,
+        "y" : 528
+      },
+      "file" : "poses/23-small-hop.png",
+      "group" : "steps",
+      "id" : "small-hop",
+      "sourceCell" : 5,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 110,
+        "x" : 105,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1600,
+        "y" : 528
+      },
+      "file" : "poses/24-heel-to-toe-balance.png",
+      "group" : "steps",
+      "id" : "heel-to-toe-balance",
+      "sourceCell" : 6,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 125,
+        "x" : 98,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 0,
+        "y" : 704
+      },
+      "file" : "poses/25-sit-on-heels.png",
+      "group" : "seated",
+      "id" : "sit-on-heels",
+      "sourceCell" : 1,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 110,
+        "x" : 105,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 320,
+        "y" : 704
+      },
+      "file" : "poses/26-side-sit.png",
+      "group" : "seated",
+      "id" : "side-sit",
+      "sourceCell" : 2,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 197,
+        "x" : 62,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 640,
+        "y" : 704
+      },
+      "file" : "poses/27-cross-legged-seat.png",
+      "group" : "seated",
+      "id" : "cross-legged-seat",
+      "sourceCell" : 3,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 133,
+        "x" : 94,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 960,
+        "y" : 704
+      },
+      "file" : "poses/28-seat-legs-extended.png",
+      "group" : "seated",
+      "id" : "seat-legs-extended",
+      "sourceCell" : 4,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 209,
+        "x" : 56,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1280,
+        "y" : 704
+      },
+      "file" : "poses/29-rise-from-one-knee.png",
+      "group" : "seated",
+      "id" : "rise-from-one-knee",
+      "sourceCell" : 5,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 160,
+        "x" : 80,
+        "y" : 0
+      }
+    },
+    {
+      "atlased" : {
+        "height" : 176,
+        "width" : 320,
+        "x" : 1600,
+        "y" : 704
+      },
+      "file" : "poses/30-half-squat.png",
+      "group" : "seated",
+      "id" : "half-squat",
+      "sourceCell" : 6,
+      "visibleBounds" : {
+        "height" : 176,
+        "width" : 160,
+        "x" : 80,
+        "y" : 0
+      }
+    }
+  ],
+  "height" : 880,
+  "recommendedScreenOrigin" : {
+    "x" : 0,
+    "y" : 4
+  },
+  "screen" : {
+    "height" : 180,
+    "width" : 320,
+    "x" : 0,
+    "y" : 0
+  },
+  "visibleHeight" : 176,
+  "width" : 1920
+}

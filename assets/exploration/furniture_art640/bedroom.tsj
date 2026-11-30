@@ -1,0 +1,21 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "name": "furniture_art640_bedroom",
+  "tilewidth": 32,
+  "tileheight": 32,
+  "tilecount": 1536,
+  "columns": 48,
+  "image": "bedroom.png",
+  "imagewidth": 1536,
+  "imageheight": 1024,
+  "margin": 0,
+  "spacing": 0,
+  "properties": [
+    {
+      "name": "palette_map",
+      "type": "string",
+      "value": "palettes/furniture_art640.json"
+    }
+  ]
+}
