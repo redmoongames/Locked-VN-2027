@@ -1,5 +1,9 @@
 # Locked-VN-2027 · «Взаперти»
 
+[![CI](https://github.com/redmoongames/Locked-VN-2027/actions/workflows/ci.yml/badge.svg)](https://github.com/redmoongames/Locked-VN-2027/actions/workflows/ci.yml)
+![platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-2ea043)
+![license](https://img.shields.io/badge/license-Unlicense%20%2B%20CC0-blue)
+
 A from-scratch **C++20 / SDL3** port of the visual novel **«Взаперти» (Locked)** by
 [Redmoon Games](https://vk.com/redmoongames), built to run natively on **macOS,
 Windows and Linux** — no Unity, no runtime, no Electron.
