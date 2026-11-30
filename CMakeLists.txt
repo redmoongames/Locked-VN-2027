@@ -125,7 +125,8 @@ if(VZ_BUILD_GAME)
     # Needs a window server; Linux CI runners are headless, so macOS only.
     add_test(NAME replay_ru COMMAND locked --replay --lang ru)
     add_test(NAME replay_en COMMAND locked --replay --lang en)
-    set_tests_properties(replay_ru replay_en PROPERTIES
+    add_test(NAME smoke_frames COMMAND locked --frames 90 --lang ru)
+    set_tests_properties(replay_ru replay_en smoke_frames PROPERTIES
       ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/assets"
       TIMEOUT 120)
   endif()

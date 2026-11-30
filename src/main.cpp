@@ -45,6 +45,7 @@ int main(int argc, char** argv) {
   bool replay = false;
   bool check = false;
   bool untilChoice = false;
+  int frames = 0;
 
   for (int i = 1; i < argc; ++i) {
     const std::string arg = argv[i];
@@ -63,6 +64,7 @@ int main(int argc, char** argv) {
     else if (arg == "--probe") probe = next("--probe");
     else if (arg == "--screen") screen = next("--screen");
     else if (arg == "--until-choice") untilChoice = true;
+    else if (arg == "--frames") frames = std::atoi(next("--frames").c_str());
     else if (arg == "--replay") replay = true;
     else if (arg == "--check") check = true;
     else if (arg == "--version") { std::printf("Locked-VN-2027 %s\n", VZ_VERSION); return 0; }
@@ -76,7 +78,7 @@ int main(int argc, char** argv) {
   (void)checkScript;
 
   vz::App app;
-  const bool hidden = replay || check;
+  const bool hidden = replay || check || frames > 0;
   if (!app.init("Взаперти / Locked — visual novel", hidden)) return 1;
 
   vz::Assets assets;
@@ -205,6 +207,18 @@ int main(int argc, char** argv) {
     const bool ok = app.screenshot(shot);
     std::printf(ok ? "screenshot written: %s\n" : "screenshot failed: %s\n", shot.c_str());
     return ok ? 0 : 1;
+  }
+
+  if (frames > 0) {
+    for (int i = 0; i < frames; ++i) {
+      app.pump();
+      game.update(1.0f / 60.0f);
+      app.begin_frame();
+      game.draw();
+      app.end_frame();
+    }
+    std::printf("ran %d frames\n", frames);
+    return 0;
   }
 
   Uint64 last = SDL_GetTicks();

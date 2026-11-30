@@ -465,8 +465,8 @@ void Game::draw_menu() {
   add("quit", tr("Выход", "Quit"), true);
 
   TTF_Font* small = text_.regular(24);
-  text_.draw_line(r, small, std::string("v") + VZ_VERSION + "  ·  C++ / SDL3  ·  " + scriptStatus_, 120,
-                  1004, Color::rgb(120, 120, 128));
+  text_.draw_line(r, small, std::string("v") + VZ_VERSION + "  ·  C++20 / SDL3", 120, 1004,
+                  Color::rgb(120, 120, 128));
   text_.draw_line(r, small, tr("Сценарий и арт: Redmoon Games", "Story and art: Redmoon Games"), 120,
                   1040, Color::rgb(120, 120, 128));
 
@@ -486,7 +486,7 @@ void Game::draw_settings() {
     text_.draw_line(r, text_.regular(34), tr(ru, en), 370, yy + 8, kText);
     if (!value.empty()) {
       const float w = text_.measure(text_.regular(34), value);
-      text_.draw_line(r, text_.regular(34), value, 1140 - w, yy + 8, kMuted);
+      text_.draw_line(r, text_.regular(34), value, 1170 - w, yy + 8, kMuted);
     }
   };
   auto ctrl = [&](const char* id, const char* caption, float x, float yy, float w) {
@@ -502,28 +502,31 @@ void Game::draw_settings() {
   const std::string speedPct = std::to_string(static_cast<int>(settings_.cps)) + " cps";
 
   label("Музыка", "Music", y, musicPct);
-  ctrl("music-", "−", 1180, y, 56);
-  ctrl("music+", "+", 1252, y, 56);
+  ctrl("music-", "−", 1200, y, 56);
+  ctrl("music+", "+", 1272, y, 56);
   y += 64.0f;
   label("Звуки", "Sound", y, sfxPct);
-  ctrl("sfx-", "−", 1180, y, 56);
-  ctrl("sfx+", "+", 1252, y, 56);
+  ctrl("sfx-", "−", 1200, y, 56);
+  ctrl("sfx+", "+", 1272, y, 56);
   y += 64.0f;
   label("Скорость текста", "Text speed", y, speedPct);
-  ctrl("speed-", "−", 1180, y, 56);
-  ctrl("speed+", "+", 1252, y, 56);
+  ctrl("speed-", "−", 1200, y, 56);
+  ctrl("speed+", "+", 1272, y, 56);
   y += 64.0f;
   label("Язык", "Language", y, settings_.lang == "ru" ? "Русский" : "English");
-  ctrl("lang", tr("Сменить", "Switch"), 1120, y, 188);
+  ctrl("lang", tr("Сменить", "Switch"), 1180, y, 300);
   y += 64.0f;
   label("Полный экран", "Fullscreen", y, settings_.fullscreen ? "on" : "off");
-  ctrl("fullscreen", tr("Переключить", "Toggle"), 1080, y, 228);
+  ctrl("fullscreen", tr("Переключить", "Toggle"), 1180, y, 300);
 
   Item back;
   back.id = "back";
   back.label = tr("Назад", "Back");
   back.rect = Rect(370, 700, 260, 64);
   items_.push_back(back);
+
+  text_.draw_line(r, text_.regular(20), std::string("script: ") + scriptStatus_, 372, 800,
+                  Color::rgb(90, 90, 98));
 
   for (int i = 0; i < static_cast<int>(items_.size()); ++i) draw_item(items_[i], i == focus_);
 }
