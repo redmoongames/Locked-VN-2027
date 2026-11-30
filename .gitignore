@@ -1,0 +1,19 @@
+# build output
+/build/
+/out/
+/install/
+/DerivedData/
+
+# upstream Unity checkout used only for asset extraction
+/.upstream/
+
+# local captures
+/shots/
+*.log
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+compile_commands.json

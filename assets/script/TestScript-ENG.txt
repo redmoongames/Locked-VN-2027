@@ -1,0 +1,3009 @@
+
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+// Part 0
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+@bg black
+@music Intro
+
+rmg :: One-two-three...
+rmg :: Can you hear Me?
+rmg :: I'd like to introduce myself.
+rmg :: I am the dark Lord of darkness and the Master of this game!
+
+@show Hoshi rmg none
+
+rmg :: ...And in part-time job I am the mascot of the team Redmoon Games!
+rmg :: I'm here with an important assignment... As a team leader Redmoon games, is pleased to present my...
+rmg :: ... well... I mean, our game - "Locked"!
+
+
+@effect confetty
+
+
+rmg :: ...
+rmg :: This is our first game, which we tried very hard.
+rmg :: Get Ready,&& it's fonna be fun!
+
+@hide Hoshi
+@effect transition fashion
+
+rmg :: wait, wait, Wait! I almost forgot!
+
+@show Hoshi rmg none
+
+rmg :: Better play with headphones.
+rmg :: Our composer tried very hard, be sure to check out his work.
+rmg :: Well, that sews it up. Enjoy the game!
+
+@hide Hoshi
+
+
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+// Part 1
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+@bg street
+@music Street
+
+:: ...
+:: Another day of my life was wasted.
+:: Why did I even tried?
+:: My destiny is the eternal part.
+:: In person no one will dare to give the job to a guy with such a dull complexion.
+:: Nothing has changed since I graduated.
+:: No, since I moved away from my parents.
+:: And if I didn't get, the money bar none.
+:: And there is no pretext to see her.
+:: What is this?
+
+@sound Money
+
+:: ...
+:: Looks like I finally got lucky.
+:: The owner of the thousands of invisible, so you can pay a visit to my favorite spot.
+
+@effect transition viniette
+@music bar
+@bg bar
+@show Hoshi bar1 none
+
+hsi :: ...
+hsi :: Welcome to the bar "Polaroid".
+hsi :: At least order something this time?
+:: Every time she greeted me with these words... I ceased to be offended.
+hsi :: I'm just kidding, don't take it seriously. Although every joke has some truth.
+:: She has a peculiar sense of humor. It is very sad.
+:: But I didn't care, because today I was going to ask her out.
+hsi :: So you drink?
+:: The moment of truth. Will I be able to tell her? Now my choice depends on everything.
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// \/
+// The choice depends on what the ending the player will be able to.
+// If you do not call out, can't get a good ending.
+
+@choosing 2 0 0 Ask_for_a_date Say_nothing
+
+:: Call for date?
+
+@choose 1
+@achievement Achievement_1_0
+@addflag Date
+@addgoodpoint
+
+:: I can, I can, I can...
+plr :: Listen...&& You don't want to go somewhere?
+
+@music Hoshi 
+
+hsi :: What?!
+plr :: Well go somewhere. Ever. With me.
+hsi :: are You crazy?!
+hsi :: I even do not know your name!
+hsi :: And you my.
+plr :: Here is the opportunity to meet her.
+plr :: I...
+hsi :: wait, Wait.
+hsi :: I have not said "Yes".
+plr :: so, you refuse me?
+hsi :: Are you stupid? I did not say that.
+plr :: This means...
+
+@jump
+
+
+
+@choose 2
+@achievement Achievement_1_1
+
+plr :: "All or nothing"
+:: Could not...
+hsi :: Again without alcohol? Well, it's coming.
+plr :: Wait...
+
+@hide Hoshi
+
+:: Already have run away. I guess I did not like.
+:: To wait on her order is not necessary. She usually will bring nothing.
+:: And still, complain I don't go.
+:: I'll have a drink from the barman.
+:: ...
+
+@show Hoshi bar1 none
+
+hsi :: Repeat?
+:: Very funny.
+plr :: ...
+hsi :: just kidding, don't pay attention.
+plr :: But with the sense of humor you really have problems.
+:: And with the duties of the waiter too.
+hsi :: don't like something?
+plr :: No, everything is fine.
+:: I noticed how crooked the bartender glanced at me.
+:: It is better not to attract attention.
+:: Once I put out too loud conversations with himself.
+:: What I, of course, did not.
+:: So you have to sit quietly.
+
+@jump
+@metka
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+@hide Hoshi
+@bg bar
+@amnesia effect transition
+@music Void
+@sound Flash_Light
+
+:: ...
+:: Again... && Head hurts...
+:: We should finally see a doctor.
+
+@effect transition amnesia_off
+
+:: ...
+@bg bar
+@music Bar_Glitched
+:: I didn't remember the events before the attack. Blackouts have become a familiar part of my life.
+
+@if Date
+
+:: But I remember the main thing: I asked that girl!
+
+@jump
+
+@else
+
+:: Sorry, that I couldn't invite that girl, I forgot.
+
+@jump
+
+@metka
+
+:: And she has a week didn't show up for work.
+
+:: Leave it just like that, I could not, and, having overcome myself, I went to the bartender.
+
+br :: the Waitress? We did not have it ever.
+
+br :: We're too small to afford additional staff.
+
+plr :: But... How? I came here just for her. Maybe she works a different shift?
+
+br :: No, the guy besides me there is only one bartender and the owner.
+
+br :: But this is your waitress, what's her name?
+
+plr :: I don't know.
+
+br :: you have an Interesting reason to sit here. Anyway, this girl we have never worked.
+
+plr :: can't be. You're lying! I don't know why, but lying!
+
+br :: it is Better to behave calmly. You seem like a good guy, and I don't want you to drive.
+plr :: ...
+:: Some hell's going on here.
+:: How do I behave calmly when all pretend it doesn't exist?!
+:: What is this?
+
+
+
+@music InHouse
+
+
+
+:: A piece of paper sticking out of the cracks in the floor at the bar.
+
+:: No, not paper. Fotografie old building. And I know what.
+
+
+
+@bg entery_blur
+
+
+
+:: An old mansion.
+
+:: A very bad place.
+
+:: Before going on and on about the maniac, but then a group of enthusiasts spent a couple of nights.
+
+:: Now the theme of the day became ghosts. && Why ghosts?
+
+:: One of the brave ones who decided to stay there died.
+
+:: Friends not found.
+
+:: Some say that they are murderers, and therefore hidden. && The other insisted on the supernatural powers.
+
+:: Since then, the mansion stood empty.
+
+:: Occasionally the extreme climb to the territory.
+
+:: I couldn't know for sure if she's there.
+
+:: But if she quit or moved away, heard about it though someone.
+
+
+
+@music Void
+
+@bg barBW
+
+
+
+:: And I scored.
+
+:: Still went to "Polaroid", but now it was not her.
+
+:: I never invited her, even the name did not know.
+
+:: And now felt that my life was missing something important.
+
+:: I thought about it every day, and then, one day, fell asleep on the table.
+
+@bg corridor_skarry
+@Animation fastDarkness
+@show Hoshi bar1 none
+@music Scarry_Dream
+
+@sound Help_Me 
+
+:: ...
+
+hsi :: Help me.
+
+
+
+// We need a short-term shake-up
+
+@hide Hoshi
+
+@bg barBW
+
+@music Skarry_House
+
+:: I woke up from a terrible scream.
+
+:: Me scream.
+
+:: Visitors were dissatisfied look in my direction, but I didn't care.
+
+plr :: This is it! && It's really her!
+
+:: I know this voice, this manner of speech.
+
+plr :: She needs help!
+
+
+
+
+
+@bg black
+
+
+
+:: The next few hours passed in a fog.
+
+:: I didn't remember ran out of the bar.
+
+:: Don't remember got into a taxi.
+
+:: Don't remember how I got to the mansion.
+
+
+
+@bg entery with punch
+
+@music Ouside_House
+
+
+
+:: ...
+
+:: And here I am.
+
+:: Have a place that no normal person will not come back.
+
+:: But I had it. && I knew it wasn't just a dream.
+
+:: Let's been almost a month. It's there, I'm sure.
+
+:: When I touched the door handle, the skin shiver.
+
+:: Even if you do not believe in the Ghost stories, the mansion remained the same.
+
+:: He was terrible. && Geeky animal fear. Wrong place.
+
+:: The door creaked went to the side, opening my eyes black.
+
+:: On the street it was already dark, and inside the mansion reigned pitch darkness.
+
+:: So thick that a knife can cut.
+
+:: I didn't want to go there. I wanted to do as usual. && Score.
+
+:: To go home, sit at the bar and never think about this place.
+
+:: But this time... && I took a deep breath && and stepped forward.
+
+
+
+@bg black
+
+@music Skarry_House
+
+
+
+:: ...
+
+:: The darkness immediately swallowed me.
+
+:: And then I felt my consciousness floats away.
+
+:: ...
+
+plr :: Where am I? && No... && Who am I?!
+
+:: I'm terrified of opened his eyes.
+
+:: ...
+
+:: And saw nothing.
+
+:: Fumbling hands, I couldn't find the walls.
+
+:: Only the rough wooden floor beneath me.
+
+:: And a bunch of dust.
+
+:: This room is clearly not long enjoyed.
+
+
+
+@bg corridor_dark
+
+
+
+:: When the eyes a little accustomed to, I could make out the outlines of the corridor, passing into the distance.
+
+:: But it all didn't matter.
+
+:: Because I didn't remember who I am!
+
+:: No, not so. I had remembered. But everything is so vague.
+
+:: If you think I can remember a bar. Some girl.
+
+:: A warm feeling associated with it. Can't remember her face.
+
+:: And your name. Think my name is... Max.
+
+
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+// Part 2
+
+//-------------------------------------------------------------------------------------------------------------------------------------
+
+@music Scaarry_Heartbeat
+
+:: ...
+
+:: So, with that understood, now we need to go.
+
+:: I put my hands in front of him and carefully went forward.
+
+:: Step.
+
+:: One more step.
+
+
+
+@bg black
+
+
+
+:: My hands came across something.
+
+:: Stair railing leading down.
+
+:: Well, if there is no other way...
+
+:: There are not to stumble and not to fall into the darkness.
+
+:: ...
+
+:: Stage treacherously cracked.
+
+:: I would not like to fail and get stuck. && Or break his neck.
+
+:: Another step...
+
+:: ...
+
+:: Like, with my weight this ladder cope.
+
+:: My heart was banging like mad.
+
+mks :: So, need to calm down. I can wind, it's just an old, scary mansion.
+
+mks :: In which I found myself in a mysterious way. && I'm perfectly safe, no doubt.
+
+
+
+@sound Scarry_bam_bam
+
+@music Skarry_House
+
+
+
+ :: "Damn!"
+
+:: Heart skipped a beat, I grabbed the railing so that the fingers ached.
+
+:: After a few seconds it dawned on me that I'm not falling and still standing on the stairs.
+
+plr :: is there someone Here?
+
+@sound Fast Step
+
+:: In my head instantly flashed scenes of horror movies that featured abandoned mansions.
+
+:: Like it was a girl.
+
+:: A girl I can handle, if that.
+
+ :: "Where is he? How can I find it?!"
+
+:: Just the girl. Rude, really.
+
+:: A little calmer, I began to descend faster.
+
+:: On the creaking steps, I almost did not pay attention.
+
+:: The fact that there is someone else, completely captured my brain, leaving no room for worries and fears.
+
+:: Perhaps now I will get answers!
+
+:: Preoccupied with their own thoughts, I did not notice that overcame the last stage.
+
+:: Stairs ended at an old door, behind which I could see the light.
+
+:: Without thinking, I opened it.
+
+
+
+@bg emptyRoom
+
+@music InHouse
+
+
+
+:: It was shabby room with strannymi Wallpaper.
+
+:: There were no Windows. && The lamp on the wall was periodically blinking, lighting only the entrance to the room.
+
+
+
+@show Hoshi bar1 none
+
+@sound h-haha
+
+
+
+:: In the dark I saw a small silhouette, something busy, and therefore not pay attention to me.
+
+:: My feet, something flashed. Glass?
+
+:: I suddenly realized that something is wrong.
+
+:: It was too quiet.
+
+:: The noise that I heard during the fuss is unknown, verse.
+
+:: The silhouette stopped, and, apparently, looked right at me.
+
+
+
+@sound h-angry
+
+
+
+hsi :: What are you doing? Come on, help me out.
+
+mks :: I'm Sorry?
+
+:: Fright I have not heard a word.
+
+hsi :: are You deaf? Help to pick up the pieces.
+
+:: Some nonsense.
+
+:: Not something I'd expect to hear from a stranger.
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// \/
+
+@choosing 2 0 0 Help Don_t_help
+
+:: Should I help her?
+
+@choose 1
+@achievement Achievement_1_2
+
+@sound h-haha
+
+@addflag Glass
+
+@addgoodpoint
+
+mks :: Well, okay.
+
+:: Of course, her lack of courtesy, but the girl refuse, I could not.
+
+:: Sitting down with her, I began to pick up the pieces.
+
+:: The silence was interrupted only with the sound of the blow the pieces of glass together and unhappy sniff a new friend.
+
+:: Reaching for another shard, she got out into the light and I saw...
+
+
+
+@hide Hoshi
+
+@show Hoshi 1d sad_d
+
+
+
+:: The girl.
+
+:: Simple girl, a redhead with green eyes.
+
+:: From the pocket of her jacket sticking out a Polaroid camera, and knee is all red.
+
+
+
+:: Found the girl of glass pieces surprisingly quickly, as if the twilight in the room she did not interfere.
+
+:: I could not help admiring her graceful movements.
+
+
+
+:: Some time we silently searched for the pieces of the lens.
+
+:: ...
+
+@jump
+
+
+
+@choose 2
+@achievement Achievement_1_3
+
+:: Yeah, run away. I was left standing in place, arms crossed over his chest.
+
+@sound h-mmm2
+
+hsi :: Well?
+
+mks :: what's going on. How did I get here?
+
+:: You cannot trust the first comer in such a situation.
+
+:: It is dissatisfied snorted and went back to collecting shards.
+
+:: Reaching for another slice, she popped out and I saw...
+
+@music hoshitheme
+
+@show Hoshi 1d sad_d
+
+:: The girl.
+
+:: Simple girl, a redhead with green eyes.
+
+:: Found the girl of glass pieces surprisingly quickly, as if the twilight in the room she did not interfere.
+
+:: I could not help admiring her graceful movements. For a while silence reigned.
+
+:: ...
+
+@metka
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+
+
+:: Finally, I decided to interrupt prolonged pause.
+
+mks :: Why are you doing this?
+
+
+@sound h-angry
+
+
+
+hsi :: not to be cut.
+
+:: Short and clear.
+
+:: And most importantly, what more to say?
+
+:: Okay, I'll try again.
+
+
+
+mks :: Um... You live here?
+
+
+
+@sound h-angry
+
+
+
+hsi :: Then.
+
+:: Such a response I did not expect.
+
+mks :: In what sense?
+
+hsi :: let me finish here, then everything else.
+
+:: What's she thinking about? Some youngster will talk to me like that?
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// \/
+
+//Select doesn't bring any points
+
+@choosing 3 0 0 0 Answer_rudely Answer_careful Keep_silent
+
+
+
+:: How do I answer her?
+
+
+
+@choose 1
+
+mks :: Listen, little girl, maybe mom and dad never taught you how to behave with the seniors, but...
+
+@show Hoshi 4d sad_d
+
+:: I stopped short. With a face like hers now, serial killers kill their victims.
+
+:: I physically felt the weight of that gaze.
+
+hsi :: just So you know, I'm eighteen. You better to keep quiet now.
+
+:: That's for sure.
+
+:: She stood up, dusted himself off and turned to me.
+
+@jump
+
+
+
+@choose 2
+
+mks :: Look one in this place can be scary, and everyone is closed from strangers.
+
+mks :: That's fine. But I'm in the same situation, you know?
+
+@show Hoshi 1d idle_away_d
+
+hsi :: You're the only one here is terrible. Get over yourself who do not understand.
+
+:: Is it just me or is she blushing?
+
+:: Finally, she got up, dusted himself off and turned to me.
+
+@jump
+
+
+
+@choose 3
+@achievement Achievement_1_4
+
+:: Not, perhaps, to talk to a stranger – not a good idea. && I decided to keep silent.
+
+@show Hoshi 1d idle_d
+
+:: She breathed a sigh of relief. Quietly but I still heard.
+
+:: Finally, she got up, dusted himself off and turned to me.
+
+@metka
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// \/
+
+@if Glass
+
+@show Hoshi 1d idle_d
+
+hsi :: Give glass.
+
+:: She held out her hand.
+
+:: I carefully poured the shards into her palm, and she in turn, gently put them in his pocket.
+
+hsi :: Hoshi.
+
+mks :: excuse me?
+
+hsi :: that's my name, Hoshi. It would be rude not to introduce myself.
+
+mks :: Yes, right.
+
+:: I was embarrassed. Guess I never asked her name?
+
+mks :: I Max. Nice to meet you.
+
+@jump
+
+
+
+@else
+
+hsi :: Well, what do you want?
+
+mks :: Look, I don't remember how I got here and...
+
+hsi :: If you really wanted to know something, you shouldn't have to be rude to a stranger.
+
+:: She interrupted me in mid-sentence.
+
+:: Her words brought me out of myself. I'm rude?!
+
+mks :: same to you.
+
+hsi :: I didn't force the poor girl to collect pieces of broken glass with his bare hands.
+
+mks :: Forced?!
+
+mks :: Okay, let's start again, as if nothing had happened. I'm Max.
+
+:: I held out my hand. Girl in disbelief looked at me, but his hand shook in response.
+
+hsi :: Hoshi.
+
+mks :: Beautiful name...
+
+@jump
+
+@metka
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+
+
+:: Again there was a pause. I felt out of my element, but Hoshi seems to have been still.
+
+mks :: Well, what is this place?
+
+
+
+@show Hoshi 2d sad_d
+
+
+
+hsi :: the Mansion, don't you see?
+
+:: God, this is gonna be harder than it seemed.
+
+mks :: I understand, but where exactly are we?
+
+:: The girl looked at me like I'm insane. It touched me especially.
+
+:: I did not ask how many will be twice two, in the end!
+
+
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+// Part 4
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+hsi :: All, not otvechai me, I have to find it.
+
+mks :: Who?
+
+
+
+@show Hoshi 2d angry_d
+
+@music Skarry_House
+
+
+
+hsi :: none of your business.
+
+
+@hide Hoshi
+
+
+
+:: She reached down somewhere into a corner. Well, that's great.
+
+:: Only inhabitant of this place is clearly insane. And suddenly she's looking for a knife to stab me?!
+
+
+
+:: That I was not myself.
+
+:: Involuntarily I made a step to the door through which he entered, and felt like stepped on something.
+
+:: Bending down, I picked up a small bundle of black.
+
+:: In the dark this will never find.
+
+:: Yielding to a sudden impulse, I turned him around.
+
+:: Inside was a brass key with a beautiful beard.
+
+:: It was engraved with something...
+
+:: Max.
+
+
+
+@show Hoshi 1d idle_d
+
+
+
+hsi :: Oh, you found it!
+
+:: Hoshi got out into the light, removing the hair strands of the web.
+
+hsi :: Come here.
+
+:: She held out her hand.
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// \/
+
+@choosing 2 0 0 to Give_it_away To_keep_for_yourself
+
+
+
+:: Give her the key?
+
+
+
+@choose 1
+
+@addflag Key
+
+@addgoodpoint
+
+@show Hoshi 1d idle_d
+
+
+
+mks :: Okay.
+
+
+
+@music Hoshi 
+
+
+
+:: I put the find into her palm.
+
+:: Hoshi is rather smirked.
+
+:: Almost as an afterthought, I stuck the cloth in which was wrapped the key in his pocket.
+
+:: At least something can keep.
+
+hsi :: Thank you.
+
+
+
+
+
+@jump
+
+
+
+@choose 2
+
+@achievement Achievement_1_5
+
+
+hsi :: ...
+
+
+
+@show Hoshi 4d sad_d
+
+
+
+:: She continued impatiently looking at me.
+
+mks :: Why is my name on it?
+
+hsi :: ...
+
+mks :: How I got here and what this key is?
+
+hsi :: ...
+
+:: He just does not want to answer my questions, I will understand myself.
+
+mks :: Then keep it.
+
+
+
+@show Hoshi 3d angry_d
+
+@music Scarry_Dream
+
+
+
+:: Hoshi pursed her lips, clenching his hand into a sharp piece of glass.
+
+hsi :: You want to usurp my thing?
+
+hsi :: Steal my key?!
+
+mks :: I...
+
+hsi :: Okay, whatever. Still, it doesn't matter.
+
+
+
+@show Hoshi 4d sad_d
+
+
+
+:: She's not exactly all in the head.
+
+
+
+@jump
+
+
+
+@metka
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+
+
+@music Helper
+
+hsi :: Well everything went.
+
+:: Hoshi headed for the door, which was located opposite the stairs.
+
+mks :: What? Wait, where?
+
+hsi :: On.
+
+:: The girl's face was obvious as her reluctance to explain anything.
+
+hsi :: Or do you like to sit in dark, scary rooms?
+
+mks :: Listen, I gotta get out of here, I don't know where the exit is, I don't even remember how I got here, and...
+
+hsi :: understood, Understood.
+
+hsi :: I know where the exit is. This mansion I clambered up and down.
+
+mks :: Great!
+
+:: I like a stone fell from the soul.
+
+mks :: You gonna show the way?
+
+hsi :: Sure, why not? Still nothing to do.
+
+:: With those words, Hoshi opened the door and left the room.
+
+:: I hurried after her.
+
+
+
+@hide Hoshi
+
+
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+// Part 5
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+@bg corridor
+
+
+
+:: ...
+
+:: We were in the corridor, the same old and battered, like everything else in this mansion.
+
+:: My opinion again caught a new friend, so unsuitable to the surrounding atmosphere.
+
+:: How someone like her could live in such a place?
+
+:: The lights flickered, what really got on my nerves.
+
+:: Mansion made a strong impression.
+
+:: It was uncomfortable.
+
+:: That feeling almost physically felt on the skin, causing waves of tingling throughout the body.
+
+:: I looked at Hoshi.
+
+
+
+mks :: I'm glad you're here.
+
+
+
+@show Hoshi 1d sad_d
+
+
+
+hsi :: What are you muttering about?
+
+mks :: Say, glad I was not here alone.
+
+hsi :: Well, without me you just lost to!
+
+:: Yet, despite the behavior, it was felt some tension.
+
+:: On the other hand, I too would be wary vlamis to my house the guy who doesn't remember anything.
+
+:: It was expressed even in gait. && Gait...
+
+:: I looked.
+
+:: Although she tried very hard to hide it, she was limping slightly.
+
+:: Looks like she's in pain.
+
+:: And all this time she suffered?
+
+
+
+mks :: Look, I'm giving...
+
+hsi :: What?
+
+:: My attention was attracted by something.
+
+:: Sticking out from a hole in the floor, in the light of the lamp glittered metal plate.
+
+:: I would not have noticed if not for staring at Hoshi.
+
+:: And somehow, this thing seemed to me very important.
+
+
+
+@show Hoshi 4d sad_d
+
+
+
+hsi :: Well?
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// \/
+
+
+
+@choosing 3 0 0 -2 Еake_a_closer_look Shoulder_up_Hosi Make_a_bandage
+
+
+
+:: What do I do?
+
+
+
+@choose 1
+
+mks :: Wait.
+
+@hide Hoshi
+
+@stop music
+
+:: I went to the hole in the floor and pulled out a belt.
+
+@music InHouse
+
+:: Leather, broad buckle, which sported an anchor.
+
+:: I remember my dad was.
+
+:: This is particularly remembers my fifth point.
+
+mks :: Look what I... Hoshi?
+
+@sound scarry
+
+:: She wasn't anywhere.
+
+:: The corridor was empty.
+
+:: Absentmindedly I looked at the belt again.
+
+:: Just above the anchor on the plate was engraved seagulls.
+
+:: Same mom asked me to do a masters to make a gift to the father memorable.
+
+@show Hoshi 4d sad_d
+
+@sound Scarry_bam_bam
+
+hsi :: why are You stuck?
+
+mks :: Ah-Ah-Ah-Ah-Ah-Ah!
+
+:: Hoshi stood in front of me.
+
+mks :: Where have you been?!
+
+@sound h-angry
+
+hsi :: don't freak out. I'm not lost.
+
+hsi :: Just sat down there to rest.
+
+:: She pointed to a dark spot, which the light bulb was missing.
+
+:: Nonsense, I could not it there not to notice!
+
+:: Although, maybe with the fear of missed?
+
+@jump
+
+
+
+@choose 2
+
+@addgoodpoint
+
+@addgoodpoint
+
+@addflag Help
+
+:: On the other hand, what's the difference, what's that glare?
+
+@stop music
+
+mks :: your leg hurts, why do you suffer?
+
+hsi :: No, it doesn't hurt.
+
+mks :: Well this is stupid. Let me help...
+
+@show Hoshi 4d angry_d
+
+hsi :: No! I can handle myself!
+
+:: I sighed.
+
+:: What a stubborn personality?
+
+:: Even to his own detriment, she will bend the line until it's really bad.
+
+:: And maybe then you will stop.
+
+mks :: Come on. Let me help you. Hard I will not, I'm strong!
+
+:: I bent down and lent a shoulder.
+
+@show Hoshi 4d sad_d
+
+:: Hoshi gave me a skeptical look, letting him know what she thinks about my bragging.
+
+:: And then leaned on me.
+
+@music Hoshi 
+
+:: We walked slowly, but Hoshi did not have to suffer for each step.
+
+:: And yet... Her face was pretty close.
+
+@show Hoshi 1d idle_shy_d
+
+:: That's why I felt so strange?
+
+:: Or is it because I had to walk hunched over to Hoshi it was convenient to go?
+
+:: She purposely didn't look at me, blushing even more.
+
+:: I turned away so as not to embarrass her or myself even more.
+
+:: Some time we walked in silence.
+
+@jump
+
+
+
+@choose 3
+@achievement Achievement_1_6
+
+@addgoodpoint
+
+
+
+:: On the other hand, what's the difference, what's that glare?
+
+:: We have to help Hoshi.
+
+:: Maybe we should build her a crutch or something?
+
+:: Looking around, I found a sturdy looking rail.
+
+:: With my bare hands this won't go the whole palm will remain in splinters.
+
+:: Pulling out his rag, I gently wrapped her top rack and handed the cane Hoshi.
+
+mks :: If it hurts, it is not necessary to endure.
+
+hsi :: And nothing hurts!
+
+:: After some hesitation, she still took the rail.
+
+@show Hoshi 1d idle_d
+
+hsi :: But thank you. That's better.
+
+@jump
+
+
+
+@metka
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+
+
+//Shaking the camera for another sound to add here
+
+@music 101
+
+@sound Monster_Fail
+
+@show Hoshi 1d sad_d
+
+mks :: What was that?
+
+:: I cringed. Maybe something fell?
+
+:: The mansion is old, you never know what might happen.
+
+:: Well, or any small animals ran.
+
+:: Rodents, for example.
+
+:: In such places because there are rodents?
+
+:: Looking at Hoshi, I started to get more nervous.
+
+:: She tried not to look, but her face was clearly read concern.
+
+
+
+hsi :: let's Go faster.
+
+mks :: Why? What is it?
+
+hsi :: don't ask stupid questions. Just gotta get step.
+
+@hide Hoshi
+
+// Camera shakes
+
+
+
+:: We accelerated.
+
+:: I've looked around, but nothing but the dark hallway behind the saw.
+
+:: What, I thought?
+
+:: But Hoshi too.
+
+:: Moreover, she knew it.
+
+
+
+//Shaking the camera, sound and music louder
+
+@sound Skarry_House
+
+:: It's that approaching?!
+
+:: Hoshi looked around, her eyes flashed a fright.
+
+@show Hoshi 1d shock_d
+
+hsi :: Faster!
+
+@hide Hoshi
+//Camera sways more intense, the sound effects and music louder
+
+
+
+@sound Scarry_bam_bam
+
+:: Damn, if not for the leg Hoshi, I would have long broke into a run.
+
+:: We walked as fast as I could, but something was approaching behind us.
+
+:: The goddamn sound was getting louder!
+
+:: What if it's going to hit us?
+
+:: Damn, && shit, && I don't wanna die!
+
+@show Hoshi 1d shock_d
+
+hsi :: There!
+
+@hide Hoshi
+
+:: Hoshi showed at the open door, which was from us in a few meters.
+
+
+
+@Help_Me sound
+
+:: The sound was heard very close, right behind our backs.
+
+:: With some uncharacteristically effort I pushed the girl forward.
+
+:: Hoshi screamed and literally flew into the opening.
+
+
+
+@sound Fobia
+
+:: Then the sound came again, directly above me.
+
+:: Like a scalded cat, I popped into the saving room and slammed the door.
+
+:: Lepsis light from the hallway, the room plunged into darkness.
+
+
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+// Part 6
+
+// ------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+@bg black
+
+@music Scaarry_Heartbeat
+
+:: Leaning against the door, I listened hard, trying to figure out if it's really gone.
+
+hsi :: Can not try.
+
+:: Hoshi's voice was surprisingly calm.
+
+hsi :: There's nothing left.
+
+:: Really, there was dead silence.
+
+:: From his shoulders like a mountain fell.
+
+:: I'm fine, I'm alive and well.
+
+mks :: What happened, who was chasing us?
+
+hsi :: Who knows.
+
+hsi :: It just appears, that's all. And then he disappears.
+
+hsi :: True, it happens rarely, consider yourself lucky.
+
+:: Such a luck, run into an unknown creature, still dangerous.
+
+mks :: Okay, let's get out of here.
+
+:: Do not want to stay in this part of the mansion even longer.
+
+mks :: What the...?
+
+:: The door did not yield.
+
+:: I pushed harder. Locked?!
+
+hsi :: Enough to pull the door, annoyed. It slammed.
+
+hsi :: I her something back, but you closed it, and now we're locked in here.
+
+:: I felt inside began to grow panic.
+
+:: We've no one to release.
+
+:: And the door strong, me such not to knock.
+
+:: What do we do now?
+
+hsi :: Hey, I'm a nervous sniff can hear you, you piece of shit?
+
+mks :: I'm not a softy!
+
+:: My voice was not as confident as I would like.
+
+mks :: Just... the door... is strong here.
+
+mks :: And I was out of breath while we were trying to get away from that thing.
+
+hsi :: yeah, of course. So puffing, as if the air is now over.
+
+
+
+@if Glass
+
+@jump
+
+@else
+
+hsi :: And the glass did not help me, because I was scared to cut?
+
+@jump
+
+@metka
+
+
+
+mks :: Maybe instead of bullying will offer something worthwhile?!
+
+:: I was beginning to get angry.
+
+hsi :: Well. Let's deal with this dark.
+
+hsi :: If I remember correctly, on the table near the door should be light, can you find him?
+
+:: I tried to calm her shaking hands, fear is still not receded.
+
+:: Need to calm down, no panic or anger will not solve the problem.
+
+:: Yes, it was my right and finding only emptiness, I reached out to the left, and the hand felt the cold iron of the lantern corps.
+
+mks :: Wait, he what, kerosene?
+
+mks :: I have absolutely no idea how to us it to light.
+
+hsi :: But I can imagine. Come here, come here.
+
+:: I took the lantern and outstretched hands, walked carefully, focusing on the voice of Hoshi.
+
+:: At first I was afraid to bump into something, but then got used and began to walk more confident.
+
+hsi :: Even a little bit.
+
+:: The girl's voice sounded very close, I tried to find her by touch, sliding your hands in different directions.
+
+:: Vargu for my wrist something grabbed.
+
+hsi :: there you are.
+
+:: Her hand. So soft... And warm.
+
+:: My spine shiver, and Hoshi pulled me closer to him.
+
+hsi :: So, wait a second.
+
+:: There was a quiet creaking and in the girl's hands a match flared.
+
+
+
+@music Hoshi 
+
+@bg artCandle
+
+
+
+:: ...
+
+:: The light was falling beautifully on her face, charmingly reflected in the green eyes.
+
+:: And she was so close... I was speechless, just looked at her.
+
+:: And Hoshi looked at me like I'm nuts.
+
+hsi :: Well, what are you looking at? The match is about to go out, give me the lantern.
+
+mks :: I just... You're so...
+
+:: Her words flew past my ears.
+
+hsi :: What?
+
+mks :: ...
+
+:: The girl angrily snatched the lamp from my hand and quickly lit the fuse.
+
+:: Soft light filled the room, drawing the outlines of the furniture.
+
+
+
+@bg oldRoom
+
+:: ...
+
+@show Hoshi 3e sad_e
+
+
+
+:: The room was in chaos: chairs stood haphazardly, almost everywhere a thick layer of dust.
+
+:: Clean was only a large table, on which were scattered papers, and there lay...
+
+@show Hoshi 2e idle_e
+
+hsi :: Camera!
+
+:: Hoshi quickly stood up and hobbled to the table. I blinked, trying to figure out what it was a second ago.
+
+hsi :: I forgot that I left it here.
+
+:: Throwing the pieces out of his pocket in a vase, Hoshi grabbed the new Polaroid.
+
+:: After checking the lens, she sat down on the couch that stood against the wall, placing his injured leg on a chair.
+
+@show Hoshi 2e idle_away_e
+
+:: There was a pause: the girl considered a new thing.
+
+::And I stupidly stared at her, not understanding why she's acting like everything is fine?
+
+mks :: And?
+
+hsi :: What?
+
+:: Hoshi broke away from the Polaroid.
+
+mks :: Seriously?
+
+mks :: We're trapped, recently almost killed us, I still don't remember anything.
+
+mks :: And you're sitting here like everything is normal!
+
+@show Hoshi 4e sad_e
+
+:: The girl sighed and leaned forward a little to make it easier to burn me.
+
+hsi :: And what would be better if I was crying, curled into a ball, not knowing what to do?
+
+hsi :: just like you recently?
+
+mks :: I don't...
+
+hsi :: don't interrupt me.
+
+hsi :: fake Panic and anxiety you can't help yourself or others.
+
+hsi :: Yes what do you expect from me?
+
+hsi :: To I waved his magic wand and all was well?
+
+:: I felt ashamed.
+
+:: So, I just snapped.
+
+:: What was she even now thinks of me?
+
+:: And why do I care?
+
+mks :: But... What do we do?
+
+@show Hoshi 1e sad_e
+
+:: Hoshi shrugged her shoulders.
+
+hsi :: Look at the corners, you just might find something useful.
+
+hsi :: I'm not quite in the form to help you.
+
+hsi :: Now just want to relax.
+
+mks :: But if nothing will happen?
+
+hsi :: Will. This is one of my favorite rooms, I keep their pictures and all sorts of interesting things.
+
+hsi :: something will come up.
+
+
+
+
+
+@music InHouse
+
+@hide Hoshi
+
+:: I sighed, stood up and looked around the room.
+
+:: At first glance, an ordinary landfill.
+
+:: Even the furniture is nothing remarkable. Here are some pictures...
+
+:: I furtively looked at Hoshi.
+
+:: She didn't even notice me, completely passionate about Polaroid.
+
+:: Well, I think if she didn't want these pictures someone saw, she would not have scattered them on the table.
+
+:: Realizing the inadequacy of this excuse, I went to the Desk.
+
+:: Most of the photos were bad: blurry, out of focus or outside the frame people.
+
+:: Curse of the instant photos print all photos.
+
+:: But the ideas were visible even here.
+
+:: Hoshi have an obvious talent, though perhaps not too developed.
+
+:: What is this?
+
+:: I picked up one of the photos.
+
+:: Is it just me or...
+
+
+
+@music Saghoria
+
+
+
+:: No, it's definitely me!
+
+:: Photo of my class, I was still so funny sticking up hair.
+
+:: Frowning, I took another photo.
+
+:: And this is my father, twenty years ago.
+
+:: Then this boy in his arms...
+
+:: And here is a picture of my group.
+
+:: And I side, apart from everyone.
+
+mks :: Hoshi?
+
+:: In response to the silence.
+
+mks :: Where did you get these pictures?
+
+@sound scary
+
+:: The couch was empty.
+
+:: I looked for him.
+
+:: Even looked under the pillows.
+
+:: No one.
+
+mks :: Hoshi?!
+
+hsi :: don't shout.
+
+@music Void
+
+@show Hoshi 4e sad_e
+
+:: I turned around. Hoshi was sitting on the floor next to a lantern.
+
+mks :: I Have a little heart stopped! Where have you been?!
+
+@show Hoshi 1e idle_away_e
+
+hsi :: Here. Here is more light.
+
+mks :: I couldn't not notice.
+
+@show Hoshi 2e idle_e
+
+hsi :: You? Yes, easily.
+
+mks :: Okay, whatever. Better tell me where you got my photos?
+
+hsi :: Yours?
+
+@show Hoshi 4e sad_e
+
+:: Hoshi snorted.
+
+hsi :: Here all pictures are mine, I did them.
+
+mks :: But I am! In childhood and at University, and...
+
+:: She shook her head.
+
+@show Hoshi 2e sad_e
+
+hsi :: this can Not be.
+
+hsi :: You don't think that I've spent my whole life chasing after you with a camera?
+
+hsi :: And anyway, you're older than me.
+
+mks :: But I do know that.
+
+hsi :: wishful thinking. Nerves, I guess.
+
+:: This explanation does not suit me.
+
+:: But this can be sorted out later.
+
+:: First you have to get out of here.
+
+:: I looked around once more. Yes, there is nothing there!
+
+:: All the shelves empty, nothing but pictures, Hoshi and...
+
+:: What's that?
+
+mks :: Hey, can you move?
+
+
+
+@show Hoshi 4e idle_shy_e
+
+
+
+hsi :: What? Can, but why?
+
+
+
+@show Hoshi 4e happy_away_shy_e
+
+
+
+:: I went to Hoshi to pick up the sparkling rod
+
+:: Looks like it was part of some furniture.
+
+mks :: Well, let's try.
+
+
+
+@show Hoshi 4e sad_e
+
+
+
+:: I went to the door, swung and hit the lock.
+
+:: And then another. And again.
+
+:: Wood cracked, the wall went crack.
+
+
+
+@show Hoshi 2e shock_e
+
+
+
+hsi :: Hey, what are you doing? This is my favorite room!
+
+:: Kick. && Shock.
+
+:: Through a small gap was visible in the dim light of the corridor.
+
+
+
+@sound Wood
+
+
+
+:: Kick.&& Crack.
+
+:: Suddenly the rod went deep in the door, I even lost my balance.
+
+
+
+:: With a creak the door finally opened.
+
+@show Hoshi 4e sad_e
+
+hsi :: Well done.
+
+hsi :: Broke down the door.
+
+mks :: what else could I do?
+
+
+
+
+
+:: Hoshi sighed.
+
+hsi :: And anything.
+
+hsi :: Oh, Savior, come.
+
+
+
+
+
+@hide Hoshi
+
+
+
+@bg corridor
+
+@music Saghoria
+
+@show Hoshi 2d sad
+
+:: ...
+
+mks :: it does Not hurt to go?
+
+@if Help
+
+hsi :: No, leg is better.
+
+hsi :: No wonder my back was pulling.
+
+@jump
+
+@else
+
+hsi :: a Little bit.
+
+hsi :: never mind.
+
+@jump
+
+@metka
+
+:: We walked along the corridor further.
+
+:: Left, right, close.
+
+
+
+// --------------------------------------------
+
+// Part 7
+
+//---------------------------------------------
+
+
+
+mks :: what's that?
+
+@show Hoshi 2d shock_d
+
+@music 101
+
+hsi :: Damn!
+
+:: She slapped her forehead.
+
+hsi :: I forgot!
+
+@hide Hoshi
+
+@bg blockage
+
+:: The passage before us was littered with furniture.
+
+:: Literally.
+
+:: The barricade of tables, chairs, dressing table and heaps of other things were blocking the door.
+
+:: Only top, the ceiling had a bit of free space.
+
+mks :: And there is no other way?
+
+:: My voice sounded desperate.
+
+:: She thought.
+
+@show Hoshi 1d sad_d
+
+hsi :: I Think you can find the bypass, this townhouse is more like a maze.
+
+hsi :: But the shortest path to the exit is here.
+
+@sound Monster_Fail
+
+hsi :: no, No, no!
+
+@sound spooky_breathe_evil
+
+@show Hoshi 1d shock_d
+
+hsi :: Why? It should not...
+
+mks :: Spit, run!
+
+::But where?
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////// /\
+
+@choosing 2 0 0 Сlimb_the_barricade Find_another_way_out
+
+:: ...
+
+
+
+@choose 1
+@achievement Achievement_1_7
+
+mks :: Faster, and climb! While it is far!
+
+:: With these words I began to climb the pile of furniture, trying to watch where you step.
+
+:: Hoshi hissed something obscene at me and followed.
+
+@hide Hoshi
+
+:: The fear did not leave time for reflection.
+
+:: In the blink of an eye when they reached the opening near the ceiling, I saw the same corridor, stretching into the distance.
+
+:: Having squeezed into a narrow crack, I turned around and came face to face with Hoshi.
+
+@show Hoshi 2d shock_d
+
+mks :: Where is it?
+
+hsi :: how do I know? It's invisible!
+
+@sound breathe_ghost_eerie
+
+:: The girl involuntarily winced.
+
+hsi :: don't waste time talking, get down.
+
+@hide Hoshi
+
+:: Without thinking, I just jumped.
+
+:: But Hoshi started to have problems.
+
+:: She somehow climbed to the other side, but immediately grabbed his leg.
+
+hsi:: ay!
+
+//Shaking the camera
+
+mks :: Jump!
+
+hsi :: crazy?!
+
+:: It was seen as Hoshi trembled at the knees.
+
+hsi ::I just...
+
+@sound door_knock
+
+::To finish, she had not.
+
+::Stool that was part of the design, could not stand her weight and went, and it dropped and Hoshi.
+
+
+
+@sound Monster_Fail
+
+hsi ::Ah-Ah-Ah-Ah-Ah-Ah-Ah!
+
+@show Hoshi 2d shock_d
+
+::By some miracle I was able to catch her.
+
+:: And could hardly stand on his feet.
+
+@bg corridor
+
+:: Very close!
+
+@sound door_knock
+
+:: I can't get away with Hoshi on his hands!
+
+:: She looked scared at me.
+
+:: So helpless...
+
+:: Damn it all.
+
+mks :: What are you?!
+
+@sound door_knock
+
+:: I screamed into the void.
+
+@sound door_knock
+
+mks :: What do you want from us?!
+
+@sound Fobia
+
+:: And then I realized.
+
+@hide Hoshi
+
+@bg black
+
+@music Void
+
+:: It's a knock on the door.
+
+:: ...
+
+:: Dad used to drink.
+
+And when he returned home, banged on the door of my room.
+
+:: Since I don't like loud noises.
+
+:: That's why I left as soon as was able to go to College.
+
+@sound Fobia
+
+@bg corridor
+
+@music fobiatheme
+
+
+
+mks :: Enough! I have long ceased to be afraid of you!
+
+mks :: Let the past, I had nightmares every night.
+
+mks :: Let I still shudder from the knock on the door.
+
+mks :: I'm not afraid Anymore! Get out!
+
+@bg black
+
+:: I closed my eyes. Now it must knock again and...
+
+:: ...
+
+@music Void
+
+:: Nothing happened.
+
+@bg corridor
+
+@show Hoshi 2d shock_d
+
+@music Hoshi 
+
+hsi :: You chased him away.
+
+hsi :: But... How?
+
+mks :: I don't know Exactly. Can you walk?
+
+:: Hoshi tried to get up and hissed in pain.
+
+mks ::okay, here's what we do.
+
+::I held out my arms.
+
+@show Hoshi 4d shock_d
+
+hsi ::Hey, what are you doing?!
+
+::She tried to move away.
+
+mks :: don't be afraid. I'll carry you in my arms.
+
+::The girl blushed and waved his hands.
+
+hsi ::No! Wait! I don't accept that!
+
+::I started to lose patience.
+
+mks ::But no other choice!
+
+@show Hoshi 4d shy_d
+
+::Hoshi thought for a moment.
+
+hsi ::Good. But bear me on the back, do not want to lose the remnants of his dignity.
+
+@hide Hoshi
+
+@bg artBarricade
+
+::I'm just helping out like any normal person, there is nothing wrong.
+
+:: That's what I repeated to myself.
+
+::But for some reason I was terribly embarrassed.
+
+::First, Hoshi was trying to distance himself.
+
+::As much as possible to stand apart from the man on the back which you sit.
+
+::And then just leaned on me.
+
+And feeling its weight, hearing her breathing, I felt good inside.
+
+mks :: are You comfortable?
+
+::In response to the silence. She couldn't sleep?
+
+mks ::Hoshi?
+
+hsi :: What?
+
+mks ::I asked...
+
+hsi :: I've heard.
+
+::She doesn't seem easier than me.
+
+::Then we walked in silence.
+
+::I soon got used to it, and the events began to be perceived as self-evident.
+
+::But Hoshi periodically began to fidget, but I tried not to pay attention to it.
+
+@jump
+
+
+
+@choose 2
+
+mks :: We need a different path.
+
+hsi :: Run for it!
+
+:: Hoshi grabbed my hand and pulled over.
+
+@bg corridor
+
+::We ran into an exact copy of the previous corridor.
+
+:: Need to find a room and barricade themselves in it.
+
+:: And when this thing will go, to walk to the exit.
+
+@sound Fobia
+
+::The state of the mansion here was much worse: the floors are cracked, the Wallpaper peeled off completely, somewhere they did not exist.
+
+::This is a monster.
+
+:: And then Hoshi's leg caught in a crack between the boards.
+
+:: She flew head over heels on the floor, pulling me with him.
+
+@sound Fobia
+
+:: Very close!
+
+:: We will not have time to escape!
+
+:: Hoshi anxiously looked at me.
+
+:: So helpless...
+
+:: Damn it all.
+
+mks :: What are you?!
+
+:: I screamed into the void.
+
+mks: What do you want from us?!
+
+@sound Fobia
+
+@music Void
+
+:: And then I realized.
+
+:: It's a knock on the door.
+
+@hide Hoshi
+@bg black
+
+:: ...
+
+:: Dad used to drink.
+
+And when he returned home, banged on the door of my room.
+
+:: Since I don't like loud noises.
+
+:: That's why I left as soon as was able to go to College.
+
+@sound Fobia
+
+@bg corridor
+
+@music fobiatheme
+
+
+
+mks :: Enough! I have long ceased to be afraid of you!
+
+mks :: Let the past, I had nightmares every night.
+
+mks :: Let I still shudder from the knock on the door.
+
+mks :: I'm not afraid Anymore! Get out!
+
+@bg black
+
+:: I closed my eyes. Now it must knock again and...
+
+@music Void
+
+:: ...
+
+:: Nothing happened.
+
+@bg corridor
+
+@show Hoshi 2d shock_d
+
+hsi :: You chased him away.
+
+hsi :: But... How?
+
+mks :: I don't know Exactly. Can you walk?
+
+hsi :: Sort.
+
+mks :: Then go ahead.
+
+@show Hoshi 4d shy_d
+
+hsi :: Wait.
+
+mks :: What is it?
+
+@music hoshitheme
+
+
+
+@show Hoshi 1d shy_d
+
+hsi :: Thank you want to say. You saved me, after all. And I would like...
+
+:: She paused.
+
+mks :: You would... What?
+
+hsi :: well, as you probably noticed in that room, I was into photography.
+
+hsi :: And I, well, love to photograph their friends, memory, and...
+
+::It was evident, as it was unusual to talk about something so obviously personal.
+
+::She exhaled and squeezed the Polaroid in his hands.
+
+@music Hoshi 
+
+hsi :: in Short, it is possible to take your picture?
+
+::And because of that this lively girl was so nervous?
+
+mks :: Well, sure, why not?
+
+hsi :: X-good. Then, you stand over there, where the light is better.
+
+@hide Hoshi
+
+::I got up at the specified location, and Hoshi brought the Polaroid to face.
+
+::Her hands were shaking a little bit, a read voltage.
+
+::But the nervousness I felt.
+
+::Light bulb hanging above us, glowing soft light that hid the shortcomings of the environment.
+
+::Despite the bleakness of our situation, the atmosphere radiated warmth and gave a sense of calm.
+
+To complete the picture lacked some music.
+
+::There was a loud click and now the girl was shaking the trying to get it to appear faster.
+
+::I came closer to see.
+
+::The photograph was also dark, but I could see your silhouette on the background of the shabby wall.
+
+@show Hoshi 2d idle_shy
+
+mks ::that was Good.
+
+hsi :: yeah.
+
+::Hoshi shoved the photo in his pocket.
+
+::There went the camera.
+
+hsi :: Okay, what are you doing, let's go!
+
+@hide Hoshi
+
+@music Void
+
+
+
+@metka
+
+
+
+// --------------------------------------------
+
+// Part 8
+
+//---------------------------------------------
+
+@bg black
+
+
+
+:: We come to the end of our journey.
+
+:: All your choices are recorded and taken into account.
+
+:: And now we give you the last selection.
+
+:: How the story ends?
+
+:: What will Max do?
+
+
+
+@choosing a 3 4 2 0 Stay_with_Hoshi Leave_the_mansion Find_out_the_truth
+
+
+
+:: What will Max do?
+
+
+
+
+
+@choose 1
+@achievement Achievement_1_8
+
+:: ...
+
+@bg exit
+
+::At the end of the corridor seemed to the door.
+
+::Large, massive.
+
+::And through the cracks of light came.
+
+:: Exit, no doubt!
+
+
+
+// Good ending. It requires a lot of points and Hoshi to invite on a date at the beginning
+
+@music Hoshi 
+
+@show Hoshi 1n shy
+
+hsi :: N-wait.
+
+::I looked around.
+
+:: Hoshi stood, clenching the hem of his jacket. && I was looking right at me.
+
+hsi :: I... well, I wanted to say, well... &&Thank you.
+
+@show Hoshi 1n vHappy
+
+hsi :: I really had fun to go with you here.
+
+hsi, And I'm really glad my first impression was wrong.
+
+mks :: What? What do you about it think?
+
+@show Hoshi 1n shy
+
+hsi :: It doesn't matter! Hell, hit me with your thoughts. In short, I'm talking about what...
+
+::Again she hesitated.
+
+::Yes what could she possibly want to say?
+
+hsi :: Come here, please.
+
+::I walked away from the door and came closer to her.
+
+:: Hoshi sighed and also close
+
+@show Hoshi 4n shy
+
+::I looked at the girl from top to bottom, she blushed deeply, and then put his hands on my shoulders.
+
+hsi :: Close your eyes... and no peeking.
+
+@hide Hoshi
+
+@bg black
+
+::I listened, and his heart was pounding.
+
+:: Is she going to kiss me?
+
+::I... I didn't know what to do!
+
+::Nothing? To stop her? But...
+
+::She's beautiful, and maybe...
+
+::I felt her breath on my face that swept away all thought.
+
+@bg artKiss
+
+::I froze, as her lips gently touched... && My cheeks.
+
+::I widely opened my eyes, dropped out of reality from such frustration mixed with happiness.
+
+::Hoshi stood all the crimson.
+
+hsi :: I told you not to peek!
+
+mks :: I... Ah!
+
+::She lightly hit me on the head and smiled.
+
+hsi :: Well, now you need to go where the door is, you know.
+
+@bg exit
+
+@show Hoshi 4n shy
+
+
+
+@if Key
+
+::She put the key in my hand and turned away, so I didn't see what emotion is reflected on her face.
+
+@jump
+
+
+
+@else
+
+::She turned away so I couldn't see what emotion is reflected on her face.
+
+@jump
+
+
+
+@metka
+
+:: It was clear that she did not want to leave.
+
+mks :: And you're coming with me?
+
+@show Hoshi 2n sad
+
+::Hoshi shuddered.
+
+hsi :: I can't. Otherwise, she would be long gone.
+
+mks :: In what sense?
+
+hsi :: You already had to understand that this place something is wrong.
+
+hsi :: I just can't get out.
+
+mks :: I?
+
+hsi :: You can. I don't know why.
+
+hsi :: I strayed a lot longer than you. Maybe it's time?
+
+hsi :: So hurry up. I don't want you stuck.
+
+:: I looked at the door.
+
+:: Here it is, freedom.
+
+:: No more of these endless corridors, mysterious sounds.
+
+:: And it is not.
+
+@hide Hoshi
+
+@bg white
+
+:: Not again!
+
+:: Don't want to forget.
+
+@bg exit
+
+@show Hoshi 2n sad
+
+:: I had a key in my hand, that hurt dug bit me in the hand.
+
+:: Who knows what's behind the door.
+
+:: Maybe I was happy.
+
+:: Maybe just burned through my life.
+
+:: And Hoshi here. && Is alive. && Real.
+
+:: And alone.
+
+:: What the hell!
+
+mks :: you Know, I think I'll stick around.
+
+@show Hoshi 2n shock
+
+hsi :: What?! Haven't you heard that I...
+
+mks :: It's just your theory.
+
+mks :: also, I broke down the door to your room.
+
+mks :: Should I at least help you carry things?
+
+@show Hoshi emotion vHappy
+
+hsi :: Then let's go. Help me limp.
+
+:: I walked over and took her hand.
+
+@show Hoshi 2n shy
+
+:: Hoshi flinched, but the hand is not taken.
+
+:: Could I do otherwise?
+
+:: Choose something else?
+
+:: What's the difference?
+
+:: We were together in the old mansion.
+
+:: Locked up.
+
+:: And I was happy.
+
+@theend1
+
+@jump
+
+
+
+@choose 2
+@achievement Achievement_1_9
+
+:: ...
+
+@music Scarry_Dream
+
+@bg exit
+
+::At the end of the corridor seemed to the door.
+
+::Large, massive.
+
+::And through the cracks of light came.
+
+::I rushed to the cherished goal, suddenly discovered that Hoshi there.
+
+::She stood back, leaning against the wall and glared somewhere off to the side.
+
+@show Hoshi 4n sad
+
+hsi :: Well, here he is. Output. Everything is as you wanted.
+
+//If the given key Hoshi
+
+//::She threw me the key.
+
+//End
+
+//If left to themselves
+
+//Hoshi :: the Key you have.
+
+//End
+
+
+
+hsi :: May go.
+
+mks :: What? And you did...
+
+hsi :: will Not go with you.
+
+::The girl has finished the sentence for me, still not looking at me.
+
+hsi :: Yes and why?
+
+mks :: What?!
+
+::I now truly angry.
+
+mks :: This place is terrible!
+
+mks :: it's dark, scary, dangerous, damn it!
+
+mks :: And you want to stay?!
+
+hsi :: had somehow coped.
+
+::He Muttered Hoshi.
+
+mks :: But not like this. And suddenly you have a fracture?
+
+hsi :: Leg moves, then everything is fine.
+
+//Then pause
+
+mks :: And so what's it going to end? I leave and you stay here?
+
+@show Hoshi 4n angry
+
+hsi :: what did you expect? The cake at the end? Consolation prize?
+
+mks :: I don't...
+
+hsi :: Close your eyes.
+
+mks :: What?
+
+hsi :: Do what I say.
+
+@hide Hoshi
+
+@bg black
+
+:: I obeyed.
+
+:: What will she do?
+
+:: Will hit?
+
+:: Just because hit.
+
+:: Not only in the stomach...
+
+@bg artKiss
+
+:: Soft lips touched my cheek.
+
+:: In surprise my eyes opened by themselves.
+
+@bg exit
+
+:: All I saw was a strand of red hair.
+
+@show Hoshi 4n angry
+
+hsi :: I told you to close your eyes!
+
+mks :: I'm Sorry, I... It just happened.
+
+@show Hoshi 4n sad
+
+hsi :: you happy now?
+
+:: I didn't know what to say.
+
+hsi :: Now go.
+
+:: Probably, it was necessary to say goodbye.
+
+:: But it seemed to me that the words are superfluous.
+
+:: I walked quietly to the door, inserted the key into the keyhole and turned it.
+
+:: The door with a soft click opened, I breathed deeply, took a step and...
+
+@hide Hoshi
+
+@bg entery
+
+:: Went out into the night.
+
+:: I do not understand...
+
+:: Because I clearly saw the light of day.
+
+:: Behind me there was cotton.
+
+:: The door was closed again.
+
+mks :: Hoshi! Hoshi! Can you hear me?!
+
+:: I knocked over the boards like a madman, screamed, but there was no answer.
+
+:: Hoshi seems to have disappeared.
+
+:: And with it the only thing in reality which I was sure.
+
+:: My memory never came back, even though I left the mansion.
+
+:: What did I do wrong?
+
+:: Where I went wrong?
+
+:: Staggering, I got up and walked away from the mansion.
+
+:: Something else I just have no strength left.
+
+@theend2
+
+@jump
+
+
+
+//True ending. One of the points
+
+@choose 3
+@achievement Achievement_1_10
+
+:: ...
+
+@music Scarry_Dream
+
+@bg exit
+
+::At the end of the corridor seemed to the door.
+
+::Large, massive.
+
+::And through the cracks of light came.
+
+::I rushed to the cherished goal, suddenly discovered that Hoshi there.
+
+::She stood behind operatsii on the wall and glared somewhere off to the side.
+
+@show Hoshi 4n sad
+
+hsi :: Well, here he is. Output. Everything is as you wanted.
+
+//If the given key Hoshi
+
+//::She threw me the key.
+
+//End
+
+//If left to themselves
+
+//Hoshi :: the Key you have.
+
+//End
+
+
+
+hsi :: May go.
+
+mks :: What? And you did...
+
+hsi :: will Not go with you.
+
+::The girl has finished the sentence for me.
+
+hsi :: Yes and why?
+
+mks :: What?!
+
+::I now truly angry.
+
+mks :: This place is terrible!
+
+mks :: it's dark, scary, dangerous, damn it!
+
+mks :: And you want to stay?!
+
+hsi :: had somehow coped.
+
+:: He Muttered Hoshi.
+
+mks :: But not like this. And suddenly you have a fracture?
+
+@show Hoshi 4n angry
+
+hsi :: Yeah what do you care?!
+
+:: Hoshi snapped.
+
+hsi :: You know me a couple of hours, no more!
+
+hsi :: don't understand me, don't know what I think.
+
+hsi :: Care only about themselves, that stupid output, and now professing concern!
+
+mks :: Nothing, I do not represent!
+
+hsi :: Then what are you waiting for?
+
+:: I silently approached the door and inserted the key in the keyhole.
+
+:: The body acted by itself, I didn't even need to participate.
+
+:: With a soft click the door opened, I took a step and...
+@hide Hoshi
+
+@bg white
+
+::...
+
+@bg entery
+
+::Went out into the night.
+
+:: What?
+
+:: I saw daylight on the other side of the door.
+
+:: Confused, I turned around and looked at Hoshi.
+
+:: It was kind of fuzzy, as if standing behind murky glass.
+
+:: And then I regained memories.
+
+:: I remembered the girl from the bar.
+
+:: Remembered how she suddenly disappeared.
+
+:: I decided that she was in the mansion.
+
+:: And Hoshi looked at me as a traitor.
+
+:: And disappeared.
+
+@bg bar
+
+@music Bar
+
+::...
+
+:: I'm back sat in the "Polaroid"
+
+:: It's been an hour since my arrival, and I never ordered.
+
+:: So, all this time, Hoshi gave me "the Robin" because...
+
+mks :: what?!
+
+:: Judging by the look on the bartender, now kicked me out.
+
+:: I don't care.
+
+:: I don't want this to be true.
+
+:: And this gray life, too.
+
+:: I should never have gotten out of that mansion.
+
+:: ...
+
+:: Resting his head on the table, I closed my eyes.
+
+:: Maybe tonight I'll dream of it.
+
+:: I can at least apologize.
+
+@theend3
+
+@jump
+
+@music Void
+
+@metka
+
+
+
+@bg black
+
+@music Intro
+
+@show Hoshi rmg none
+
+
+
+rmg :: ...
+
+rmg :: Time-time?
+
+rmg :: I guess, suddenly just appear...
+
+rmg :: It's the end of the game ~
+
+rmg :: to Write us a feedback on the line in the group in the VC:
+
+rmg :: vk.com/redmoongames
+
+@show Hoshi rmg none
+
+rmg :: Thank you for playing our first game
+
+rmg :: For us it was an interesting experience in the team.
+
+rmg :: History "Lockdown" is over, but not the story of max.
+
+rmg :: we Will continue to delight you with new projects!
+
+
+
+@effect confetty
+
+
+
+rmg :: Bydem happy if you support our project, and write us Prameny opinion in Play Market
+
+
+
+rmg :: worked On the game:
+
+rmg :: Alexander of Tver, Andrei Bolotin, Leonid Nemchenko, Maria Veretina, Artem Gavrilov
+
+rmg :: Sergey Zlobin, Dinara Tulparov, Valeriya Arkhipova, Ekaterina Krashevska
+
+
+
+
+
+@effect confetty
+
+rmg :: Thanks for playing!
+
+
+
+@hide Hoshi
