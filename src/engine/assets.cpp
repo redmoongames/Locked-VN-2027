@@ -25,11 +25,10 @@ bool looks_like_root(const fs::path& p) {
 }
 
 fs::path executable_dir() {
+  // SDL caches this string internally; it must NOT be freed by the caller.
   const char* base = SDL_GetBasePath();
   if (!base) return {};
-  fs::path p(base);
-  SDL_free(const_cast<char*>(base));
-  return p;
+  return fs::path(base);
 }
 
 }  // namespace
@@ -51,6 +50,8 @@ bool Assets::init(SDL_Renderer* renderer, std::string overrideRoot) {
     if (!exe.empty()) {
       candidates.push_back(exe / "assets");
       candidates.push_back(exe / ".." / "assets");
+      // macOS bundle: Contents/MacOS/locked -> Contents/Resources/assets
+      candidates.push_back(exe / ".." / "Resources" / "assets");
       candidates.push_back(exe / ".." / ".." / "assets");
     }
     candidates.emplace_back(fs::current_path() / "assets");

@@ -32,7 +32,15 @@ brew install cmake ninja sdl3 sdl3_ttf
 cmake --preset macos
 cmake --build --preset macos
 ./build/macos/locked
+
+# or a self-contained .app with the assets inside
+cmake --preset macos-release
+cmake --build --preset macos-release --target bundle
+open build/macos-release/Locked-VN-2027.app
 ```
+
+The bundle is ad-hoc signed so it runs on the machine that built it; shipping it to
+other Macs needs a Developer ID certificate and notarization.
 
 ```powershell
 # Windows (let CMake fetch and build SDL3, or point CMAKE_PREFIX_PATH at vcpkg)

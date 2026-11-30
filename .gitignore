@@ -17,3 +17,6 @@
 .vscode/
 *.swp
 compile_commands.json
+
+# local app bundles and zips
+/dist/

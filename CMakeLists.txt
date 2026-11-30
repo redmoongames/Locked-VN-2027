@@ -118,6 +118,28 @@ if(VZ_BUILD_GAME)
   add_executable(locked src/main.cpp)
   target_link_libraries(locked PRIVATE vzcore)
 
+  if(APPLE)
+    configure_file("${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/Info.plist"
+                   "${CMAKE_BINARY_DIR}/Info.plist" @ONLY)
+    set(VZ_BUNDLE_NAME "Locked-VN-2027")
+    set(VZ_BUNDLE_DIR "${CMAKE_BINARY_DIR}/${VZ_BUNDLE_NAME}.app")
+    add_custom_target(bundle
+      COMMAND ${CMAKE_COMMAND} -E rm -rf "${VZ_BUNDLE_DIR}"
+      COMMAND ${CMAKE_COMMAND} -E make_directory
+              "${VZ_BUNDLE_DIR}/Contents/MacOS"
+              "${VZ_BUNDLE_DIR}/Contents/Resources"
+      COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:locked>" "${VZ_BUNDLE_DIR}/Contents/MacOS/locked"
+      COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+              "${VZ_BUNDLE_DIR}/Contents/Resources/assets"
+      COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/locked.icns"
+              "${VZ_BUNDLE_DIR}/Contents/Resources/locked.icns"
+      COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_BINARY_DIR}/Info.plist"
+              "${VZ_BUNDLE_DIR}/Contents/Info.plist"
+      COMMAND /usr/bin/codesign --force --deep --sign - "${VZ_BUNDLE_DIR}"
+      DEPENDS locked
+      COMMENT "Bundling ${VZ_BUNDLE_NAME}.app")
+  endif()
+
   if(MSVC)
     target_compile_options(vzcore PRIVATE /W4 /permissive-)
   else()
