@@ -67,6 +67,14 @@ if(VZ_BUILD_GAME)
     endif()
 
     if(NOT SDL3_ttf_FOUND)
+      # SDL3's build tree exports SDL3::SDL3 but not SDL3::Headers, which
+      # SDL_ttf looks for before falling back to find_package(SDL3).
+      if(TARGET SDL3::SDL3 AND NOT TARGET SDL3::Headers)
+        add_library(sdl3_headers_bridge INTERFACE)
+        target_link_libraries(sdl3_headers_bridge INTERFACE SDL3::SDL3)
+        add_library(SDL3::Headers ALIAS sdl3_headers_bridge)
+      endif()
+      set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
       set(SDLTTF_VENDORED ON CACHE BOOL "" FORCE)
       set(SDLTTF_INSTALL OFF CACHE BOOL "" FORCE)
       set(SDLTTF_SAMPLES OFF CACHE BOOL "" FORCE)

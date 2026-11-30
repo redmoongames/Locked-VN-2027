@@ -15,6 +15,8 @@ a single native executable.
 
 ![Main menu](docs/screenshots/menu.png)
 ![Dialogue](docs/screenshots/dialogue.png)
+![Choice](docs/screenshots/choice.png)
+![Settings](docs/screenshots/settings.png)
 
 ## Build
 

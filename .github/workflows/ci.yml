@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-14, windows-2022]
+        os: [ubuntu-24.04, macos-latest, windows-2022]
     steps:
       - uses: actions/checkout@v4
       - name: Configure
@@ -28,7 +28,7 @@ jobs:
 
   macos:
     name: game (macOS)
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install SDL3
@@ -51,13 +51,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Dependencies
-        run: sudo apt-get update && sudo apt-get install -y build-essential cmake ninja-build libasound2-dev
+        run: >
+          sudo apt-get update && sudo apt-get install -y
+          build-essential cmake ninja-build pkg-config
+          libasound2-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev
+          libxi-dev libxfixes-dev libxss-dev libxkbcommon-dev
       - name: Configure
         run: >
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-          -DSDL_X11=OFF -DSDL_WAYLAND=OFF -DSDL_KMSDRM=OFF
+          -DSDL_WAYLAND=OFF -DSDL_KMSDRM=OFF -DSDL_HIDAPI=OFF -DSDL_LIBUDEV=OFF
           -DSDL_ALSA=ON -DSDL_PULSEAUDIO=OFF -DSDL_JACK=OFF -DSDL_PIPEWIRE=OFF
-          -DSDL_HIDAPI=OFF -DSDL_LIBUDEV=OFF
       - name: Build
         run: cmake --build build -j 4
       - name: Validate script
