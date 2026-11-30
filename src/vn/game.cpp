@@ -202,6 +202,11 @@ void Game::start_new_game() {
   write_save();
 }
 
+void Game::on_quit() {
+  if (screen_ == Screen::Playing || screen_ == Screen::Pause) write_save();
+  save_settings();
+}
+
 void Game::show_screen_for_capture(const std::string& name) {
   if (name == "settings") {
     settingsReturn_ = Screen::Menu;

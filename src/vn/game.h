@@ -34,6 +34,7 @@ class Game {
   bool quit_requested() const { return quitRequested_; }
   const Program& program() const { return program_; }
   void set_language(const std::string& lang);
+  void on_quit();
   void show_screen_for_capture(const std::string& name);
 
  private:

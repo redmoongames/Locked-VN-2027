@@ -233,5 +233,6 @@ int main(int argc, char** argv) {
     app.end_frame();
     if (game.quit_requested()) break;
   }
+  game.on_quit();
   return 0;
 }
