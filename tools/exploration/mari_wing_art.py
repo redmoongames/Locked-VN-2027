@@ -2,11 +2,12 @@
 
 from dataclasses import dataclass
 from functools import cache
+from pathlib import Path
 from random import Random
 
 from PIL import Image, ImageColor, ImageDraw
 
-from build_hoshi_repairs import BED_SIZE, EXPLORATION, bed_cover, bed_mattress
+from repair_art import BED_SIZE, EXPLORATION, bed_cover, bed_mattress
 
 TILE = 16
 DARK = "#241f25"
@@ -125,7 +126,7 @@ def chair(draw, w, h, side):
 @cache
 def mansion_bed_frames():
     w, h = BED_SIZE
-    with Image.open(EXPLORATION / "hoshi_repairs" / "bed.png") as sheet:
+    with Image.open(Path(__file__).with_name("sources") / "hoshi-bed.png") as sheet:
         return tuple(sheet.crop((x,0,x+w,h)) for x in range(0,sheet.width,w))
 
 

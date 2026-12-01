@@ -10,40 +10,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tools:
-    name: tools (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, macos-latest, windows-2022]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S . -B build -DVZ_BUILD_GAME=OFF -DVZ_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
-      - name: Build
-        run: cmake --build build --config Release -j 4
-      - name: Test
-        run: ctest --test-dir build -C Release --output-on-failure
-
   macos:
     name: game (macOS)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install SDL3
-        run: brew install sdl3 sdl3_ttf
+        run: brew install ninja sdl3 sdl3_ttf
       - name: Configure
-        run: cmake --preset macos-release
+        run: cmake --preset macos
       - name: Build
-        run: cmake --build --preset macos-release -j 4
+        run: cmake --build --preset macos -j 4
       - name: Test
-        run: ctest --test-dir build/macos-release --output-on-failure
-      - name: Upload binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: locked-macos
-          path: build/macos-release/locked
+        run: ctest --test-dir build/macos --output-on-failure
 
   linux:
     name: game (Linux, SDL from source)
@@ -63,8 +42,8 @@ jobs:
           -DSDL_ALSA=ON -DSDL_PULSEAUDIO=OFF -DSDL_JACK=OFF -DSDL_PIPEWIRE=OFF
       - name: Build
         run: cmake --build build -j 4
-      - name: Validate script
-        run: ./build/vncc assets/script/TestScript-RU.txt --assets assets --quiet
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
 
   windows:
     name: game (Windows, SDL from source)
@@ -75,5 +54,5 @@ jobs:
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build --config Release -j 4
-      - name: Validate script
-        run: build\Release\vncc.exe assets/script/TestScript-RU.txt --assets assets --quiet
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure

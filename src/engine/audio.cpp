@@ -8,7 +8,7 @@
 #include <map>
 
 #include "engine/core.h"
-#include "vn/asset_aliases.h"
+#include "engine/asset_aliases.h"
 
 namespace vz {
 

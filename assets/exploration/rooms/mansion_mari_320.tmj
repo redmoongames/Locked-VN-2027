@@ -6074,7 +6074,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "comparison/320/oven.png"
+              "value": "hoshi_kitchen/oven.png"
             }
           ]
         },
@@ -6092,7 +6092,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "comparison/320/sink.png"
+              "value": "hoshi_kitchen/sink.png"
             }
           ]
         },
@@ -11876,7 +11876,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Я здесь. Плита опять еле греет, но чай ещё горячий.\", \"portrait\": \"art/hoshi/pixel-guarded/native/06-hesitate-to-speak.png\"}, {\"text\": \"Слева за стойкой мой чулан. А за тёмной портьерой — фотолаборатория.\", \"portrait\": \"art/hoshi/pixel-guarded/native/03-pendant-grip.png\"}, {\"text\": \"Можешь зайти. Только оставь красный свет как есть.\", \"portrait\": \"art/hoshi/pixel-guarded/native/05-tote-shield.png\"}]"
+              "value": "[{\"text\": \"Я здесь. Плита опять еле греет, но чай ещё горячий.\", \"portrait\": \"art/hoshi/game-portraits/06-hesitate-to-speak.png\"}, {\"text\": \"Слева за стойкой мой чулан. А за тёмной портьерой — фотолаборатория.\", \"portrait\": \"art/hoshi/game-portraits/03-pendant-grip.png\"}, {\"text\": \"Можешь зайти. Только оставь красный свет как есть.\", \"portrait\": \"art/hoshi/game-portraits/05-tote-shield.png\"}]"
             },
             {
               "name": "display_name",
@@ -12040,14 +12040,9 @@
               "value": true
             },
             {
-              "name": "mana_long_hair",
-              "type": "bool",
-              "value": true
-            },
-            {
               "name": "mana_layers",
               "type": "string",
-              "value": "[{\"sprite\": \"third_party/mana_seed/body.png\", \"palette\": \"palettes/mana_body.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/shoes.png\", \"palette\": \"palettes/mana_shoes.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/pants.png\", \"palette\": \"palettes/mana_hoshi_shorts.json\", \"crop\": 38}, {\"sprite\": \"third_party/mana_seed/shirt_female.png\", \"palette\": \"palettes/mana_max_shirt.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/hair_hoshi.png\", \"palette\": \"palettes/mansion_alpina_hair.json\", \"crop\": 64}]"
+              "value": "[{\"sprite\": \"third_party/mana_seed/body.png\", \"palette\": \"palettes/mana_body.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/shoes.png\", \"palette\": \"palettes/mana_shoes.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/pants.png\", \"palette\": \"palettes/mansion_alpina_skirt.json\", \"crop\": 38}, {\"sprite\": \"third_party/mana_seed/shirt_female.png\", \"palette\": \"palettes/mansion_alpina_jacket.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/hair_hoshi.png\", \"palette\": \"palettes/mansion_alpina_hair.json\", \"crop\": 64}]"
             },
             {
               "name": "depth_offset",

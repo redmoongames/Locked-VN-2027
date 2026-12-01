@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 root=Path(__file__).resolve().parents[2]
-src=root/'assets/art/mari/pixel-dialogue/mari-dialogue-sheet-v2.png'
+src=Path(__file__).with_name('sources')/'mari-dialogue-sheet.png'
 out=root/'assets/art/mari/game-portraits'
 out.mkdir(parents=True,exist_ok=True)
 sheet=Image.open(src).convert('RGBA')

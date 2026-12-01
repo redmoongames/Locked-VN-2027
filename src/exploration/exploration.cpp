@@ -5,12 +5,11 @@
 #include "exploration/pixel_ui.h"
 #include "exploration/proximity_fade.h"
 #include "json.hpp"
-#include "vn/ui.h"
+#include "engine/ui.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <cstring>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -67,9 +66,7 @@ constexpr std::array<SDL_FPoint,4> strikeDirections={{{0,1},{0,-1},{-1,0},{1,0}}
 json read(const fs::path& p) { std::ifstream f(p); if(!f) throw std::runtime_error("cannot open "+p.string()); json j; f>>j; return j; }
 template<class T> T property(const Object& o,const std::string& k,T fallback) { auto it=o.props.find(k); if(it==o.props.end()) return fallback; try { return it->second.get<T>(); } catch(...) { return fallback; } }
 bool overlap(float x,float y,float w,float h,const Object& o) {return x<o.x+o.w&&x+w>o.x&&y<o.y+o.h&&y+h>o.y;}
-constexpr const char* standardMansion = "mansion_props_320";
-constexpr const char* mariWing = "mansion_mari_320";
-constexpr const char* hoshiKitchenMansion = "mansion_hoshi_kitchen_320";
+constexpr char mansionRoom[] = "mansion_mari_320";
 constexpr int originalSpriteWidth = 16, originalSpriteHeight = 24;
 
 void useOriginalPlayerSprite(Map& map) {
@@ -106,17 +103,17 @@ void useOriginalCharacterSprite(Object& actor) {
  if (name == "Альпина") actor.props["palette_map"] = "palettes/mansion_alpina_original.json";
 }
 
-fs::path repairSavePath(bool alternateWing) {
+fs::path repairSavePath() {
  if (const char* path = std::getenv("VZ_HOSHI_REPAIR_SAVE"); path && *path) return path;
  char* directory = SDL_GetPrefPath("Locked", "Mansion");
  if (!directory) return {};
- const fs::path path = fs::path(directory) / (alternateWing ? "mari-wing-repairs.json" : "hoshi-repairs.json");
+ const fs::path path = fs::path(directory) / "mari-wing-repairs.json";
  SDL_free(directory);
  return path;
 }
 }
 struct Exploration::Impl {
- App& app; Assets& assets; TextRenderer& text; Map map; ExplorationCamera camera; float x=0,y=0,anim=0,idleTime=0; int dir=0,scale=1,canvasW=480,canvasH=270,outputDivisor=1; SDL_Texture* canvas=nullptr; SDL_Texture* reducedCanvas=nullptr; bool snapOutputGrid=false,moving=false,done=false,grid=false,coll=false,debug=false,lighting=true,stats=false; bool keys[SDL_SCANCODE_COUNT]{}; std::string message; float messageTime=0; std::set<std::string> picked; std::map<std::string,bool> doors; float fps=0;
+ App& app; Assets& assets; TextRenderer& text; Map map; ExplorationCamera camera; float x=0,y=0,anim=0,idleTime=0; int dir=0,scale=1,canvasW,canvasH; SDL_Texture* canvas=nullptr; bool moving=false,done=false,grid=false,coll=false,debug=false,lighting=true,stats=false; bool keys[SDL_SCANCODE_COUNT]{}; std::string message; float messageTime=0; std::set<std::string> picked; std::map<std::string,bool> doors; float fps=0;
  SDL_Texture* strikeEffect=nullptr;
  SDL_Texture* strikePoses=nullptr;
  float strikeTime=-1.f;
@@ -134,23 +131,14 @@ struct Exploration::Impl {
  HoshiRepairs repairs;
  bool repairsLoaded=false;
  bool pixelUi = false;
- std::string mansionRoom = standardMansion;
- std::string selectedFurniture;float furnitureStartX=0,furnitureStartY=0,furnitureGrabX=0,furnitureGrabY=0;bool furnitureValid=true;
- Impl(App& a,Assets& b,TextRenderer& c,Audio& sound,int w,int h,int divisor,bool snap,bool pixel):app(a),assets(b),text(c),canvasW(w),canvasH(h),outputDivisor(divisor),snapOutputGrid(snap),audio(sound),pixelUi(pixel){
+ Impl(App& a, Assets& b, TextRenderer& c, Audio& sound, int w, int h, bool pixel)
+     : app(a), assets(b), text(c), canvasW(w), canvasH(h), audio(sound), pixelUi(pixel) {
   canvas=SDL_CreateTexture(app.renderer(),SDL_PIXELFORMAT_RGBA32,SDL_TEXTUREACCESS_TARGET,canvasW,canvasH);
   if(canvas)SDL_SetTextureScaleMode(canvas,SDL_SCALEMODE_NEAREST);
-  if(outputDivisor>1&&canvasW%outputDivisor==0&&canvasH%outputDivisor==0){reducedCanvas=SDL_CreateTexture(app.renderer(),SDL_PIXELFORMAT_RGBA32,SDL_TEXTUREACCESS_TARGET,canvasW/outputDivisor,canvasH/outputDivisor);if(reducedCanvas)SDL_SetTextureScaleMode(reducedCanvas,SDL_SCALEMODE_NEAREST);}
  }
- ~Impl(){if(reducedCanvas)SDL_DestroyTexture(reducedCanvas);if(canvas)SDL_DestroyTexture(canvas);}
+ ~Impl(){if(canvas)SDL_DestroyTexture(canvas);}
  bool edge(const bool* k, SDL_Scancode s){return k[s]&&!keys[s];}
  std::string key(const Object& o){return map.name+":"+o.name;}
- Object* furniture(const std::string& n){if(auto l=layer("props_depth"))for(auto& o:l->objects)if(o.name==n&&property(o,"movable",false))return &o;return nullptr;}
- fs::path furniturePath(){const char* overridePath=std::getenv("VZ_FURNITURE_LAYOUT");if(overridePath&&*overridePath)return fs::path(overridePath);char* pref=SDL_GetPrefPath("Locked", "Mansion");if(!pref)return {};fs::path result=fs::path(pref)/(map.name+"-furniture.json");SDL_free(pref);return result;}
- void shiftFurnitureLinks(const std::string& name,float dx,float dy){if(auto l=layer("collision"))for(auto& o:l->objects)if(o.name==name+" base"){o.x+=dx;o.y+=dy;}std::string linked=name+"_inspect";if(auto item=furniture(name))linked=property(*item,"linked_entity",linked);if(auto l=layer("entities"))for(auto& o:l->objects)if(o.name==linked){o.x+=dx;o.y+=dy;}}
- void loadFurniture(){if(map.name!="mansion_furniture_320")return;auto path=furniturePath();if(path.empty()||!fs::exists(path))return;try{auto j=read(path);if(j.value("map",std::string())!=map.name||!j.at("objects").is_object())throw std::runtime_error("invalid furniture layout");for(auto it=j["objects"].begin();it!=j["objects"].end();++it){auto o=furniture(it.key());if(!o)continue;float nx=it.value().at("x").get<float>(),ny=it.value().at("y").get<float>();if(!std::isfinite(nx)||!std::isfinite(ny)||nx<0||ny<0||nx+o->w>map.w*map.tile||ny+o->h>map.h*map.tile)throw std::runtime_error("invalid furniture position: "+o->name);shiftFurnitureLinks(o->name,nx-o->x,ny-o->y);o->x=nx;o->y=ny;}}catch(const std::exception& e){std::cerr<<"Furniture layout "<<path<<": "<<e.what()<<'\n';message="Furniture layout error";messageTime=5;}}
- bool saveFurniture(){auto path=furniturePath();if(path.empty())return false;try{json j;j["version"]=1;j["map"]=map.name;j["objects"]=json::object();if(auto l=layer("props_depth"))for(auto& o:l->objects)if(property(o,"movable",false))j["objects"][o.name]={{"x",o.x},{"y",o.y}};auto temp=path;temp+=".tmp";{std::ofstream f(temp,std::ios::trunc);if(!f)throw std::runtime_error("cannot create file");f<<j.dump(2)<<'\n';f.flush();if(!f)throw std::runtime_error("cannot write file");}if(!SDL_RenamePath(temp.string().c_str(),path.string().c_str()))throw std::runtime_error(SDL_GetError());std::cerr<<"Furniture layout saved: "<<path<<'\n';return true;}catch(const std::exception& e){std::cerr<<"Furniture save failed: "<<e.what()<<'\n';return false;}}
- bool validFurniture(const Object& item,float ox,float oy){if(item.x<0||item.y<0||item.x+item.w>map.w*map.tile||item.y+item.h>map.h*map.tile)return false;Object feet=item;bool found=false;if(auto l=layer("collision"))for(auto& o:l->objects)if(o.name==item.name+" base"){feet=o;feet.x+=item.x-ox;feet.y+=item.y-oy;found=true;break;}if(!found){feet.x=item.x+item.w*.2f;feet.y=item.y+item.h-4;feet.w=item.w*.6f;feet.h=4;}if(auto floor=layer("floor")){for(float fx:{feet.x,feet.x+feet.w-1})for(float fy:{feet.y,feet.y+feet.h-1}){int tx=int(std::floor(fx/map.tile)),ty=int(std::floor(fy/map.tile));if(tx<0||ty<0||tx>=map.w||ty>=map.h||floor->data[size_t(ty*map.w+tx)]==0)return false;}}if(overlap(x-map.footW/2.f,y-map.footH,float(map.footW),float(map.footH),feet))return false;if(auto l=layer("collision"))for(auto& o:l->objects)if(o.name!=item.name+" base"&&overlap(feet.x,feet.y,feet.w,feet.h,o))return false;if(auto l=layer("entities"))for(auto& o:l->objects)if(o.type=="character"&&o.visible&&property(o,"solid",true)){Object other=o;other.w=property(o,"foot_width",14.f);other.h=property(o,"foot_height",8.f);other.x=o.x+o.w/2-other.w/2;other.y=o.y+o.h-other.h+property(o,"foot_offset",0.f);if(overlap(feet.x,feet.y,feet.w,feet.h,other))return false;}return true;}
- void updateFurniture(const bool* k){if(map.name!="mansion_furniture_320")return;auto& frame=app.frame();float step=(snapOutputGrid||outputDivisor>1)?float(outputDivisor):1.f;float wx=std::round(camx()/step)*step+frame.mouseX*canvasW/1920.f/scale;float wy=std::round(camy()/step)*step+frame.mouseY*canvasH/1080.f/scale;if(!selectedFurniture.empty()){auto o=furniture(selectedFurniture);if(!o){selectedFurniture.clear();return;}if(frame.rightClick||edge(k,SDL_SCANCODE_ESCAPE)){o->x=furnitureStartX;o->y=furnitureStartY;selectedFurniture.clear();return;}if(frame.mouseX>=0&&frame.mouseX<1920&&frame.mouseY>=0&&frame.mouseY<1080){o->x=std::round(wx-furnitureGrabX);o->y=std::round(wy-furnitureGrabY);}furnitureValid=validFurniture(*o,furnitureStartX,furnitureStartY);if(frame.click&&furnitureValid){float dx=o->x-furnitureStartX,dy=o->y-furnitureStartY;shiftFurnitureLinks(o->name,dx,dy);if(!saveFurniture()){shiftFurnitureLinks(o->name,-dx,-dy);o->x=furnitureStartX;o->y=furnitureStartY;message="Save failed";messageTime=4;}else{message="Saved";messageTime=1.5f;}selectedFurniture.clear();}return;}if(frame.click&&frame.mouseX>=0&&frame.mouseX<1920&&frame.mouseY>=0&&frame.mouseY<1080){Object* best=nullptr;if(auto l=layer("props_depth"))for(auto& o:l->objects)if(o.visible&&property(o,"movable",false)&&wx>=o.x&&wx<o.x+o.w&&wy>=o.y&&wy<o.y+o.h&&(!best||o.y+o.h>=best->y+best->h))best=&o;if(best){selectedFurniture=best->name;furnitureStartX=best->x;furnitureStartY=best->y;furnitureGrabX=wx-best->x;furnitureGrabY=wy-best->y;furnitureValid=true;}}}
  std::vector<SpriteLayer> loadManaLayers(const std::string& spec) {
   auto j=json::parse(spec);if(!j.is_array()||j.empty()||j.size()>12)throw std::runtime_error("invalid Mana Seed layers");
   std::vector<SpriteLayer> result;
@@ -164,8 +152,7 @@ struct Exploration::Impl {
   SDL_SetTextureScaleMode(texture,SDL_SCALEMODE_NEAREST);
   return texture;
  }
- bool load(const std::string& requested,const std::string& spawn,bool preserve=false,bool deeper=false) {
-  const std::string name = requested == standardMansion ? mansionRoom : requested;
+ bool load(const std::string& name,const std::string& spawn,bool preserve=false,bool deeper=false) {
   try {
    if(name.empty() || name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")!=std::string::npos) throw std::runtime_error("invalid room id");
    fs::path path=fs::path(assets.root())/"exploration/rooms"/(name+".tmj"); auto j=read(path); Map m; m.name=name;
@@ -290,9 +277,8 @@ struct Exploration::Impl {
    auto effect=loadStrikeAtlas("exploration/effects/max_strike.png");
    auto poses=m.playerMana?loadStrikeAtlas("exploration/characters/max_mana_strike.png"):nullptr;
    map=std::move(m);x=nx;y=ny;strikeEffect=effect;strikePoses=poses;strikeTime=-1.f;
-   if (name == mariWing || name == hoshiKitchenMansion) mansionRoom = name;
    if (!repairsLoaded && map.name == mansionRoom) {
-    repairs.load(repairSavePath(name == mariWing));
+    repairs.load(repairSavePath());
     repairsLoaded = true;
    }
    baseVignette = nextVignette;
@@ -303,7 +289,7 @@ struct Exploration::Impl {
     dungeonGrace = dungeon ? .48f : 0.f;
    }
    if (!preserve) vignetteOpacity = baseVignette;
-   selectedFurniture.clear();loadFurniture();updatePatrols();if(preserve)updateCamera(0);else resetCamera();return true;
+   updatePatrols();if(preserve)updateCamera(0);else resetCamera();return true;
   } catch(const std::exception& e) { message="Map error: "+std::string(e.what()); messageTime=8;std::cerr<<name<<": "<<e.what()<<'\n';return false; }
  }
  Layer* layer(const std::string& n){for(auto& l:map.layers)if(l.name==n)return &l;return nullptr;}
@@ -721,7 +707,7 @@ struct Exploration::Impl {
     if (inArena && distance<=dungeonStrikeRange && dungeonGrace<=0.f && clearCombatPath(feet)) {
      dungeonGrace = dungeonHitGrace;
      if (--dungeonHealth==0) {
-      stairTransition = StairTransition{"mansion_props_320", "from_basement"};
+      stairTransition = StairTransition{mansionRoom, "from_basement"};
       stairTransition->defeated = true;
       strikeTime = -1.f;
       dir = 1;
@@ -1077,14 +1063,6 @@ struct Exploration::Impl {
    std::copy(k,k+SDL_SCANCODE_COUNT,keys);
    return;
   }
-  const bool placingFurniture=!selectedFurniture.empty();
-  updateFurniture(k);
-  if(placingFurniture||!selectedFurniture.empty()) {
-   moving=false;
-   strikeTime=-1.f;
-   std::copy(k,k+SDL_SCANCODE_COUNT,keys);
-   return;
-  }
   idleTime+=std::max(0.f,dt);
   updatePatrols();
   if(edge(k,SDL_SCANCODE_ESCAPE))done=true;
@@ -1159,7 +1137,10 @@ struct Exploration::Impl {
  void updateCamera(float dt){configureCamera();camera.update(x,cameraAnchorY(),dt);}
  float camx()const {return camera.x();}
  float camy()const {return camera.y();}
- SDL_FRect screen(float a,float b,float w,float h)const{float step=(snapOutputGrid||outputDivisor>1)?float(outputDivisor):1.f;float cx=std::round(camx()/step)*step,cy=std::round(camy()/step)*step;return {std::round((a-cx)/step)*step*scale,std::round((b-cy)/step)*step*scale,w*scale,h*scale};}
+ SDL_FRect screen(float a, float b, float w, float h) const {
+  return {std::round(a - std::round(camx())) * scale, std::round(b - std::round(camy())) * scale,
+          w * scale, h * scale};
+ }
  void drawMana(const std::vector<SpriteLayer>& layers,int cell,float px,float py,bool flip,bool hoshi){
   auto r=app.renderer();float u=map.tile==16?1.f:2.f;
   if(hoshi){
@@ -1278,7 +1259,6 @@ struct Exploration::Impl {
   drawVignette(r);
   const auto* dialogueHint = dialogue.empty() && !repairs.active() ? nearbyDialogue() : nullptr;
   if (dialogueHint) drawDialogueHint(r, *dialogueHint);
-  if(map.name=="mansion_furniture_320"&&dialogue.empty()){Object* hovered=nullptr;if(!selectedFurniture.empty())hovered=furniture(selectedFurniture);else{auto& f=app.frame();float wx=std::round(camx())+f.mouseX*canvasW/1920.f/scale,wy=std::round(camy())+f.mouseY*canvasH/1080.f/scale;if(f.mouseX>=0&&f.mouseX<1920&&f.mouseY>=0&&f.mouseY<1080)if(auto l=layer("props_depth"))for(auto& o:l->objects)if(o.visible&&property(o,"movable",false)&&wx>=o.x&&wx<o.x+o.w&&wy>=o.y&&wy<o.y+o.h&&(!hovered||o.y+o.h>=hovered->y+hovered->h))hovered=&o;}if(hovered){outline(hovered->x,hovered->y,hovered->w,hovered->h,(selectedFurniture.empty()||furnitureValid)?150:230,(selectedFurniture.empty()||furnitureValid)?210:80,(selectedFurniture.empty()||furnitureValid)?240:80);if(!selectedFurniture.empty())text.draw_line(r,text.regular(9),furnitureValid?"Click: place  |  Esc: cancel":"Cannot place here",6,6,{230,230,220,255});}}
   if(grid)for(int yy=0;yy<map.h;yy++)for(int xx=0;xx<map.w;xx++)outline(xx*map.tile,yy*map.tile,float(map.tile),float(map.tile),100,100,100);if(coll){if(auto l=layer("collision"))for(auto&o:l->objects)if(collisionActive(o))outline(o.x,o.y,o.w,o.h,255,50,50);outline(x-map.footW/2.f,y-map.footH,float(map.footW),float(map.footH),255,255,0);}if(debug)for(auto n:{"entities","triggers","spawns"})if(auto l=layer(n))for(auto&o:l->objects)outline(o.x-3,o.y-3,std::max(o.w,6.f),std::max(o.h,6.f),50,220,255);
   if(stats)text.draw_line(r,text.regular(10),map.name+"  x="+std::to_string(int(x))+" y="+std::to_string(int(y))+" FPS="+std::to_string(int(fps))+" mouse="+std::to_string(int(app.frame().mouseX))+","+std::to_string(int(app.frame().mouseY))+" cam="+std::to_string(int(camx()))+","+std::to_string(int(camy())),5,5,{255,255,255,255});
   if (mansionInspection()) drawMansionInspection(r, dialogueHint != nullptr);
@@ -1287,129 +1267,17 @@ struct Exploration::Impl {
   drawDungeonHud(r);
   drawStairUi(r);
   drawProgressHud(r);
-  SDL_Texture* result=canvas;
-  if(outputDivisor>1&&reducedCanvas){SDL_SetRenderTarget(r,reducedCanvas);SDL_SetRenderDrawColor(r,0,0,0,255);SDL_RenderClear(r);SDL_RenderTexture(r,canvas,nullptr,nullptr);result=reducedCanvas;}
-  SDL_SetRenderTarget(r,previous);SDL_FRect full{0,0,1920,1080};SDL_RenderTexture(r,result,nullptr,&full);
+  SDL_SetRenderTarget(r,previous);
+  SDL_FRect full{0,0,1920,1080};
+  SDL_RenderTexture(r,canvas,nullptr,&full);
  }
 };
 Exploration::Exploration(App& app, Assets& assets, TextRenderer& text, Audio& audio,
-                         int width, int height, int divisor, bool snap, bool pixelUi)
-    : p_(std::make_unique<Impl>(app, assets, text, audio, width, height, divisor, snap, pixelUi)) {}
+                         int width, int height, bool pixelUi)
+    : p_(std::make_unique<Impl>(app, assets, text, audio, width, height, pixelUi)) {}
 Exploration::~Exploration() = default;
-bool Exploration::init(const std::string& room, const std::string& spawn) {
- return p_->canvas && (p_->outputDivisor == 1 || p_->reducedCanvas) && p_->load(room, spawn);
-}
-bool Exploration::self_test(){
- if(p_->map.tile!=16||p_->camx()!=-16.f||p_->camy()!=-15.f)return false;
- auto entities=p_->layer("entities");
- if(!entities)return false;
- auto npc=std::find_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){return o.name=="redhead"&&o.type=="character";});
- if(npc==entities->objects.end()||!p_->blocked(npc->x+npc->w/2,npc->y+npc->h))return false;
- p_->idleTime=0;p_->app.begin_frame();p_->draw();SDL_Surface* before=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- p_->idleTime=1;p_->app.begin_frame();p_->draw();SDL_Surface* after=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- bool changed=before&&after&&before->pitch==after->pitch&&before->h==after->h&&std::memcmp(before->pixels,after->pixels,size_t(before->pitch)*before->h)!=0;
- // Render from the same scene state: each direction must have a distinct silhouette.
- p_->idleTime=0;p_->dir=2;p_->app.begin_frame();p_->draw();SDL_Surface* left=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- p_->dir=3;p_->app.begin_frame();p_->draw();SDL_Surface* right=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- bool profiles=before&&left&&right&&before->pitch==left->pitch&&left->pitch==right->pitch&&before->h==left->h&&left->h==right->h&&std::memcmp(before->pixels,left->pixels,size_t(before->pitch)*before->h)!=0&&std::memcmp(left->pixels,right->pixels,size_t(left->pitch)*left->h)!=0;
- // A nearest-neighbour 4x capture must preserve each native pixel as an exact block.
- SDL_Surface* rgba=before?SDL_ConvertSurface(before,SDL_PIXELFORMAT_RGBA32):nullptr;bool grid=rgba&&rgba->w==1920&&rgba->h==1080;
- if(grid){auto* bytes=static_cast<unsigned char*>(rgba->pixels);for(int yy=0;yy<rgba->h&&grid;yy+=4)for(int xx=0;xx<rgba->w&&grid;xx+=4){auto* first=bytes+yy*rgba->pitch+xx*4;for(int dy=0;dy<4&&grid;dy++)for(int dx=0;dx<4;dx++)if(std::memcmp(first,bytes+(yy+dy)*rgba->pitch+(xx+dx)*4,4)!=0){grid=false;break;}}}
- if(rgba)SDL_DestroySurface(rgba);if(before)SDL_DestroySurface(before);if(after)SDL_DestroySurface(after);if(left)SDL_DestroySurface(left);if(right)SDL_DestroySurface(right);p_->dir=0;
- if(!changed||!profiles||!grid)return false;
- p_->x=80;p_->y=60;p_->move(0,-200);if(p_->y<40) return false;
- p_->x=398;p_->y=90;p_->interact();if(!p_->doors["mansion_480_entry:corridor door"])return false;p_->interact();if(p_->map.name!="mansion_480_corridor")return false; if(p_->camx()!=0.f)return false; p_->x=750;p_->resetCamera(); if(p_->camx()!=288.f)return false;
- p_->x=48;p_->y=90;p_->interact();p_->interact();if(p_->map.name!="mansion_480_entry")return false;
- p_->x=250;p_->y=55;p_->interact();if(!p_->picked.count("mansion_480_entry:key"))return false;
- return p_->load("mansion_480_entry","",true);
-}
-bool Exploration::self_test_v2(){
- if(p_->map.name!="mansion_v2_pixel_lands"||p_->map.tile!=16||p_->map.w!=100||p_->map.h!=20)return false;
- // Verify a known source pixel is remapped and a translucent source shadow is removed.
- auto atlas=std::find_if(p_->map.tiles.begin(),p_->map.tiles.end(),[](const Tileset& t){return t.first==65&&!t.palette.empty();});
- if(atlas==p_->map.tiles.end())return false;
- auto r=p_->app.renderer();auto previous=SDL_GetRenderTarget(r);auto scratch=SDL_CreateTexture(r,SDL_PIXELFORMAT_RGBA32,SDL_TEXTUREACCESS_TARGET,32,32);if(!scratch)return false;
- SDL_SetRenderTarget(r,scratch);SDL_SetRenderDrawColor(r,0,0,0,0);SDL_RenderClear(r);SDL_FRect src{128,0,32,32},dst{0,0,32,32};SDL_RenderTexture(r,atlas->texture,&src,&dst);
- SDL_Surface* sample=SDL_RenderReadPixels(r,nullptr);Uint8 red=0,green=0,blue=0,alpha=0,shadow=255;
- bool mapped=sample&&SDL_ReadSurfacePixel(sample,6,2,&red,&green,&blue,&alpha)&&red==11&&green==16&&blue==32&&alpha==255&&SDL_ReadSurfacePixel(sample,3,28,&red,&green,&blue,&shadow)&&shadow==0;
- if(sample)SDL_DestroySurface(sample);SDL_SetRenderTarget(r,previous);SDL_DestroyTexture(scratch);if(!mapped)return false;
- p_->x=440;p_->y=96;p_->move(40,0);if(p_->x>442)return false; // closed section of divider
- p_->x=100;p_->y=176;p_->resetCamera();float oldcam=p_->camx();
- for(int i=0;i<1430;i++){p_->move(1,0);p_->updateCamera(1.f/60);float cam=p_->camx();if(cam<oldcam||cam-oldcam>1.01f||p_->map.name!="mansion_v2_pixel_lands")return false;oldcam=cam;}
- for(int i=0;i<90;i++)p_->updateCamera(1.f/60);
- if(std::abs(p_->x-1530)>0.01f||std::abs(p_->camx()-1120)>0.01f)return false;
- for(int i=0;i<1430;i++){p_->move(-1,0);p_->updateCamera(1.f/60);}
- return std::abs(p_->x-100)<0.01f&&p_->map.name=="mansion_v2_pixel_lands";
-}
-bool Exploration::self_test_v3(){
- if(p_->map.name!="mansion_v3_world"||p_->map.playerW!=16||p_->map.playerH!=24||p_->canvasW!=320||p_->canvasH!=180)return false;
- // A solid part of the partition blocks movement, whereas both openings connect zones.
- p_->x=266;p_->y=112;p_->move(30,0);if(p_->x>267.01f)return false;
- p_->x=80;p_->y=170;p_->resetCamera();float camera=p_->camx();
- for(int i=0;i<720;i++){p_->move(1,0);p_->updateCamera(1.f/60);float next=p_->camx();if(next<camera||next-camera>1.01f||p_->map.name!="mansion_v3_world")return false;camera=next;}
- for(int i=0;i<90;i++)p_->updateCamera(1.f/60);
- if(std::abs(p_->x-800)>0.01f||std::abs(p_->camx()-576)>0.01f)return false;
- for(int i=0;i<720;i++){p_->move(-1,0);p_->updateCamera(1.f/60);}
- if(std::abs(p_->x-80)>0.01f)return false;
- // Assert that the native 320x180 canvas scales uniformly to 1920x1080.
- p_->app.begin_frame();p_->draw();SDL_Surface* frame=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- SDL_Surface* rgba=frame?SDL_ConvertSurface(frame,SDL_PIXELFORMAT_RGBA32):nullptr;bool grid=rgba&&rgba->w==1920&&rgba->h==1080;
- if(grid){auto* bytes=static_cast<unsigned char*>(rgba->pixels);for(int yy=0;yy<rgba->h&&grid;yy+=6)for(int xx=0;xx<rgba->w&&grid;xx+=6){auto* first=bytes+yy*rgba->pitch+xx*4;for(int dy=0;dy<6&&grid;dy++)for(int dx=0;dx<6;dx++)if(std::memcmp(first,bytes+(yy+dy)*rgba->pitch+(xx+dx)*4,4)!=0){grid=false;break;}}}
- if(rgba)SDL_DestroySurface(rgba);if(frame)SDL_DestroySurface(frame);return grid;
-}
-bool Exploration::self_test_v4(){
- if(p_->map.name!="mansion_v2_pixel_lands"||p_->canvasW!=640||p_->canvasH!=360||p_->map.w!=100)return false;
- if(std::abs(p_->camy()+20)>0.01f)return false;
- auto atlas=std::find_if(p_->map.tiles.begin(),p_->map.tiles.end(),[](const Tileset& t){return t.first==65&&!t.palette.empty();});if(atlas==p_->map.tiles.end())return false;
- p_->x=100;p_->y=176;p_->resetCamera();float camera=p_->camx();
- for(int i=0;i<1430;i++){p_->move(1,0);p_->updateCamera(1.f/60);float next=p_->camx();if(next<camera||next-camera>1.01f||p_->map.name!="mansion_v2_pixel_lands")return false;camera=next;}
- for(int i=0;i<90;i++)p_->updateCamera(1.f/60);
- if(std::abs(p_->x-1530)>0.01f||std::abs(p_->camx()-960)>0.01f)return false;
- p_->app.begin_frame();p_->draw();SDL_Surface* frame=SDL_RenderReadPixels(p_->app.renderer(),nullptr);SDL_Surface* rgba=frame?SDL_ConvertSurface(frame,SDL_PIXELFORMAT_RGBA32):nullptr;bool grid=rgba&&rgba->w==1920&&rgba->h==1080;
- if(grid){auto* bytes=static_cast<unsigned char*>(rgba->pixels);for(int yy=0;yy<rgba->h&&grid;yy+=3)for(int xx=0;xx<rgba->w&&grid;xx+=3){auto* first=bytes+yy*rgba->pitch+xx*4;for(int dy=0;dy<3&&grid;dy++)for(int dx=0;dx<3;dx++)if(std::memcmp(first,bytes+(yy+dy)*rgba->pitch+(xx+dx)*4,4)!=0){grid=false;break;}}}
- if(rgba)SDL_DestroySurface(rgba);if(frame)SDL_DestroySurface(frame);return grid;
-}
-bool Exploration::self_test_comparison(){
- int tier=p_->canvasW, tile=p_->map.tile;
- if((tier!=320&&tier!=480&&tier!=640)||p_->canvasH!=tier*9/16||tile!=tier/20||p_->map.w!=96||p_->map.h!=20)return false;
- auto visuals=p_->layer("props_depth"),entities=p_->layer("entities");
- const size_t expectedVisuals=p_->map.name=="mansion_compare_640_pixel320_mana"?32:31;
- if(!visuals||visuals->objects.size()!=expectedVisuals||!entities||std::count_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){return !o.props.count("patrol_min_x");})!=3)return false;
- float unit=tile/16.f;p_->x=378*unit;p_->y=96*unit;p_->move(30*unit,0);if(p_->x>378.01f*unit)return false;
- p_->x=40*unit;p_->y=176*unit;p_->resetCamera();float camera=p_->camx();
- for(int i=0;i<1400;i++){p_->move(unit,0);p_->updateCamera(1.f/60);float next=p_->camx();if(next+0.01f<camera||next-camera>unit+0.01f)return false;camera=next;}
- for(int i=0;i<90;i++)p_->updateCamera(1.f/60);
- if(std::abs(p_->x-1440*unit)>0.01f||std::abs(p_->camx()-1216*unit)>0.01f)return false;
- for(int i=0;i<1400;i++){p_->move(-unit,0);p_->updateCamera(1.f/60);}
- if(std::abs(p_->x-40*unit)>0.01f)return false;
- if(p_->map.name=="mansion_compare_640_refined"||p_->map.name=="mansion_compare_640_art"||p_->map.name=="mansion_compare_640_pixel320"||p_->map.name=="mansion_compare_640_pixel320_v2"||p_->map.name=="mansion_compare_640_pixel320_mana") {
-  auto patrol=std::find_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){return o.props.count("patrol_min_x");});
-  if(patrol==entities->objects.end()||std::count_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){return o.props.count("patrol_min_x");})!=10)return false;
-  p_->idleTime=0;p_->updatePatrols();float before=patrol->x;p_->idleTime=0.25f;p_->updatePatrols();if(std::abs(patrol->x-before)<0.01f)return false;
- }
- if(p_->map.playerMana){
-  if(p_->map.playerManaLayers.size()!=5)return false;
-  auto girl=std::find_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){return o.name=="redhead";});if(girl==entities->objects.end()||girl->manaLayers.size()!=5)return false;
-  p_->x=1152;p_->y=240;p_->resetCamera();p_->moving=true;
-  for(int d=0;d<4;d++){
-   p_->dir=d;p_->anim=0;p_->app.begin_frame();p_->draw();SDL_Surface* first=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
-   int row=d==0?0:d==1?1:2;p_->anim=1.1f*p_->map.manaWalkCycle/p_->map.manaWalk[row].size();p_->app.begin_frame();p_->draw();SDL_Surface* second=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
-   bool different=false;if(first&&second&&first->w==second->w&&first->h==second->h&&first->pitch==second->pitch)different=std::memcmp(first->pixels,second->pixels,size_t(first->pitch)*first->h)!=0;
-   if(first)SDL_DestroySurface(first);if(second)SDL_DestroySurface(second);if(!different)return false;
-  }
-  p_->moving=false;p_->dir=0;
- }
- // Validate exact pixel scaling for the selected canvas into 1920x1080.
- p_->app.begin_frame();p_->draw();SDL_Surface* frame=SDL_RenderReadPixels(p_->app.renderer(),nullptr);SDL_Surface* rgba=frame?SDL_ConvertSurface(frame,SDL_PIXELFORMAT_RGBA32):nullptr;bool grid=rgba&&rgba->w==1920&&rgba->h==1080;int factor=1920/(tier/p_->outputDivisor);
- if(grid){auto* bytes=static_cast<unsigned char*>(rgba->pixels);for(int yy=0;yy<rgba->h&&grid;yy+=factor)for(int xx=0;xx<rgba->w&&grid;xx+=factor){auto* first=bytes+yy*rgba->pitch+xx*4;for(int dy=0;dy<factor&&grid;dy++)for(int dx=0;dx<factor;dx++)if(std::memcmp(first,bytes+(yy+dy)*rgba->pitch+(xx+dx)*4,4)!=0){grid=false;break;}}}
- if(grid&&p_->outputDivisor==2){
-  auto r=p_->app.renderer();auto previous=SDL_GetRenderTarget(r);SDL_SetRenderTarget(r,p_->canvas);
-  SDL_Surface* original=SDL_RenderReadPixels(r,nullptr);SDL_Surface* source=original?SDL_ConvertSurface(original,SDL_PIXELFORMAT_RGBA32):nullptr;SDL_SetRenderTarget(r,previous);
-  grid=source&&source->w==640&&source->h==360;
-  if(grid){auto* src=static_cast<unsigned char*>(source->pixels);auto* dst=static_cast<unsigned char*>(rgba->pixels);for(int yy=0;yy<180&&grid;yy++)for(int xx=0;xx<320;xx++)if(std::memcmp(src+(yy*2+1)*source->pitch+(xx*2+1)*4,dst+(yy*6)*rgba->pitch+(xx*6)*4,4)!=0){grid=false;break;}}
-  if(source)SDL_DestroySurface(source);if(original)SDL_DestroySurface(original);
- }
- if(rgba)SDL_DestroySurface(rgba);if(frame)SDL_DestroySurface(frame);return grid;
+bool Exploration::init(const std::string& spawn) {
+ return p_->canvas && p_->load(mansionRoom, spawn);
 }
 void Exploration::update(float dt){p_->update(dt,SDL_GetKeyboardState(nullptr));}void Exploration::draw(){p_->draw();}bool Exploration::quit()const{return p_->done;}
 bool Exploration::Impl::selfTestHallShadows() {
@@ -1469,11 +1337,9 @@ bool Exploration::Impl::selfTestHallShadows() {
  return shadows==10;
 }
 bool Exploration::self_test_strike() {
- if(p_->map.name=="mansion_props_320") {
-  // Keep the player sprite pixel probes clear of actors drawn in front of Max.
-  for(auto& actor:p_->layer("entities")->objects)
-   if(property(actor,"mansion_patrol",false))actor.visible=false;
- }
+ // Keep the player sprite pixel probes clear of actors drawn in front of Max.
+ for(auto& actor:p_->layer("entities")->objects)
+  if(property(actor,"mansion_patrol",false))actor.visible=false;
  const std::array directions={SDL_SCANCODE_DOWN,SDL_SCANCODE_UP,SDL_SCANCODE_LEFT,SDL_SCANCODE_RIGHT};
  const std::array<SDL_Point,4> highlights={{{41,51},{29,9},{8,23},{56,23}}};
  const std::array times={0.f,0.08f,0.15f,0.22f,0.30f,0.36f};
@@ -1522,50 +1388,11 @@ bool Exploration::self_test_strike() {
  keys[SDL_SCANCODE_RIGHT]=true;
  p_->update(0.02f,keys);
  if(p_->strikeFrame()!=-1||!p_->moving||p_->x<=x)return false;
- if(p_->map.name==standardMansion&&!p_->selfTestHallShadows()) {
+ if(!p_->selfTestHallShadows()) {
   std::cerr<<"Hall shadows self-test failed\n";
   return false;
  }
  return true;
-}
-bool Exploration::self_test_furniture(){
- const char* file=std::getenv("VZ_FURNITURE_LAYOUT");if(!file||!*file||p_->map.name!="mansion_furniture_320")return false;
- auto obj=p_->furniture("kitchen_table");auto collisions=p_->layer("collision");if(!obj||!collisions)return false;
- auto base=std::find_if(collisions->objects.begin(),collisions->objects.end(),[](const Object& o){return o.name=="kitchen_table base";});if(base==collisions->objects.end())return false;
- float oldX=obj->x,oldY=obj->y,baseY=base->y;p_->x=220;p_->y=130;p_->resetCamera();
- auto& f=p_->app.frame();bool keys[SDL_SCANCODE_COUNT]{};
- auto cursor=[&](float x,float y){f.mouseX=(x-p_->camx())*1920/p_->canvasW;f.mouseY=(y-p_->camy())*1080/p_->canvasH;};
- f.click=true;cursor(oldX+5,oldY+5);p_->updateFurniture(keys);if(p_->selectedFurniture!="kitchen_table")return false;
- f.click=false;cursor(oldX+5,oldY-5);p_->updateFurniture(keys);if(!p_->furnitureValid)return false;
- f.click=true;p_->updateFurniture(keys);f.click=false;if(!p_->selectedFurniture.empty()||!fs::exists(file)||obj->y!=oldY-10||base->y!=baseY-10)return false;
- if(!p_->load("mansion_furniture_320","start"))return false;obj=p_->furniture("kitchen_table");collisions=p_->layer("collision");if(!obj||!collisions||obj->y!=oldY-10)return false;
- base=std::find_if(collisions->objects.begin(),collisions->objects.end(),[](const Object& o){return o.name=="kitchen_table base";});return base!=collisions->objects.end()&&base->y==baseY-10;
-}
-bool Exploration::self_test_dialogue(const std::string& shot){
- auto entities=p_->layer("entities");if(!entities)return false;
- auto npc=std::find_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){
-   return o.name=="redhead" || o.name=="npc_redhead";
- });
- if(npc==entities->objects.end())return false;
- p_->x=480;p_->y=118;if(p_->nearbyDialogue())return false;
- p_->x=npc->x+npc->w/2;p_->y=npc->y+npc->h+property(*npc,"foot_offset",0.f)+20;
- if(p_->nearbyDialogue()!=&*npc)return false;
- p_->beginDialogue(*npc);if(p_->dialogue.size()<3||!p_->assets.texture("exploration/ui/enter_hint.png"))return false;
- if (p_->map.name == "mansion_props_320") {
-   if (!p_->dialogueBottomPortrait || p_->dialogueSpeaker != "Хоши") return false;
-   std::set<std::string> portraits;
-   for (const auto& line : p_->dialogue) {
-     const auto destination = p_->dialoguePortraitRect(p_->assets.texture(line.portrait));
-     if (destination.x != 158 || destination.w != 100 || destination.h != 176 ||
-         destination.y + destination.h != p_->canvasH ||
-         !portraits.insert(line.portrait).second) return false;
-   }
- }
- p_->resetCamera();p_->dialogueIndex=0;p_->app.begin_frame();p_->draw();SDL_Surface* first=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- const bool saved = shot.empty() || p_->app.screenshot(shot);
- p_->dialogueIndex=1;p_->app.begin_frame();p_->draw();SDL_Surface* second=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- bool different=first&&second&&first->w==second->w&&first->h==second->h&&first->pitch==second->pitch&&std::memcmp(first->pixels,second->pixels,size_t(first->pitch)*first->h)!=0;
- if(first)SDL_DestroySurface(first);if(second)SDL_DestroySurface(second);p_->dialogue.clear();return different && saved;
 }
 namespace {
 struct TestRepairSave {
@@ -1583,7 +1410,7 @@ struct TestRepairSave {
 
 bool Exploration::self_test_mari_wing(const std::string& screenshots) {
  const TestRepairSave save;
- if (p_->map.name != mariWing || save.directory.empty()) return false;
+ if (p_->map.name != mansionRoom || save.directory.empty()) return false;
  const auto progress = save.directory / "repairs.json";
  p_->repairs.load(progress);
  p_->repairs.set_memory_orbs(HoshiRepairs::max_memory_orbs);
@@ -1699,8 +1526,8 @@ bool Exploration::self_test_mari_wing(const std::string& screenshots) {
      p_->repairs.frame(RepairProp::Bed) != 32 || p_->repairs.frame(RepairProp::MariBed) != 28 ||
      p_->blocked(697, 320) || p_->blocked(568, 220) || p_->blocked(712, 250) ||
      !p_->blocked(24, 154) || !walk({72, 164}) || !walk({244, 286}) ||
-     !p_->load("mansion_attic_320", "start") || !p_->load(standardMansion, "from_attic") ||
-     p_->map.name != mariWing) {
+     !p_->load("mansion_attic_320", "start") || !p_->load(mansionRoom, "from_attic") ||
+     p_->map.name != mansionRoom) {
   std::cerr << "Mari wing: the repaired passage or saved progress is invalid\n";
   return false;
  }
@@ -1712,196 +1539,9 @@ bool Exploration::self_test_mari_wing(const std::string& screenshots) {
  return true;
 }
 
-bool Exploration::self_test_hoshi_repairs(const std::string& screenshots) {
- const TestRepairSave save;
- const auto& temp = save.directory;
- if (p_->map.name != "mansion_props_320" || temp.empty()) return false;
- const auto progress = temp / "repairs.json";
- std::ofstream(progress) << R"({"version":1,"floor":false,"bed":0,"lantern":false})";
- p_->repairs.load(progress);
- return [&] {
-  std::array<bool, SDL_SCANCODE_COUNT> input{};
-  const auto step = [&](float dt) { p_->update(dt, input.data()); };
-  const auto press = [&](SDL_Scancode key) {
-   input[key] = true;
-   step(0.f);
-   input[key] = false;
-   step(0.f);
-  };
-  const auto click = [&](SDL_FRect box) {
-   auto& frame = p_->app.frame();
-   frame.mouseX = (box.x + box.w / 2.f) * 1920.f / p_->canvasW;
-   frame.mouseY = (box.y + box.h / 2.f) * 1080.f / p_->canvasH;
-   frame.click = true;
-   step(0.f);
-   frame = {};
-  };
-  const auto walk = [&](SDL_Scancode key, float distance) {
-   const float duration = distance / p_->map.speed;
-   const int steps = int(std::ceil(duration / .02f));
-   input[key] = true;
-   for (int i = 0; i < steps; ++i) step(duration / steps);
-   input[key] = false;
-   step(0.f);
-  };
-  const auto target = [&](RepairProp prop) {
-   const auto* object = p_->inspectionTarget();
-   return object && object->type == "repair" && object->repair == prop;
-  };
-  const auto capture = [&](const char* name) {
-   if (screenshots.empty()) return true;
-   p_->app.begin_frame();
-   p_->draw();
-   return p_->app.screenshot((fs::path(screenshots) / (std::string(name) + ".png")).string());
-  };
-  if (!p_->load(p_->map.name, "hoshi_entrance") || !target(RepairProp::Floor) ||
-      !p_->blocked(563.f, 318.f) || !capture("01-broken-floor")) return false;
-  constexpr int maxOrbs = HoshiRepairs::max_memory_orbs;
-  press(SDL_SCANCODE_E);
-  if (p_->repairs.active() || p_->repairs.memory_orbs() != 0 || !p_->blocked(563.f, 318.f)) return false;
-  click(p_->orbsButton());
-  p_->repairs.load(progress);
-  if (p_->repairs.memory_orbs() != maxOrbs) return false;
-  click(p_->orbsButton());
-  p_->repairs.load(progress);
-  if (p_->repairs.memory_orbs() != 0) return false;
-  click(p_->orbsButton());
-  press(SDL_SCANCODE_E);
-  step(.50f);
-  click(p_->orbsButton());
-  if (!p_->repairs.active() || p_->repairs.frame(RepairProp::Floor) < 4 ||
-      p_->repairs.memory_orbs() != maxOrbs || !p_->blocked(563.f, 318.f) ||
-      !capture("02-floor-in-progress")) return false;
-  step(.8f);
-  if (p_->repairs.active() || p_->repairs.memory_orbs() != maxOrbs - 1 || p_->blocked(563.f, 318.f) ||
-      target(RepairProp::Floor) || !capture("03-floor-ready")) return false;
-  walk(SDL_SCANCODE_D, 146.f);
-  walk(SDL_SCANCODE_W, 69.f);
-  if (std::abs(p_->x - 664.f) > .05f || std::abs(p_->y - 249.f) > .05f ||
-      !target(RepairProp::Bed) || !capture("04-broken-bed")) return false;
-  p_->repairs.set_memory_orbs(1);
-  press(SDL_SCANCODE_E);
-  if (p_->repairs.active() || p_->repairs.frame(RepairProp::Bed) != 0 ||
-      p_->repairs.memory_orbs() != 1) return false;
-  p_->repairs.load(progress);
-  press(SDL_SCANCODE_E);
-  step(.85f);
-  if (p_->repairs.frame(RepairProp::Bed) < 8 || !capture("05-bed-slats")) return false;
-  input[SDL_SCANCODE_D] = true;
-  step(.65f);
-  input[SDL_SCANCODE_D] = false;
-  step(0.f);
-  if (!p_->repairs.active() || std::abs(p_->x - 664.f) > .05f ||
-      p_->repairs.frame(RepairProp::Bed) != 15 || !capture("06-empty-frame")) return false;
-  step(.35f);
-  if (!p_->repairs.active() || p_->repairs.frame(RepairProp::Bed) <= 15 ||
-      p_->repairs.memory_orbs() != maxOrbs - 1 ||
-      !capture("07-bed-mattress")) return false;
-  step(.80f);
-  if (!capture("08-bed-bedding")) return false;
-  step(.5f);
-  if (p_->repairs.active() || target(RepairProp::Bed) ||
-      p_->repairs.frame(RepairProp::Bed) != 32 || !capture("09-bed-ready")) return false;
-  p_->repairs.load(progress);
-  press(SDL_SCANCODE_F5);
-  if (p_->repairs.frame(RepairProp::Bed) != 32 || p_->repairs.memory_orbs() != maxOrbs - 3)
-   return false;
-  walk(SDL_SCANCODE_S, 20.f);
-  walk(SDL_SCANCODE_D, 72.f);
-  walk(SDL_SCANCODE_W, 18.f);
-  if (!target(RepairProp::Lantern) || !capture("10-lantern-broken")) return false;
-  press(SDL_SCANCODE_E);
-  step(.78f);
-  if (p_->repairs.lantern_light() <= 0.f || p_->repairs.lantern_light() >= 1.f ||
-      !capture("11-lantern-ignition")) return false;
-  press(SDL_SCANCODE_ESCAPE);
-  p_->repairs.load(progress);
-  if (p_->done || p_->repairs.active() || target(RepairProp::Lantern) ||
-      p_->blocked(563.f, 318.f) || p_->repairs.frame(RepairProp::Bed) != 32 ||
-      p_->repairs.lantern_light() != 1.f || !capture("12-lantern-ready")) return false;
-  walk(SDL_SCANCODE_S, 18.f);
-  walk(SDL_SCANCODE_A, 72.f);
-  walk(SDL_SCANCODE_W, 74.f);
-  step(.9f);
-  if (!target(RepairProp::Window) || p_->repairs.frame(RepairProp::Window) != 0 ||
-      !capture("13-window-boarded")) return false;
-
-  const auto floorBlue = [&]() -> int {
-   auto* renderer = p_->app.renderer();
-   p_->app.begin_frame();
-   p_->draw();
-   const auto point = p_->screen(680.f, 201.f, 1.f, 1.f);
-   const SDL_Rect sample{int(point.x), int(point.y), 1, 1};
-   auto* previous = SDL_GetRenderTarget(renderer);
-   SDL_SetRenderTarget(renderer, p_->canvas);
-   std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> pixel(
-       SDL_RenderReadPixels(renderer, &sample), SDL_DestroySurface);
-   SDL_SetRenderTarget(renderer, previous);
-   SDL_Color color{};
-   if (!pixel || !SDL_ReadSurfacePixel(pixel.get(), 0, 0, &color.r, &color.g, &color.b, &color.a)) return -1;
-   return color.b;
-  };
-  const int dark = floorBlue();
-  p_->repairs.set_memory_orbs(0);
-  press(SDL_SCANCODE_E);
-  if (p_->repairs.active() || p_->repairs.frame(RepairProp::Window) != 0) return false;
-  p_->repairs.load(progress);
-  press(SDL_SCANCODE_E);
-  step(.48f);
-  if (!p_->repairs.active() || p_->repairs.frame(RepairProp::Window) <= 0 ||
-      !capture("14-window-unboarding")) return false;
-  step(.56f);
-  if (!p_->repairs.active() || p_->repairs.frame(RepairProp::Window) != 10 ||
-      p_->repairs.memory_orbs() != 1 || dark < 0 || floorBlue() != dark ||
-      !capture("15-window-broken")) return false;
-  step(.73f);
-  if (!p_->repairs.active() || floorBlue() != dark || !capture("16-hanging-curtains")) return false;
-  step(.50f);
-  if (!p_->repairs.active() || p_->repairs.frame(RepairProp::Window) != 21 ||
-      !capture("17-curtains-closed")) return false;
-  step(.80f);
-  if (!p_->repairs.active() || p_->repairs.frame(RepairProp::Window) != 29 ||
-      floorBlue() != dark || !capture("18-curtains-open-shade-down")) return false;
-  step(.54f);
-  const int opening = floorBlue();
-  if (!p_->repairs.active() || opening <= dark || !capture("19-shade-lifting")) return false;
-  step(.50f);
-  p_->repairs.load(progress);
-  press(SDL_SCANCODE_F5);
-  if (target(RepairProp::Window) || p_->repairs.frame(RepairProp::Window) != 39 ||
-      p_->repairs.frame(RepairProp::Bed) != 32 || p_->repairs.lantern_light() != 1.f ||
-      p_->repairs.memory_orbs() != 0 || p_->blocked(563.f, 318.f) ||
-      floorBlue() <= opening || !capture("20-window-ready")) return false;
-  click(p_->orbsButton());
-  click(p_->resetButton());
-  p_->repairs.load(progress);
-  if (p_->x != 376.f || p_->y != 280.f || p_->repairs.memory_orbs() != 0 ||
-      !p_->blocked(563.f, 318.f) || p_->repairs.frame(RepairProp::Bed) != 0 ||
-      p_->repairs.frame(RepairProp::Window) != 0 || p_->repairs.lantern_light() != 0.f) return false;
-  const auto legacy = temp / "legacy.json";
-  std::ofstream(legacy) << R"({"version":1,"floor":true,"bed":1,"lantern":true,"window":2})";
-  p_->repairs.load(legacy);
-  if (p_->repairs.next(RepairProp::Window) || p_->repairs.frame(RepairProp::Window) != 39 ||
-      p_->repairs.frame(RepairProp::Bed) != 15 || p_->repairs.lantern_light() != 1.f ||
-      p_->repairs.memory_orbs() != 0 || p_->blocked(563.f, 318.f)) return false;
-  p_->repairs.set_memory_orbs(1);
-  if (!p_->repairs.start(RepairProp::Bed) || p_->repairs.frame(RepairProp::Bed) != 15) return false;
-  step(1.6f);
-  if (p_->repairs.next(RepairProp::Bed) || p_->repairs.frame(RepairProp::Bed) != 32 ||
-      p_->repairs.memory_orbs() != 0) return false;
-  std::ofstream(legacy) << R"({"version":2,"window":2})";
-  p_->repairs.load(legacy);
-  if (!p_->repairs.start(RepairProp::Window) || p_->repairs.frame(RepairProp::Window) != 21) return false;
-  press(SDL_SCANCODE_ESCAPE);
-  return !p_->done && !p_->repairs.active() && !p_->repairs.next(RepairProp::Window) &&
-         p_->repairs.frame(RepairProp::Window) == 39 && p_->repairs.memory_orbs() == 0;
- }();
-}
-
 bool Exploration::self_test_mansion_walk(const std::string& screenshots) {
  const auto& map = p_->map;
- if ((map.name != standardMansion && map.name != hoshiKitchenMansion) || map.tile != 16 || map.speed <= 0)
-   return false;
+ if (map.name != mansionRoom || map.tile != 16 || map.speed <= 0) return false;
  const TestRepairSave save;
  if (save.directory.empty()) return false;
  const auto progress = save.directory / "repairs.json";
@@ -1970,7 +1610,7 @@ bool Exploration::self_test_mansion_walk(const std::string& screenshots) {
  };
  const auto visit = [&](int x, int y, const char* name) {
    if (!walk(x, y)) {
-     std::cerr << "Mansion walkthrough could not reach " << name << '\n';
+     std::cerr << "Mansion walkthrough could not reach tile " << x << ", " << y << '\n';
      return false;
    }
    return capture(name);
@@ -1989,111 +1629,6 @@ bool Exploration::self_test_mansion_walk(const std::string& screenshots) {
    p_->messageTime = 0.f;
    return true;
  };
- const auto conversation = [&](const char* name, const char* shot) {
-   press(SDL_SCANCODE_RETURN);
-   if (p_->dialogue.empty() || p_->dialogueSpeaker != name || !capture(shot)) return false;
-   press(SDL_SCANCODE_RETURN);
-   if (p_->dialogueIndex != 1) return false;
-   press(SDL_SCANCODE_ESCAPE);
-   return p_->dialogue.empty() && !p_->done;
- };
- if (map.name == hoshiKitchenMansion) {
-   const TestRepairSave save;
-   if (save.directory.empty()) return false;
-   const auto progress = save.directory / "kitchen.json";
-   p_->repairs.load(progress);
-   const auto repairAt = [&](int x, int y, RepairProp prop, const char* shot) {
-     if (!visit(x, y, shot)) return false;
-     const auto* target = p_->inspectionTarget();
-     return target && target->type == "repair" && target->repair == prop;
-   };
-   if (!visit(9, 16, "01-kitchen") || !conversation("Хоши", "02-hoshi") ||
-       !repairAt(4, 10, RepairProp::Floor, "03-closet-entrance") ||
-       !repairAt(3, 6, RepairProp::Lantern, "04-closet") || !repairAt(4, 6, RepairProp::Bed, nullptr) ||
-       !repairAt(3, 5, RepairProp::Window, "05-closet-window") ||
-       !visit(12, 7, "06-darkroom") || !inspect("darkroom_camera", "07-polaroids") ||
-       !visit(42, 18, "08-mari-room") || !conversation("Мари", "09-mari") ||
-       !visit(40, 19, nullptr) || !inspect("mari_cards", "10-mari-cards")) return false;
-   const bool returned = p_->load("mansion_attic_320", "from_hall") &&
-                         p_->load(standardMansion, "from_attic") && p_->map.name == hoshiKitchenMansion;
-   if (returned) std::puts("Hoshi kitchen layout passed: closet, darkroom, Mari, return from attic.");
-   return returned;
- }
- const auto& props = p_->layer("props_depth")->objects;
- const auto clock = std::find_if(props.begin(), props.end(), [](const Object& o) {
-   return property(o, "catalog_id", std::string()) == "clock";
- });
- if (clock == props.end()) return false;
- const auto clockOnScreen = p_->screen(clock->x, clock->y, clock->w, clock->h);
- if (clockOnScreen.x < 0 || clockOnScreen.y < 0 ||
-     clockOnScreen.x + clockOnScreen.w > p_->canvasW ||
-     clockOnScreen.y + clockOnScreen.h > p_->canvasH) return false;
- const float calm = p_->baseVignette;
- const float danger = p_->targetVignetteOpacity();
- if (calm <= 0.f || danger <= calm || p_->vignetteOpacity != calm ||
-     !capture("00-corridor-calm")) return false;
- p_->updateVignette(.05f);
- if (p_->vignetteOpacity <= calm || p_->vignetteOpacity >= danger) return false;
- p_->updateVignette(.8f);
- if (danger - p_->vignetteOpacity > .01f || !capture("00-hall")) return false;
-
- enum class Action { None, Inspect, Dialogue, CheckWall, EnterDanger, ExitDanger };
- struct Stop {
-   int x, y;
-   const char* scene;
-   Action action = Action::None;
-   const char* target = nullptr;
-   const char* actionScene = nullptr;
- };
- constexpr Stop stops[] = {
-   {22,22,"01-front-door",Action::Inspect,"false_exit","02-front-door-inspect"},
-   {23,13,"03-clock",Action::Inspect,"clock","04-clock-inspect"},
-   {15,17,"05-mari-threshold"},
-   {8,16,"06-mari",Action::Dialogue,"Мари","07-mari-dialogue"},
-   {8,19,"08-card-table",Action::Inspect,"mari_cards","09-cards-inspect"},
-   {14,16,"10-mari-wall",Action::CheckWall},
-   {15,18,"10-mari-return"},
-   {16,18,"10-enter-danger",Action::EnterDanger},
-   {31,19,"11-hoshi-threshold",Action::ExitDanger},
-   {43,17,"12-hoshi",Action::Dialogue,"Хоши","13-hoshi-dialogue"},
-   {39,13,"14-photo-box",Action::Inspect,"hoshi_box","15-box-inspect"},
-   {33,11,"16-service-entry",Action::Inspect,"latch","17-latch-inspect"},
-   {32,9,"18-service-east"},
-   {29,9,"19-service-elbow"},
-   {29,11,"20-service-hall"},
-   {22,11,"21-archive-entry"},
-   {23,4,"22-alpina",Action::Inspect,"npc_alpina","23-alpina-talk"},
-   {24,6,"24-recorder",Action::Inspect,"archive_records","25-recorder-inspect"},
-   {21,7,"26-letter",Action::Inspect,"archive_note","27-letter-inspect"},
-   {22,11,"28-archive-exit"},
-   {29,21,"29-mirror",Action::Inspect,"mirror","30-mirror-inspect"},
-   {23,17,"31-back-in-hall"},
- };
- for (const auto& stop : stops) {
-   if (!visit(stop.x, stop.y, stop.scene)) return false;
-   switch (stop.action) {
-   case Action::None:
-     break;
-   case Action::Inspect:
-     if (!inspect(stop.target, stop.actionScene)) return false;
-     break;
-   case Action::Dialogue:
-     if (p_->targetVignetteOpacity() != calm || p_->vignetteOpacity - calm > .01f ||
-         !conversation(stop.target, stop.actionScene)) return false;
-     break;
-   case Action::CheckWall:
-     if (p_->clearInspectionPath(world(16),world(16))) return false;
-     break;
-   case Action::EnterDanger:
-     if (p_->targetVignetteOpacity() != danger || p_->vignetteOpacity <= calm ||
-         p_->vignetteOpacity >= danger) return false;
-     break;
-   case Action::ExitDanger:
-     if (p_->targetVignetteOpacity() != calm || p_->vignetteOpacity <= calm ||
-         p_->vignetteOpacity >= danger) return false;
-     break;
-   }
- }
  const auto useStairs = [&](const char* destination, int direction, float spawnX, float spawnY,
                             const char* stairShot, const char* arrivalShot) {
    const auto* stair = p_->stairAt(18.f);
@@ -2128,7 +1663,7 @@ bool Exploration::self_test_mansion_walk(const std::string& screenshots) {
      !useStairs("mansion_attic_320",-1,136,104,"33-climb-to-attic","34-attic") ||
      !visit(8,2,"35-attic-window") || !inspect("Круглое окно","36-attic-window-inspect") ||
      !visit(8,5,"37-attic-return") ||
-     !useStairs("mansion_props_320",1,312,264,"38-descend-from-attic","39-hall-from-attic") ||
+     !useStairs(mansionRoom,1,312,264,"38-descend-from-attic","39-hall-from-attic") ||
      !visit(27,19,"40-basement-approach") ||
      !useStairs("mansion_basement_320",1,152,72,"41-descend-to-basement","42-basement") ||
      !visit(5,7,"43-boiler") || !inspect("Старый котёл","44-boiler-inspect")) {
@@ -2212,45 +1747,17 @@ bool Exploration::self_test_mansion_walk(const std::string& screenshots) {
        !useStairs(tiers[depth%3],1,152,72,nullptr,arrival) || p_->dungeonDepth!=depth+1 ||
        p_->dungeonHealth!=std::min(dungeonMaxHealth,health+1)) return dungeonError("descending");
  }
- if (p_->dungeonEnemies()!=4 || !useStairs("mansion_props_320",-1,440,312,"50-exit-from-depth","51-hall-from-depth") ||
+ if (p_->dungeonEnemies()!=4 || !useStairs(mansionRoom,-1,440,312,"50-exit-from-depth","51-hall-from-depth") ||
      p_->dungeonDepth!=0 || !visit(27,19,nullptr) ||
      !useStairs("mansion_basement_320",1,152,72,nullptr,nullptr) || p_->dungeonDepth!=1 || !waitForWindup())
    return dungeonError("returning and starting a new run");
  p_->dungeonHealth=1;
  idle(80);
- if (p_->dungeonDepth || p_->map.name!="mansion_props_320" || p_->x!=440.f || p_->y!=312.f ||
+ if (p_->dungeonDepth || p_->map.name!=mansionRoom || p_->x!=440.f || p_->y!=312.f ||
      p_->message!="Макс очнулся в холле.") return dungeonError("recovering after defeat");
- if (p_->repairs.memory_orbs() != HoshiRepairs::max_memory_orbs ||
-     !p_->load("mansion_props_320", "hoshi_entrance"))
+ if (p_->repairs.memory_orbs() != HoshiRepairs::max_memory_orbs)
    return dungeonError("bringing memory orbs back to the mansion");
- press(SDL_SCANCODE_E);
- idle(80);
- p_->repairs.load(progress);
- if (p_->blocked(563.f, 318.f) || p_->repairs.memory_orbs() != HoshiRepairs::max_memory_orbs - 1)
-   return dungeonError("spending earned memory orbs on repairs");
  std::cout << "Mansion walkthrough passed: attic, seven dungeon tiers, direct exit, and recovery after defeat.\n";
  return true;
 }
-bool Exploration::self_test_mari_dialogue(){
- auto entities=p_->layer("entities");if(!entities)return false;
- auto npc=std::find_if(entities->objects.begin(),entities->objects.end(),[](const Object& o){return o.name=="mari";});
- if(npc==entities->objects.end())return false;
- p_->x=480;p_->y=118;if(p_->nearbyDialogue())return false;
- p_->x=npc->x+npc->w/2;p_->y=npc->y+npc->h+property(*npc,"foot_offset",0.f)+20;
- if(p_->nearbyDialogue()!=&*npc)return false;
- p_->beginDialogue(*npc);if(p_->dialogue.size()<3||p_->dialogueSpeaker!="Мари")return false;
- p_->resetCamera();p_->dialogueIndex=0;p_->app.begin_frame();p_->draw();SDL_Surface* first=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- p_->dialogueIndex=1;p_->app.begin_frame();p_->draw();SDL_Surface* second=SDL_RenderReadPixels(p_->app.renderer(),nullptr);
- bool different=first&&second&&first->w==second->w&&first->h==second->h&&first->pitch==second->pitch&&std::memcmp(first->pixels,second->pixels,size_t(first->pitch)*first->h)!=0;
- if(first)SDL_DestroySurface(first);if(second)SDL_DestroySurface(second);p_->dialogue.clear();return different;
-}
-bool Exploration::self_test_essentials(){
- if(p_->map.name!="mansion_essentials_bedroom"||p_->map.tile!=16||p_->map.w!=20||p_->map.h!=11||p_->canvasW!=320||p_->canvasH!=180||!p_->map.playerMana)return false;
- auto visuals=p_->layer("props_depth"),entities=p_->layer("entities");if(!visuals||visuals->objects.size()!=13||!entities||entities->objects.size()!=3)return false;
- if(p_->blocked(160,113)||!p_->blocked(4,110)||!p_->blocked(40,100))return false;
- p_->x=160;p_->y=113;p_->move(0,10);if(p_->y<122)return false;
- p_->app.begin_frame();p_->draw();SDL_Surface* frame=SDL_RenderReadPixels(p_->app.renderer(),nullptr);SDL_Surface* rgba=frame?SDL_ConvertSurface(frame,SDL_PIXELFORMAT_RGBA32):nullptr;bool good=rgba&&rgba->w==1920&&rgba->h==1080;
- if(good){auto* bytes=static_cast<unsigned char*>(rgba->pixels);for(int y=0;y<1080&&good;y+=6)for(int x=0;x<1920&&good;x+=6){auto* pixel=bytes+y*rgba->pitch+x*4;for(int dy=0;dy<6&&good;dy++)for(int dx=0;dx<6;dx++)if(std::memcmp(pixel,bytes+(y+dy)*rgba->pitch+(x+dx)*4,4)!=0){good=false;break;}}}
- if(rgba)SDL_DestroySurface(rgba);if(frame)SDL_DestroySurface(frame);return good;
-}
-}
+}  // namespace vz

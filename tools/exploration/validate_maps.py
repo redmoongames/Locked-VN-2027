@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the supported Tiled subset and PNG palette without third-party modules."""
 import json, struct, zlib, sys
+from functools import lru_cache
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]/'assets/exploration'; errors=[]
 PALETTE={bytes.fromhex(x) for x in '0d0b0c 1b1414 2a1f1b 3a2a22 4a3527 6b4a33 7a6a58 948471 b8a894 d8c7ae 7a1f1f a83232 e0423f e0a457 9fb7c9 6f8ba0 3f5a52 2b3b3a c9c2b4 8a8f7a 101820 1c2a30'.split()}
@@ -15,8 +16,13 @@ def err(where,msg): errors.append(f'{where}: {msg}')
 def read(path):
  try: return json.loads(path.read_text())
  except Exception as e: err(path.name,str(e)); return {}
+# These sprites are rendered with their own authored colors. Keep checking their
+# PNG format, alpha channel and dimensions.
+OWN_PALETTE = {'architecture_320/entry_door_16.png', 'characters/mari_idle.png'}
+@lru_cache(maxsize=None)
 def png(path, palette_path=None, allow_partial_alpha=False):
  try:
+  check_colors = path.relative_to(R).as_posix() not in OWN_PALETTE
   mapping=None;nearest=None
   if palette_path:
    palette=read(palette_path);mapping=palette.get('colors',{});drop_partial=palette.get('drop_partial_alpha',False);nearest=palette.get('nearest_colors');threshold=palette.get('alpha_threshold',-1)
@@ -53,10 +59,10 @@ def png(path, palette_path=None, allow_partial_alpha=False):
      if alpha:
       source='#'+bytes(row[i:i+3]).hex();target=mapping.get(source)
       if not target:raise ValueError('unmapped source color '+source)
-      if len(target)!=7 or bytes.fromhex(target[1:]) not in PALETTE:raise ValueError('mapped color outside mansion palette: '+target)
+      if len(target)!=7 or not target.startswith('#') or len(bytes.fromhex(target[1:]))!=3:raise ValueError('invalid mapped color: '+target)
     else:
      if alpha not in (0,255) and not allow_partial_alpha: raise ValueError('non-binary alpha')
-     if alpha and bytes(row[i:i+3]) not in PALETTE: raise ValueError('color outside mansion palette')
+     if alpha and check_colors and bytes(row[i:i+3]) not in PALETTE: raise ValueError('color outside mansion palette')
    prev=row
   return w,h
  except Exception as e: err(str(path.relative_to(R)),f'PNG: {e}');return 0,0

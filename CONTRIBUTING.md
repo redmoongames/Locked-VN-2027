@@ -1,13 +1,6 @@
-# Contributing
+# Работа над «Взаперти»
 
-Thanks for helping with the port!
-
-* Build with `cmake --preset <platform>` and keep `ctest` green.
-* Run `vncc assets/script/TestScript-RU.txt --assets assets` before touching the
-  script or assets — new warnings should be explainable.
-* The script DSL is documented in [docs/SCRIPT_FORMAT.md](docs/SCRIPT_FORMAT.md).
-  Do not change the dialogue text without a note in the PR; it is the original
-  game's writing.
-* Style: C++20, 2 spaces, `snake_case` functions, `PascalCase` types, no exceptions
-  in the frame loop.
-* Assets are CC0; new art must be original or compatibly licensed.
+- Соберите проект с подходящим CMake preset и запустите `ctest`. Команды есть в [README](README.md).
+- Первый этаж редактируется в `assets/exploration/rooms/mansion_mari_320.tmj`. Перед запуском генератора сохраните ручные правки. См. [документацию сборки](docs/BUILD.md).
+- Код пишется на C++20. Следуйте стилю соседнего кода и не используйте исключения для управления игровым циклом.
+- Для нового арта используйте оригинальные работы или совместимую лицензию.

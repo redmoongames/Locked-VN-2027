@@ -1,29 +1,20 @@
-# build output
 /build/
+/dist/
 /out/
 /install/
 /DerivedData/
-
-# upstream Unity checkout used only for asset extraction
-/.upstream/
-
-# local captures
 /shots/
-*.log
 
-# editors / OS
 .DS_Store
 .idea/
 .vscode/
 *.swp
+*.log
 compile_commands.json
+__pycache__/
+*.py[cod]
 
-# local app bundles and zips
-/dist/
-
-# Local prototype art packs and exports made from their source sprites.
+# Locally supplied character art from the Mana Seed sample.
 /assets/exploration/third_party/
 /assets/exploration/characters/mari_idle.png
 /assets/exploration/characters/max_mana_strike.png
-/assets/exploration/moonlit_furniture/*_moonlit.png
-/docs/previews/max_strike.gif

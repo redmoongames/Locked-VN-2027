@@ -29,14 +29,19 @@
     {
       "name": "macos-release",
       "inherits": "base",
-      "displayName": "macOS Release",
+      "displayName": "macOS Universal Release",
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
         "rhs": "Darwin"
       },
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0",
+        "CMAKE_DISABLE_FIND_PACKAGE_SDL3": true,
+        "CMAKE_DISABLE_FIND_PACKAGE_SDL3_ttf": true,
+        "VZ_SOURCE_ASSET_FALLBACK": false
       }
     },
     {

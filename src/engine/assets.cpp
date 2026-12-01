@@ -23,7 +23,7 @@ namespace {
 
 bool looks_like_root(const fs::path& p) {
   std::error_code ec;
-  return fs::is_directory(p / "art", ec) && fs::is_directory(p / "script", ec);
+  return fs::is_directory(p / "exploration" / "rooms", ec) && fs::is_directory(p / "fonts", ec);
 }
 
 fs::path executable_dir() {

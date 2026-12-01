@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build variant A from the current mansion, including native sprite facings."""
+"""Regenerate the mansion map and furniture from the checked-in source layout."""
 
 import json
 from pathlib import Path
 from PIL import Image
 
-from build_hoshi_repairs import lantern_frame, window_frame
+from repair_art import lantern_frame, window_frame
 from mari_wing_art import (
     FURNITURE, TILE, closet_debris, closet_stack, closet_web, draw_furniture, image, line,
 )
@@ -257,7 +257,7 @@ def build():
                image="terrain.png",imagewidth=terrain.width,imageheight=terrain.height,columns=8,tilecount=16))
     write_json(OUTPUT/"furniture.json",catalog)
 
-    room=json.loads((ROOMS/"mansion_hoshi_kitchen_320.tmj").read_text())
+    room=json.loads((Path(__file__).with_name("sources") / "mari-wing-base.json").read_text())
     width=room["width"]
     layers={layer["name"]:layer for layer in room["layers"]}
     room["tilesets"].append(dict(firstgid=GID,source="../mari_wing/terrain.tsj"))
