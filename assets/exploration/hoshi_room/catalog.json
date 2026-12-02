@@ -1,0 +1,1981 @@
+{
+  "tile_size": 16,
+  "tileset": "terrain.tsj",
+  "concepts": {
+    "1": "Архив снимков",
+    "2": "Ремонтная мастерская",
+    "3": "Чулан с коробками",
+    "4": "Тихое убежище",
+    "5": "Стена снимков особняка"
+  },
+  "objects": {
+    "sorting_desk": {
+      "name": "Фотостол с лотками",
+      "concepts": [
+        1
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/sorting_desk/front.png",
+          "size": [
+            64,
+            64
+          ],
+          "cells": [
+            4,
+            4
+          ],
+          "native_size": [
+            64,
+            52
+          ],
+          "native_offset": [
+            0,
+            12
+          ],
+          "footprint": [
+            4,
+            2
+          ],
+          "anchor_px": [
+            32,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/sorting_desk/side.png",
+          "size": [
+            32,
+            96
+          ],
+          "cells": [
+            2,
+            6
+          ],
+          "native_size": [
+            32,
+            84
+          ],
+          "native_offset": [
+            0,
+            12
+          ],
+          "footprint": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            16,
+            96
+          ]
+        }
+      }
+    },
+    "vice_bench": {
+      "name": "Длинный верстак с тисками",
+      "concepts": [
+        2
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/vice_bench/front.png",
+          "size": [
+            112,
+            64
+          ],
+          "cells": [
+            7,
+            4
+          ],
+          "native_size": [
+            112,
+            64
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            7,
+            2
+          ],
+          "anchor_px": [
+            56,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/vice_bench/side.png",
+          "size": [
+            32,
+            144
+          ],
+          "cells": [
+            2,
+            9
+          ],
+          "native_size": [
+            32,
+            144
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            7
+          ],
+          "anchor_px": [
+            16,
+            144
+          ]
+        }
+      }
+    },
+    "timber_rack": {
+      "name": "Стойка с досками",
+      "concepts": [
+        2
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/timber_rack/front.png",
+          "size": [
+            64,
+            96
+          ],
+          "cells": [
+            4,
+            6
+          ],
+          "native_size": [
+            64,
+            84
+          ],
+          "native_offset": [
+            0,
+            12
+          ],
+          "footprint": [
+            4,
+            2
+          ],
+          "anchor_px": [
+            32,
+            96
+          ]
+        },
+        "side": {
+          "sprite": "objects/timber_rack/side.png",
+          "size": [
+            32,
+            128
+          ],
+          "cells": [
+            2,
+            8
+          ],
+          "native_size": [
+            32,
+            116
+          ],
+          "native_offset": [
+            0,
+            12
+          ],
+          "footprint": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            16,
+            128
+          ]
+        }
+      }
+    },
+    "camera_table": {
+      "name": "Стол с разобранной камерой",
+      "concepts": [
+        2
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/camera_table/front.png",
+          "size": [
+            48,
+            80
+          ],
+          "cells": [
+            3,
+            5
+          ],
+          "native_size": [
+            48,
+            70
+          ],
+          "native_offset": [
+            0,
+            10
+          ],
+          "footprint": [
+            3,
+            3
+          ],
+          "anchor_px": [
+            24,
+            80
+          ]
+        },
+        "side": {
+          "sprite": "objects/camera_table/side.png",
+          "size": [
+            48,
+            80
+          ],
+          "cells": [
+            3,
+            5
+          ],
+          "native_size": [
+            48,
+            70
+          ],
+          "native_offset": [
+            0,
+            10
+          ],
+          "footprint": [
+            3,
+            3
+          ],
+          "anchor_px": [
+            24,
+            80
+          ]
+        }
+      }
+    },
+    "box_tower": {
+      "name": "Высокая стопка коробок",
+      "concepts": [
+        3
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/box_tower/front.png",
+          "size": [
+            48,
+            80
+          ],
+          "cells": [
+            3,
+            5
+          ],
+          "native_size": [
+            48,
+            66
+          ],
+          "native_offset": [
+            0,
+            14
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "anchor_px": [
+            24,
+            80
+          ]
+        },
+        "side": {
+          "sprite": "objects/box_tower/side.png",
+          "size": [
+            32,
+            96
+          ],
+          "cells": [
+            2,
+            6
+          ],
+          "native_size": [
+            32,
+            82
+          ],
+          "native_offset": [
+            0,
+            14
+          ],
+          "footprint": [
+            2,
+            3
+          ],
+          "anchor_px": [
+            16,
+            96
+          ]
+        }
+      }
+    },
+    "low_crates": {
+      "name": "Низкие ящики",
+      "concepts": [
+        3
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/low_crates/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            28
+          ],
+          "native_offset": [
+            0,
+            4
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            16,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/low_crates/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            44
+          ],
+          "native_offset": [
+            0,
+            4
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        }
+      }
+    },
+    "open_print_box": {
+      "name": "Открытая коробка с фото",
+      "concepts": [
+        1,
+        3
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/open_print_box/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/open_print_box/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            32
+          ]
+        }
+      }
+    },
+    "fabric_rolls": {
+      "name": "Рулоны ткани",
+      "concepts": [
+        3
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/fabric_rolls/front.png",
+          "size": [
+            32,
+            48
+          ],
+          "cells": [
+            2,
+            3
+          ],
+          "native_size": [
+            32,
+            47
+          ],
+          "native_offset": [
+            0,
+            1
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            16,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/fabric_rolls/side.png",
+          "size": [
+            16,
+            64
+          ],
+          "cells": [
+            1,
+            4
+          ],
+          "native_size": [
+            16,
+            63
+          ],
+          "native_offset": [
+            0,
+            1
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            8,
+            64
+          ]
+        }
+      }
+    },
+    "bedside_lamp": {
+      "name": "Тумба с лампой",
+      "concepts": [
+        4,
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/bedside_lamp/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            45
+          ],
+          "native_offset": [
+            0,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/bedside_lamp/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            45
+          ],
+          "native_offset": [
+            0,
+            3
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        }
+      }
+    },
+    "cloth_screen": {
+      "name": "Тканевая ширма",
+      "concepts": [
+        4
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/cloth_screen/front.png",
+          "size": [
+            48,
+            48
+          ],
+          "cells": [
+            3,
+            3
+          ],
+          "native_size": [
+            48,
+            41
+          ],
+          "native_offset": [
+            0,
+            7
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "anchor_px": [
+            24,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/cloth_screen/side.png",
+          "size": [
+            16,
+            80
+          ],
+          "cells": [
+            1,
+            5
+          ],
+          "native_size": [
+            16,
+            73
+          ],
+          "native_offset": [
+            0,
+            7
+          ],
+          "footprint": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            8,
+            80
+          ]
+        }
+      }
+    },
+    "tea_desk": {
+      "name": "Фотостол с альбомом и чаем",
+      "concepts": [
+        4
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/tea_desk/front.png",
+          "size": [
+            64,
+            48
+          ],
+          "cells": [
+            4,
+            3
+          ],
+          "native_size": [
+            64,
+            40
+          ],
+          "native_offset": [
+            0,
+            8
+          ],
+          "footprint": [
+            4,
+            1
+          ],
+          "anchor_px": [
+            32,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/tea_desk/side.png",
+          "size": [
+            16,
+            96
+          ],
+          "cells": [
+            1,
+            6
+          ],
+          "native_size": [
+            16,
+            88
+          ],
+          "native_offset": [
+            0,
+            8
+          ],
+          "footprint": [
+            1,
+            4
+          ],
+          "anchor_px": [
+            8,
+            96
+          ]
+        }
+      }
+    },
+    "print_table": {
+      "name": "Стол для просмотра отпечатков",
+      "concepts": [
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/print_table/front.png",
+          "size": [
+            112,
+            64
+          ],
+          "cells": [
+            7,
+            4
+          ],
+          "native_size": [
+            112,
+            52
+          ],
+          "native_offset": [
+            0,
+            12
+          ],
+          "footprint": [
+            7,
+            2
+          ],
+          "anchor_px": [
+            56,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/print_table/side.png",
+          "size": [
+            32,
+            144
+          ],
+          "cells": [
+            2,
+            9
+          ],
+          "native_size": [
+            32,
+            132
+          ],
+          "native_offset": [
+            0,
+            12
+          ],
+          "footprint": [
+            2,
+            7
+          ],
+          "anchor_px": [
+            16,
+            144
+          ]
+        }
+      }
+    },
+    "archive_drawers": {
+      "name": "Низкая картотека с коробками",
+      "concepts": [
+        1,
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/archive_drawers/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "cells": [
+            2,
+            4
+          ],
+          "native_size": [
+            32,
+            54
+          ],
+          "native_offset": [
+            0,
+            10
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            16,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/archive_drawers/side.png",
+          "size": [
+            32,
+            64
+          ],
+          "cells": [
+            2,
+            4
+          ],
+          "native_size": [
+            32,
+            54
+          ],
+          "native_offset": [
+            0,
+            10
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            16,
+            64
+          ]
+        }
+      }
+    },
+    "compact_bench": {
+      "name": "Компактный верстак",
+      "concepts": [
+        3,
+        4,
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/compact_bench/front.png",
+          "size": [
+            48,
+            64
+          ],
+          "cells": [
+            3,
+            4
+          ],
+          "native_size": [
+            48,
+            64
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "anchor_px": [
+            24,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/compact_bench/side.png",
+          "size": [
+            32,
+            80
+          ],
+          "cells": [
+            2,
+            5
+          ],
+          "native_size": [
+            32,
+            80
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            3
+          ],
+          "anchor_px": [
+            16,
+            80
+          ]
+        }
+      }
+    },
+    "tripod_camera": {
+      "name": "Фотокамера на штативе",
+      "concepts": [
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/tripod_camera/front.png",
+          "size": [
+            16,
+            64
+          ],
+          "cells": [
+            1,
+            4
+          ],
+          "native_size": [
+            16,
+            50
+          ],
+          "native_offset": [
+            0,
+            14
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/tripod_camera/side.png",
+          "size": [
+            16,
+            64
+          ],
+          "cells": [
+            1,
+            4
+          ],
+          "native_size": [
+            16,
+            50
+          ],
+          "native_offset": [
+            0,
+            14
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            64
+          ]
+        }
+      }
+    },
+    "rolled_plan": {
+      "name": "Рулон плана на подставке",
+      "concepts": [
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/rolled_plan/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            28
+          ],
+          "native_offset": [
+            0,
+            4
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            16,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/rolled_plan/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            44
+          ],
+          "native_offset": [
+            0,
+            4
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        }
+      }
+    },
+    "single_bed": {
+      "name": "Односпальная кровать Хоши",
+      "concepts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/single_bed/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "cells": [
+            2,
+            4
+          ],
+          "native_size": [
+            32,
+            61
+          ],
+          "native_offset": [
+            0,
+            3
+          ],
+          "footprint": [
+            2,
+            3
+          ],
+          "anchor_px": [
+            16,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/single_bed/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "cells": [
+            3,
+            3
+          ],
+          "native_size": [
+            48,
+            45
+          ],
+          "native_offset": [
+            0,
+            3
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "anchor_px": [
+            24,
+            48
+          ]
+        }
+      }
+    },
+    "archive_shelf": {
+      "name": "Архивная секция",
+      "concepts": [
+        1
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/archive_shelf/front.png",
+          "size": [
+            64,
+            48
+          ],
+          "cells": [
+            4,
+            3
+          ],
+          "native_size": [
+            64,
+            44
+          ],
+          "native_offset": [
+            0,
+            4
+          ],
+          "footprint": [
+            4,
+            1
+          ],
+          "anchor_px": [
+            32,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/archive_shelf/side.png",
+          "size": [
+            16,
+            96
+          ],
+          "cells": [
+            1,
+            6
+          ],
+          "native_size": [
+            16,
+            92
+          ],
+          "native_offset": [
+            0,
+            4
+          ],
+          "footprint": [
+            1,
+            4
+          ],
+          "anchor_px": [
+            8,
+            96
+          ]
+        }
+      }
+    },
+    "card_index": {
+      "name": "Картотека",
+      "concepts": [
+        1,
+        5
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/card_index/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            46
+          ],
+          "native_offset": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/card_index/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            46
+          ],
+          "native_offset": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        }
+      }
+    },
+    "workbench": {
+      "name": "Верстак",
+      "concepts": [
+        1,
+        3,
+        4
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/workbench/front.png",
+          "size": [
+            64,
+            64
+          ],
+          "cells": [
+            4,
+            4
+          ],
+          "native_size": [
+            64,
+            49
+          ],
+          "native_offset": [
+            0,
+            15
+          ],
+          "footprint": [
+            4,
+            2
+          ],
+          "anchor_px": [
+            32,
+            64
+          ]
+        },
+        "side": {
+          "sprite": "objects/workbench/side.png",
+          "size": [
+            32,
+            96
+          ],
+          "cells": [
+            2,
+            6
+          ],
+          "native_size": [
+            32,
+            81
+          ],
+          "native_offset": [
+            0,
+            15
+          ],
+          "footprint": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            16,
+            96
+          ]
+        }
+      }
+    },
+    "travel_case": {
+      "name": "Старый чемодан",
+      "concepts": [
+        2,
+        3
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/travel_case/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            25
+          ],
+          "native_offset": [
+            0,
+            7
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            16,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/travel_case/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            41
+          ],
+          "native_offset": [
+            0,
+            7
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        }
+      }
+    },
+    "bar_stool": {
+      "name": "Барный табурет",
+      "concepts": [
+        2,
+        4,
+        5
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/bar_stool/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            30
+          ],
+          "native_offset": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/bar_stool/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            30
+          ],
+          "native_offset": [
+            0,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            8,
+            32
+          ]
+        }
+      }
+    },
+    "photo_desk": {
+      "name": "Стол со снимками",
+      "concepts": [
+        1,
+        3
+      ],
+      "origin": "existing",
+      "blocks_movement": true,
+      "views": {
+        "front": {
+          "sprite": "objects/photo_desk/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            16,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/photo_desk/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "cells": [
+            1,
+            3
+          ],
+          "native_size": [
+            16,
+            48
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            8,
+            48
+          ]
+        }
+      }
+    }
+  },
+  "floor_objects": {
+    "woven_rug": {
+      "name": "Плетёный ковёр",
+      "concepts": [
+        4
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/woven_rug/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            16,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/woven_rug/side.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            16,
+            32
+          ]
+        }
+      }
+    }
+  },
+  "wall_objects": {
+    "pinboard": {
+      "name": "Доска с отпечатками",
+      "concepts": [
+        1
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/pinboard/front.png",
+          "size": [
+            64,
+            32
+          ],
+          "cells": [
+            4,
+            2
+          ],
+          "native_size": [
+            64,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/pinboard/side.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "picture_light": {
+      "name": "Подсветка снимков",
+      "concepts": [
+        1,
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/picture_light/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "cells": [
+            2,
+            1
+          ],
+          "native_size": [
+            32,
+            16
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/picture_light/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "cells": [
+            1,
+            1
+          ],
+          "native_size": [
+            16,
+            16
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "tool_rail": {
+      "name": "Планка с инструментами",
+      "concepts": [
+        2,
+        3
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/tool_rail/front.png",
+          "size": [
+            80,
+            32
+          ],
+          "cells": [
+            5,
+            2
+          ],
+          "native_size": [
+            80,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/tool_rail/side.png",
+          "size": [
+            48,
+            32
+          ],
+          "cells": [
+            3,
+            2
+          ],
+          "native_size": [
+            48,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "corner_web": {
+      "name": "Угловая паутина",
+      "concepts": [
+        3
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/corner_web/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "cells": [
+            2,
+            2
+          ],
+          "native_size": [
+            32,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/corner_web/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "bedside_photos": {
+      "name": "Два снимка у кровати",
+      "concepts": [
+        4
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/bedside_photos/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "cells": [
+            2,
+            1
+          ],
+          "native_size": [
+            32,
+            16
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/bedside_photos/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "cells": [
+            1,
+            1
+          ],
+          "native_size": [
+            16,
+            16
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "photo_thread": {
+      "name": "Снимки особняка с красной нитью",
+      "concepts": [
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/photo_thread/front.png",
+          "size": [
+            112,
+            32
+          ],
+          "cells": [
+            7,
+            2
+          ],
+          "native_size": [
+            112,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/photo_thread/side.png",
+          "size": [
+            48,
+            32
+          ],
+          "cells": [
+            3,
+            2
+          ],
+          "native_size": [
+            48,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "wall_lantern": {
+      "name": "Настенный фонарь",
+      "concepts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "origin": "new",
+      "blocks_movement": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/wall_lantern/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/wall_lantern/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "cells": [
+            1,
+            2
+          ],
+          "native_size": [
+            16,
+            32
+          ],
+          "native_offset": [
+            0,
+            0
+          ],
+          "footprint": null,
+          "anchor_px": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

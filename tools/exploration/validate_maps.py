@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Validate the supported Tiled subset and PNG palette without third-party modules."""
-import json, struct, zlib, sys
+import json, math, struct, zlib, sys
 from functools import lru_cache
 from pathlib import Path
+from hoshi_room_catalog import HOSHI_ROOM, hoshi_room_entries
+from mari_room_catalog import MARI_ROOM, mari_room_entries
 R=Path(__file__).resolve().parents[2]/'assets/exploration'; errors=[]
-PALETTE={bytes.fromhex(x) for x in '0d0b0c 1b1414 2a1f1b 3a2a22 4a3527 6b4a33 7a6a58 948471 b8a894 d8c7ae 7a1f1f a83232 e0423f e0a457 9fb7c9 6f8ba0 3f5a52 2b3b3a c9c2b4 8a8f7a 101820 1c2a30'.split()}
+PALETTE={bytes.fromhex(x) for x in '0d0b0c 19151a 1b1414 2a1f1b 3a2a22 4a3527 6b4a33 7a6a58 948471 b8a894 d8c7ae 7a1f1f a83232 e0423f e0a457 9fb7c9 6f8ba0 3f5a52 2b3b3a c9c2b4 8a8f7a 101820 1c2a30'.split()}
 # Palettes are source assets, shared by rendering and validation.
 for palette in (R/'palettes').glob('*.gpl'):
  for line in palette.read_text().splitlines():
@@ -18,7 +20,8 @@ def read(path):
  except Exception as e: err(path.name,str(e)); return {}
 # These sprites are rendered with their own authored colors. Keep checking their
 # PNG format, alpha channel and dimensions.
-OWN_PALETTE = {'architecture_320/entry_door_16.png', 'characters/mari_idle.png'}
+OWN_PALETTE = {'architecture_320/entry_door_16.png', 'characters/mari_idle.png',
+               'architecture/hall_atrium/projection.png', 'architecture/operating_payphone.png'}
 @lru_cache(maxsize=None)
 def png(path, palette_path=None, allow_partial_alpha=False):
  try:
@@ -81,6 +84,22 @@ def intersects(x,y,o): return x-7<o.get('x',0)+o.get('width',0) and x+7>o.get('x
 required={'floor','walls','props_back','props_depth','props_front','overhead','collision','entities','triggers','spawns','lights'}
 repair_frames={'floor':14,'bed':33,'mari_bed':29,'lantern':14,'window':40,
                'kitchen_leak':8,'kitchen_floor':10,'kitchen_pile':9}
+sprite_catalog=read(R/'sprites'/'catalog.json') if (R/'sprites'/'catalog.json').is_file() else {}
+mari_catalog_path=R/MARI_ROOM/'catalog.json'
+if mari_catalog_path.is_file():
+ sprite_catalog.setdefault('wall_objects',{}).update(mari_room_entries(read(mari_catalog_path),'wall_objects'))
+hoshi_catalog_path=R/HOSHI_ROOM/'catalog.json'
+if hoshi_catalog_path.is_file():
+ sprite_catalog.setdefault('wall_objects',{}).update(hoshi_room_entries(read(hoshi_catalog_path),'wall_objects'))
+gallery_catalog_path=R/'hoshi_corridor'/'catalog.json'
+if gallery_catalog_path.is_file():
+ sprite_catalog.setdefault('wall_objects',{}).update(read(gallery_catalog_path)['wall_objects'])
+for category in ('wall_objects','hanging_objects'):
+ for key,entry in sprite_catalog.get(category,{}).items():
+  for variant,view in entry['views'].items():
+   w,h=view['size']; columns,rows=view['footprint']; frames=view['frames']
+   if (w,h)!=(16*columns,16*rows) or png(R/view['sprite'])!=(w*frames,h):
+    err(category,f'{key}/{variant}: sprite size does not match mount and frame count')
 maps={p.stem:read(p) for p in (R/'rooms').glob('*.tmj')}
 for name,m in maps.items():
  tile_size=m.get('tilewidth',0)
@@ -136,20 +155,76 @@ for name,m in maps.items():
   elif l.get('type')=='objectgroup':
    for o in l.get('objects',[]):
     gid(o.get('gid',0),o.get('name','object'))
+    if l.get('name')=='ring_vfx':
+     p=props(o); sprite=p.get('sprite',''); w,h=o.get('width',0),o.get('height',0)
+     if (o.get('type')!='ring_vfx' or not sprite or '..' in Path(sprite).parts or Path(sprite).is_absolute() or
+         w!=h or w<2*tile_size or not p.get('ring_condition') or
+         png(R/sprite,allow_partial_alpha=True)!=(5*w,h)):
+      err(name,f"{o.get('name')}: invalid ring effect sheet or condition")
     if l.get('name')=='props_depth' and o.get('type')=='atlas_sprite':
      p=props(o);first=p.get('tileset_firstgid',0);sx=p.get('source_x',-1);sy=p.get('source_y',-1);sw=p.get('source_width',0);sh=p.get('source_height',0);size=set_images.get(first)
      ow,oh=o.get('width',0),o.get('height',0)
      if not size or not all(isinstance(v,int) for v in (sx,sy,sw,sh,ow,oh)) or sx<0 or sy<0 or sw<=0 or sh<=0 or ow<=0 or oh<=0 or sx+sw>size[0] or sy+sh>size[1] or sw%ow or sh%oh or sw//ow!=sh//oh:err(name,f"{o.get('name')}: invalid integer-scaled atlas sprite rectangle")
     if l.get('name')=='props_depth' and o.get('type')=='sprite':
      op=props(o);sp=op.get('sprite','');repair=op.get('repair_prop')
+     sprite_frames=op.get('sprite_frames',1)
+     if type(sprite_frames) is not int or sprite_frames<1:
+      err(name,f"{o.get('name')}: invalid sprite frame count")
+      sprite_frames=1
+     frames=repair_frames.get(repair,sprite_frames)
      if not sp or '..' in Path(sp).parts or Path(sp).is_absolute() or o.get('width',0)<=0 or o.get('height',0)<=0: err(name,f"{o.get('name')}: invalid sprite object")
      elif repair and repair not in repair_frames: err(name,f"{o.get('name')}: unknown repair sprite {repair}")
      else:
       sw,sh=png(R/sp,allow_partial_alpha=bool(repair))
-      frames=repair_frames.get(repair,1)
       if (sw,sh)!=(o.get('width')*frames,o.get('height')):err(name,f"{o.get('name')}: sprite dimensions {sw}x{sh} do not match {frames} object frame(s)")
+     if 'power_panel' in op:
+      panel=op['power_panel']
+      if (type(panel) is not int or panel not in (1,2) or op.get('mount')!='wall' or frames<2 or repair or
+          not any(props(entity).get('courtyard_action')==f'panel_{panel}' for entity in layers['entities']['objects'])):
+       err(name,f"{o.get('name')}: invalid animated panel mount or missing interactive panel")
+     if 'overlay_sprite' in op:
+      overlay=op['overlay_sprite']
+      if (not isinstance(overlay,str) or not overlay or '..' in Path(overlay).parts or
+          Path(overlay).is_absolute() or png(R/overlay)!=(o.get('width'),o.get('height'))):
+       err(name,f"{o.get('name')}: sprite overlay must match its frame")
+     sections = {zone['name'] for zone in layers.get('atmosphere',{}).get('objects',[])
+                 if zone.get('type')=='restoration'}
+     if 'before_restoration' in op and ('floor_object_id' not in op or op['before_restoration'] not in sections):
+      err(name,f"{o.get('name')}: removable floor detail needs a restoration section")
+     if 'sprite_unlit' in op:
+      view_categories = (('furniture_id','objects'), ('floor_object_id','floor_objects'),
+                         ('wall_object_id','wall_objects'), ('hanging_object_id','hanging_objects'))
+      views = {}
+      for property_name, category in view_categories:
+       if property_name in op:
+        views = sprite_catalog.get(category,{}).get(op[property_name],{}).get('views',{})
+        break
+      view = views.get(op.get('variant',op.get('facing')),{})
+      unlit = views.get(op.get('unlit_variant'),{})
+      alt = op['sprite_unlit']
+      if (unlit.get('sprite')!=alt or unlit.get('size')!=view.get('size') or
+          unlit.get('footprint')!=view.get('footprint') or unlit.get('frames',1)!=1 or frames!=1 or
+          op.get('lit_section') not in sections or png(R/alt)!=(o['width'],o['height'])):
+       err(name,f"{o.get('name')}: invalid unlit variant or restoration section")
+     for mount,category in (('wall','wall_object'),('ceiling','hanging_object')):
+      if category+'_id' not in op: continue
+      entry=sprite_catalog.get(category+'s',{}).get(op[category+'_id'],{})
+      view=entry.get('views',{}).get(op.get('variant'),{})
+      if (op.get('mount')!=mount or view.get('sprite')!=sp or
+          view.get('size')!=[o.get('width'),o.get('height')] or view.get('frames')!=frames):
+       err(name,f"{o.get('name')}: mount does not match its catalog entry")
+      if mount=='wall':
+       x,y=o['x'],o['y']; w,h=o['width'],o['height']
+       mx,my=m['width'],m['height']; walls=layers['walls']['data']
+       first_x=max(0,math.floor(x/tile_size)); last_x=min(mx,math.ceil((x+w)/tile_size))
+       first_y=max(0,math.floor(y/tile_size)); last_y=min(my,math.ceil((y+h)/tile_size))
+       if ((op.get('wall_x'),op.get('wall_y'))!=(x,y) or
+           [op.get('wall_width'),op.get('wall_height')]!=view.get('footprint') or
+           not any(walls[row*mx+col] for row in range(first_y,last_y) for col in range(first_x,last_x))):
+        err(name,f"{o.get('name')}: missing wall at mount")
   else: err(name,f"{l.get('name')}: unsupported layer type")
  ids=set();collisions=layers.get('collision',{}).get('objects',[])
+ dungeon_slots=set()
  for o in layers.get('spawns',{}).get('objects',[]):
   for c in collisions:
    if intersects(o.get('x',0),o.get('y',0),c): err(name,f"spawn {o.get('name')} intersects {c.get('name')}")
@@ -159,27 +234,62 @@ for name,m in maps.items():
    if not ident or ident in ids: err(name,f'{label}: missing or duplicate interactive id {ident}')
    ids.add(ident);p=props(o); target=p.get('target_room')
    if o.get('type',o.get('class'))=='door':
+    rise=p.get('sprite_rise',0)
+    if type(rise) is not int or rise<0:
+     err(name,f'{label}: invalid door sprite rise');rise=0
     for door_prop in ('sprite_closed','sprite_open'):
      sprite=p.get(door_prop)
      if sprite:
       if '..' in Path(sprite).parts or Path(sprite).is_absolute():err(name,f'{label}: invalid door sprite path')
       else:
        sw,sh=png(R/sprite)
-       if (sw,sh)!=(o.get('width'),o.get('height')):err(name,f'{label}: {door_prop} dimensions do not match object')
+       if (sw,sh)!=(o.get('width'),o.get('height',0)+rise):err(name,f'{label}: {door_prop} dimensions do not match object')
+    if any(key in p for key in ('lock_level','lock_sprite','lock_frames')):
+     level,frames,sprite=p.get('lock_level'),p.get('lock_frames'),p.get('lock_sprite')
+     width,height=o.get('width',0),o.get('height',0)
+     if (type(level) is not int or level not in (1,2) or type(frames) is not int or not 2<=frames<=32 or
+         width not in (2*tile_size,3*tile_size,4*tile_size) or height!=2*tile_size or rise or
+         'story_condition' in p or p.get('hidden_fixture') or
+         not all(isinstance(p.get(key),str) and p[key] for key in ('courtyard_gate','sprite_closed','sprite_open')) or
+         not isinstance(sprite,str) or not sprite or '..' in sprite or Path(sprite).is_absolute()):
+      err(name,f'{label}: invalid door lock')
+     elif png(R/sprite)!=(width*frames,height):
+      err(name,f'{label}: lock sheet dimensions do not match object')
    if o.get('type',o.get('class'))=='pickup' and p.get('sprite'):
     sprite=p['sprite']
     if '..' in Path(sprite).parts or Path(sprite).is_absolute(): err(name,f'{label}: invalid pickup sprite path')
     else: png(R/sprite)
    if o.get('type',o.get('class'))=='character':
     sprite=p.get('sprite','');fw=p.get('frame_width',32);fh=p.get('frame_height',48);frames=p.get('frames',1);fps=p.get('fps',1)
-    combat='combat_hp' in p
+    combat=any(key in p for key in ('combat_hp','dungeon_slot','enemy_kind'))
+    tier=p.get('enemy_tier','normal')
+    if tier not in ('normal','legendary') or ('enemy_tier' in p and not combat):
+     err(name,f'{label}: invalid enemy tier')
+    flight='flee_range_tiles' in p
+    if flight:
+     settings=(p['flee_range_tiles'],p.get('flee_fps'),p.get('flee_speed_tiles',5.5))
+     if not all(type(v) in (int,float) and math.isfinite(v) and v>0 for v in settings) or combat or p.get('mana') or 'patrol_min_x' in p:
+      err(name,f'{label}: invalid flight properties')
+    if 'dungeon_slot' in p:
+     slot=p['dungeon_slot']
+     if not mp.get('dungeon') or type(slot)!=int or not 0<=slot<4 or slot in dungeon_slots:
+      err(name,f'{label}: invalid or duplicate dungeon slot')
+     else: dungeon_slots.add(slot)
     if not sprite or '..' in Path(sprite).parts or Path(sprite).is_absolute() or not all(isinstance(v,(int,float)) and v>0 for v in (fw,fh,frames,fps)): err(name,f'{label}: invalid character sprite properties')
     else:
      palette=p.get('palette_map');palette_path=R/palette if palette and '..' not in Path(palette).parts and not Path(palette).is_absolute() else None
      if palette and not palette_path:err(name,f'{label}: invalid character palette')
      sw,sh=png(R/sprite,palette_path,allow_partial_alpha=combat)
-     atlas_frames=frames+(5 if combat else 0)
-     if sw<fw*atlas_frames or sh<fh: err(name,f'{label}: sprite sheet too small for {atlas_frames} frames of {fw}x{fh}')
+     atlas_frames=frames+(5 if combat else 0)+{'lurker':2,'braid':8,'sleeves':8}.get(p.get('enemy_kind'),0)
+     rows=2 if flight or tier=='legendary' else 1
+     if sw<fw*atlas_frames or sh<fh*rows: err(name,f'{label}: sprite sheet too small for {rows} row(s) of {atlas_frames} frames of {fw}x{fh}')
+     if sprite.startswith('monsters/'):
+      stem=(R/sprite).with_suffix('')
+      eyes=stem.with_name(stem.name+'_eyes.png')
+      if eyes.exists():
+       body=R/sprite if sprite.endswith('_corridor.png') else stem.with_name(stem.name+'_body.png')
+       if png(body,palette_path,allow_partial_alpha=combat)!=png(eyes,palette_path,allow_partial_alpha=combat):
+        err(name,f'{label}: body and eyes must have matching atlases')
      if p.get('mana'): expected=(fw*(1 if tile_size==16 else 2),fh*(1 if tile_size==16 else 2))
      elif p.get('mansion_patrol'): expected=(fw//2,fh//2)
      else: expected=(fw,fh)
@@ -198,6 +308,7 @@ for name,m in maps.items():
    if target:
     if target not in maps: err(name,f'{label}: target room {target} missing')
     elif p.get('target_spawn','start') not in [x.get('name') for l in maps[target].get('layers',[]) if l.get('name')=='spawns' for x in l.get('objects',[])]: err(name,f'{label}: target spawn {p.get("target_spawn","start")} missing in {target}')
+ if mp.get('dungeon') and dungeon_slots!={0,1,2,3}: err(name,'missing dungeon slots')
 for p in (R/'characters').glob('*.png'): png(p)
 if errors:
  print('\n'.join(errors));sys.exit(1)

@@ -120,12 +120,7 @@
     {
       "name": "floor_name",
       "type": "string",
-      "value": "Цистерна"
-    },
-    {
-      "name": "vignette_opacity",
-      "type": "float",
-      "value": 0.36
+      "value": "Cistern"
     },
     {
       "name": "dungeon",
@@ -1113,7 +1108,7 @@
       "objects": [
         {
           "id": 163,
-          "name": "Подъём в холл",
+          "name": "Up to the foyer",
           "x": 128,
           "y": 16,
           "width": 48,
@@ -1136,7 +1131,7 @@
         },
         {
           "id": 167,
-          "name": "Глубже в подвал",
+          "name": "Deeper into the basement",
           "x": 180,
           "y": 200,
           "width": 40,
@@ -1178,114 +1173,106 @@
         {
           "id": 173,
           "name": "Труба над резервуаром",
-          "x": 189,
-          "y": 69,
-          "width": 49,
-          "height": 11,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 464
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 49
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 11
-            }
-          ]
-        },
-        {
-          "id": 174,
-          "name": "Коробка с прокладками",
-          "x": 236,
-          "y": 149,
-          "width": 12,
+          "x": 192,
+          "y": 48,
+          "width": 48,
           "height": 16,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/pipe/3x1.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 110
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "pipe"
             },
             {
-              "name": "source_width",
-              "type": "int",
-              "value": 12
+              "name": "variant",
+              "type": "string",
+              "value": "3x1"
             },
             {
-              "name": "source_height",
+              "name": "wall_width",
               "type": "int",
-              "value": 16
+              "value": 3
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 192
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -16
             }
           ]
         },
         {
           "id": 176,
           "name": "Скамья у стены",
-          "x": 52,
-          "y": 148,
+          "x": 48,
+          "y": 147,
           "width": 32,
-          "height": 25,
+          "height": 29,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/waiting_bench/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 346
+              "name": "furniture_id",
+              "type": "string",
+              "value": "waiting_bench"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
               "type": "int",
-              "value": 32
+              "value": 2
             },
             {
-              "name": "source_height",
+              "name": "footprint_depth",
               "type": "int",
-              "value": 25
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 160
             }
           ]
         }
@@ -3944,24 +3931,12 @@
           "properties": []
         },
         {
-          "id": 175,
-          "name": "Основание · Коробка с прокладками",
-          "x": 238,
-          "y": 159,
-          "width": 8,
-          "height": 6,
-          "rotation": 0,
-          "visible": true,
-          "type": "",
-          "properties": []
-        },
-        {
           "id": 177,
           "name": "Основание · Скамья у стены",
-          "x": 54,
-          "y": 167,
-          "width": 28,
-          "height": 6,
+          "x": 48,
+          "y": 160,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -3998,7 +3973,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "По поверхности воды идут круги. Под полом слышен плеск."
+              "value": "Ripples spread across the water. There’s splashing under the floor."
             }
           ]
         },
@@ -4089,11 +4064,6 @@
               "value": 0.55
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 3
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 0
@@ -4119,7 +4089,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "monsters/crawler_corridor.png"
+              "value": "monsters/wisp_corridor.png"
             },
             {
               "name": "frame_width",
@@ -4179,17 +4149,12 @@
             {
               "name": "patrol_speed",
               "type": "float",
-              "value": 25.0
+              "value": 22.0
             },
             {
               "name": "patrol_phase",
               "type": "float",
               "value": 2.35
-            },
-            {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 2
             },
             {
               "name": "dungeon_slot",
@@ -4285,11 +4250,6 @@
               "value": 4.15
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 2
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 2
@@ -4383,11 +4343,6 @@
               "value": 5.95
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 4
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 3
@@ -4408,7 +4363,7 @@
       "objects": [
         {
           "id": 166,
-          "name": "Подъём в холл",
+          "name": "Up to the foyer",
           "x": 135,
           "y": 16,
           "width": 34,
@@ -4441,7 +4396,7 @@
         },
         {
           "id": 170,
-          "name": "Глубже в подвал",
+          "name": "Deeper into the basement",
           "x": 187,
           "y": 200,
           "width": 26,

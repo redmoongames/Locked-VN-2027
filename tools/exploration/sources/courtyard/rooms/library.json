@@ -1,0 +1,30 @@
+{
+  "name": "Библиотека",
+  "floor": "archive",
+  "wall": "parlor",
+  "vignette": "weak",
+  "props": [
+    {"furniture": "archive_shelf", "cell": [0, 2]},
+    {"furniture": "archive_shelf", "cell": [12, 2]},
+    {"furniture": "guest_book", "cell": [4, 2]},
+    {"wall_object": "investigation_notes", "variant": "2x2", "cell": [4, 0]}
+  ],
+  "wall_calls": [
+    {"id": "library_radio", "name": "Рация в креплении", "cell": [16, 0],
+     "sprite": "courtyard/library_radio.png", "ring_vfx": "courtyard/library_radio_signal.png",
+     "ring_condition": "library_call_pending", "emitter": [23, 14, "#ffd19d"],
+     "empty": {"name": "Пустое крепление рации", "sprite": "courtyard/library_radio_dock.png"}}
+  ],
+  "rugs": [],
+  "lights": [
+    [3.4, 3.8, "#d5b080", 52, 1.25],
+    [13.2, 3.8, "#d5b080", 52, 1.25],
+    [8.4, 4.35, "#c4badf", 52, 1.27],
+    [10, 11.1, "#be9273", 48, 1.12]
+  ],
+  "inspect": [
+    {"id": "archive_ledger", "at": [4.9, 3.65], "name": "Archive journal", "text": "The journal shows a plan of the back courtyard. Alpina circled her room in ink."},
+    {"id": "library_radio", "at": [17, 2.8], "name": "Answer and take the radio",
+     "action": "take_radio", "condition": "library_call_pending"}
+  ]
+}

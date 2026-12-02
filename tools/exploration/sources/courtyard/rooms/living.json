@@ -1,0 +1,28 @@
+{
+  "name": "Гостиная",
+  "vignette": "weak",
+  "floor": "parlor",
+  "props": [
+    {"asset": "sprites/objects/card_table/front.png", "at": [7.25, 6.25], "feet": [2, 1.1]},
+    {"asset": "sprites/objects/chair/side.png", "at": [9.1, 7.1], "feet": [0.66, 0.66]},
+    {"furniture": "rolltop", "cell": [10, 3]},
+    {"asset": "sprites/objects/screen/front.png", "at": [20.9, 6.6], "feet": [1.6, 0.6]},
+    {"furniture": "mari_bed", "cell": [16, 4], "repair": "mari_bed"},
+    {"furniture": "lounge_chair", "cell": [19, 13]},
+    {"asset": "courtyard/rose_vase.png", "at": [18, 3]}
+  ],
+  "rugs": [
+    [5, 2, 7, 6],
+    [15, 3, 7, 5]
+  ],
+  "lights": [
+    [7.25, 5.7, "#f1ae93", 63, 1.65],
+    [18.5, 6.15, "#b497b7", 47, 1.16],
+    [8.5, 11.8, "#8eabc2", 55, 0.86]
+  ],
+  "inspect": [
+    {"id": "mari_cards", "at": [7.25, 7.1], "name": "Mari’s deck", "clue": true,
+     "text": "“October 16” is written on the back of the queen of spades. Below the date is the outline of a dried petal."},
+    {"id": "mari_bed", "at": [17.9, 7.75], "name": "Mari’s bed", "repair": "mari_bed"}
+  ]
+}

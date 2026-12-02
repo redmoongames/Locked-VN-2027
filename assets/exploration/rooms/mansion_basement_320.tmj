@@ -120,12 +120,7 @@
     {
       "name": "floor_name",
       "type": "string",
-      "value": "Котельная"
-    },
-    {
-      "name": "vignette_opacity",
-      "type": "float",
-      "value": 0.31
+      "value": "Boiler room"
     },
     {
       "name": "dungeon",
@@ -1113,7 +1108,7 @@
       "objects": [
         {
           "id": 163,
-          "name": "Подъём в холл",
+          "name": "Up to the foyer",
           "x": 128,
           "y": 16,
           "width": 48,
@@ -1136,7 +1131,7 @@
         },
         {
           "id": 167,
-          "name": "Глубже в подвал",
+          "name": "Deeper into the basement",
           "x": 132,
           "y": 200,
           "width": 40,
@@ -1178,152 +1173,154 @@
         {
           "id": 173,
           "name": "Горизонтальная труба",
-          "x": 36,
-          "y": 64,
-          "width": 49,
-          "height": 11,
+          "x": 32,
+          "y": 48,
+          "width": 48,
+          "height": 16,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/pipe/3x1.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 464
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "pipe"
             },
             {
-              "name": "source_width",
-              "type": "int",
-              "value": 49
+              "name": "variant",
+              "type": "string",
+              "value": "3x1"
             },
             {
-              "name": "source_height",
+              "name": "wall_width",
               "type": "int",
-              "value": 11
+              "value": 3
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -16
             }
           ]
         },
         {
           "id": 174,
           "name": "Ящик с инструментами",
-          "x": 44,
-          "y": 123,
+          "x": 48,
+          "y": 135,
           "width": 32,
-          "height": 21,
+          "height": 25,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/travel_case/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 856
+              "name": "furniture_id",
+              "type": "string",
+              "value": "travel_case"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
               "type": "int",
-              "value": 32
+              "value": 2
             },
             {
-              "name": "source_height",
+              "name": "footprint_depth",
               "type": "int",
-              "value": 21
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 144
             }
           ]
         },
         {
           "id": 176,
           "name": "Шкаф с запчастями",
-          "x": 199,
-          "y": 30,
-          "width": 41,
-          "height": 64,
+          "x": 208,
+          "y": 33,
+          "width": 32,
+          "height": 63,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/tall_supply_cabinet/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 0
+              "name": "furniture_id",
+              "type": "string",
+              "value": "tall_supply_cabinet"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
               "type": "int",
-              "value": 41
+              "value": 2
             },
             {
-              "name": "source_height",
+              "name": "footprint_depth",
               "type": "int",
-              "value": 64
-            }
-          ]
-        },
-        {
-          "id": 178,
-          "name": "Коробка с вентилями",
-          "x": 213,
-          "y": 116,
-          "width": 12,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "value": 1
             },
             {
-              "name": "source_x",
+              "name": "footprint_x",
               "type": "int",
-              "value": 110
+              "value": 208
             },
             {
-              "name": "source_y",
+              "name": "footprint_y",
               "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 16
+              "value": 80
             }
           ]
         }
@@ -3984,10 +3981,10 @@
         {
           "id": 175,
           "name": "Основание · Ящик с инструментами",
-          "x": 46,
-          "y": 138,
-          "width": 28,
-          "height": 6,
+          "x": 48,
+          "y": 144,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -3996,22 +3993,10 @@
         {
           "id": 177,
           "name": "Основание · Шкаф с запчастями",
-          "x": 201,
-          "y": 88,
-          "width": 37,
-          "height": 6,
-          "rotation": 0,
-          "visible": true,
-          "type": "",
-          "properties": []
-        },
-        {
-          "id": 179,
-          "name": "Основание · Коробка с вентилями",
-          "x": 215,
-          "y": 126,
-          "width": 8,
-          "height": 6,
+          "x": 208,
+          "y": 80,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -4048,7 +4033,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Котёл холодный. В трубе за стеной всё ещё что-то стучит."
+              "value": "The boiler is cold. Something still knocks in the pipe behind the wall."
             }
           ]
         },
@@ -4137,11 +4122,6 @@
               "name": "patrol_phase",
               "type": "float",
               "value": 0.55
-            },
-            {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 2
             },
             {
               "name": "dungeon_slot",
@@ -4237,11 +4217,6 @@
               "value": 2.35
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 3
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 1
@@ -4333,11 +4308,6 @@
               "name": "patrol_phase",
               "type": "float",
               "value": 4.15
-            },
-            {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 4
             },
             {
               "name": "dungeon_slot",
@@ -4433,11 +4403,6 @@
               "value": 5.95
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 2
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 3
@@ -4458,7 +4423,7 @@
       "objects": [
         {
           "id": 166,
-          "name": "Подъём в холл",
+          "name": "Up to the foyer",
           "x": 135,
           "y": 16,
           "width": 34,
@@ -4491,7 +4456,7 @@
         },
         {
           "id": 170,
-          "name": "Глубже в подвал",
+          "name": "Deeper into the basement",
           "x": 139,
           "y": 200,
           "width": 26,

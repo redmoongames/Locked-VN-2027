@@ -3,21 +3,24 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
+#include <array>
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "engine/core.h"
 
 namespace vz {
 
+class Assets;
+
 struct TextLayout {
   std::vector<std::string> lines;
   float width = 0.0f;
 };
 
-// Owns TTF fonts at several sizes and draws wrapped, typewriter-friendly text.
 class TextRenderer {
  public:
   TextRenderer() = default;
@@ -25,31 +28,30 @@ class TextRenderer {
   TextRenderer(const TextRenderer&) = delete;
   TextRenderer& operator=(const TextRenderer&) = delete;
 
-  bool init(const std::string& regular, const std::string& black);
-  TTF_Font* regular(int size, bool pixel = false);
-  TTF_Font* black(int size, bool pixel = false);
+  bool init(const Assets&);
+  TTF_Font* small() const { return fonts_[0].primary; }
+  TTF_Font* body() const { return fonts_[1].primary; }
 
   float measure(TTF_Font* font, std::string_view text) const;
-  TextLayout layout(TTF_Font* font, std::string_view text, float maxWidth);
-  // visible < 0 draws everything, otherwise only that many UTF-8 codepoints.
-  void draw(SDL_Renderer* r, TTF_Font* font, const TextLayout& layout, float x, float y,
-            float lineHeight, Color color, int visible = -1);
-  void draw_line(SDL_Renderer* r, TTF_Font* font, std::string_view text, float x, float y,
-                 Color color);
+  TextLayout layout(TTF_Font* font, std::string_view text, float maxWidth) const;
+  void draw(SDL_Renderer*, TTF_Font*, const TextLayout&, float x, float y, float lineHeight, Color);
+  void draw_line(SDL_Renderer*, TTF_Font*, std::string_view, float x, float y, Color, int scale = 1);
 
  private:
-  TTF_Font* font_at(std::unordered_map<int, TTF_Font*>& fonts, const std::string& path, int size,
-                    bool pixel);
-  std::string pathRegular_, pathBlack_;
-  std::unordered_map<int, TTF_Font*> regular_;
-  std::unordered_map<int, TTF_Font*> black_;
-  std::unordered_map<int, TTF_Font*> pixelRegular_;
-  std::unordered_map<int, TTF_Font*> pixelBlack_;
+  struct Face {
+    TTF_Font* primary = nullptr;
+    TTF_Font* fallback = nullptr;
+    TTF_Font* symbols = nullptr;
+  };
   struct Cached {
     SDL_Texture* tex = nullptr;
     float w = 0, h = 0;
   };
+  std::string_view prepare(TTF_Font*, std::string_view, std::string& replaced) const;
+  std::array<Face, 2> fonts_{};
   std::unordered_map<std::string, Cached> cache_;
+  mutable std::unordered_set<Uint32> missing_;
+  bool initialized_ = false;
 };
 
 }  // namespace vz

@@ -1,0 +1,46 @@
+{
+  "name": "Парник Мари",
+  "floor": "greenhouse_concept_water",
+  "wall": "greenhouse_concept_rose",
+  "greenhouse_floor_details": [[16, 7], [17, 7], [18, 7], [17, 8], [18, 8]],
+  "props": [
+    {"furniture": "greenhouse_concept_rose_mixed_bed", "cell": [3, 2], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_nursery_bed", "cell": [1, 6], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_water_small_bed", "cell": [4, 6], "facing": "side", "unlit_variant": "side_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_night_specimen", "cell": [1, 3], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_nursery_long_frame", "cell": [13, 2], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_nursery_bench", "cell": [12, 7], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_water_barrel", "cell": [18, 3], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_water_cistern", "cell": [16, 5], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"furniture": "greenhouse_concept_water_can", "cell": [16, 8], "facing": "side", "unlit_variant": "side_damaged", "lit_section": "greenhouse_repair"},
+    {"wall_object": "greenhouse_concept_rose_sconce", "variant": "front", "cell": [0, 0], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"wall_object": "greenhouse_concept_rose_trellis", "variant": "front", "cell": [1, 0], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"wall_object": "greenhouse_concept_rose_tags", "variant": "front", "cell": [6, 0], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"wall_object": "greenhouse_concept_night_vent", "variant": "front", "cell": [11, 0], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"wall_object": "greenhouse_concept_nursery_gauge", "variant": "front", "cell": [13, 0], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"wall_object": "greenhouse_concept_water_pipe", "variant": "front", "cell": [15, 0], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"floor_object": "greenhouse_concept_water_drain", "cell": [18, 8], "unlit_variant": "front_damaged", "lit_section": "greenhouse_repair"},
+    {"floor_object": "greenhouse_concept_storm_shards", "cell": [17, 8], "before_restoration": "greenhouse_repair"}
+  ],
+  "restoration": [
+    {"id": "greenhouse_repair", "at": [0, 0, 20, 10], "station": [13.75, 8.6],
+     "name": "Restore the greenhouse", "cost": 5,
+     "success": "The greenhouse is restored. The roses are blooming again.",
+     "light": [10.5, 5.6, "#e4dcad", 165, 1.65]}
+  ],
+  "lights": [
+    [0.8, 1.7, "#e9ab65", 45, 1.20],
+    [4.6, 3.95, "#d5b9a7", 58, 1.18],
+    [5.7, 7.1, "#bbd0a6", 43, 0.93],
+    [13.1, 2.8, "#9ccbd4", 67, 1.34],
+    [17.2, 6.4, "#a9c5c6", 51, 1.02]
+  ],
+  "inspect": [
+    {"id": "herbs", "at": [7.5, 7.05], "name": "Gather lemon balm", "action": "harvest"},
+    {"id": "roses", "at": [5, 5.75], "name": "Mari’s roses", "text": "Mari cut a rose from one bush. A cloth strip is tied around the stem."},
+    {"id": "mari_rose_journal", "at": [12.6, 6.85], "name": "Rose care journal", "clue": true,
+     "text": "“October 16. Cut the rose with the ribbon. In the morning the flower was back on the stem. Tied the ribbon again.”"},
+    {"id": "irrigation", "at": [15.55, 5.55], "name": "Irrigation", "text": "There’s still water in the tank. After a trip below, you can gather lemon balm here again."},
+    {"id": "mari_wardian_case", "at": [1.5, 4.65], "name": "Fern display case", "text": "A finger left a trail on the fogged glass. Mari wiped this spot to see the young leaves."}
+  ]
+}

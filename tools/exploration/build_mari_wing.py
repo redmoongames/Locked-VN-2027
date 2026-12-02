@@ -5,16 +5,27 @@ import json
 from pathlib import Path
 from PIL import Image
 
-from repair_art import lantern_frame, window_frame
+from alpina_art import cabin_props
+from cemetery_art import CEMETERY_FLOOR_OBJECTS, cemetery_tiles
+from darkroom_art import DARKROOM_FLOOR_OBJECTS, draw_floor_object
+from greenhouse_art import greenery_sprites
+from greenhouse_concept_art import concept_props, concept_tileset
+from kitchen_art import kitchen_sprites, kitchen_tiles
+from repair_art import lantern_frame
 from mari_wing_art import (
-    FURNITURE, TILE, closet_debris, closet_stack, closet_web, draw_furniture, image, line,
+    FURNITURE, TILE, closet_stack, draw_furniture, floor_debris, image, line,
 )
+from mounted_art import hanging_objects, masonry_tile, mount_metadata, wall_objects
+from medical_wing_art import medical_game_sprites
+from operating_room_art import operating_sprites
 
 ROOT = Path(__file__).resolve().parents[2] / "assets" / "exploration"
 OUTPUT = ROOT / "mari_wing"
+SPRITES = ROOT / "sprites"
 ROOMS = ROOT / "rooms"
 GID = 8256
 NEAREST = Image.Resampling.NEAREST
+STORED_FRAMES = {"basin": 8, "chair": 10}
 
 
 def properties(obj):
@@ -25,17 +36,18 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def save_art(name, frames, colors):
+def save_art(path, frames, colors):
     frames = list(frames)
     w, h = frames[0].size
     sheet, _ = image((w * len(frames), h))
     for i, frame in enumerate(frames):
-        assert frame.size == (w, h), name
+        assert frame.size == (w, h), path
         sheet.paste(frame, (i * w, 0))
     binary_alpha = sheet.getchannel("A").point(lambda a: 255 if a >= 110 else 0)
     sheet.putalpha(binary_alpha)
     colors.update(pixel[:3] for _, pixel in sheet.getcolors(sheet.width * sheet.height) if pixel[3])
-    sheet.save(OUTPUT / f"{name}.png", optimize=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path, optimize=True)
     return w, h
 
 
@@ -134,24 +146,10 @@ def scraps(frame):
     return art
 
 
-def backsplash(frame):
-    art,d = image((112,20))
-    for x in range(0,112,8):
-        d.rectangle((x,1,x+6,10),fill=("#6b645b","#5e635d","#69675d")[(x//8)%3])
-        d.line((x,1,x+6,1),fill="#817a6a")
-        d.line((x,10,x+6,10),fill="#3d4341")
-    if frame < 7:
-        points = [(1,9),(7,6),(13,7),(16,4),(21,3),(25,4),(27,1),(32,4),(37,4),(40,7),
-                  (47,8),(48,11),(44,13),(33,14),(24,17),(14,16),(8,13),(2,13)]
-        d.polygon(points,fill="#444b46")
-        line(d,points[:13],"#a08d77")
-        for x,y in ((6,10),(12,8),(21,12),(26,9),(32,7),(40,9)):
-            d.line((x,y,x+5,y),fill="#666055")
-    else:
-        d.polygon([(2,9),(13,6),(19,4),(26,5),(36,6),(44,9),(39,12),(14,12)],fill="#7d776b")
-        line(d,[(3,9),(17,5),(28,5),(37,7)],"#a29985")
-    d.rounded_rectangle((53,3,72,8),radius=2,fill="#464247",outline="#65574e")
-    d.line((55,7,70,7),fill="#d0af81" if frame>=9 else "#494445")
+def work_lamp(frame):
+    art, d = image((2*TILE, TILE))
+    d.rounded_rectangle((5, 3, 24, 8), radius=2, fill="#464247", outline="#65574e")
+    d.line((7, 7, 22, 7), fill="#d0af81" if frame >= 9 else "#494445")
     return art
 
 
@@ -161,18 +159,6 @@ def doorway():
     d.line((30,2,30,14),fill="#8d7766",width=2)
     d.line((3,13,28,13),fill="#74665c")
     d.line((3,14,28,14),fill="#473d38")
-    return art
-
-
-def window_wall():
-    art, d = image((48,28))
-    d.rectangle((0,0,47,27),fill="#3e4b54",outline="#2d3843")
-    d.line((1,1,46,1),fill="#657076")
-    for y, start in ((7,4),(14,12),(21,4)):
-        d.line((1,y,46,y),fill="#323e47")
-        for x in range(start,47,16):
-            d.line((x,y-5,x,y-1),fill="#34434c")
-    d.rectangle((1,25,46,27),fill="#514e52")
     return art
 
 
@@ -199,63 +185,154 @@ def side_lantern(i):
     return art
 
 
-def stains():
-    art,d = image((34,13))
-    d.polygon([(0,3),(8,1),(16,2),(20,4),(26,4),(31,7),(33,9),(23,11),(17,8),(7,9),(2,8)],
-              fill="#545459")
-    d.line([(0,3),(8,1),(16,2),(20,4),(26,4)],fill="#726c68")
-    for x,y in ((3,7),(10,5),(12,6),(20,5),(25,8),(27,6)):
-        d.point((x,y),fill="#998d7d")
-    return art
+def build_terrain(folder_name, name, tiles, columns, colors):
+    tiles = list(tiles)
+    width = columns * TILE
+    height = ((len(tiles) + columns - 1) // columns) * TILE
+    atlas, _ = image((width, height))
+    metadata = []
+    for index, (name, art) in enumerate(tiles):
+        atlas.paste(art, (index % columns * TILE, index // columns * TILE))
+        metadata.append(dict(id=index, properties=[dict(name="name", type="string", value=name)]))
+    folder = SPRITES / "tiles" / folder_name
+    save_art(folder / "terrain.png", [atlas], colors)
+    write_json(folder / "terrain.tsj", dict(type="tileset", name=name,
+               tilewidth=TILE, tileheight=TILE, image="terrain.png", imagewidth=width,
+               imageheight=height, columns=columns, tilecount=len(tiles), tiles=metadata))
+
+
+def add_sprite_pack(catalog, packs, colors):
+    for category, entries in packs.items():
+        mounted = category in ("wall_objects", "hanging_objects")
+        for key, (name, variants) in entries.items():
+            views = {}
+            for variant, (art, footprint) in variants.items():
+                path = SPRITES / category / key / f"{variant}.png"
+                w, h = save_art(path, [art], colors)
+                views[variant] = dict(sprite=path.relative_to(ROOT).as_posix(), size=[w, h],
+                                      footprint=list(footprint))
+                if mounted:
+                    views[variant]["frames"] = 1
+            entry = dict(name=name, views=views)
+            if not mounted:
+                entry["frames"] = 1
+            catalog[category][key] = entry
+
+
+def build_kitchen_pack(catalog):
+    colors = set()
+    add_sprite_pack(catalog, kitchen_sprites(), colors)
+    build_terrain("kitchen", "Кухня Хоши", kitchen_tiles(), 8, colors)
+    palette = ["GIMP Palette", "Name: Hoshi kitchen concepts", "Columns: 8"]
+    palette.extend("{:3} {:3} {:3}".format(*rgb) for rgb in sorted(colors))
+    (ROOT / "palettes" / "kitchen_concepts.gpl").write_text("\n".join(palette) + "\n")
 
 
 def build():
-    OUTPUT.mkdir(exist_ok=True)
     colors = set()
     catalog = {}
     for key, spec in FURNITURE.items():
-        catalog[key] = {"name": spec.name, "frames": spec.frames, "views": {}}
+        folder = SPRITES / "objects" / key
+        views = {}
         for facing, side in (("front", False), ("side", True)):
-            path = f"{key}_{facing}"
-            w,h = save_art(path,(draw_furniture(key,side,i) for i in range(spec.frames)),colors)
-            catalog[key]["views"][facing] = dict(sprite=f"mari_wing/{path}.png",
-                                                  size=[w,h],footprint=spec.floor(side))
+            path = folder / f"{facing}.png"
+            w, h = save_art(path, (draw_furniture(key, side, i) for i in range(spec.frames)), colors)
+            columns, rows = spec.floor(side)
+            if (w, h) != (columns*TILE, rows*TILE + spec.rise):
+                raise ValueError(f"{path} does not match its catalog footprint")
+            view = dict(sprite=path.relative_to(ROOT).as_posix(), size=[w, h], footprint=[columns, rows])
+            if key in STORED_FRAMES:
+                count = STORED_FRAMES[key]
+                stored_path = folder / "stored" / path.name
+                stored = draw_furniture(key, side, 4 if key == "basin" else 0)
+                empty, _ = image(stored.size)
+                save_art(stored_path, [empty] * (count - 1) + [stored], colors)
+                view["stored"] = dict(sprite=stored_path.relative_to(ROOT).as_posix(), frames=count)
+            views[facing] = view
+        catalog[key] = dict(name=spec.name, frames=spec.frames, views=views)
+
+    floor_catalog = {}
+    floor_sprites = [
+        (f"debris_{columns}x{rows}", f"Мусор на полу {columns} × {rows}", floor_debris(columns, rows))
+        for columns, rows in ((1, 1), (1, 2), (2, 1), (2, 2))
+    ]
+    floor_sprites += [
+        (key, name, draw_floor_object(draw_item, (columns * TILE, rows * TILE)))
+        for key, (name, columns, rows, draw_item) in (DARKROOM_FLOOR_OBJECTS | CEMETERY_FLOOR_OBJECTS).items()
+    ]
+    for key, name, front in floor_sprites:
+        folder = SPRITES / "floor_objects" / key
+        views = {}
+        for facing, art in (("front", front), ("side", front.transpose(Image.Transpose.ROTATE_270))):
+            path = folder / f"{facing}.png"
+            w, h = save_art(path, [art], colors)
+            views[facing] = dict(sprite=path.relative_to(ROOT).as_posix(),
+                                 size=[w, h], footprint=[w // TILE, h // TILE])
+        floor_catalog[key] = dict(name=name, frames=1, views=views)
+
+    mounted = {}
+    for category, entries in (("wall_object", wall_objects()), ("hanging_object", hanging_objects())):
+        mounted[category] = {}
+        for key, (name, variants) in entries.items():
+            views = {}
+            for variant, frames in variants.items():
+                filename = f"photo_line_{variant}" if key == "photo_line" else variant
+                path = SPRITES / f"{category}s" / key / f"{filename}.png"
+                w, h = save_art(path, frames, colors)
+                views[variant] = dict(sprite=path.relative_to(ROOT).as_posix(), size=[w, h],
+                                      footprint=[w//TILE, h//TILE], frames=len(frames))
+            mounted[category][key] = dict(name=name, views=views)
+    build_terrain("cemetery", "Кладбище", cemetery_tiles(TILE), 3, colors)
+
+    sprite_catalog = {"objects": catalog, "floor_objects": floor_catalog,
+                      **{f"{category}s": entries for category, entries in mounted.items()}}
+    sprite_packs = operating_sprites()
+    for pack in (greenery_sprites(), cabin_props(), concept_props(), medical_game_sprites()):
+        for category, entries in pack.items():
+            sprite_packs[category].update(entries)
+    add_sprite_pack(sprite_catalog, sprite_packs, colors)
+    build_kitchen_pack(sprite_catalog)
+    electrical_catalog = Path(__file__).with_name("sources") / "electrical-room-catalog.json"
+    for category, entries in json.loads(electrical_catalog.read_text(encoding="utf-8")).items():
+        sprite_catalog[category].update(entries)
+    greenhouse_tiles, greenhouse_tileset = concept_tileset()
+    greenhouse_terrain = SPRITES / "tiles" / "greenhouse_concepts"
+    save_art(greenhouse_terrain / "terrain.png", [greenhouse_tiles], colors)
+    write_json(greenhouse_terrain / "terrain.tsj", greenhouse_tileset)
+
     clips = {}
     for name, count, make in (
         ("cracked_floor",14,hole),("wet_floor",10,spill),("tile_patch",10,broken_ceramic),
-        ("shards",10,scraps),("backsplash",10,backsplash),
-        ("window_front",40,lambda i: window_frame(i).resize((36,27),NEAREST)),
+        ("shards",10,scraps),
+        ("work_lamp",10,work_lamp),
         ("window_side",40,side_window),
         ("lantern_front",14,lambda i: lantern_frame(i).resize((12,17),NEAREST)),
         ("lantern_side",14,side_lantern),
     ):
-        clips[name] = save_art(name,(make(i) for i in range(count)),colors)
+        clips[name] = save_art(OUTPUT / f"{name}.png", (make(i) for i in range(count)), colors)
 
-    clips["door_frame"] = save_art("door_frame",[doorway()],colors)
-    clips["damp_plaster"] = save_art("damp_plaster",[stains()],colors)
     for name, art in (
-        ("window_wall",window_wall()),
+        ("door_frame", doorway()),
         ("boxes_stacked",closet_stack(tall=True)),
         ("boxes_open",closet_stack(tall=False)),
-        ("closet_debris",closet_debris()),
-        ("web_corner",closet_web((29,21))),
-        ("web_small",closet_web((20,16)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)),
     ):
-        clips[name] = save_art(name,[art],colors)
-    for key, count in (("basin",8),("chair",10)):
-        spec=FURNITURE[key]
-        for facing, side in (("front",False),("side",True)):
-            view = draw_furniture(key,side,4 if key=="basin" else 0)
-            empty, _ = image(view.size)
-            save_art(f"{key}_stored_{facing}",[empty]*(count-1)+[view],colors)
+        clips[name] = save_art(OUTPUT / f"{name}.png", [art], colors)
 
-    terrain, _ = image((8*TILE,2*TILE))
+    terrain, _ = image((8*TILE,4*TILE))
     for index,(kind,var) in enumerate((kind,var) for kind in ("plank","tile","wall","side") for var in range(4)):
         terrain.paste(stone_tile(kind,var),(index%8*TILE,index//8*TILE))
-    save_art("terrain",[terrain],colors)
+    masonry_gid = {}
+    for style in ("darkroom", "mari_window"):
+        for course in range(2):
+            for column in range(3):
+                index = 16 + len(masonry_gid)
+                masonry_gid[style, course, column] = GID + index
+                terrain.paste(masonry_tile(style, column, course), (index%8*TILE,index//8*TILE))
+    save_art(OUTPUT / "terrain.png", [terrain], colors)
     write_json(OUTPUT/"terrain.tsj",dict(type="tileset",name="mari_wing",tilewidth=TILE,tileheight=TILE,
-               image="terrain.png",imagewidth=terrain.width,imageheight=terrain.height,columns=8,tilecount=16))
-    write_json(OUTPUT/"furniture.json",catalog)
+               image="terrain.png",imagewidth=terrain.width,imageheight=terrain.height,
+               columns=8,tilecount=16 + len(masonry_gid)))
+    write_json(SPRITES / "catalog.json", sprite_catalog)
 
     room=json.loads((Path(__file__).with_name("sources") / "mari-wing-base.json").read_text())
     width=room["width"]
@@ -288,24 +365,40 @@ def build():
             values["repair_prop"]=repair
         return add("props_depth",name,x,y,*clips[art],kind="sprite",**values)
 
+    def wall_sprite(name, x, y, columns, rows, art, offset=0, **extra):
+        assert clips[art] == (columns*TILE, rows*TILE), art
+        assert all(layers["walls"]["data"][row*width+col]
+                   for row in range(y, y+rows) for col in range(x, x+columns)), name
+        return world_sprite(name, x*TILE, y*TILE+offset, art, mount="wall",
+                            wall_x=x*TILE, wall_y=y*TILE, wall_width=columns, wall_height=rows, **extra)
+
+    def mount(category, key, variant, x, y, repair=""):
+        entry = mounted[category][key]
+        view = entry["views"][variant]
+        w, h = view["size"]
+        details = mount_metadata(category, key, variant, w, h, x, y)
+        if repair:
+            details["repair_prop"] = repair
+        add("props_depth", entry["name"], x, y, w, h, kind="sprite", sprite=view["sprite"], **details)
+
     def place(key,x,y,facing="front",name=None,collide=True,stored=False):
         spec = FURNITURE[key]
         variant = catalog[key]["views"][facing]
         side = facing=="side"
         sw,sh = variant["size"]
         fw,fd = spec.floor(side)
-        assert sw >= fw*TILE and sh >= fd*TILE
+        assert sw == fw*TILE and sh >= fd*TILE
         assert all(layers["floor"]["data"][row*width+col]
                    for row in range(y,y+fd) for col in range(x,x+fw)), name or key
         state = ("kitchen_leak" if key=="basin" else "kitchen_floor") if stored else spec.state
-        path = f"mari_wing/{key}_stored_{facing}.png" if stored else variant["sprite"]
+        path = variant["stored"]["sprite"] if stored else variant["sprite"]
         name = name or spec.name
         metadata = dict(furniture_id=key, facing=facing, footprint_width=fw,footprint_depth=fd,
                         footprint_x=x*TILE,footprint_y=y*TILE)
         if state:
             metadata["repair_prop"]=state
-        # A tall headboard and carved posts may extend beyond the floor footprint.
-        sprite_x = x*TILE - (sw - fw*TILE)//2
+        # Height is projected above the floor footprint.
+        sprite_x = x*TILE
         sprite_y = (y+fd)*TILE - sh
         add("props_depth",name,sprite_x,sprite_y,sw,sh,kind="sprite",sprite=path,**metadata)
         if collide:
@@ -313,16 +406,19 @@ def build():
             values = dict(repair_prop=state,after_repair=stored) if conditional else {}
             add("collision",name+" основание",x*TILE,y*TILE,fw*TILE,fd*TILE,**values)
 
-    # Keep Hoshi's west kitchen and darkroom from the neighbouring layout.
-    # Replace the closet fit-out and Mari's east dining area with variant A art.
+    # Keep the existing room layout while replacing the catalog furniture.
     west_new = {("hoshi_"+name) for name in (
         "floor_art","bed_art","lantern_art","curtain_damage","peeling_plaster","moonlight","lantern_light"
     )}
     west_new |= {"Стена чулана","Тумбочка Хоши","Кровать Хоши","Прикроватный свет","Тапочки у кровати",
                  "Кардиган на ручке шкафа","hoshi_floor_barrier"}
+    west_new |= {"Стол для проявки", "Скамья у входа", "Архивные полки"}
+    catalog_props = {"Письменный стол", "Консоль с гостевой книгой", "Высокая картотека у западной стены",
+                     "Напольные часы", "Часы", "Кухонная плита", "Мойка"}
     for layer in ("props_depth","lights","entities","collision"):
         objects=layers[layer]["objects"]
-        objects[:]=[o for o in objects if o["name"] not in west_new
+        replaced = west_new | catalog_props if layer in ("props_depth", "collision") else west_new
+        objects[:]=[o for o in objects if o["name"] not in replaced
                     and not o["name"].startswith("hoshi_repair_")
                     and (o["x"]<512 or o["name"] in ("npc_mari","mari_cards","latch"))]
 
@@ -371,9 +467,9 @@ def build():
         ("pantry",0,13,"side"),("sink",2,11,"front"),("counter",4,11,"front"),
         ("stove",7,11,"front"),("fuel",9,11,"side"),("buffet",10,12,"front"),
         ("card_table",6,17,"front"),("chair",8,19,"side"),("fallen_chair",3,16,"front"),
-        ("dresser",11,19,"front"),("drawer",13,20,"side"),("armchair",11,21,"side"),
+        ("drawer",13,20,"side"),("armchair",11,21,"side"),
         ("loose_top",13,21,"side"),("basin",2,12,"front"),
-        ("mari_bed",12,16,"front"),("screen",11,18,"front"),
+        ("mari_bed",12,16,"front"),("screen",10,18,"front"),
     ):
         place(key,x+east,y,facing)
     place("chair",east+2,15,"front",name="Запасной стул у стены",stored=True)
@@ -382,18 +478,46 @@ def build():
         ("bed",2,7,"front"),("photo_desk",4,7,"front"),("photo_box",5,9,"side"),
     ):
         place(key,x,y,facing)
+    place("photo_bench", 9, 5)
+    place("waiting_bench", 19, 22, name="Скамья у входа")
+    place("rolltop", 20, 6)
+    place("guest_book", 16, 12)
+    place("card_index", 17, 7)
+    place("floor_clock_narrow", 25, 14)
+    find("entities", "clock").update(x=404, y=241)
+    place("stove_hoshi", 1, 19, name="Кухонная плита")
+    place("kitchen_sink", 11, 20, name="Мойка Хоши")
+    place("prep_table", 5, 18)
+    for column in (18, 22):
+        place("archive_shelf", column, 2)
+
+    place("umbrella_stand", 17, 21)
+    mount("wall_object", "wall_coat_rack", "1x2", 240, 304)
+    mount("wall_object", "mirror", "1x2_broken", 496, 336)
+    mount("wall_object", "sconce", "broken", 496, 288)
+    mount("wall_object", "passage_lamp", "lit", 368, 176)
+    find("entities", "mirror").update(x=481)
+    find("lights", "Лампа у лестницы на чердак").update(x=376, y=195)
+    mount("wall_object", "pipe", "3x1", 464, 112)
+    mount("wall_object", "investigation_notes", "2x2", 400, 16)
+    for x in range(9, 15):
+        tile("walls", x, 2, masonry_gid["darkroom", 0, x%3])
+        tile("walls", x, 3, masonry_gid["darkroom", 1, x%3])
+    mount("hanging_object", "photo_line", "6x1", 144, 48)
+    mount("hanging_object", "safelight", "2x1", 177, 60)
 
     origin=east*TILE
     world_sprite("Рама прохода в чулан",48,176,"door_frame",depth=-500)
-    world_sprite("Фартук и рабочая лампа",origin+32,153,"backsplash",depth=-490,repair="kitchen_floor")
+    wall_sprite("Рабочая лампа", east+5, 10, 2, 1, "work_lamp", offset=-7,
+                depth=-480, repair="kitchen_floor")
     world_sprite("Лужа у мойки",origin+29,195,"wet_floor",depth=-600,repair="kitchen_floor")
     world_sprite("Битая плитка",origin+48,208,"tile_patch",depth=-590,repair="kitchen_floor")
     world_sprite("Осколки посуды",origin+37,202,"shards",depth=-580,repair="kitchen_floor")
     world_sprite("Провал в полу у кровати Мари",701,237,"cracked_floor",depth=-500,repair="floor")
-    world_sprite("Кладка вокруг окна Мари",704,148,"window_wall",depth=-470)
-    world_sprite("Окно Мари",708,149,"window_front",depth=-440,repair="window")
-    world_sprite("Облезлая штукатурка",60,95,"damp_plaster",depth=-450)
-    world_sprite("Обломки досок, верёвка и старые бумаги",17,122,"closet_debris",depth=-500)
+    for x in range(44, 47):
+        tile("walls", x, 9, masonry_gid["mari_window", 0, x%3])
+        tile("walls", x, 10, masonry_gid["mari_window", 1, x%3])
+    mount("wall_object", "mari_window", "3x2", 704, 144, repair="window")
     for name, x, y, art in (
         ("Стопка коробок у стены",16,112,"boxes_stacked"),
         ("Открытые коробки",16,144,"boxes_open"),
@@ -403,9 +527,9 @@ def build():
         w, h = clips[art]
         world_sprite(name,x,y+TILE-h,art)
         add("collision",name,x,y,min(w,TILE),TILE)
-    world_sprite("Паутина над кроватью",8,96,"web_corner",depth=-400)
-    world_sprite("Паутина над снимками",76,96,"web_small",depth=-390)
-    world_sprite("Паутина между коробками",72,141,"web_small",depth=13)
+    mount("hanging_object", "cobweb", "2x2", 8, 96)
+    mount("hanging_object", "cobweb", "1x1", 76, 96)
+    mount("hanging_object", "cobweb", "1x1", 72, 141)
     world_sprite("Фонарь на столе",81,95,"lantern_front",depth=32,repair="lantern")
 
     # Put interaction rectangles on the near faces, on walkable tiles instead of walls.
@@ -415,7 +539,7 @@ def build():
     add("entities","mari_repair_floor",704,240,15,14,kind="repair",repair_prop="floor",interaction_distance=16)
     add("entities","mari_repair_window",720,176,14,6,kind="repair",repair_prop="window",interaction_distance=19)
     add("entities","mari_repair_bed",704,264,8,19,kind="repair",repair_prop="mari_bed",interaction_distance=17)
-    add("entities","hoshi_repair_bed",42,132,7,11,kind="repair",repair_prop="bed",interaction_distance=17)
+    add("entities","hoshi_repair_bed",64,140,6,16,kind="repair",repair_prop="bed",interaction_distance=17)
     add("entities","hoshi_repair_lantern",79,124,10,5,kind="repair",repair_prop="lantern",interaction_distance=16)
     add("collision","Провал в полу у кровати Мари",704,240,16,16,repair_prop="floor")
     add("collision","Разбитый кафель",origin+48,208,16,16,repair_prop="kitchen_floor")

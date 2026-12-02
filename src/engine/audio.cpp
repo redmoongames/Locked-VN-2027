@@ -20,7 +20,10 @@ struct Audio::Track {
   std::string name;
 };
 
+Audio::Audio() = default;
+
 Audio::~Audio() {
+  clear_effects();
   for (auto* track : tracks_) {
     if (track->initialized) {
       ma_sound_stop(&track->sound);
@@ -141,11 +144,69 @@ void Audio::play_sound(const std::string& name) {
     log_warn("sound not found: %s", name.c_str());
     return;
   }
-  ma_engine_play_sound(static_cast<ma_engine*>(engine_), file.c_str(),
-                       static_cast<ma_sound_group*>(sfxGroup_));
+  auto track = std::make_unique<Track>();
+  const auto status = ma_sound_init_from_file(static_cast<ma_engine*>(engine_), file.c_str(),
+      MA_SOUND_FLAG_ASYNC, static_cast<ma_sound_group*>(sfxGroup_), nullptr, &track->sound);
+  if (status != MA_SUCCESS) return;
+  ma_sound_start(&track->sound);
+  effects_.push_back(std::move(track));
+}
+
+void Audio::pause_effects(bool paused) {
+  if (!sfxGroup_) return;
+  auto* group = static_cast<ma_sound_group*>(sfxGroup_);
+  if (paused) ma_sound_group_stop(group);
+  else ma_sound_group_start(group);
+}
+
+void Audio::clear_effects() {
+  stop_looping_sound();
+  for (auto& track : effects_) ma_sound_uninit(&track->sound);
+  effects_.clear();
+}
+
+void Audio::stop_looping_sound() {
+  if (!loopingSound_) return;
+  if (loopingSound_->initialized) {
+    ma_sound_stop(&loopingSound_->sound);
+    ma_sound_uninit(&loopingSound_->sound);
+  }
+  loopingSound_.reset();
+}
+
+void Audio::set_looping_sound(std::string_view name, float gain) {
+  if (!engineReady_) return;
+  if (name.empty() || gain <= 0.f) {
+    stop_looping_sound();
+    return;
+  }
+  if (!loopingSound_ || loopingSound_->name != name) {
+    stop_looping_sound();
+    loopingSound_ = std::make_unique<Track>();
+    auto& track = *loopingSound_;
+    track.name = name;
+    const auto file = resolve("sfx", track.name);
+    if (file.empty() || ma_sound_init_from_file(static_cast<ma_engine*>(engine_), file.c_str(), 0,
+          static_cast<ma_sound_group*>(sfxGroup_), nullptr, &track.sound) != MA_SUCCESS) {
+      log_warn("failed to open looping sound: %s", track.name.c_str());
+      return;
+    }
+    track.initialized = true;
+    ma_sound_set_spatialization_enabled(&track.sound, MA_FALSE);
+    ma_sound_set_looping(&track.sound, MA_TRUE);
+    ma_sound_set_volume(&track.sound, std::min(gain, 1.f));
+    ma_sound_start(&track.sound);
+    return;
+  }
+  if (loopingSound_->initialized) ma_sound_set_volume(&loopingSound_->sound, std::min(gain, 1.f));
 }
 
 void Audio::update(float dt) {
+  std::erase_if(effects_, [](const auto& track) {
+    if (!ma_sound_at_end(&track->sound)) return false;
+    ma_sound_uninit(&track->sound);
+    return true;
+  });
   for (std::size_t i = 0; i < tracks_.size();) {
     Track* track = tracks_[i];
     if (track->initialized && track->fadingOut) {

@@ -1,0 +1,7 @@
+{
+  "name": "Подход к щитовой №2",
+  "floor": "electrical_aux",
+  "vignette": "weak",
+  "lights": [[2.6, 4.45, "#7ca9af", 35, 0.95]],
+  "props": []
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Восточный отсек столовой",
+  "floor": "archive",
+  "props": [],
+  "lights": [[3, 5.25, "#9babb0", 35, 1.15]],
+  "inspect": [],
+  "wall": "parlor"
+}

@@ -120,12 +120,7 @@
     {
       "name": "floor_name",
       "type": "string",
-      "value": "Кладовые"
-    },
-    {
-      "name": "vignette_opacity",
-      "type": "float",
-      "value": 0.34
+      "value": "Storerooms"
     },
     {
       "name": "dungeon",
@@ -1113,7 +1108,7 @@
       "objects": [
         {
           "id": 162,
-          "name": "Подъём в холл",
+          "name": "Up to the foyer",
           "x": 128,
           "y": 16,
           "width": 48,
@@ -1136,7 +1131,7 @@
         },
         {
           "id": 166,
-          "name": "Глубже в подвал",
+          "name": "Deeper into the basement",
           "x": 84,
           "y": 200,
           "width": 40,
@@ -1216,114 +1211,96 @@
         {
           "id": 174,
           "name": "Шкаф с припасами",
-          "x": 204,
-          "y": 78,
-          "width": 41,
-          "height": 64,
+          "x": 208,
+          "y": 81,
+          "width": 32,
+          "height": 63,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/tall_supply_cabinet/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 0
+              "name": "furniture_id",
+              "type": "string",
+              "value": "tall_supply_cabinet"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
               "type": "int",
-              "value": 41
+              "value": 2
             },
             {
-              "name": "source_height",
+              "name": "footprint_depth",
               "type": "int",
-              "value": 64
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 208
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 128
             }
           ]
         },
         {
           "id": 176,
           "name": "Сундук в углу",
-          "x": 39,
-          "y": 141,
+          "x": 32,
+          "y": 135,
           "width": 32,
-          "height": 21,
+          "height": 25,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/travel_case/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 856
+              "name": "furniture_id",
+              "type": "string",
+              "value": "travel_case"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
               "type": "int",
               "value": 32
             },
             {
-              "name": "source_height",
+              "name": "footprint_y",
               "type": "int",
-              "value": 21
-            }
-          ]
-        },
-        {
-          "id": 178,
-          "name": "Пустой ящик",
-          "x": 202,
-          "y": 174,
-          "width": 12,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 110
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 16
+              "value": 144
             }
           ]
         }
@@ -3984,10 +3961,10 @@
         {
           "id": 175,
           "name": "Основание · Шкаф с припасами",
-          "x": 206,
-          "y": 136,
-          "width": 37,
-          "height": 6,
+          "x": 208,
+          "y": 128,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -3996,22 +3973,10 @@
         {
           "id": 177,
           "name": "Основание · Сундук в углу",
-          "x": 41,
-          "y": 156,
-          "width": 28,
-          "height": 6,
-          "rotation": 0,
-          "visible": true,
-          "type": "",
-          "properties": []
-        },
-        {
-          "id": 179,
-          "name": "Основание · Пустой ящик",
-          "x": 204,
-          "y": 184,
-          "width": 8,
-          "height": 6,
+          "x": 32,
+          "y": 144,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -4048,7 +4013,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Рукоять заклинило. На корпусе осталось несколько глубоких царапин."
+              "value": "The handle is jammed. There are several deep scratches in the casing."
             }
           ]
         },
@@ -4137,11 +4102,6 @@
               "name": "patrol_phase",
               "type": "float",
               "value": 0.55
-            },
-            {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 4
             },
             {
               "name": "dungeon_slot",
@@ -4237,11 +4197,6 @@
               "value": 2.35
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 2
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 1
@@ -4333,11 +4288,6 @@
               "name": "patrol_phase",
               "type": "float",
               "value": 4.15
-            },
-            {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 3
             },
             {
               "name": "dungeon_slot",
@@ -4433,11 +4383,6 @@
               "value": 5.95
             },
             {
-              "name": "combat_hp",
-              "type": "int",
-              "value": 2
-            },
-            {
               "name": "dungeon_slot",
               "type": "int",
               "value": 3
@@ -4458,7 +4403,7 @@
       "objects": [
         {
           "id": 165,
-          "name": "Подъём в холл",
+          "name": "Up to the foyer",
           "x": 135,
           "y": 16,
           "width": 34,
@@ -4491,7 +4436,7 @@
         },
         {
           "id": 169,
-          "name": "Глубже в подвал",
+          "name": "Deeper into the basement",
           "x": 91,
           "y": 200,
           "width": 26,

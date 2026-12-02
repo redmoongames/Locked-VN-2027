@@ -11,9 +11,11 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_PNG
 #define STBI_ONLY_JPEG
+#define STBI_WINDOWS_UTF8
 #include "stb_image.h"
 
 #include "engine/core.h"
+#include "engine/location_paths.h"
 
 namespace fs = std::filesystem;
 
@@ -30,7 +32,7 @@ fs::path executable_dir() {
   // SDL caches this string internally; it must NOT be freed by the caller.
   const char* base = SDL_GetBasePath();
   if (!base) return {};
-  return fs::path(base);
+  return location_paths::from_utf8(base);
 }
 
 }  // namespace
@@ -43,11 +45,18 @@ Assets::~Assets() {
 
 bool Assets::init(SDL_Renderer* renderer, std::string overrideRoot) {
   renderer_ = renderer;
+  if (overrideRoot.empty()) {
+    if (const char* env = SDL_getenv("VZ_ASSETS"); env && *env) overrideRoot = env;
+    else overrideRoot = location_paths::utf8(location_paths::configured_assets());
+  }
   if (!overrideRoot.empty()) {
+    if (!looks_like_root(location_paths::from_utf8(overrideRoot))) {
+      log_warn("assets directory not found: %s", overrideRoot.c_str());
+      return false;
+    }
     root_ = overrideRoot;
   } else {
     std::vector<fs::path> candidates;
-    if (const char* env = SDL_getenv("VZ_ASSETS")) candidates.emplace_back(env);
     const auto exe = executable_dir();
     if (!exe.empty()) {
       candidates.push_back(exe / "assets");
@@ -63,7 +72,8 @@ bool Assets::init(SDL_Renderer* renderer, std::string overrideRoot) {
     for (const auto& c : candidates) {
       std::error_code ec;
       if (looks_like_root(c)) {
-        root_ = fs::weakly_canonical(c, ec).string();
+        const auto absolute = fs::weakly_canonical(c, ec);
+        root_ = location_paths::utf8(ec ? c : absolute);
         break;
       }
     }
@@ -83,11 +93,11 @@ std::string Assets::path(std::string_view rel) const {
 
 bool Assets::exists(std::string_view rel) const {
   std::error_code ec;
-  return fs::exists(path(rel), ec);
+  return fs::exists(location_paths::from_utf8(path(rel)), ec);
 }
 
 bool Assets::read_text(std::string_view rel, std::string& out) const {
-  std::ifstream in(path(rel), std::ios::binary);
+  std::ifstream in(location_paths::from_utf8(path(rel)), std::ios::binary);
   if (!in) return false;
   std::ostringstream ss;
   ss << in.rdbuf();
@@ -139,7 +149,7 @@ SDL_Texture* Assets::texture_remapped(std::string_view rel, std::string_view pal
   unsigned char* pixels=stbi_load(full.c_str(),&w,&h,&channels,4);
   if(!pixels){log_warn("palette texture not found: %s",full.c_str());misses_[key]=true;return nullptr;}
   try {
-    std::ifstream in(path(paletteRel));if(!in)throw std::runtime_error("cannot open palette");
+    std::ifstream in(location_paths::from_utf8(path(paletteRel)));if(!in)throw std::runtime_error("cannot open palette");
     auto json=nlohmann::json::parse(in);std::unordered_map<unsigned,unsigned> colors;
     auto parse=[](const std::string& value)->unsigned {if(value.size()!=7||value[0]!='#'||value.find_first_not_of("0123456789abcdefABCDEF",1)!=std::string::npos)throw std::runtime_error("expected #RRGGBB");return static_cast<unsigned>(std::stoul(value.substr(1),nullptr,16));};
     if(json.contains("colors"))for(auto it=json.at("colors").begin();it!=json.at("colors").end();++it)colors.emplace(parse(it.key()),parse(it.value().get<std::string>()));

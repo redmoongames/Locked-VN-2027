@@ -29,8 +29,7 @@ struct Rect {
   }
 };
 
-constexpr float kVirtualWidth = 1920.0f;
-constexpr float kVirtualHeight = 1080.0f;
+Rect pixel_viewport(int outputW, int outputH, int canvasW, int canvasH);
 
 void log_info(const char* fmt, ...);
 void log_warn(const char* fmt, ...);

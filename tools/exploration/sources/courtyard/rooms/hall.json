@@ -1,0 +1,67 @@
+{
+  "name": "Холл и коридор холла",
+  "floor": "hall",
+  "rugs": [[4, 0, 3, 25]],
+  "combat": {
+    "weak_roster": true,
+    "title": "Главный холл",
+    "area": [1.25, 9, 9.5, 6.5],
+    "retreat_spawn": "yard",
+    "packs": [
+      {"id": "hall_north", "area": [0, 0, 12, 13], "capacity": 3},
+      {"id": "hall_south", "area": [0, 13, 12, 13], "capacity": 3},
+      {"id": "corridor_north", "area": [-5, 0, 5, 14]},
+      {"id": "corridor_center", "area": [-5, 14, 5, 15], "ambush": true},
+      {"id": "corridor_south", "area": [-5, 29, 5, 8], "ambush": true}
+    ],
+    "monsters": [
+      {"id": "hall_crawler", "kind": "crawler", "at": [3.25, 12.5], "patrol_to": 7, "speed": 25, "phase": 0.35},
+      {"id": "hall_bat", "kind": "bat", "at": [4.5, 10.25]},
+      {"id": "hall_blob", "kind": "blob", "at": [6.5, 11.25]},
+      {"id": "hall_lurker", "kind": "lurker", "at": [8.75, 14.5]}
+    ]
+  },
+  "service_gate": [-3, 8],
+  "props": [
+    {"furniture": "bar_counter", "cell": [-5, 8]},
+    {"furniture": "bar_counter", "cell": [-4, 8]},
+    {"furniture": "bar_counter", "cell": [-1, 8]},
+    {"furniture": "bar_counter", "cell": [0, 8]},
+    {"furniture": "bar_corner_reverse", "cell": [1, 8]},
+    {"furniture": "bar_counter", "cell": [1, 2], "facing": "side"},
+    {"furniture": "bar_counter", "cell": [1, 3], "facing": "side"},
+    {"furniture": "bar_counter", "cell": [1, 4], "facing": "side"},
+    {"furniture": "bar_counter", "cell": [1, 5], "facing": "side"},
+    {"furniture": "bar_counter", "cell": [1, 6], "facing": "side"},
+    {"furniture": "bar_counter", "cell": [1, 7], "facing": "side"},
+    {"furniture": "bar_stool", "cell": [3, 4]},
+    {"furniture": "bar_stool", "cell": [3, 6]},
+    {"furniture": "floor_clock_wide", "cell": [9, 16]},
+    {"furniture": "guest_book", "cell": [9, 21]},
+    {"furniture": "waiting_bench", "cell": [1, 23]},
+    {"furniture": "umbrella_stand", "cell": [1, 18]},
+    {"wall_object": "sconce", "variant": "lit", "cell": [12, 16]},
+    {"furniture": "standing_coat_rack", "cell": [0, 19]}
+  ],
+  "lights": [[-1.15, 8.4, "#efb475", 64, 1.75], [1.65, 4.5, "#d58d64", 46, 1.2], [9.4, 7.8, "#9ebcd6", 49, 1.0], [6.5, 12, "#809ab4", 55, 1.0], [5.8, 20.8, "#809ab4", 58, 0.9], [10.9, 16.9, "#edd09a", 26, 0.9], [3.5, 4.5, "#dbc19b", 40, 0.68], [3.5, 9.5, "#dbc19b", 40, 0.68], [3.5, 14.5, "#dbc19b", 40, 0.68], [3.5, 19.5, "#dbc19b", 40, 0.68], [3.5, 24.5, "#dbc19b", 40, 0.68], [8.5, 4.5, "#dbc19b", 40, 0.68], [8.5, 9.5, "#dbc19b", 40, 0.68], [8.5, 14.5, "#dbc19b", 40, 0.68], [8.5, 19.5, "#dbc19b", 40, 0.68], [8.5, 24.5, "#dbc19b", 40, 0.68]],
+  "actors": [
+    {"id": "mari_bartender", "template": "npc_mari", "at": [0.35, 4.75], "condition": "mari_at_bar", "vendor": "mari",
+     "lines": ["It’s easier to find me here now. You can hear the whole house from the upstairs hall."],
+     "variants": {
+       "dialogue_first": ["You made it. I have something you can take if you decide to head back down."],
+       "dialogue_cards": ["I made a note on the card. When you open the greenhouse, check the journal by the worktable."],
+       "dialogue_roses": ["October sixteenth. If you go upstairs, look at the back of the queen of spades."],
+       "dialogue_clues": [{"speaker": "Max", "text": "The queen of spades and the journal have the same date. October sixteenth. What happened then?"},
+                           "I cut a rose and put the card on the table. In the morning the flower was back on the bush.",
+                           {"speaker": "Max", "text": "Is that why you wrote down the date twice?"},
+                           "I wanted to see what would stay. The ink stayed."],
+       "dialogue_bed": ["I saw you fixed the bed in the living room. I left a blanket there. If you get back late, it’s yours."]
+     }}
+  ],
+  "inspect": [
+    {"id": "bar_shop", "at": [2.7, 5.75], "name": "Buy upgrades from Mari", "action": "shop", "condition": "mari_at_bar", "vendor": "mari"},
+    {"id": "bar_shop_south", "at": [0.5, 9.6], "name": "Buy upgrades from Mari", "action": "shop", "condition": "mari_at_bar", "vendor": "mari"},
+    {"id": "counter", "at": [10.2, 22.35], "name": "Writing desk", "text": "Old bills and a pencil stub lie in the drawer."},
+    {"id": "clock", "at": [10, 17.35], "name": "Clock", "text": "The pendulum has stopped. A faint hum rises from below, as if from the storeroom."}
+  ]
+}

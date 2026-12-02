@@ -1,0 +1,52 @@
+{
+  "name": "Кухня Хоши",
+  "floor": "hoshi_kitchen",
+  "props": [
+    {"furniture": "stove_hoshi", "cell": [0, 5]},
+    {"furniture": "kitchen_sink", "cell": [2, 5]},
+    {"furniture": "hob_base", "cell": [4, 5]},
+    {"furniture": "counter", "cell": [5, 5]},
+    {"furniture": "counter", "cell": [7, 6], "facing": "side"},
+    {"furniture": "kitchen_herb_table", "cell": [10, 7]},
+    {"furniture": "kitchen_herb_cupboard", "cell": [13, 4], "facing": "side"},
+    {"furniture": "kitchen_crates", "cell": [1, 9]},
+    {"floor_object": "kitchen_runner", "cell": [0, 6]},
+    {"floor_object": "kitchen_wet_patch", "cell": [2, 6], "facing": "side"},
+    {"wall_object": "kitchen_wall_lamp", "variant": "front", "unlit_variant": "front_off",
+     "lit_section": "kitchen_preparation", "cell": [0.95, 0.06]},
+    {"hanging_object": "kitchen_pendant", "variant": "front", "unlit_variant": "front_off",
+     "lit_section": "kitchen_center", "cell": [5.1, 6.25]},
+    {"wall_object": "kitchen_wall_lamp", "variant": "side", "unlit_variant": "side_off",
+     "lit_section": "kitchen_passage", "cell": [13.5, 11.15]},
+    {"wall_object": "kitchen_patched_pipe", "variant": "front", "cell": [6.15, 0.75]},
+    {"wall_object": "kitchen_towel_peg", "variant": "front", "cell": [9.28, 0.15]},
+    {"wall_object": "kitchen_herb_rail", "variant": "front", "cell": [10.55, 0.06]}
+  ],
+  "restoration": [
+    {"id": "kitchen_preparation", "at": [0, 0, 15, 6], "station": [8.52, 5.2],
+     "name": "Turn on the light above the worktop", "fixture": "lamp_switch", "cost": 1, "requires": "cabinet_moved",
+     "text": "Clear the passage for Hoshi first.", "light": [3.9, 3.7, "#ecc29c", 96, 2.35]},
+    {"id": "kitchen_center", "at": [0, 6, 15, 5], "station": [9.45, 8.65],
+     "name": "Turn on the pendant light", "fixture": "lamp_switch", "cost": 1, "requires": "cabinet_moved",
+     "text": "Clear the passage for Hoshi first.", "light": [6.1, 8.05, "#ecd09e", 88, 2.28]},
+    {"id": "kitchen_passage", "at": [0, 11, 15, 3], "station": [8.5, 12.55],
+     "name": "Turn on the dining room doorway light", "fixture": "lamp_switch", "cost": 1, "requires": "cabinet_moved",
+     "text": "Clear the passage for Hoshi first.", "light": [11.5, 12.5, "#e5b181", 72, 2.15]}
+  ],
+  "actors": [
+    {"id": "hoshi_kitchen", "template": "npc_redhead", "at": [9.85, 4.65], "condition": "hoshi_kitchen", "pose": "a05-lights-relief",
+     "lines": ["The west stairs are still dark. Light the bottom first, then the landing upstairs."],
+     "variants": {
+       "dialogue_opening": ["Hear the extractor fan humming? I’d forgotten this kitchen ever sounded normal.",
+                            {"speaker": "Max", "text": "Are you staying here now?"},
+                            "For now, yes. I have a bed and a workbench upstairs, but the stairs are still dark."],
+       "dialogue_landing": [{"text": "The light downstairs is on now. When you go up the west stairs, reach the switch on the upper landing.", "pose": "a03-point-route"}]
+     }}
+  ],
+  "inspect": [
+    {"id": "cabinet_lever", "at": [12.6, 12.6], "name": "Pull the cabinet lever", "action": "cabinet_lever", "fixture": "switch"},
+    {"id": "brew", "at": [6.8, 4.7], "name": "Brew tea", "action": "brew"},
+    {"id": "hoshi_kitchen_note", "at": [9.8, 5], "name": "Hoshi’s note", "condition": "hoshi_upstairs",
+     "text": "Max, I’m in the workshop upstairs. For food before a run, check the dining room. Hoshi."}
+  ]
+}

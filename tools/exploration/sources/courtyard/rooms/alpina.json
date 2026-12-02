@@ -1,0 +1,73 @@
+{
+  "name": "Домик Альпины",
+  "vignette": "weak",
+  "floor": "cabin",
+  "props": [
+    {"wall_object": "alpina_investigation_board", "variant": "5x2", "cell": [7, 0]},
+    {"wall_object": "alpina_repeat_photos", "variant": "3x2", "cell": [16, 0]},
+    {"wall_object": "alpina_tallies", "variant": "1x2", "cell": [15, 0]},
+    {"furniture": "alpina_recording_desk", "cell": [8, 3]},
+    {"furniture": "card_index", "cell": [5, 2]},
+    {"furniture": "alpina_tape_case", "cell": [15, 4]},
+    {"furniture": "floor_mattress", "cell": [17, 4], "facing": "side"},
+    {"floor_object": "alpina_false_door", "cell": [2, 3]},
+    {"floor_object": "alpina_plans", "cell": [8, 5]},
+    {"floor_object": "alpina_scatter", "cell": [6, 4], "facing": "side"},
+    {"floor_object": "alpina_scatter", "cell": [13, 6]},
+    {"floor_object": "alpina_scraps", "cell": [14, 3]},
+    {"floor_object": "alpina_scraps", "cell": [4, 5], "facing": "side"},
+    {"floor_object": "alpina_scraps", "cell": [15, 11]},
+    {"floor_object": "alpina_cassette", "cell": [16, 5]}
+  ],
+  "lights": [
+    [9.6, 2.2, "#e6b28b", 61, 1.4],
+    [3.7, 4.15, "#b0a196", 34, 0.75],
+    [17.3, 2.8, "#a4a8cc", 53, 1.05],
+    [13.5, 9.5, "#8d9db3", 46, 0.95]
+  ],
+  "actors": [
+    {"template": "npc_alpina", "at": [11.75, 4.65], "condition": "alpina_home", "event": "alpina_quest",
+     "lines": [
+       "I compared the photos. The marks on the walls still match through level nine. After that I have two different stairs.",
+       {"speaker": "Max", "text": "And what do you want to check?"},
+       "Take the service stairs down to level ten. When you get back, tell me where they led.",
+       "Bring me any news from down there and I’ll trade you the key with two notches. That’ll open the greenhouse."
+     ],
+     "variants": {
+       "dialogue_locked": ["Mari has the key to the east wing. If she’s willing to give it to you, I’ll show you my notes about the basement."],
+       "dialogue_locked_clues": ["Did something look familiar? Remember it. Find Mari in the east wing. If she trusts you with the key, I’ll tell you where my notes came from."],
+       "dialogue_known_basement": [
+         "You’ve been down there before. I need to know about level ten. My photos agree through level nine, then the stairs diverge.",
+         "Get to level ten and come back. Tell me what you saw and I’ll give you the key with two notches."
+       ],
+       "dialogue_waiting": ["Get to level ten. I just need to know whether there’s a landing and where the stairs lead."],
+       "dialogue_reward": [
+         {"speaker": "Max", "text": "The stairs keep going after level nine. I reached a landing."},
+         "So we can check the second plan against the stairs themselves."
+       ],
+       "dialogue_early": [
+         "My notes match up through level nine. Beyond that, two photos show different stairs.",
+         {"speaker": "Max", "text": "I’ve already reached level ten. After level nine, the stairs come out onto a landing."},
+         "That’s what I wanted to hear from you."
+       ],
+       "dialogue_guardian": [
+         {"speaker": "Max", "text": "There was a horned guardian. I beat it on level ten."},
+         "A horned one? I took it for a scratch in one of the photos. Show me where it stood after I move the maps."
+       ],
+       "dialogue_handover": ["I’ll bring the plans into the house. I’ll be in the southwest room upstairs.",
+                             "Here’s the key with two notches. Now you can open the greenhouse."]
+     }}
+  ],
+  "inspect": [
+    {"id": "alpina_doubled_plans", "at": [10, 2.45], "name": "Compare plans", "clue": true,
+     "text": "I pinned both plans to the same board. In the old one the stairs lead to the gallery. In the new one they end at a blank wall. The marks by the fountain haven’t moved. Next time, check them before dawn."},
+    {"id": "alpina_tape_recorder", "at": [10.5, 5.2], "name": "Play the tape recorder", "clue": true,
+     "text": "Both tapes bear the same date. On the first Max asks, “Where am I?” The same question is on the second. Before it, Alpina whispers to herself, “Let him finish this time.”"},
+    {"id": "alpina_repeat_door", "at": [17.4, 2.4], "name": "Look at the photos", "clue": true,
+     "text": "Three photos show the same scratch on the doorframe. Behind the door are three different halls. On the back of the last photo: “Everything matches through nine. Check ten again.”"},
+    {"id": "alpina_chalk_door", "at": [3.45, 5.1], "name": "Inspect the chalk outline",
+     "text": "“In the dream it opened this way.” The arrow by the handle was erased and redrawn in the other direction several times."},
+    {"id": "alpina_moved_note", "at": [11.75, 4.65], "name": "Alpina’s note", "condition": "alpina_upstairs",
+     "text": "I moved the plans upstairs in the mansion. Southwest room. Alpina."}
+  ]
+}

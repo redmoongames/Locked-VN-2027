@@ -1,0 +1,29 @@
+{
+  "name": "Alpina’s room",
+  "floor": "bedroom",
+  "props": [
+    {"furniture": "single_bed", "cell": [2, 3]},
+    {"furniture": "rolltop", "cell": [4, 8]},
+    {"furniture": "archive_shelf", "cell": [4, 2]},
+    {"furniture": "waiting_bench", "cell": [12, 8]},
+    {"furniture": "card_index", "cell": [11, 7]}
+  ],
+  "lights": [
+    [8, 5.5, "#c8aa9a", 59, 1.13],
+    [19.25, 6, "#91a7bc", 52, 1.06]
+  ],
+  "actors": [
+    {"id": "alpina_upstairs", "template": "npc_alpina", "at": [9.5, 6.3], "condition": "alpina_upstairs",
+     "lines": ["If you notice a door leading somewhere else, write down what was beside it. Scratches change less often than rooms do."],
+     "variants": {
+       "dialogue_first": ["So there is a tenth level. I left room for it on the plan. Now we can compare the two staircases.",
+                          {"speaker": "Max", "text": "What if none of them looks like the way I came?"},
+                          "We’ll get a fresh sheet. And put your name on it."],
+       "dialogue_tapes": [{"speaker": "Max", "text": "That’s my voice on both tapes. Why did you say “this time”?"},
+                          "I listened to that part again myself. On one tape, you ask how I know your name. On the other, the question isn’t there.",
+                          "If you remember when you asked, tell me. That minute never lines up in my recordings."],
+       "dialogue_plans": [{"speaker": "Max", "text": "Both plans have the same mark by the fountain. The rest doesn’t line up."},
+                          "That’s why I’ll start at the fountain. If we reach the same door by different routes, we’ll know which part of the plan is lying."]
+     }}
+  ]
+}

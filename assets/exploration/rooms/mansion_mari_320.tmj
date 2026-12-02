@@ -10,7 +10,7 @@
   "tileheight": 16,
   "infinite": false,
   "nextlayerid": 14,
-  "nextobjectid": 517,
+  "nextobjectid": 544,
   "layers": [
     {
       "id": 1,
@@ -2458,12 +2458,12 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        8272,
+        8273,
+        8274,
+        8272,
+        8273,
+        8274,
         0,
         2,
         0,
@@ -2506,12 +2506,12 @@
         0,
         0,
         8210,
-        8210,
-        8210,
-        8210,
-        8210,
-        8210,
-        8210,
+        8275,
+        8276,
+        8277,
+        8275,
+        8276,
+        8277,
         0,
         2,
         0,
@@ -2829,9 +2829,9 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
+        8280,
+        8278,
+        8279,
         0,
         8268,
         0,
@@ -2877,9 +2877,9 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
+        8283,
+        8281,
+        8282,
         0,
         8264,
         8265,
@@ -4682,438 +4682,6 @@
       "opacity": 1,
       "objects": [
         {
-          "id": 153,
-          "name": "Зонтичница с тростью",
-          "x": 273,
-          "y": 317,
-          "width": 15,
-          "height": 35,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 230
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 15
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 35
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "umbrella_stand"
-            }
-          ]
-        },
-        {
-          "id": 154,
-          "name": "Консоль с гостевой книгой",
-          "x": 254,
-          "y": 183,
-          "width": 21,
-          "height": 25,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 269
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 21
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 25
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "guest_book"
-            }
-          ]
-        },
-        {
-          "id": 155,
-          "name": "Лампа под лестницей",
-          "x": 339,
-          "y": 221,
-          "width": 10,
-          "height": 18,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 314
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 18
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "stair_lamp"
-            }
-          ]
-        },
-        {
-          "id": 156,
-          "name": "Скамья у входа",
-          "x": 296,
-          "y": 343,
-          "width": 32,
-          "height": 25,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 346
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 32
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 25
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "waiting_bench"
-            }
-          ]
-        },
-        {
-          "id": 157,
-          "name": "Настенная вешалка с одним пальто",
-          "x": 255,
-          "y": 309,
-          "width": 10,
-          "height": 35,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 435
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 35
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "coat_rack"
-            }
-          ]
-        },
-        {
-          "id": 158,
-          "name": "Два старых портрета в одинаковых рамах",
-          "x": 415,
-          "y": 165,
-          "width": 26,
-          "height": 19,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 459
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 26
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 19
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "hall_portraits"
-            }
-          ]
-        },
-        {
-          "id": 159,
-          "name": "Бра у зеркала",
-          "x": 483,
-          "y": 328,
-          "width": 11,
-          "height": 20,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 501
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "mirror_sconce"
-            }
-          ]
-        },
-        {
-          "id": 162,
-          "name": "Два блюдца на стойке",
-          "x": 59,
-          "y": 207,
-          "width": 14,
-          "height": 5,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 609
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 14
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 24
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "two_saucers"
-            }
-          ]
-        },
-        {
-          "id": 166,
-          "name": "Сложенные салфетки на стойке",
-          "x": 82,
-          "y": 204,
-          "width": 9,
-          "height": 8,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 128
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 9
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 24
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "folded_napkins"
-            }
-          ]
-        },
-        {
           "id": 167,
           "name": "Запасной стул у стены",
           "x": 35,
@@ -5210,438 +4778,6 @@
           ]
         },
         {
-          "id": 180,
-          "name": "Подписанные папки",
-          "x": 313,
-          "y": 13,
-          "width": 15,
-          "height": 13,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 30
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 15
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 13
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 23
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "marked_folders"
-            }
-          ]
-        },
-        {
-          "id": 181,
-          "name": "Диктофон",
-          "x": 372,
-          "y": 70,
-          "width": 8,
-          "height": 9,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 67
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 9
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 34
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "recorder"
-            }
-          ]
-        },
-        {
-          "id": 182,
-          "name": "Сложенная записка Хоши",
-          "x": 340,
-          "y": 80,
-          "width": 9,
-          "height": 7,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 89
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 9
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 26
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "hoshi_letter"
-            }
-          ]
-        },
-        {
-          "id": 183,
-          "name": "Коробка с плёнками",
-          "x": 290,
-          "y": 48,
-          "width": 12,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 110
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "film_box"
-            }
-          ]
-        },
-        {
-          "id": 184,
-          "name": "Высокая картотека у западной стены",
-          "x": 273,
-          "y": 84,
-          "width": 14,
-          "height": 44,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 304
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 14
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 44
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "card_index"
-            }
-          ]
-        },
-        {
-          "id": 185,
-          "name": "Доска с датами и вырезками",
-          "x": 397,
-          "y": 54,
-          "width": 33,
-          "height": 25,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 336
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 33
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 25
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 9
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "archive_board"
-            }
-          ]
-        },
-        {
-          "id": 186,
-          "name": "Настольная лампа с зелёным абажуром",
-          "x": 320,
-          "y": 61,
-          "width": 16,
-          "height": 18,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 385
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 18
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 34
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "desk_lamp"
-            }
-          ]
-        },
-        {
-          "id": 187,
-          "name": "Раскрытый журнал попыток",
-          "x": 341,
-          "y": 70,
-          "width": 15,
-          "height": 9,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 429
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 15
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 9
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 34
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "open_ledger"
-            }
-          ]
-        },
-        {
-          "id": 188,
-          "name": "Старая труба вдоль стены",
-          "x": 468,
-          "y": 115,
-          "width": 49,
-          "height": 11,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 464
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 49
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 6
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "pipe"
-            }
-          ]
-        },
-        {
           "id": 190,
           "name": "Кухонная стойка",
           "x": 29,
@@ -5690,198 +4826,6 @@
           ]
         },
         {
-          "id": 192,
-          "name": "Напольные часы",
-          "x": 392,
-          "y": 190,
-          "width": 17,
-          "height": 54,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 949
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 17
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 54
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "clock"
-            }
-          ]
-        },
-        {
-          "id": 195,
-          "name": "Архивные полки",
-          "x": 290,
-          "y": 8,
-          "width": 124,
-          "height": 40,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 211
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 274
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 124
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 40
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "shelves"
-            }
-          ]
-        },
-        {
-          "id": 196,
-          "name": "Письменный стол",
-          "x": 324,
-          "y": 72,
-          "width": 57,
-          "height": 40,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 377
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 274
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 57
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 40
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "rolltop"
-            }
-          ]
-        },
-        {
-          "id": 197,
-          "name": "Зеркало",
-          "x": 462,
-          "y": 324,
-          "width": 21,
-          "height": 38,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
-            },
-            {
-              "name": "source_x",
-              "type": "int",
-              "value": 500
-            },
-            {
-              "name": "source_y",
-              "type": "int",
-              "value": 274
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 21
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 38
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 6
-            },
-            {
-              "name": "catalog_id",
-              "type": "string",
-              "value": "mirror"
-            }
-          ]
-        },
-        {
           "id": 198,
           "name": "Главная дверь",
           "x": 352,
@@ -5901,7 +4845,7 @@
         },
         {
           "id": 199,
-          "name": "На чердак",
+          "name": "To the attic",
           "x": 288,
           "y": 192,
           "width": 48,
@@ -5924,7 +4868,7 @@
         },
         {
           "id": 203,
-          "name": "В подвал",
+          "name": "To the basement",
           "x": 420,
           "y": 312,
           "width": 40,
@@ -5942,98 +4886,6 @@
               "name": "depth_offset",
               "type": "int",
               "value": -56
-            }
-          ]
-        },
-        {
-          "id": 334,
-          "name": "Стена фотолаборатории",
-          "x": 144,
-          "y": 24,
-          "width": 96,
-          "height": 44,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "hoshi_kitchen/darkroom_wall.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -400
-            }
-          ]
-        },
-        {
-          "id": 335,
-          "name": "Полароиды на прищепках",
-          "x": 150,
-          "y": 43,
-          "width": 83,
-          "height": 25,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "hoshi_kitchen/photo_line.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -100
-            }
-          ]
-        },
-        {
-          "id": 336,
-          "name": "Стол для проявки",
-          "x": 149,
-          "y": 70,
-          "width": 83,
-          "height": 33,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "hoshi_kitchen/photo_bench.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 0
-            }
-          ]
-        },
-        {
-          "id": 338,
-          "name": "Красный фонарь",
-          "x": 169,
-          "y": 50,
-          "width": 25,
-          "height": 16,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "hoshi_kitchen/safelight.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -100
             }
           ]
         },
@@ -6061,42 +4913,6 @@
           ]
         },
         {
-          "id": 341,
-          "name": "Кухонная плита",
-          "x": 20,
-          "y": 286,
-          "width": 24,
-          "height": 32,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "hoshi_kitchen/oven.png"
-            }
-          ]
-        },
-        {
-          "id": 343,
-          "name": "Мойка",
-          "x": 178,
-          "y": 319,
-          "width": 32,
-          "height": 24,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "hoshi_kitchen/sink.png"
-            }
-          ]
-        },
-        {
           "id": 435,
           "name": "Полка для припасов",
           "x": 512,
@@ -6110,7 +4926,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/pantry_side.png"
+              "value": "sprites/objects/pantry/side.png"
             },
             {
               "name": "furniture_id",
@@ -6158,7 +4974,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/sink_front.png"
+              "value": "sprites/objects/sink/front.png"
             },
             {
               "name": "furniture_id",
@@ -6199,7 +5015,7 @@
         },
         {
           "id": 439,
-          "name": "Столешница",
+          "name": "Разделочный стол у стены",
           "x": 576,
           "y": 157,
           "width": 48,
@@ -6211,7 +5027,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/counter_front.png"
+              "value": "sprites/objects/counter/front.png"
             },
             {
               "name": "furniture_id",
@@ -6247,7 +5063,7 @@
         },
         {
           "id": 441,
-          "name": "Плита",
+          "name": "Эмалированная плита с духовкой",
           "x": 624,
           "y": 156,
           "width": 32,
@@ -6259,7 +5075,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/stove_front.png"
+              "value": "sprites/objects/stove/front.png"
             },
             {
               "name": "furniture_id",
@@ -6312,7 +5128,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/fuel_side.png"
+              "value": "sprites/objects/fuel/side.png"
             },
             {
               "name": "furniture_id",
@@ -6360,7 +5176,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/buffet_front.png"
+              "value": "sprites/objects/buffet/front.png"
             },
             {
               "name": "furniture_id",
@@ -6408,7 +5224,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/card_table_front.png"
+              "value": "sprites/objects/card_table/front.png"
             },
             {
               "name": "furniture_id",
@@ -6456,7 +5272,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/chair_side.png"
+              "value": "sprites/objects/chair/side.png"
             },
             {
               "name": "furniture_id",
@@ -6504,7 +5320,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/fallen_chair_front.png"
+              "value": "sprites/objects/fallen_chair/front.png"
             },
             {
               "name": "furniture_id",
@@ -6545,59 +5361,6 @@
         },
         {
           "id": 453,
-          "name": "Развалившийся комод",
-          "x": 688,
-          "y": 291,
-          "width": 32,
-          "height": 45,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "mari_wing/dresser_front.png"
-            },
-            {
-              "name": "furniture_id",
-              "type": "string",
-              "value": "dresser"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "front"
-            },
-            {
-              "name": "footprint_width",
-              "type": "int",
-              "value": 2
-            },
-            {
-              "name": "footprint_depth",
-              "type": "int",
-              "value": 2
-            },
-            {
-              "name": "footprint_x",
-              "type": "int",
-              "value": 688
-            },
-            {
-              "name": "footprint_y",
-              "type": "int",
-              "value": 304
-            },
-            {
-              "name": "repair_prop",
-              "type": "string",
-              "value": "kitchen_pile"
-            }
-          ]
-        },
-        {
-          "id": 455,
           "name": "Выпавший ящик",
           "x": 720,
           "y": 315,
@@ -6610,7 +5373,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/drawer_side.png"
+              "value": "sprites/objects/drawer/side.png"
             },
             {
               "name": "furniture_id",
@@ -6650,7 +5413,7 @@
           ]
         },
         {
-          "id": 457,
+          "id": 455,
           "name": "Продавленное кресло",
           "x": 688,
           "y": 323,
@@ -6663,7 +5426,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/armchair_side.png"
+              "value": "sprites/objects/armchair/side.png"
             },
             {
               "name": "furniture_id",
@@ -6703,7 +5466,7 @@
           ]
         },
         {
-          "id": 459,
+          "id": 457,
           "name": "Столешница на ребре",
           "x": 720,
           "y": 324,
@@ -6716,7 +5479,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/loose_top_side.png"
+              "value": "sprites/objects/loose_top/side.png"
             },
             {
               "name": "furniture_id",
@@ -6756,7 +5519,7 @@
           ]
         },
         {
-          "id": 461,
+          "id": 459,
           "name": "Эмалированный таз",
           "x": 544,
           "y": 190,
@@ -6769,7 +5532,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/basin_front.png"
+              "value": "sprites/objects/basin/front.png"
             },
             {
               "name": "furniture_id",
@@ -6809,12 +5572,12 @@
           ]
         },
         {
-          "id": 463,
+          "id": 461,
           "name": "Двуспальная кровать Мари",
           "x": 704,
-          "y": 238,
+          "y": 243,
           "width": 48,
-          "height": 50,
+          "height": 61,
           "type": "sprite",
           "visible": true,
           "rotation": 0,
@@ -6822,7 +5585,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/mari_bed_front.png"
+              "value": "sprites/objects/mari_bed/front.png"
             },
             {
               "name": "furniture_id",
@@ -6842,7 +5605,7 @@
             {
               "name": "footprint_depth",
               "type": "int",
-              "value": 2
+              "value": 3
             },
             {
               "name": "footprint_x",
@@ -6862,9 +5625,9 @@
           ]
         },
         {
-          "id": 465,
+          "id": 463,
           "name": "Складная ширма",
-          "x": 688,
+          "x": 672,
           "y": 267,
           "width": 32,
           "height": 37,
@@ -6875,7 +5638,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/screen_front.png"
+              "value": "sprites/objects/screen/front.png"
             },
             {
               "name": "furniture_id",
@@ -6900,7 +5663,7 @@
             {
               "name": "footprint_x",
               "type": "int",
-              "value": 688
+              "value": 672
             },
             {
               "name": "footprint_y",
@@ -6910,7 +5673,7 @@
           ]
         },
         {
-          "id": 467,
+          "id": 465,
           "name": "Запасной стул у стены",
           "x": 544,
           "y": 222,
@@ -6923,7 +5686,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/chair_stored_front.png"
+              "value": "sprites/objects/chair/stored/front.png"
             },
             {
               "name": "furniture_id",
@@ -6963,7 +5726,7 @@
           ]
         },
         {
-          "id": 469,
+          "id": 467,
           "name": "Убранный таз",
           "x": 512,
           "y": 270,
@@ -6976,7 +5739,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/basin_stored_side.png"
+              "value": "sprites/objects/basin/stored/side.png"
             },
             {
               "name": "furniture_id",
@@ -7016,12 +5779,12 @@
           ]
         },
         {
-          "id": 471,
+          "id": 469,
           "name": "Односпальная кровать Хоши",
-          "x": 26,
-          "y": 94,
-          "width": 28,
-          "height": 50,
+          "x": 32,
+          "y": 99,
+          "width": 32,
+          "height": 61,
           "type": "sprite",
           "visible": true,
           "rotation": 0,
@@ -7029,7 +5792,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/bed_front.png"
+              "value": "sprites/objects/bed/front.png"
             },
             {
               "name": "furniture_id",
@@ -7044,12 +5807,12 @@
             {
               "name": "footprint_width",
               "type": "int",
-              "value": 1
+              "value": 2
             },
             {
               "name": "footprint_depth",
               "type": "int",
-              "value": 2
+              "value": 3
             },
             {
               "name": "footprint_x",
@@ -7069,7 +5832,7 @@
           ]
         },
         {
-          "id": 473,
+          "id": 471,
           "name": "Стол со снимками",
           "x": 64,
           "y": 96,
@@ -7082,7 +5845,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/photo_desk_front.png"
+              "value": "sprites/objects/photo_desk/front.png"
             },
             {
               "name": "furniture_id",
@@ -7117,7 +5880,7 @@
           ]
         },
         {
-          "id": 475,
+          "id": 473,
           "name": "Ящик Хоши",
           "x": 80,
           "y": 140,
@@ -7130,7 +5893,7 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/photo_box_side.png"
+              "value": "sprites/objects/photo_box/side.png"
             },
             {
               "name": "furniture_id",
@@ -7165,7 +5928,997 @@
           ]
         },
         {
+          "id": 475,
+          "name": "Стол для проявки",
+          "x": 144,
+          "y": 61,
+          "width": 80,
+          "height": 35,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/photo_bench/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "photo_bench"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 144
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 80
+            }
+          ]
+        },
+        {
           "id": 477,
+          "name": "Скамья у входа",
+          "x": 304,
+          "y": 339,
+          "width": 32,
+          "height": 29,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/waiting_bench/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "waiting_bench"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 304
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 352
+            }
+          ]
+        },
+        {
+          "id": 479,
+          "name": "Письменный стол",
+          "x": 320,
+          "y": 67,
+          "width": 64,
+          "height": 61,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/rolltop/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "rolltop"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 320
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 96
+            }
+          ]
+        },
+        {
+          "id": 481,
+          "name": "Консоль с гостевой книгой",
+          "x": 256,
+          "y": 175,
+          "width": 32,
+          "height": 33,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/guest_book/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "guest_book"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 256
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 192
+            }
+          ]
+        },
+        {
+          "id": 483,
+          "name": "Картотека",
+          "x": 272,
+          "y": 82,
+          "width": 16,
+          "height": 46,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/card_index/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "card_index"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 272
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 112
+            }
+          ]
+        },
+        {
+          "id": 485,
+          "name": "Узкие напольные часы",
+          "x": 400,
+          "y": 192,
+          "width": 16,
+          "height": 48,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/floor_clock_narrow/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "floor_clock_narrow"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 400
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 224
+            }
+          ]
+        },
+        {
+          "id": 487,
+          "name": "Кухонная плита",
+          "x": 16,
+          "y": 284,
+          "width": 32,
+          "height": 36,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/stove_hoshi/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "stove_hoshi"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 304
+            }
+          ]
+        },
+        {
+          "id": 489,
+          "name": "Мойка Хоши",
+          "x": 176,
+          "y": 299,
+          "width": 32,
+          "height": 37,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/kitchen_sink/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "kitchen_sink"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 176
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 320
+            }
+          ]
+        },
+        {
+          "id": 491,
+          "name": "Разделочный стол",
+          "x": 80,
+          "y": 270,
+          "width": 48,
+          "height": 50,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/prep_table/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "prep_table"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 80
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 288
+            }
+          ]
+        },
+        {
+          "id": 493,
+          "name": "Архивная секция",
+          "x": 288,
+          "y": 4,
+          "width": 64,
+          "height": 44,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/archive_shelf/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "archive_shelf"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 288
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 32
+            }
+          ]
+        },
+        {
+          "id": 495,
+          "name": "Архивная секция",
+          "x": 352,
+          "y": 4,
+          "width": 64,
+          "height": 44,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/archive_shelf/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "archive_shelf"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 352
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 32
+            }
+          ]
+        },
+        {
+          "id": 497,
+          "name": "Зонтичница с тростью",
+          "x": 272,
+          "y": 311,
+          "width": 16,
+          "height": 41,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/umbrella_stand/front.png"
+            },
+            {
+              "name": "furniture_id",
+              "type": "string",
+              "value": "umbrella_stand"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "front"
+            },
+            {
+              "name": "footprint_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 272
+            },
+            {
+              "name": "footprint_y",
+              "type": "int",
+              "value": 336
+            }
+          ]
+        },
+        {
+          "id": 499,
+          "name": "Настенная вешалка",
+          "x": 240,
+          "y": 304,
+          "width": 16,
+          "height": 32,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/wall_coat_rack/1x2.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "wall_coat_rack"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "1x2"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 240
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 304
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -32
+            }
+          ]
+        },
+        {
+          "id": 500,
+          "name": "Зеркало",
+          "x": 496,
+          "y": 336,
+          "width": 16,
+          "height": 32,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/mirror/1x2_broken.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "mirror"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "1x2_broken"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 496
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 336
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -32
+            }
+          ]
+        },
+        {
+          "id": 501,
+          "name": "Настенное бра",
+          "x": 496,
+          "y": 288,
+          "width": 16,
+          "height": 16,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/sconce/broken.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "sconce"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "broken"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 496
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 288
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -16
+            }
+          ]
+        },
+        {
+          "id": 502,
+          "name": "Настенная лампа",
+          "x": 368,
+          "y": 176,
+          "width": 16,
+          "height": 16,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/passage_lamp/lit.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "passage_lamp"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "lit"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 368
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 176
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -16
+            }
+          ]
+        },
+        {
+          "id": 503,
+          "name": "Настенная труба",
+          "x": 464,
+          "y": 112,
+          "width": 48,
+          "height": 16,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/pipe/3x1.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "pipe"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "3x1"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 464
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 112
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -16
+            }
+          ]
+        },
+        {
+          "id": 504,
+          "name": "Записки с нитками",
+          "x": 400,
+          "y": 16,
+          "width": 32,
+          "height": 32,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/wall_objects/investigation_notes/2x2.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "investigation_notes"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "2x2"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 400
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -32
+            }
+          ]
+        },
+        {
+          "id": 505,
+          "name": "Полароиды на прищепках",
+          "x": 144,
+          "y": 48,
+          "width": 96,
+          "height": 16,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/hanging_objects/photo_line/photo_line_6x1.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "ceiling"
+            },
+            {
+              "name": "hanging_object_id",
+              "type": "string",
+              "value": "photo_line"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "6x1"
+            }
+          ]
+        },
+        {
+          "id": 506,
+          "name": "Красный фонарь",
+          "x": 177,
+          "y": 60,
+          "width": 32,
+          "height": 16,
+          "type": "sprite",
+          "visible": true,
+          "rotation": 0,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/hanging_objects/safelight/2x1.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "ceiling"
+            },
+            {
+              "name": "hanging_object_id",
+              "type": "string",
+              "value": "safelight"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "2x1"
+            }
+          ]
+        },
+        {
+          "id": 507,
           "name": "Рама прохода в чулан",
           "x": 48,
           "y": 176,
@@ -7188,12 +6941,12 @@
           ]
         },
         {
-          "id": 478,
-          "name": "Фартук и рабочая лампа",
-          "x": 544,
+          "id": 508,
+          "name": "Рабочая лампа",
+          "x": 592,
           "y": 153,
-          "width": 112,
-          "height": 20,
+          "width": 32,
+          "height": 16,
           "type": "sprite",
           "visible": true,
           "rotation": 0,
@@ -7201,12 +6954,37 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/backsplash.png"
+              "value": "mari_wing/work_lamp.png"
             },
             {
               "name": "depth_offset",
               "type": "int",
-              "value": -490
+              "value": -480
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 592
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 160
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 1
             },
             {
               "name": "repair_prop",
@@ -7216,7 +6994,7 @@
           ]
         },
         {
-          "id": 479,
+          "id": 509,
           "name": "Лужа у мойки",
           "x": 541,
           "y": 195,
@@ -7244,7 +7022,7 @@
           ]
         },
         {
-          "id": 480,
+          "id": 510,
           "name": "Битая плитка",
           "x": 560,
           "y": 208,
@@ -7272,7 +7050,7 @@
           ]
         },
         {
-          "id": 481,
+          "id": 511,
           "name": "Осколки посуды",
           "x": 549,
           "y": 202,
@@ -7300,7 +7078,7 @@
           ]
         },
         {
-          "id": 482,
+          "id": 512,
           "name": "Провал в полу у кровати Мари",
           "x": 701,
           "y": 237,
@@ -7328,35 +7106,12 @@
           ]
         },
         {
-          "id": 483,
-          "name": "Кладка вокруг окна Мари",
-          "x": 704,
-          "y": 148,
-          "width": 48,
-          "height": 28,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "mari_wing/window_wall.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -470
-            }
-          ]
-        },
-        {
-          "id": 484,
+          "id": 513,
           "name": "Окно Мари",
-          "x": 708,
-          "y": 149,
-          "width": 36,
-          "height": 27,
+          "x": 704,
+          "y": 144,
+          "width": 48,
+          "height": 32,
           "type": "sprite",
           "visible": true,
           "rotation": 0,
@@ -7364,12 +7119,47 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/window_front.png"
+              "value": "sprites/wall_objects/mari_window/3x2.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "mari_window"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "3x2"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 704
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 144
             },
             {
               "name": "depth_offset",
               "type": "int",
-              "value": -440
+              "value": -32
             },
             {
               "name": "repair_prop",
@@ -7379,53 +7169,7 @@
           ]
         },
         {
-          "id": 485,
-          "name": "Облезлая штукатурка",
-          "x": 60,
-          "y": 95,
-          "width": 34,
-          "height": 13,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "mari_wing/damp_plaster.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -450
-            }
-          ]
-        },
-        {
-          "id": 486,
-          "name": "Обломки досок, верёвка и старые бумаги",
-          "x": 17,
-          "y": 122,
-          "width": 79,
-          "height": 47,
-          "type": "sprite",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "mari_wing/closet_debris.png"
-            },
-            {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -500
-            }
-          ]
-        },
-        {
-          "id": 487,
+          "id": 514,
           "name": "Стопка коробок у стены",
           "x": 16,
           "y": 91,
@@ -7448,7 +7192,7 @@
           ]
         },
         {
-          "id": 489,
+          "id": 516,
           "name": "Открытые коробки",
           "x": 16,
           "y": 139,
@@ -7471,7 +7215,7 @@
           ]
         },
         {
-          "id": 491,
+          "id": 518,
           "name": "Коробки у порога",
           "x": 31,
           "y": 155,
@@ -7494,7 +7238,7 @@
           ]
         },
         {
-          "id": 493,
+          "id": 520,
           "name": "Стопка коробок в углу",
           "x": 78,
           "y": 139,
@@ -7517,12 +7261,12 @@
           ]
         },
         {
-          "id": 495,
-          "name": "Паутина над кроватью",
+          "id": 522,
+          "name": "Паутина",
           "x": 8,
           "y": 96,
-          "width": 29,
-          "height": 21,
+          "width": 32,
+          "height": 32,
           "type": "sprite",
           "visible": true,
           "rotation": 0,
@@ -7530,21 +7274,31 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/web_corner.png"
+              "value": "sprites/hanging_objects/cobweb/2x2.png"
             },
             {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -400
+              "name": "mount",
+              "type": "string",
+              "value": "ceiling"
+            },
+            {
+              "name": "hanging_object_id",
+              "type": "string",
+              "value": "cobweb"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "2x2"
             }
           ]
         },
         {
-          "id": 496,
-          "name": "Паутина над снимками",
+          "id": 523,
+          "name": "Паутина",
           "x": 76,
           "y": 96,
-          "width": 20,
+          "width": 16,
           "height": 16,
           "type": "sprite",
           "visible": true,
@@ -7553,21 +7307,31 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/web_small.png"
+              "value": "sprites/hanging_objects/cobweb/1x1.png"
             },
             {
-              "name": "depth_offset",
-              "type": "int",
-              "value": -390
+              "name": "mount",
+              "type": "string",
+              "value": "ceiling"
+            },
+            {
+              "name": "hanging_object_id",
+              "type": "string",
+              "value": "cobweb"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "1x1"
             }
           ]
         },
         {
-          "id": 497,
-          "name": "Паутина между коробками",
+          "id": 524,
+          "name": "Паутина",
           "x": 72,
           "y": 141,
-          "width": 20,
+          "width": 16,
           "height": 16,
           "type": "sprite",
           "visible": true,
@@ -7576,17 +7340,27 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mari_wing/web_small.png"
+              "value": "sprites/hanging_objects/cobweb/1x1.png"
             },
             {
-              "name": "depth_offset",
-              "type": "int",
-              "value": 13
+              "name": "mount",
+              "type": "string",
+              "value": "ceiling"
+            },
+            {
+              "name": "hanging_object_id",
+              "type": "string",
+              "value": "cobweb"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "1x1"
             }
           ]
         },
         {
-          "id": 498,
+          "id": 525,
           "name": "Фонарь на столе",
           "x": 81,
           "y": 95,
@@ -9968,90 +9742,6 @@
           "properties": []
         },
         {
-          "id": 73,
-          "name": "Часы",
-          "type": "",
-          "x": 392,
-          "y": 228,
-          "width": 17,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 76,
-          "name": "Архивные полки",
-          "type": "",
-          "x": 290,
-          "y": 32,
-          "width": 124,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 77,
-          "name": "Письменный стол",
-          "type": "",
-          "x": 324,
-          "y": 80,
-          "width": 57,
-          "height": 32,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 78,
-          "name": "Зеркало",
-          "type": "",
-          "x": 464,
-          "y": 352,
-          "width": 16,
-          "height": 10,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 80,
-          "name": "Зонтичница с тростью",
-          "type": "",
-          "x": 273,
-          "y": 336,
-          "width": 15,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 82,
-          "name": "Консоль с гостевой книгой",
-          "type": "",
-          "x": 256,
-          "y": 192,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 85,
-          "name": "Скамья у входа",
-          "type": "",
-          "x": 296,
-          "y": 352,
-          "width": 32,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
           "id": 99,
           "name": "Запасной стул у стены",
           "type": "",
@@ -10071,30 +9761,6 @@
           "y": 113,
           "width": 16,
           "height": 12,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 121,
-          "name": "Коробка с плёнками",
-          "type": "",
-          "x": 290,
-          "y": 48,
-          "width": 12,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": []
-        },
-        {
-          "id": 123,
-          "name": "Высокая картотека у западной стены",
-          "type": "",
-          "x": 273,
-          "y": 84,
-          "width": 14,
-          "height": 44,
           "rotation": 0,
           "visible": true,
           "properties": []
@@ -10145,42 +9811,6 @@
           "rotation": 0,
           "visible": true,
           "type": "",
-          "properties": []
-        },
-        {
-          "id": 337,
-          "name": "Стол для проявки",
-          "x": 150,
-          "y": 83,
-          "width": 80,
-          "height": 19,
-          "type": "",
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "id": 342,
-          "name": "Кухонная плита",
-          "x": 22,
-          "y": 303,
-          "width": 20,
-          "height": 15,
-          "type": "",
-          "visible": true,
-          "rotation": 0,
-          "properties": []
-        },
-        {
-          "id": 344,
-          "name": "Мойка",
-          "x": 180,
-          "y": 328,
-          "width": 30,
-          "height": 15,
-          "type": "",
-          "visible": true,
-          "rotation": 0,
           "properties": []
         },
         {
@@ -11193,7 +10823,7 @@
         },
         {
           "id": 440,
-          "name": "Столешница основание",
+          "name": "Разделочный стол у стены основание",
           "x": 576,
           "y": 176,
           "width": 48,
@@ -11205,7 +10835,7 @@
         },
         {
           "id": 442,
-          "name": "Плита основание",
+          "name": "Эмалированная плита с духовкой основание",
           "x": 624,
           "y": 176,
           "width": 32,
@@ -11288,29 +10918,6 @@
         },
         {
           "id": 454,
-          "name": "Развалившийся комод основание",
-          "x": 688,
-          "y": 304,
-          "width": 32,
-          "height": 32,
-          "type": "",
-          "visible": true,
-          "rotation": 0,
-          "properties": [
-            {
-              "name": "repair_prop",
-              "type": "string",
-              "value": "kitchen_pile"
-            },
-            {
-              "name": "after_repair",
-              "type": "bool",
-              "value": false
-            }
-          ]
-        },
-        {
-          "id": 456,
           "name": "Выпавший ящик основание",
           "x": 720,
           "y": 320,
@@ -11333,7 +10940,7 @@
           ]
         },
         {
-          "id": 458,
+          "id": 456,
           "name": "Продавленное кресло основание",
           "x": 688,
           "y": 336,
@@ -11356,7 +10963,7 @@
           ]
         },
         {
-          "id": 460,
+          "id": 458,
           "name": "Столешница на ребре основание",
           "x": 720,
           "y": 336,
@@ -11379,7 +10986,7 @@
           ]
         },
         {
-          "id": 462,
+          "id": 460,
           "name": "Эмалированный таз основание",
           "x": 544,
           "y": 192,
@@ -11402,21 +11009,21 @@
           ]
         },
         {
-          "id": 464,
+          "id": 462,
           "name": "Двуспальная кровать Мари основание",
           "x": 704,
           "y": 256,
           "width": 48,
-          "height": 32,
+          "height": 48,
           "type": "",
           "visible": true,
           "rotation": 0,
           "properties": []
         },
         {
-          "id": 466,
+          "id": 464,
           "name": "Складная ширма основание",
-          "x": 688,
+          "x": 672,
           "y": 288,
           "width": 32,
           "height": 16,
@@ -11426,7 +11033,7 @@
           "properties": []
         },
         {
-          "id": 468,
+          "id": 466,
           "name": "Запасной стул у стены основание",
           "x": 544,
           "y": 240,
@@ -11449,7 +11056,7 @@
           ]
         },
         {
-          "id": 470,
+          "id": 468,
           "name": "Убранный таз основание",
           "x": 512,
           "y": 272,
@@ -11472,19 +11079,19 @@
           ]
         },
         {
-          "id": 472,
+          "id": 470,
           "name": "Односпальная кровать Хоши основание",
           "x": 32,
           "y": 112,
-          "width": 16,
-          "height": 32,
+          "width": 32,
+          "height": 48,
           "type": "",
           "visible": true,
           "rotation": 0,
           "properties": []
         },
         {
-          "id": 474,
+          "id": 472,
           "name": "Стол со снимками основание",
           "x": 64,
           "y": 112,
@@ -11496,7 +11103,7 @@
           "properties": []
         },
         {
-          "id": 476,
+          "id": 474,
           "name": "Ящик Хоши основание",
           "x": 80,
           "y": 144,
@@ -11508,7 +11115,151 @@
           "properties": []
         },
         {
+          "id": 476,
+          "name": "Стол для проявки основание",
+          "x": 144,
+          "y": 80,
+          "width": 80,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 478,
+          "name": "Скамья у входа основание",
+          "x": 304,
+          "y": 352,
+          "width": 32,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 480,
+          "name": "Письменный стол основание",
+          "x": 320,
+          "y": 96,
+          "width": 64,
+          "height": 32,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 482,
+          "name": "Консоль с гостевой книгой основание",
+          "x": 256,
+          "y": 192,
+          "width": 32,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 484,
+          "name": "Картотека основание",
+          "x": 272,
+          "y": 112,
+          "width": 16,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 486,
+          "name": "Узкие напольные часы основание",
+          "x": 400,
+          "y": 224,
+          "width": 16,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
           "id": 488,
+          "name": "Кухонная плита основание",
+          "x": 16,
+          "y": 304,
+          "width": 32,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 490,
+          "name": "Мойка Хоши основание",
+          "x": 176,
+          "y": 320,
+          "width": 32,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 492,
+          "name": "Разделочный стол основание",
+          "x": 80,
+          "y": 288,
+          "width": 48,
+          "height": 32,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 494,
+          "name": "Архивная секция основание",
+          "x": 288,
+          "y": 32,
+          "width": 64,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 496,
+          "name": "Архивная секция основание",
+          "x": 352,
+          "y": 32,
+          "width": 64,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 498,
+          "name": "Зонтичница с тростью основание",
+          "x": 272,
+          "y": 336,
+          "width": 16,
+          "height": 16,
+          "type": "",
+          "visible": true,
+          "rotation": 0,
+          "properties": []
+        },
+        {
+          "id": 515,
           "name": "Стопка коробок у стены",
           "x": 16,
           "y": 112,
@@ -11520,7 +11271,7 @@
           "properties": []
         },
         {
-          "id": 490,
+          "id": 517,
           "name": "Открытые коробки",
           "x": 16,
           "y": 144,
@@ -11532,7 +11283,7 @@
           "properties": []
         },
         {
-          "id": 492,
+          "id": 519,
           "name": "Коробки у порога",
           "x": 31,
           "y": 160,
@@ -11544,7 +11295,7 @@
           "properties": []
         },
         {
-          "id": 494,
+          "id": 521,
           "name": "Стопка коробок в углу",
           "x": 78,
           "y": 160,
@@ -11556,7 +11307,7 @@
           "properties": []
         },
         {
-          "id": 507,
+          "id": 534,
           "name": "Провал в полу у кровати Мари",
           "x": 704,
           "y": 240,
@@ -11574,7 +11325,7 @@
           ]
         },
         {
-          "id": 508,
+          "id": 535,
           "name": "Разбитый кафель",
           "x": 560,
           "y": 208,
@@ -11622,7 +11373,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Замок не поддаётся. За дверью тихо."
+              "value": "The lock won’t give. It’s quiet beyond the door."
             }
           ]
         },
@@ -11630,8 +11381,8 @@
           "id": 140,
           "name": "clock",
           "type": "inspect",
-          "x": 396,
-          "y": 225,
+          "x": 404,
+          "y": 241,
           "width": 8,
           "height": 8,
           "rotation": 0,
@@ -11645,7 +11396,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Стрелки застыли. Маятник неподвижен."
+              "value": "The hands have stopped. The pendulum is still."
             }
           ]
         },
@@ -11668,7 +11419,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Ящик закрыт. Из-под крышки видны уголки снимков."
+              "value": "The box is closed. The corners of photographs peek out from under the lid."
             }
           ]
         },
@@ -11691,7 +11442,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Служебным ходом можно вернуться из спальни к часам в холле."
+              "value": "The service passage leads back from the bedroom to the clock in the foyer."
             }
           ]
         },
@@ -11714,60 +11465,14 @@
             {
               "name": "message",
               "type": "string",
-              "value": "На верхней карте — портрет Мари."
-            }
-          ]
-        },
-        {
-          "id": 144,
-          "name": "archive_records",
-          "type": "inspect",
-          "x": 372,
-          "y": 84,
-          "width": 8,
-          "height": 8,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "interaction_distance",
-              "type": "int",
-              "value": 24
-            },
-            {
-              "name": "message",
-              "type": "string",
-              "value": "На кассете отмечены даты предыдущих встреч."
-            }
-          ]
-        },
-        {
-          "id": 145,
-          "name": "archive_note",
-          "type": "inspect",
-          "x": 340,
-          "y": 100,
-          "width": 8,
-          "height": 8,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "interaction_distance",
-              "type": "int",
-              "value": 24
-            },
-            {
-              "name": "message",
-              "type": "string",
-              "value": "Сложенная записка Хоши. Бумага стёрлась на сгибах."
+              "value": "The top card bears Mari’s portrait."
             }
           ]
         },
         {
           "id": 209,
           "name": "mirror",
-          "x": 468,
+          "x": 481,
           "y": 356,
           "width": 8,
           "height": 8,
@@ -11783,7 +11488,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "В мутном стекле отражается лестница."
+              "value": "The cloudy glass reflects a staircase."
             }
           ]
         },
@@ -11876,12 +11581,12 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Я здесь. Плита опять еле греет, но чай ещё горячий.\", \"portrait\": \"art/hoshi/game-portraits/06-hesitate-to-speak.png\"}, {\"text\": \"Слева за стойкой мой чулан. А за тёмной портьерой — фотолаборатория.\", \"portrait\": \"art/hoshi/game-portraits/03-pendant-grip.png\"}, {\"text\": \"Можешь зайти. Только оставь красный свет как есть.\", \"portrait\": \"art/hoshi/game-portraits/05-tote-shield.png\"}]"
+              "value": "[{\"text\": \"I’m here. The stove barely heats up again, but the tea is still hot.\", \"portrait\": \"art/Legacy/hoshi/game-portraits/06-hesitate-to-speak.png\"}, {\"text\": \"My storeroom is to the left behind the counter. The darkroom is behind the dark curtain.\", \"portrait\": \"art/Legacy/hoshi/game-portraits/03-pendant-grip.png\"}, {\"text\": \"You can come in. Just leave the red light on.\", \"portrait\": \"art/Legacy/hoshi/game-portraits/05-tote-shield.png\"}]"
             },
             {
               "name": "display_name",
               "type": "string",
-              "value": "Хоши"
+              "value": "Hoshi"
             },
             {
               "name": "solid",
@@ -11959,7 +11664,7 @@
             {
               "name": "display_name",
               "type": "string",
-              "value": "Мари"
+              "value": "Mari"
             },
             {
               "name": "interaction_distance",
@@ -11969,7 +11674,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Проходи. Стол я переставила сюда, из кухни.\", \"portrait\": \"art/mari/game-portraits/cards.png\"}, {\"text\": \"Хоши осталась там. Говорит, ей так ближе к её снимкам.\", \"portrait\": \"art/mari/game-portraits/crossed-arms.png\"}, {\"text\": \"Если сядешь за стол, колоду оставь мне.\", \"portrait\": \"art/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\": \"Come in. I moved the table here from the kitchen.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"Hoshi stayed there. She says it’s closer to her photos.\", \"portrait\": \"art/Legacy/mari/game-portraits/crossed-arms.png\"}, {\"text\": \"If you sit at the table, leave the deck for me.\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\"}]"
             }
           ]
         },
@@ -12027,7 +11732,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Альпина: «Я записывала каждую попытку»."
+              "value": "Alpina: “I recorded every attempt.”"
             },
             {
               "name": "palette_map",
@@ -12057,7 +11762,7 @@
             {
               "name": "display_name",
               "type": "string",
-              "value": "Альпина"
+              "value": "Alpina"
             },
             {
               "name": "solid",
@@ -12085,7 +11790,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Три кюветы. Хоши расставила их по порядку, чтобы ничего не перепутать в красном свете."
+              "value": "Three developing trays. Hoshi set them in order so she wouldn’t mix them up in the red light."
             }
           ]
         },
@@ -12108,7 +11813,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "Полароид и пачка кассет. На снимках над столом — кухня, чулан и дверь, которой Макс пока не видел."
+              "value": "A Polaroid and a stack of tapes. The photos above the table show a kitchen, a storeroom and a door Max hasn’t seen yet."
             }
           ]
         },
@@ -13093,7 +12798,7 @@
           ]
         },
         {
-          "id": 499,
+          "id": 526,
           "name": "mari_repair_leak",
           "x": 547,
           "y": 185,
@@ -13116,7 +12821,7 @@
           ]
         },
         {
-          "id": 500,
+          "id": 527,
           "name": "mari_repair_tile",
           "x": 560,
           "y": 209,
@@ -13139,7 +12844,7 @@
           ]
         },
         {
-          "id": 501,
+          "id": 528,
           "name": "mari_repair_pile",
           "x": 688,
           "y": 311,
@@ -13162,7 +12867,7 @@
           ]
         },
         {
-          "id": 502,
+          "id": 529,
           "name": "mari_repair_floor",
           "x": 704,
           "y": 240,
@@ -13185,7 +12890,7 @@
           ]
         },
         {
-          "id": 503,
+          "id": 530,
           "name": "mari_repair_window",
           "x": 720,
           "y": 176,
@@ -13208,7 +12913,7 @@
           ]
         },
         {
-          "id": 504,
+          "id": 531,
           "name": "mari_repair_bed",
           "x": 704,
           "y": 264,
@@ -13231,12 +12936,12 @@
           ]
         },
         {
-          "id": 505,
+          "id": 532,
           "name": "hoshi_repair_bed",
-          "x": 42,
-          "y": 132,
-          "width": 7,
-          "height": 11,
+          "x": 64,
+          "y": 140,
+          "width": 6,
+          "height": 16,
           "type": "repair",
           "visible": true,
           "rotation": 0,
@@ -13254,7 +12959,7 @@
           ]
         },
         {
-          "id": 506,
+          "id": 533,
           "name": "hoshi_repair_lantern",
           "x": 79,
           "y": 124,
@@ -13290,7 +12995,7 @@
       "objects": [
         {
           "id": 202,
-          "name": "На чердак",
+          "name": "To the attic",
           "x": 295,
           "y": 192,
           "width": 34,
@@ -13323,7 +13028,7 @@
         },
         {
           "id": 206,
-          "name": "В подвал",
+          "name": "To the basement",
           "x": 427,
           "y": 312,
           "width": 26,
@@ -13492,7 +13197,7 @@
           "properties": []
         },
         {
-          "id": 516,
+          "id": 543,
           "name": "mari_wing_entrance",
           "x": 522,
           "y": 316,
@@ -13551,8 +13256,8 @@
         {
           "id": 214,
           "name": "Лампа у лестницы на чердак",
-          "x": 342,
-          "y": 235,
+          "x": 376,
+          "y": 195,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -13813,7 +13518,7 @@
           ]
         },
         {
-          "id": 509,
+          "id": 536,
           "name": "Свет над картами",
           "x": 625,
           "y": 274,
@@ -13841,7 +13546,7 @@
           ]
         },
         {
-          "id": 510,
+          "id": 537,
           "name": "Свет над столешницей",
           "x": 601,
           "y": 198,
@@ -13874,7 +13579,7 @@
           ]
         },
         {
-          "id": 511,
+          "id": 538,
           "name": "Сырой кафель",
           "x": 561,
           "y": 210,
@@ -13902,7 +13607,7 @@
           ]
         },
         {
-          "id": 512,
+          "id": 539,
           "name": "Свет у кровати Мари",
           "x": 725,
           "y": 268,
@@ -13930,7 +13635,7 @@
           ]
         },
         {
-          "id": 513,
+          "id": 540,
           "name": "Фонарь Хоши",
           "x": 78,
           "y": 124,
@@ -13963,7 +13668,7 @@
           ]
         },
         {
-          "id": 514,
+          "id": 541,
           "name": "Лунный свет в комнате Мари",
           "x": 728,
           "y": 190,
@@ -14001,7 +13706,7 @@
           ]
         },
         {
-          "id": 515,
+          "id": 542,
           "name": "Рассеянный свет в чулане",
           "x": 51,
           "y": 135,
@@ -14038,24 +13743,6 @@
       "draworder": "topdown",
       "objects": [
         {
-          "id": 152,
-          "name": "Центральный коридор с монстрами",
-          "x": 256,
-          "y": 248,
-          "width": 240,
-          "height": 104,
-          "rotation": 0,
-          "visible": true,
-          "type": "vignette",
-          "properties": [
-            {
-              "name": "opacity",
-              "type": "float",
-              "value": 0.65
-            }
-          ]
-        },
-        {
           "id": 340,
           "name": "Камера фотолаборатории",
           "x": 144,
@@ -14070,6 +13757,60 @@
               "name": "anchor_y",
               "type": "int",
               "value": 67
+            }
+          ]
+        },
+        {
+          "id": 136,
+          "name": "Кухня Хоши",
+          "x": 16,
+          "y": 192,
+          "width": 224,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "type": "vignette",
+          "properties": [
+            {
+              "name": "level",
+              "type": "string",
+              "value": "weak"
+            }
+          ]
+        },
+        {
+          "id": 137,
+          "name": "Крыло Мари",
+          "x": 512,
+          "y": 176,
+          "width": 240,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "type": "vignette",
+          "properties": [
+            {
+              "name": "level",
+              "type": "string",
+              "value": "weak"
+            }
+          ]
+        },
+        {
+          "id": 138,
+          "name": "Архив Альпины",
+          "x": 272,
+          "y": 32,
+          "width": 160,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "type": "vignette",
+          "properties": [
+            {
+              "name": "level",
+              "type": "string",
+              "value": "weak"
             }
           ]
         }
@@ -14209,14 +13950,9 @@
       "value": "[64,66,67,69]"
     },
     {
-      "name": "vignette_opacity",
-      "type": "float",
-      "value": 0.18
-    },
-    {
       "name": "floor_name",
       "type": "string",
-      "value": "Холл · первый этаж"
+      "value": "Foyer · Ground floor"
     }
   ],
   "backgroundcolor": "#141824"

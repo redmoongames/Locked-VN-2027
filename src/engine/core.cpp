@@ -2,8 +2,18 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 
 namespace vz {
+
+Rect pixel_viewport(int outputW, int outputH, int canvasW, int canvasH) {
+  if (outputW <= 0 || outputH <= 0) return {0, 0, float(canvasW), float(canvasH)};
+  const float fit = std::min(float(outputW) / canvasW, float(outputH) / canvasH);
+  const float scale = fit >= 1 ? std::floor(fit) : fit;
+  const int w = std::max(1, int(std::round(canvasW * scale)));
+  const int h = std::max(1, int(std::round(canvasH * scale)));
+  return {float((outputW - w) / 2), float((outputH - h) / 2), float(w), float(h)};
+}
 
 void log_info(const char* fmt, ...) {
   std::va_list args;

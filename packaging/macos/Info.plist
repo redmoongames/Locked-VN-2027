@@ -19,7 +19,7 @@
   <key>CFBundleIconFile</key>
   <string>locked.icns</string>
   <key>CFBundleDevelopmentRegion</key>
-  <string>ru</string>
+  <string>en</string>
   <key>LSMinimumSystemVersion</key>
   <string>@bundle_minimum_macos@</string>
   <key>LSApplicationCategoryType</key>

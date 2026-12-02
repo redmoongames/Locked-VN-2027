@@ -1,0 +1,12 @@
+{
+  "name": "Малый кабинет",
+  "floor": "archive",
+  "props": [
+    {"furniture": "archive_shelf", "cell": [3, 2]},
+    {"furniture": "rolltop", "cell": [3, 5]}
+  ],
+  "lights": [
+    [4.5, 4, "#c8af97", 45, 1.1],
+    [5, 7.2, "#aaa4bd", 38, 0.9]
+  ]
+}

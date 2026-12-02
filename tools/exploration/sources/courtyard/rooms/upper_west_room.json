@@ -1,0 +1,13 @@
+{
+  "name": "Комната игрока",
+  "floor": "bedroom",
+  "props": [
+    {"furniture": "single_bed", "cell": [1, 4]},
+    {"furniture": "pantry", "cell": [9, 2]},
+    {"furniture": "rolltop", "cell": [14, 5]}
+  ],
+  "lights": [
+    [4.75, 4.5, "#b4a1b5", 54, 1.1],
+    [15.2, 6.3, "#c6aa91", 60, 1.14]
+  ]
+}

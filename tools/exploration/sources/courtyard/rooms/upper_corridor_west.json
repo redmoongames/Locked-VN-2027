@@ -1,0 +1,6 @@
+{
+  "name": "Оружейная",
+  "floor": "hall",
+  "vignette": "weak",
+  "lights": [[6.5, 3.5, "#a9b5b3", 46, 1.06]]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Северная спальня",
+  "floor": "parlor",
+  "wall": "bedroom",
+  "props": [
+    {"furniture": "single_bed", "cell": [12, 2]},
+    {"furniture": "guest_book", "cell": [5, 2]},
+    {"furniture": "waiting_bench", "cell": [15, 5]}
+  ],
+  "lights": [
+    [5, 3.6, "#a5a4c4", 52, 1.14],
+    [13.2, 4.2, "#bc9f94", 49, 1.1]
+  ]
+}

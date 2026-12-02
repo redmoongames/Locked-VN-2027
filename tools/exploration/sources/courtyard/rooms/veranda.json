@@ -1,0 +1,16 @@
+{
+  "name": "Прихожая",
+  "floor": "hall",
+  "wall": "parlor",
+  "props": [
+    {"furniture": "waiting_bench", "cell": [2, 4]},
+    {"furniture": "card_index", "cell": [8, 3]},
+    {"wall_object": "sconce", "variant": "lit", "cell": [4, 1], "unlit_variant": "broken", "lit_section": "veranda_bench_light"}
+  ],
+  "restoration": [
+    {"id": "veranda_bench_light", "at": [1, 2, 10, 5], "station": [4.5, 2.85],
+     "name": "Light the entryway sconce", "cost": 1, "fixture": "lamp_switch",
+     "light": [4.5, 2.15, "#f2c99b", 86, 2.2]}
+  ],
+  "lights": [[2.6, 3.5, "#c1aa91", 51, 0.62], [4.4, 6.65, "#bfbc9f", 45, 1.06]]
+}

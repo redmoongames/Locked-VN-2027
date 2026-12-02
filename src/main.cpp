@@ -4,29 +4,40 @@
 #include <charconv>
 #include <cstdio>
 #include <cstdlib>
+#include <optional>
 #include <string>
 #include <string_view>
 
 #include "engine/app.h"
 #include "engine/assets.h"
 #include "engine/audio.h"
+#include "engine/localization.h"
 #include "engine/text.h"
 #include "exploration/exploration.h"
+#include "exploration/game_menu.h"
 
 namespace {
 
-constexpr char title[] = "Взаперти — кухня Мари и чулан Хоши";
-constexpr char entrance[] = "mari_wing_entrance";
+constexpr auto title = vz::source_text("Locked — The Courtyard House");
+constexpr auto mariWingTitle = vz::source_text("Locked — Mari’s Kitchen and Hoshi’s Storeroom");
 
-enum class Test { None, Repairs, Walkthrough, Strike };
+enum class Test { None, Repairs, Walkthrough, Strike, Courtyard, Stairs, SpriteRoom, Story };
 
 void usage() {
   std::printf(
       "%s\n"
       "Usage: locked [options]\n"
-      "  --hoshi-room   start at the entrance to Hoshi's closet\n"
-      "  --spawn NAME   choose a starting point in the mansion\n"
-      "  --pixel-ui     enable the alternate pixel interface\n"
+      "  --courtyard    jump directly into the courtyard mansion\n"
+      "  --mari-wing   start the previous mansion map\n"
+      "  --courtyard-test  verify routes and upgrades (--shot DIR saves room captures)\n"
+      "  --story-test  verify the campaign choices, projects and endings\n"
+      "  --stairs-test  verify both stair flights (--shot DIR saves each traversal)\n"
+      "  --hoshi-room   jump to Hoshi's room in the previous mansion\n"
+      "  --hoshi-full-body  use Hoshi's full-body dialogue poses\n"
+      "  --sprite-room  open the character and radio preview room\n"
+      "  --sprite-room-test  verify the preview room (--shot DIR saves captures)\n"
+      "  --spawn NAME   choose a starting point (hall or upper_landing for the atrium)\n"
+      "  --lang CODE    choose ru, en, es, de, fr or pt-BR\n"
       "  --assets DIR   use a different assets directory\n"
       "  --shot FILE    capture the first frame and exit\n"
       "  --frames N     run N frames and exit\n"
@@ -37,11 +48,17 @@ void usage() {
 }  // namespace
 
 int main(int argc, char** argv) {
+  using vz::MansionLayout;
   std::string assetsDir;
   std::string screenshot;
-  std::string spawn = entrance;
+  std::string spawn;
   int frames = 0;
-  bool pixelUi = false;
+  std::string language;
+  bool hoshiFullBody = false;
+  bool hoshiRoom = false;
+  bool spriteRoom = false;
+  bool showVersion = false;
+  std::optional<MansionLayout> requestedLayout;
   Test test = Test::None;
 
   for (int i = 1; i < argc; ++i) {
@@ -59,10 +76,27 @@ int main(int argc, char** argv) {
       screenshot = value();
     } else if (arg == "--spawn") {
       spawn = value();
+    } else if (arg == "--courtyard") {
+      requestedLayout = MansionLayout::Courtyard;
+    } else if (arg == "--mari-wing") {
+      requestedLayout = MansionLayout::MariWing;
     } else if (arg == "--hoshi-room") {
+      hoshiRoom = true;
       spawn = "hoshi_entrance";
+    } else if (arg == "--lang") {
+      language = value();
+      if (vz::Localization::find(language) < 0) {
+        std::fprintf(stderr, "Unsupported language: %s\n", language.c_str());
+        return 2;
+      }
     } else if (arg == "--pixel-ui") {
-      pixelUi = true;
+      // Older launch commands can still pass this flag.
+    } else if (arg == "--hoshi-full-body") {
+      hoshiFullBody = true;
+    } else if (arg == "--sprite-room") {
+      spriteRoom = true;
+    } else if (arg == "--sprite-room-test") {
+      test = Test::SpriteRoom;
     } else if (arg == "--frames") {
       const auto count = value();
       const auto end = count.data() + count.size();
@@ -77,9 +111,14 @@ int main(int argc, char** argv) {
       test = Test::Walkthrough;
     } else if (arg == "--strike-test") {
       test = Test::Strike;
+    } else if (arg == "--courtyard-test") {
+      test = Test::Courtyard;
+    } else if (arg == "--story-test") {
+      test = Test::Story;
+    } else if (arg == "--stairs-test") {
+      test = Test::Stairs;
     } else if (arg == "--version") {
-      std::printf("%s %s\n", title, VZ_VERSION);
-      return 0;
+      showVersion = true;
     } else if (arg == "--help" || arg == "-h") {
       usage();
       return 0;
@@ -90,42 +129,68 @@ int main(int argc, char** argv) {
     }
   }
 
+  auto layout = requestedLayout.value_or(hoshiRoom ? MansionLayout::MariWing : MansionLayout::Courtyard);
+  if (test != Test::None)
+    layout = test == Test::Courtyard || test == Test::Stairs || test == Test::Story ? MansionLayout::Courtyard : MansionLayout::MariWing;
+  const bool courtyard = layout == MansionLayout::Courtyard;
+  const char* windowTitle = courtyard ? title : mariWingTitle;
+  if (showVersion) {
+    std::printf("%s %s\n", windowTitle, VZ_VERSION);
+    return 0;
+  }
+
   vz::App app;
   const bool hidden = test != Test::None || frames > 0 || !screenshot.empty();
-  if (!app.init(title, hidden)) return 1;
+  const bool repairCaptures = test == Test::Repairs && !screenshot.empty();
+  const int width = repairCaptures ? 640 : 480;
+  const int height = repairCaptures ? 360 : 270;
+  if (!app.init(windowTitle, width, height, hidden)) return 1;
 
   vz::Assets assets;
   if (!assets.init(app.renderer(), assetsDir)) return 1;
 
   vz::TextRenderer text;
-  text.init(assets.path("fonts/Montserrat-Regular.ttf"), assets.path("fonts/Montserrat-Black.ttf"));
+  if (!text.init(assets)) return 1;
+  vz::Localization locale(assets, test != Test::None && language.empty() ? std::string_view("en") : language);
+  SDL_SetWindowTitle(app.window(), locale.get(windowTitle).data());
   vz::Audio audio;
   audio.init(assets);
 
-  const bool repairCaptures = test == Test::Repairs && !screenshot.empty();
-  const int width = repairCaptures ? 640 : 320;
-  const int height = repairCaptures ? 360 : 180;
-  app.set_pixel_perfect(true, width, height);
-  vz::Exploration mansion(app, assets, text, audio, width, height, pixelUi);
-  if (!mansion.init(spawn)) return 1;
-
-  switch (test) {
-    case Test::Repairs: return mansion.self_test_mari_wing(screenshot) ? 0 : 1;
-    case Test::Walkthrough: return mansion.self_test_mansion_walk(screenshot) ? 0 : 1;
-    case Test::Strike: return mansion.self_test_strike() ? 0 : 1;
-    case Test::None: break;
+  const bool directStart = requestedLayout.has_value() || !spawn.empty();
+  if (spawn.empty()) spawn = courtyard ? "start" : "mari_wing_entrance";
+  if (test != Test::None) {
+    vz::Exploration mansion(app, assets, text, audio, locale, windowTitle, width, height, hoshiFullBody);
+    if (!(test == Test::SpriteRoom ? mansion.init_sprite_room() : mansion.init(spawn, layout))) return 1;
+    switch (test) {
+      case Test::Repairs: return mansion.self_test_mari_wing(screenshot) ? 0 : 1;
+      case Test::Walkthrough: return mansion.self_test_mansion_walk(screenshot) ? 0 : 1;
+      case Test::Strike: return mansion.self_test_strike() ? 0 : 1;
+      case Test::Courtyard: return mansion.self_test_courtyard(screenshot) ? 0 : 1;
+      case Test::Story: return mansion.self_test_story() ? 0 : 1;
+      case Test::Stairs: return mansion.self_test_stairs(screenshot) ? 0 : 1;
+      case Test::SpriteRoom: return mansion.self_test_sprite_room(screenshot) ? 0 : 1;
+      case Test::None: break;
+    }
   }
 
+  vz::GameMenu menu(app, assets, text, audio, locale, layout, windowTitle, width, height, hoshiFullBody);
+  if (spriteRoom) {
+    if (!menu.start_sprite_room()) return 1;
+  } else if (directStart && !menu.start_direct(spawn)) {
+    return 1;
+  }
   Uint64 last = SDL_GetTicks();
   int rendered = 0;
-  while (!app.frame().quit && !mansion.quit()) {
+  while (true) {
     app.pump();
+    if (app.frame().quit) break;
     const Uint64 now = SDL_GetTicks();
     const float dt = std::min(0.05f, static_cast<float>(now - last) / 1000.f);
     last = now;
-    mansion.update(dt);
+    menu.update(dt);
+    if (menu.quit()) break;
     app.begin_frame();
-    mansion.draw();
+    menu.draw();
     app.end_frame();
     if (!screenshot.empty()) return app.screenshot(screenshot) ? 0 : 1;
     if (frames > 0 && ++rendered >= frames) break;

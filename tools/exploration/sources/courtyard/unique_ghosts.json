@@ -1,0 +1,4 @@
+{
+  "kitchen": {"id": "kitchen_braid_ghost", "kind": "braid", "name": "Braid", "at": [6.5, 8.75]},
+  "living": {"id": "living_sleeves_ghost", "kind": "sleeves", "name": "Long sleeves", "at": [16.5, 11.75]}
+}

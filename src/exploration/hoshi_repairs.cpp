@@ -1,8 +1,12 @@
+#include <SDL3/SDL.h>
+
 #include "exploration/hoshi_repairs.h"
 
 #include "engine/audio.h"
+#include "engine/localization.h"
+#include "engine/location_paths.h"
+#include "exploration/courtyard_progress.h"
 #include "json.hpp"
-#include <SDL3/SDL.h>
 #include <algorithm>
 #include <array>
 #include <fstream>
@@ -13,26 +17,26 @@ namespace {
 
 constexpr RepairClip floorClip{0, 13, .085f};
 constexpr RepairAction floor{RepairProp::Floor, {&floorClip, 1}, 1,
-                             "Починить пол", "Пол больше не проваливается."};
+                             source_text("Repair the floor"), source_text("The floor won’t give way anymore.")};
 constexpr std::array bedClips{
     RepairClip{0, 15, .09f},
     RepairClip{15, 32, .085f},
 };
 constexpr int bedDone = static_cast<int>(bedClips.size());
-constexpr char bedResult[] = "Хоши: «Теперь здесь можно отдохнуть».";
+constexpr auto bedResult = source_text("Hoshi: “Now there’s somewhere to rest.”");
 constexpr std::array bedActions{
-    RepairAction{RepairProp::Bed, bedClips, 2, "Починить кровать", bedResult},
-    RepairAction{RepairProp::Bed, std::span(bedClips).subspan(1), 1, "Застелить кровать", bedResult},
+    RepairAction{RepairProp::Bed, bedClips, 2, source_text("Repair the bed"), bedResult},
+    RepairAction{RepairProp::Bed, std::span(bedClips).subspan(1), 1, source_text("Make the bed"), bedResult},
 };
 constexpr std::array mariBedClips{
     RepairClip{0, 13, .085f},
     RepairClip{13, 28, .10f},
 };
-constexpr RepairAction mariBed{RepairProp::MariBed, mariBedClips, 1, "Починить кровать Мари",
-                               "Мари: «Синий ей к лицу»."};
+constexpr RepairAction mariBed{RepairProp::MariBed, mariBedClips, 1, source_text("Repair Mari’s bed"),
+                               source_text("Mari: “Blue suits her.”")};
 constexpr RepairClip lanternClip{0, 13, .09f};
 constexpr RepairAction lantern{RepairProp::Lantern, {&lanternClip, 1}, 1,
-                               "Починить фонарь", "Фонарь снова горит."};
+                               source_text("Repair the lantern"), source_text("The lantern is lit again.")};
 constexpr std::array windowClips{
     RepairClip{0, 10, .09f},
     RepairClip{10, 21, .10f},
@@ -42,13 +46,13 @@ constexpr std::array windowClips{
 constexpr int windowDone = static_cast<int>(windowClips.size());
 constexpr RepairAction window_action(std::size_t stage, int orbCost, const char* prompt) {
   return {RepairProp::Window, std::span(windowClips).subspan(stage), orbCost, prompt,
-          "Лунный свет падает на пол."};
+          source_text("Moonlight falls across the floor.")};
 }
 constexpr std::array windowActions{
-    window_action(0, 1, "Починить окно"),
-    window_action(1, 1, "Починить окно"),
-    window_action(2, 0, "Открыть шторы"),
-    window_action(3, 0, "Поднять рулонную шторку"),
+    window_action(0, 1, source_text("Repair the window")),
+    window_action(1, 1, source_text("Repair the window")),
+    window_action(2, 0, source_text("Open the curtains")),
+    window_action(3, 0, source_text("Raise the roller blind")),
 };
 constexpr int ignition = 8;
 constexpr RepairClip kitchenLeakClip{0, 7, .10f};
@@ -56,11 +60,11 @@ constexpr RepairClip kitchenFloorClip{0, 9, .09f};
 constexpr RepairClip kitchenPileClip{0, 8, .10f};
 constexpr std::array kitchenActions{
     RepairAction{RepairProp::KitchenLeak, {&kitchenLeakClip, 1}, 0,
-                 "Устранить протечку", "Труба больше не течёт."},
+                 source_text("Fix the leak"), source_text("The pipe no longer leaks.")},
     RepairAction{RepairProp::KitchenFloor, {&kitchenFloorClip, 1}, 0,
-                 "Починить кафель и фартук", "Пол сухой. Мари включает рабочую лампу."},
+                 source_text("Repair tiles and backsplash"), source_text("The floor is dry. Mari turns on the work lamp.")},
     RepairAction{RepairProp::KitchenPile, {&kitchenPileClip, 1}, 0,
-                 "Разобрать завал мебели", "Вдоль левой стены снова можно пройти."},
+                 source_text("Clear the piled furniture"), source_text("The path along the left wall is clear again."), 1},
 };
 
 constexpr auto kitchen_index(RepairProp prop) {
@@ -95,60 +99,157 @@ int HoshiRepairs::frame_count(RepairProp prop) {
   }
 }
 
-void HoshiRepairs::load(const std::filesystem::path& path) {
+void HoshiRepairs::open_empty(const std::filesystem::path& path, bool courtyard) {
+  courtyard_.reset();
   reset();
   path_ = path;
-  if (path_.empty()) return;
+  if (courtyard) courtyard_.emplace();
+}
+
+SaveStatus HoshiRepairs::load(const std::filesystem::path& path, bool courtyard, bool migrate) {
+  open_empty(path, courtyard);
+  if (path_.empty()) return SaveStatus::Empty;
+  bool embedded = false;
+  auto status = SaveStatus::Empty;
+  std::error_code error;
   std::ifstream input(path_);
-  if (!input) return;
-  try {
+  if (!input && (std::filesystem::exists(path_, error) || error)) return SaveStatus::Unreadable;
+  if (input) try {
     const auto data = nlohmann::json::parse(input);
     const int version = data.value("version", 0);
-    if (version != 1 && version != 2) return;
+    if (version < 1 || version > 4) return SaveStatus::Unreadable;
     const bool floorDone = data.value("floor", false);
     const bool lanternDone = data.value("lantern", false);
     const int bedStage = std::clamp(data.value("bed", 0), 0, bedDone);
     const int windowStage = std::clamp(data.value("window", 0), 0, version == 1 ? 2 : windowDone);
     const auto kitchenStage = static_cast<unsigned>(std::clamp(data.value("kitchen", 0), 0, 7));
     const bool mariBedDone = data.value("mari_bed", false);
-    set_memory_orbs(data.value("memory_orbs", 0));
+    auto unlocks = data.value("courtyard_unlocks", decltype(courtyardUnlocks_){});
+    const bool courtyardImported = data.value("courtyard_imported", false);
+    const int stars = data.value("memory_stars", 0);
+    const int orbs = data.value("memory_orbs", 0);
+    const auto inventory = data.value("inventory", Inventory{});
+    if (courtyard && data.contains("courtyard")) {
+      courtyard_ = data.at("courtyard").get<CourtyardProgress>();
+      embedded = true;
+    }
+    set_memory_orbs(orbs);
+    set_memory_stars(stars);
+    courtyardUnlocks_ = std::move(unlocks);
+    courtyardImported_ = courtyardImported;
     floor_ = floorDone;
     lantern_ = lanternDone;
     bed_ = bedStage;
     window_ = version == 1 && windowStage == 2 ? windowDone : windowStage;
     kitchen_ = kitchenStage;
     mariBed_ = mariBedDone;
-  } catch (const nlohmann::json::exception& e) {
+    inventory_ = inventory;
+    status = SaveStatus::Ready;
+  } catch (const std::exception& e) {
     std::cerr << "Hoshi repair progress: " << e.what() << '\n';
+    return SaveStatus::Unreadable;
   }
+  if (courtyard && !embedded) {
+    auto legacy = path_;
+    legacy += ".routes.json";
+    if (auto progress = CourtyardProgress::load(legacy)) {
+      courtyard_ = std::move(progress);
+      if (import_courtyard_progress(*courtyard_) && migrate && !save())
+        std::cerr << "Could not migrate courtyard progress\n";
+      status = SaveStatus::Ready;
+    } else if (status == SaveStatus::Empty && (std::filesystem::exists(legacy, error) || error)) {
+      status = SaveStatus::Unreadable;
+    }
+  }
+  return status;
 }
 
 bool HoshiRepairs::save() const {
   if (path_.empty()) return false;
-  const nlohmann::json data{{"version", 2}, {"floor", floor_}, {"bed", bed_}, {"lantern", lantern_},
+  nlohmann::json data{{"version", courtyard_ ? 4 : 3}, {"floor", floor_}, {"bed", bed_}, {"lantern", lantern_},
                             {"window", window_}, {"memory_orbs", memoryOrbs_}, {"kitchen", kitchen_},
-                            {"mari_bed", mariBed_}};
+                            {"mari_bed", mariBed_}, {"memory_stars", memoryStars_},
+                            {"courtyard_imported", courtyardImported_}, {"courtyard_unlocks", courtyardUnlocks_},
+                            {"inventory", inventory_}};
+  if (courtyard_) data["courtyard"] = *courtyard_;
   auto temporary = path_;
   temporary += "." + std::to_string(SDL_GetPerformanceCounter()) + ".tmp";
   std::ofstream output(temporary, std::ios::trunc);
   output << data.dump(2) << '\n';
   output.close();
-  if (output && SDL_RenamePath(temporary.string().c_str(), path_.string().c_str())) return true;
+  if (output && SDL_RenamePath(location_paths::utf8(temporary).c_str(), location_paths::utf8(path_).c_str()))
+    return true;
   std::error_code error;
   std::filesystem::remove(temporary, error);
   return false;
 }
 
 void HoshiRepairs::reset() {
+  if (courtyard_) courtyard_.emplace();
+  inventory_ = {};
   floor_ = lantern_ = mariBed_ = false;
-  bed_ = window_ = memoryOrbs_ = 0;
+  bed_ = window_ = memoryOrbs_ = memoryStars_ = 0;
+  courtyardImported_ = false;
+  courtyardUnlocks_.clear();
   kitchen_ = 0;
   active_ = nullptr;
   elapsed_ = 0;
 }
 
+bool HoshiRepairs::save_inventory(Inventory inventory) {
+  if (inventory_ == inventory) return true;
+  inventory_ = inventory;
+  return save();
+}
+
+bool HoshiRepairs::reset_progress() {
+  auto next = *this;
+  next.reset();
+  if (!next.save()) return false;
+  *this = std::move(next);
+  return true;
+}
+
 void HoshiRepairs::set_memory_orbs(int count) {
   memoryOrbs_ = std::clamp(count, 0, max_memory_orbs);
+}
+
+void HoshiRepairs::set_memory_stars(int count) {
+  memoryStars_ = std::clamp(count, 0, max_memory_stars);
+}
+
+bool HoshiRepairs::import_courtyard_progress(const CourtyardProgress& progress) {
+  if (courtyardImported_) return false;
+  const int medium = progress.count(CourtyardSphere::Medium);
+  const int large = progress.count(CourtyardSphere::Large);
+  if (progress.passages.empty() && !progress.boughtHeart && !medium && !large) return false;
+  courtyardUnlocks_.insert(progress.passages.begin(), progress.passages.end());
+  if (progress.boughtHeart) courtyardUnlocks_.insert("heart");
+  set_memory_orbs(memoryOrbs_ + 2 * medium);
+  set_memory_stars(memoryStars_ + large);
+  courtyardImported_ = true;
+  return true;
+}
+
+bool HoshiRepairs::buy_courtyard_unlock(const std::string& id, int orbCost, int starCost) {
+  if (courtyard_unlocked(id) || memoryOrbs_ < orbCost || memoryStars_ < starCost) return false;
+  auto next = *this;
+  next.courtyardUnlocks_.insert(id);
+  next.memoryOrbs_ -= orbCost;
+  next.memoryStars_ -= starCost;
+  if (!next.save()) return false;
+  *this = std::move(next);
+  return true;
+}
+
+bool HoshiRepairs::commit_courtyard(CourtyardProgress progress, int orbCost) {
+  if (!courtyard_ || orbCost < 0 || memoryOrbs_ < orbCost) return false;
+  auto next = *this;
+  next.courtyard_ = std::move(progress);
+  next.memoryOrbs_ -= orbCost;
+  if (!next.save()) return false;
+  *this = std::move(next);
+  return true;
 }
 
 const RepairAction* HoshiRepairs::next(RepairProp prop) const {
@@ -168,7 +269,7 @@ const RepairAction* HoshiRepairs::next(RepairProp prop) const {
 bool HoshiRepairs::start(RepairProp prop) {
   if (active_) return false;
   const auto* action = next(prop);
-  if (!action || memoryOrbs_ < action->orbCost) return false;
+  if (!action || memoryOrbs_ < action->orbCost || memoryStars_ < action->starCost) return false;
   active_ = action;
   clipIndex_ = 0;
   elapsed_ = 0;
@@ -243,6 +344,7 @@ const RepairAction* HoshiRepairs::advance(float dt, bool skip, Audio& audio) {
     }
   }
   memoryOrbs_ -= action->orbCost;
+  memoryStars_ -= action->starCost;
   active_ = nullptr;
   return action;
 }

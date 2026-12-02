@@ -1,0 +1,134 @@
+{
+  "tile_size": 16,
+  "anchor": "bottom-center",
+  "props": {
+    "street_lamp": {
+      "name": "Фонарь",
+      "asset": "outdoor_street/props/street_lamp.png",
+      "size": [
+        16,
+        64
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "iron_fence_horizontal": {
+      "name": "Секция ограды",
+      "asset": "outdoor_street/props/iron_fence_horizontal.png",
+      "size": [
+        48,
+        32
+      ],
+      "feet": [
+        3,
+        1
+      ]
+    },
+    "gate_pier": {
+      "name": "Столб ворот",
+      "asset": "outdoor_street/props/gate_pier.png",
+      "size": [
+        16,
+        32
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "iron_gate_closed": {
+      "name": "Ворота",
+      "asset": "outdoor_street/props/iron_gate_closed.png",
+      "size": [
+        64,
+        48
+      ],
+      "feet": [
+        4,
+        1
+      ]
+    },
+    "bench_front": {
+      "name": "Скамья спереди",
+      "asset": "outdoor_street/props/bench_front.png",
+      "size": [
+        48,
+        32
+      ],
+      "feet": [
+        3,
+        1
+      ]
+    },
+    "bench_side": {
+      "name": "Скамья сбоку",
+      "asset": "outdoor_street/props/bench_side.png",
+      "size": [
+        16,
+        48
+      ],
+      "feet": [
+        1,
+        3
+      ]
+    },
+    "mailbox": {
+      "name": "Почтовый ящик",
+      "asset": "outdoor_street/props/mailbox.png",
+      "size": [
+        16,
+        32
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "fallen_branch": {
+      "name": "Упавшая ветка",
+      "asset": "outdoor_street/props/fallen_branch.png",
+      "size": [
+        32,
+        16
+      ]
+    },
+    "puddle": {
+      "name": "Лужа",
+      "asset": "outdoor_street/props/puddle.png",
+      "size": [
+        32,
+        16
+      ]
+    },
+    "brick_rubble": {
+      "name": "Обломки кирпича",
+      "asset": "outdoor_street/props/brick_rubble.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "stone_bollard": {
+      "name": "Каменная тумба",
+      "asset": "outdoor_street/props/stone_bollard.png",
+      "size": [
+        16,
+        16
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "storm_drain": {
+      "name": "Ливневая решётка",
+      "asset": "outdoor_street/props/storm_drain.png",
+      "size": [
+        16,
+        16
+      ]
+    }
+  }
+}

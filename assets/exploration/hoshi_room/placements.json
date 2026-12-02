@@ -1,0 +1,477 @@
+{
+  "map": "mansion_courtyard_attic_320",
+  "workshop_origin_tiles": [
+    29,
+    50
+  ],
+  "tile_size": 16,
+  "concepts": {
+    "01-archive": {
+      "floor_detail_tile": 6,
+      "floor": [
+        {
+          "object": "sorting_desk",
+          "cell": [
+            1,
+            3
+          ],
+          "view": "front"
+        },
+        {
+          "object": "workbench",
+          "cell": [
+            9,
+            3
+          ],
+          "view": "front"
+        },
+        {
+          "object": "single_bed",
+          "cell": [
+            14,
+            3
+          ],
+          "view": "front"
+        },
+        {
+          "object": "archive_shelf",
+          "cell": [
+            17,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "archive_shelf",
+          "cell": [
+            20,
+            3
+          ],
+          "view": "side"
+        },
+        {
+          "object": "archive_drawers",
+          "cell": [
+            19,
+            13
+          ],
+          "view": "front"
+        },
+        {
+          "object": "open_print_box",
+          "cell": [
+            1,
+            17
+          ],
+          "view": "front"
+        }
+      ],
+      "wall": [
+        {
+          "object": "pinboard",
+          "at_px": [
+            16,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "picture_light",
+          "at_px": [
+            32,
+            -8
+          ],
+          "view": "front"
+        },
+        {
+          "object": "wall_lantern",
+          "at_px": [
+            192,
+            0
+          ],
+          "view": "front"
+        }
+      ]
+    },
+    "02-workshop": {
+      "floor_detail_tile": 4,
+      "floor": [
+        {
+          "object": "vice_bench",
+          "cell": [
+            9,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "timber_rack",
+          "cell": [
+            19,
+            2
+          ],
+          "view": "side"
+        },
+        {
+          "object": "camera_table",
+          "cell": [
+            18,
+            9
+          ],
+          "view": "front"
+        },
+        {
+          "object": "single_bed",
+          "cell": [
+            7,
+            16
+          ],
+          "view": "side"
+        },
+        {
+          "object": "travel_case",
+          "cell": [
+            4,
+            17
+          ],
+          "view": "front"
+        },
+        {
+          "object": "bar_stool",
+          "cell": [
+            18,
+            7
+          ],
+          "view": "front"
+        }
+      ],
+      "wall": [
+        {
+          "object": "tool_rail",
+          "at_px": [
+            160,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "wall_lantern",
+          "at_px": [
+            64,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "wall_lantern",
+          "at_px": [
+            272,
+            0
+          ],
+          "view": "front"
+        }
+      ]
+    },
+    "03-clutter": {
+      "floor_detail_tile": 5,
+      "floor": [
+        {
+          "object": "single_bed",
+          "cell": [
+            0,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "low_crates",
+          "cell": [
+            1,
+            6
+          ],
+          "view": "front"
+        },
+        {
+          "object": "compact_bench",
+          "cell": [
+            13,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "box_tower",
+          "cell": [
+            18,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "box_tower",
+          "cell": [
+            18,
+            7
+          ],
+          "view": "front"
+        },
+        {
+          "object": "fabric_rolls",
+          "cell": [
+            20,
+            5
+          ],
+          "view": "side"
+        },
+        {
+          "object": "fabric_rolls",
+          "cell": [
+            20,
+            11
+          ],
+          "view": "side"
+        },
+        {
+          "object": "photo_desk",
+          "cell": [
+            4,
+            17
+          ],
+          "view": "front"
+        },
+        {
+          "object": "travel_case",
+          "cell": [
+            2,
+            17
+          ],
+          "view": "front"
+        },
+        {
+          "object": "open_print_box",
+          "cell": [
+            0,
+            17
+          ],
+          "view": "front"
+        }
+      ],
+      "wall": [
+        {
+          "object": "corner_web",
+          "at_px": [
+            304,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "corner_web",
+          "at_px": [
+            0,
+            240
+          ],
+          "view": "front"
+        },
+        {
+          "object": "tool_rail",
+          "at_px": [
+            192,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "wall_lantern",
+          "at_px": [
+            64,
+            0
+          ],
+          "view": "front"
+        }
+      ]
+    },
+    "04-refuge": {
+      "floor_detail_tile": null,
+      "floor": [
+        {
+          "object": "compact_bench",
+          "cell": [
+            1,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "single_bed",
+          "cell": [
+            18,
+            3
+          ],
+          "view": "front"
+        },
+        {
+          "object": "bedside_lamp",
+          "cell": [
+            20,
+            3
+          ],
+          "view": "front"
+        },
+        {
+          "object": "cloth_screen",
+          "cell": [
+            18,
+            8
+          ],
+          "view": "front"
+        },
+        {
+          "object": "tea_desk",
+          "cell": [
+            2,
+            17
+          ],
+          "view": "front"
+        },
+        {
+          "object": "woven_rug",
+          "cell": [
+            16,
+            5
+          ],
+          "view": "front"
+        }
+      ],
+      "wall": [
+        {
+          "object": "bedside_photos",
+          "at_px": [
+            288,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "wall_lantern",
+          "at_px": [
+            0,
+            0
+          ],
+          "view": "front"
+        }
+      ]
+    },
+    "05-wall-of-photos": {
+      "floor_detail_tile": 7,
+      "floor": [
+        {
+          "object": "print_table",
+          "cell": [
+            9,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "archive_drawers",
+          "cell": [
+            16,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "compact_bench",
+          "cell": [
+            18,
+            2
+          ],
+          "view": "front"
+        },
+        {
+          "object": "single_bed",
+          "cell": [
+            18,
+            10
+          ],
+          "view": "front"
+        },
+        {
+          "object": "bedside_lamp",
+          "cell": [
+            20,
+            14
+          ],
+          "view": "front"
+        },
+        {
+          "object": "rolled_plan",
+          "cell": [
+            1,
+            17
+          ],
+          "view": "front"
+        },
+        {
+          "object": "tripod_camera",
+          "cell": [
+            3,
+            17
+          ],
+          "view": "front"
+        },
+        {
+          "object": "bar_stool",
+          "cell": [
+            4,
+            17
+          ],
+          "view": "front"
+        }
+      ],
+      "wall": [
+        {
+          "object": "photo_thread",
+          "at_px": [
+            144,
+            0
+          ],
+          "view": "front"
+        },
+        {
+          "object": "picture_light",
+          "at_px": [
+            144,
+            -8
+          ],
+          "view": "front"
+        },
+        {
+          "object": "picture_light",
+          "at_px": [
+            192,
+            -8
+          ],
+          "view": "front"
+        },
+        {
+          "object": "picture_light",
+          "at_px": [
+            240,
+            -8
+          ],
+          "view": "front"
+        },
+        {
+          "object": "wall_lantern",
+          "at_px": [
+            320,
+            0
+          ],
+          "view": "front"
+        }
+      ]
+    }
+  }
+}

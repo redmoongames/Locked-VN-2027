@@ -1,0 +1,11 @@
+{
+  "name": "Кладовая второго этажа",
+  "floor": "archive",
+  "props": [
+    {"furniture": "archive_shelf", "cell": [1, 4]},
+    {"furniture": "card_index", "cell": [5, 2]}
+  ],
+  "lights": [
+    [3, 5, "#9ca8bd", 46, 1.15]
+  ]
+}

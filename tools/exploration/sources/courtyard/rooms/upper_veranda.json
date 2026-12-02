@@ -1,0 +1,13 @@
+{
+  "name": "Западная галерея",
+  "floor": "archive",
+  "wall": "parlor",
+  "props": [
+    {"furniture": "waiting_bench", "cell": [1, 6]},
+    {"furniture": "card_index", "cell": [5, 2]}
+  ],
+  "lights": [
+    [2.6, 3.5, "#c1aa91", 51, 1.14],
+    [4.4, 6.65, "#bfbc9f", 45, 1.06]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Коридор бара",
+  "floor": "hall",
+  "lights": [
+    [5.5, 3.5, "#a9b5b3", 46, 1.06],
+    [12.5, 3.5, "#9fb6bf", 53, 1.23]
+  ],
+  "props": [
+    {"furniture": "waiting_bench", "cell": [7, 2]}
+  ]
+}

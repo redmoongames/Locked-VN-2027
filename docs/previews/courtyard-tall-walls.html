@@ -1,0 +1,580 @@
+<div id="locked-courtyard-tall">
+  <div class="viz-row" role="group" aria-label="Этаж особняка">
+    <button class="btn btn-primary" type="button" data-floor="ground" aria-pressed="true">Жилой этаж</button>
+    <button class="btn" type="button" data-floor="attic" aria-pressed="false">Чердак</button>
+    <button class="btn" type="button" data-floor="basement" aria-pressed="false">Подвал</button>
+    <button class="btn" type="button" data-repaired aria-pressed="false">После расчистки</button>
+  </div>
+  <svg class="architecture-sheet" role="img"></svg>
+  <div class="viz-row architecture-key text-small" aria-label="Обозначения">
+    <span><i class="swatch side-wall" aria-hidden="true"></i> Верхний контур и вертикаль · 1 клетка</span>
+    <span><i class="swatch front-wall" aria-hidden="true"></i> Лицевая часть · 2 клетки</span>
+    <span><i class="swatch window" aria-hidden="true"></i> Окно</span>
+    <span><i class="swatch door" aria-hidden="true"></i> Дверь</span>
+    <span data-ground-key><i class="medium-mark" aria-hidden="true">//</i> Средняя сфера</span>
+    <span data-ground-key><i class="large-mark" aria-hidden="true">///</i> Большая сфера</span>
+    <span data-clearance-key hidden><i aria-hidden="true">→</i> Сторона расчистки</span>
+    <span data-ground-key><i aria-hidden="true">↑</i> На чердак</span>
+    <span data-ground-key><i aria-hidden="true">↓</i> В подвал</span>
+    <span><i class="swatch secret" aria-hidden="true"></i> Тайный ход</span>
+  </div>
+  <div class="wall-examples">
+    <div class="junction-examples" data-tee-examples role="group" aria-label="Т-образные стыки">
+      <h4>Т-образные стыки</h4>
+    </div>
+    <div class="junction-examples" data-corner-examples role="group" aria-label="Г-образные углы">
+      <h4>Г-образные углы</h4>
+    </div>
+  </div>
+  <div class="architecture-caption" aria-live="polite">
+    <h3></h3>
+    <p></p>
+    <p class="text-small"></p>
+  </div>
+</div>
+
+<style>
+  #locked-courtyard-tall {
+    --arch-fine: color-mix(in srgb, var(--foreground) 43%, var(--background));
+    --arch-base: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    --arch-blue: var(--blue, var(--viz-series-1, var(--foreground)));
+    --arch-glass: color-mix(in srgb, var(--arch-blue) 52%, var(--foreground));
+    --arch-medium: var(--orange, var(--destructive, var(--foreground)));
+    --arch-large: var(--red, var(--destructive, var(--foreground)));
+    --arch-secret: var(--purple, var(--foreground));
+    --arch-wall-top: #000;
+    --arch-wall-rim: color-mix(in srgb, var(--foreground) 58%, var(--background));
+    --arch-wall-face: color-mix(in srgb, var(--arch-blue) 36%, var(--background));
+    --arch-hoshi: color-mix(in srgb, var(--orange, var(--foreground)) 10%, var(--arch-base));
+    --arch-mari: color-mix(in srgb, var(--green, var(--foreground)) 11%, var(--arch-base));
+    --arch-record: color-mix(in srgb, var(--purple, var(--foreground)) 9%, var(--arch-base));
+    color: var(--foreground);
+    display: grid;
+    gap: calc(var(--font-size-base, 14px) * .65);
+  }
+  #locked-courtyard-tall .architecture-sheet { width: 100%; height: auto; display: block; }
+  #locked-courtyard-tall .plan-fixture { fill: none; stroke: var(--arch-fine); stroke-width: .8; }
+  #locked-courtyard-tall .plan-joint { fill: none; stroke: var(--arch-fine); stroke-width: 1.5; }
+  #locked-courtyard-tall .plan-floor { fill: var(--arch-base); }
+  #locked-courtyard-tall .plan-floor.hoshi { fill: var(--arch-hoshi); }
+  #locked-courtyard-tall .plan-floor.mari { fill: var(--arch-mari); }
+  #locked-courtyard-tall .plan-floor.record { fill: var(--arch-record); }
+  #locked-courtyard-tall .plan-floor.glazed { fill: color-mix(in srgb, var(--arch-glass) 10%, var(--arch-mari)); }
+  #locked-courtyard-tall .plan-yard { fill: color-mix(in srgb, var(--green, var(--foreground)) 15%, var(--background)); }
+  #locked-courtyard-tall .plan-paving { fill: color-mix(in srgb, var(--foreground) 19%, var(--background)); }
+  #locked-courtyard-tall .plan-yard-entry { fill: none; stroke: var(--foreground); stroke-width: 1.4; }
+  #locked-courtyard-tall .plan-glass { fill: none; stroke: var(--arch-glass); stroke-width: 2; }
+  #locked-courtyard-tall .plan-greenhouse-glass { fill: none; stroke: var(--arch-glass); stroke-width: 4; }
+  #locked-courtyard-tall .plan-open { fill: none; stroke: var(--arch-fine); stroke-width: 1; }
+  #locked-courtyard-tall .plan-medium { fill: none; stroke: var(--arch-medium); stroke-width: 1.7; }
+  #locked-courtyard-tall .plan-large { fill: none; stroke: var(--arch-large); stroke-width: 1.7; }
+  #locked-courtyard-tall .plan-secret { fill: none; stroke: var(--arch-secret); stroke-width: 1.15; stroke-dasharray: 4 3; }
+  #locked-courtyard-tall .plan-wall-top { fill: var(--arch-wall-top); shape-rendering: crispEdges; }
+  #locked-courtyard-tall .plan-wall-rim { fill: none; stroke: var(--arch-wall-rim); stroke-width: 1; }
+  #locked-courtyard-tall .plan-wall-face { fill: var(--arch-wall-face); shape-rendering: crispEdges; }
+  #locked-courtyard-tall .plan-stairwell { fill: var(--arch-wall-top); }
+  #locked-courtyard-tall .plan-stair-tread { fill: var(--arch-wall-rim); }
+  #locked-courtyard-tall .plan-stair-edge { fill: none; stroke: var(--arch-wall-rim); stroke-width: 1.5; }
+  #locked-courtyard-tall .plan-stair-route { fill: none; stroke: color-mix(in srgb, white 80%, var(--arch-blue)); stroke-width: 1.4; }
+  #locked-courtyard-tall .plan-threshold { fill: var(--arch-base); }
+  #locked-courtyard-tall .plan-threshold-closed { fill: color-mix(in srgb, var(--foreground) 32%, var(--background)); }
+  #locked-courtyard-tall .plan-grid { fill: none; stroke: var(--foreground); stroke-width: .6; opacity: .16; }
+  #locked-courtyard-tall .plan-label { fill: var(--foreground); paint-order: stroke; stroke: var(--background); stroke-width: 2.8px; stroke-linejoin: round; }
+  #locked-courtyard-tall .plan-label.aux { fill: color-mix(in srgb, var(--foreground) 77%, var(--background)); }
+  #locked-courtyard-tall .architecture-key span { display: inline-flex; align-items: center; gap: .4em; }
+  #locked-courtyard-tall .architecture-key span[hidden] { display: none; }
+  #locked-courtyard-tall .junction-examples {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75em;
+  }
+  #locked-courtyard-tall .wall-examples { display: grid; gap: .9em; }
+  #locked-courtyard-tall .wall-examples[hidden] { display: none; }
+  #locked-courtyard-tall .junction-examples h4 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-weight: 500;
+    font-size: inherit;
+  }
+  #locked-courtyard-tall .junction-examples figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: .25em;
+    text-align: center;
+  }
+  #locked-courtyard-tall .junction-examples svg { display: block; width: min(100%, 110px); height: auto; }
+  #locked-courtyard-tall .swatch { display: inline-block; width: 13px; border-top: 2px solid var(--arch-fine); }
+  #locked-courtyard-tall .swatch.window { border-color: var(--arch-glass); }
+  #locked-courtyard-tall .swatch.door { width: 10px; height: 7px; border-right: 1px solid var(--arch-fine); }
+  #locked-courtyard-tall .swatch.secret { border-color: var(--arch-secret); border-top-style: dashed; }
+  #locked-courtyard-tall .swatch.side-wall, #locked-courtyard-tall .swatch.front-wall {
+    width: .72em;
+    border: 0;
+  }
+  #locked-courtyard-tall .swatch.side-wall { height: .72em; background: var(--arch-wall-top); }
+  #locked-courtyard-tall .swatch.front-wall { height: 1.44em; background: var(--arch-wall-face); }
+  #locked-courtyard-tall .medium-mark, #locked-courtyard-tall .large-mark { font-style: normal; }
+  #locked-courtyard-tall .medium-mark { color: var(--arch-medium); }
+  #locked-courtyard-tall .large-mark { color: var(--arch-large); }
+  #locked-courtyard-tall .architecture-caption { display: grid; gap: .3em; }
+  #locked-courtyard-tall .architecture-caption :is(h3,p) { margin: 0; }
+  @media (max-width: 540px) {
+    #locked-courtyard-tall .junction-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("locked-courtyard-tall");
+  const sheet = root.querySelector(".architecture-sheet");
+  const caption = root.querySelector(".architecture-caption");
+  const teeExamples = root.querySelector("[data-tee-examples]");
+  const cornerExamples = root.querySelector("[data-corner-examples]");
+  const ns = "http://www.w3.org/2000/svg";
+  const names = {
+    H: ["Холл", "Холл"], K: ["Кухня Хоши", "Кухня"], R: ["Красная комната", "Красная"], P: ["Комната Макса", "Макс"],
+    N: ["Столовая", "Столовая"], J: ["Кладовка", "Кладовка"], Q: ["Туалет", "Туалет"],
+    M: ["Гостиная", "Гостиная"], W: ["Комната Мари", "Мари"], G: ["Парник Мари", "Парник"],
+    A: ["Архив", "Архив"], L: ["Комната Альпины", "Альпина"],
+    X: ["Мастерская", "Верстак"], Y: ["Боковой отсек", "Боковой"], Z: ["Дальний отсек", "Дальний"],
+    F: ["Щитовая", "Щитовая"], B: ["Котельная", "Котельная"], C: ["Цистерна", "Цистерна"], D: ["Кладовые", "Кладовые"],
+  };
+  const moods = { K: "hoshi", R: "hoshi", P: "hoshi", X: "hoshi", N: "hoshi",
+    M: "mari", W: "mari", G: "glazed", J: "record", A: "record", L: "record", C: "glazed", Q: "glazed" };
+  const manor = {
+    name: "Дом со двором",
+    description: "С улицы передний двор ведёт в холл. За северной дверью холла открыт задний двор с отдельно стоящим архивом и комнатой Альпины.",
+    play: "Из холла можно сразу пройти в кладовку и спуститься в подвал. Первый вход в Красную комнату открывается со стороны кладовки.",
+    ground: {
+      rooms:{ R:[0,9,3.5,7], J:[3.5,12.5,5,3.5], P:[3.5,9,5,3.5], N:[0,3,8.5,6], K:[0,0,5.5,3],
+        Q:[5.5,0,3,3], H:[[8.5,0,1.5,16],[10,0,6,7]], W:[16,0,10,4.5], M:[16,4.5,10,7], G:[16,11.5,10,4.5],
+        A:[10.5,-7.5,3.5,4.5], L:[14,-7.5,4,4.5] },
+      doors:{ hn:[8.5,4.5,"v"], hp:[8.5,10.5,"v"], nk:[3,3,"h"], nr:[2,9,"h"],
+        hj:[8.5,14.5,"v"], rj:[3.5,14,"v"], hm:[16,6,"v"], gm:[21,11.5,"h"], mw:[21,4.5,"h"], hq:[8.5,1.5,"v"],
+        rear:[13,0,"h"], annex:[12.5,-3,"h"], al:[14,-5,"v"] },
+      gates:{ hp:"intro", nr:"medium", rj:"large", hm:"medium", gm:"medium" },
+      clearFrom:{ nr:"R", rj:"J" },
+      windows:[[10,13,10,14.5],[10,10.5,10,12],[10,8,10,9.5],[26,7.5,26,9.5],
+        [0,6,0,7.5],[6,0,7.5,0],[5,16,7,16],[11,-7.5,12.5,-7.5],[18,-6.5,18,-5]],
+      entry:[13,7,"h"], greenhouseEntry:[16,14,"v"], service:[0,4.5,"v"],
+      glazing:[[16,11.5,16,13.5],[16,14.5,16,16],[26,11.5,26,16],[16,16,26,16]],
+      up:[10.5,0,1.5,3], down:[5.5,13.5,2,1], hatch:[.75,14.75],
+      secret:[[8.5,13.8],[9.3,13.8],[9.3,12.3],[15.2,12.3],[15.2,3.4],[16,3.4]],
+      court:[10,7,6,9], rearYard:[8.5,-9,11.5,9],
+      labels:{ H:[13,3.85], N:[4.25,7.8], K:[3.6,1.65], Q:[7.1,2.2], J:[5.75,15] },
+    },
+    attic: {
+      rooms:{ X:[9,0,5,4], Y:[14,0,3,4], Z:[9,4,8,2.5] },
+      doors:{ xy:[14,2,"v"], yz:[15.5,4,"h"] },
+      gates:{ xy:"latch", yz:"latch" },
+      windows:[[12,6.5,13.5,6.5],[17,1.5,17,2.5]],
+      hatchPath:[[.75,14.75],[9.9,2.5]],
+    },
+    basement: {
+      rooms:{ F:[3.5,12.5,5,3.5], B:[0,12.5,3.5,3.5], C:[0,9.5,3.5,3], D:[3.5,9.5,5,3] },
+      doors:{ fb:[3.5,14.5,"v"], bc:[1.5,12.5,"h"], cd:[3.5,11,"v"] },
+      labels:{ F:[5.75,15] },
+    },
+  };
+  const cellSize = .5;
+  const wallBands = ["wall-top","wall-face","wall-face"];
+  const wallFaceHeight = (wallBands.length-1)*cellSize;
+  const tees = {
+    new:"Ветка сверху", esw:"Ветка снизу", nsw:"Ветка слева", nes:"Ветка справа",
+  };
+  const corners = {
+    ne:"Вверх и вправо", nw:"Вверх и влево", es:"Вниз и вправо", sw:"Вниз и влево",
+  };
+  let state = { floor:"ground", repaired:false };
+  let frame = 0;
+
+  const boxesFor = shape => Array.isArray(shape[0]) ? shape : [shape];
+  const allBoxes = plan => Object.values(plan.rooms).flatMap(boxesFor);
+  const within = ([x,y,w,h], px, py) => x <= px && px < x+w && y <= py && py < y+h;
+  const between = (min, max, value) => (Math.min(max, Math.max(min, value)));
+
+  function node(parent, tag, attrs) {
+    const element = document.createElementNS(ns, tag);
+    for (const [key,value] of Object.entries(attrs)) element.setAttribute(key, value);
+    parent.append(element);
+    return element;
+  }
+
+  function limits(boxes) {
+    return [Math.min(...boxes.map(b=>b[0])), Math.min(...boxes.map(b=>b[1])),
+      Math.max(...boxes.map(b=>b[0]+b[2])), Math.max(...boxes.map(b=>b[1]+b[3]))];
+  }
+
+  function path(parent, klass, d) {
+    return node(parent,"path",{class:klass,d,"vector-effect":"non-scaling-stroke"});
+  }
+
+  function line(parent, klass, [x1,y1,x2,y2]) {
+    return node(parent,"line",{class:klass,x1,y1,x2,y2,"vector-effect":"non-scaling-stroke"});
+  }
+
+  function rect(parent, klass, [x,y,width,height]) {
+    return node(parent,"rect",{class:klass,x,y,width,height,"vector-effect":"non-scaling-stroke"});
+  }
+
+  function trace(points) {
+    return points.map(([x,y],index)=>`${index?"L":"M"}${x},${y}`).join(" ");
+  }
+
+  function stair(parent,[x,y,w,h],{horizontal=false,reverse=false,label}) {
+    const [width,length]=horizontal?[h,w]:[w,h];
+    const transform=horizontal?`translate(${x},${y+h}) rotate(-90)`:`translate(${x},${y})`;
+    const stairs=node(parent,"g",{transform,role:"img","aria-label":label,"data-tooltip":label,
+      "data-stair-bounds":[x,y,w,h].join(",")});
+    rect(stairs,"plan-stairwell",[0,0,width,length]);
+    const steps=Math.round(length/cellSize)*1.5;
+    for(let i=0;i<steps;i++) {
+      rect(stairs,"plan-stair-tread",[.06,.08+i*length/steps,width-.12,length/steps*.68])
+        .setAttribute("opacity",String(.18+i*.62/(steps-1)));
+    }
+    path(stairs,"plan-stair-edge",`M0,${length}V0H${width}V${length}`);
+    const mid=width/2, bottom=length-.32, top=.32;
+    const from=reverse?top:bottom, to=reverse?bottom:top, wing=reverse?to-.16:to+.16;
+    path(stairs,"plan-stair-route",`M${mid},${from}V${to} M${mid-.15},${wing}L${mid},${to}L${mid+.15},${wing}`);
+  }
+
+  function drawFixtures(parent,id,[x,y,w,h]) {
+    if (w<1.6||h<1.5) return;
+    const a=(u,v,W,H)=>rect(parent,"plan-fixture",[x+u*w,y+v*h,W*w,H*h]);
+    if (id==="N") {
+      a(.23,.36,.53,.27);
+      for (const seat of [.28,.44,.60]) {
+        a(seat,.24,.1,.095);
+        a(seat,.655,.1,.095);
+      }
+      a(.08,.08,.23,.13);
+      a(.62,.08,.27,.13);
+    } else if (id==="J") {
+      a(.12,.06,.22,.21);
+      a(.11,.72,.17,.22);
+    } else if (id==="A") {
+      a(.12,.07,.28,.66);
+      a(.50,.09,.38,.16);
+    } else if (id==="L") {
+      a(.13,.15,.65,.22);
+      a(.69,.58,.18,.27);
+    } else if (id==="Q") {
+      a(.12,.12,.19,.15);
+      node(parent,"ellipse",{class:"plan-fixture",cx:x+.215*w,cy:y+.38*h,rx:.09*w,ry:.12*h,"vector-effect":"non-scaling-stroke"});
+      a(.56,.10,.29,.19);
+    } else if (id==="K" || id==="R") {
+      a(.12,.12,.58,.14);
+      for (const n of [.28,.44,.60]) line(parent,"plan-fixture",[x+n*w,y+.12*h,x+n*w,y+.26*h]);
+      if (id==="K") a(.21,.62,.34,.19);
+    } else if (id==="P") {
+      a(.67,.14,.23,.49);
+      a(.70,.17,.17,.10);
+      a(.12,.65,.25,.18);
+    } else if (id==="W" || id==="D") {
+      for(let i=0;i<Math.max(3,Math.floor(h));i++) {
+        const n=Math.max(3,Math.floor(h));
+        a(.13,.12+i*.75/n,.19,.50/n);
+      }
+    } else if (id==="M") {
+      a(.13,.18,.27,.15);
+      a(.73,.56,.14,.30);
+      a(.67,.15,.23,.28);
+      line(parent,"plan-fixture",[x+.64*w,y+.45*h,x+.89*w,y+.45*h]);
+    } else if (id==="G") {
+      a(.20,.20,.20,.62); a(.62,.20,.20,.62);
+      for(const row of [.32,.45,.58,.71]) {
+        line(parent,"plan-fixture",[x+.2*w,y+row*h,x+.4*w,y+row*h]);
+        line(parent,"plan-fixture",[x+.62*w,y+row*h,x+.82*w,y+row*h]);
+      }
+    } else if (id==="H") {
+      a(.72,.04,.22,.13); a(.40,.41,.30,.22);
+    } else if (id==="X") {
+      a(.67,.15,.22,.21); a(.12,.56,.20,.20);
+    } else if (id==="F") {
+      a(.09,.08,.23,.22);
+    } else if (id==="B" || id==="C") {
+      node(parent,"ellipse",{class:"plan-fixture",cx:x+.75*w,cy:y+.35*h,rx:.14*w,ry:.20*h,"vector-effect":"non-scaling-stroke"});
+    }
+  }
+
+  function drawClearanceArrow(group,x,y,depth,appearance,[dx,dy,room]) {
+    const tip=[x+dx*(depth+.08),y+dy*(depth+.08)];
+    const tail=[x+dx*(depth+.64),y+dy*(depth+.64)];
+    const wings=[tip[0]+dx*.19,tip[1]+dy*.19];
+    const left=[wings[0]-dy*.13,wings[1]+dx*.13];
+    const right=[wings[0]+dy*.13,wings[1]-dx*.13];
+    const arrow=path(group,`plan-${appearance}`,`${trace([tail,tip])} ${trace([left,tip,right])}`);
+    const label=`Расчистка из помещения «${names[room][0]}»`;
+    arrow.setAttribute("data-clear-from",room);
+    arrow.setAttribute("data-tooltip",label);
+    arrow.setAttribute("aria-label",label);
+  }
+
+  function drawDoor(group,[x,y,axis],appearance,clearance) {
+    const vertical=axis==="v";
+    if(vertical) x-=cellSize/2;
+    const opening=vertical?[x,y-.39,x,y+.39]:[x-.39,y,x+.39,y];
+    if (appearance==="medium" || appearance==="large") {
+      const offsets=appearance==="large"?[-.16,0,.16]:[-.09,.09];
+      for (const offset of offsets) line(group,`plan-${appearance}`,vertical
+        ? [x-.13+offset,y-.34,x+.13+offset,y+.34]
+        : [x-.34,y-.13+offset,x+.34,y+.13+offset]);
+      if(clearance) {
+        const depth=vertical?cellSize/2:clearance[1]>0?wallFaceHeight:cellSize;
+        drawClearanceArrow(group,x,y,depth,appearance,clearance);
+      }
+      return;
+    }
+    if(appearance==="open") path(group,"plan-open",vertical
+      ? `M${x},${y+.36} h.34 M${x+.34},${y+.36} q0,-.35 -.34,-.35`
+      : `M${x-.36},${y} v-.34 M${x-.36},${y-.34} q.35,0 .35,.34`);
+    else line(group,appearance==="secret"?"plan-secret":"plan-open",opening);
+  }
+
+  function wallTiles(horizontalEdges,verticalEdges) {
+    const tiles=new Map();
+    const paintHorizontal=(x,y)=>{
+      for (const [index,kind] of wallBands.entries()) {
+        const row=y+index-1;
+        tiles.set(`${x},${row}`,[x,row,kind]);
+      }
+    };
+    for (const [x,y] of horizontalEdges.values()) {
+      paintHorizontal(x,y);
+      if (!horizontalEdges.has(`${x-1},${y}`) &&
+          (verticalEdges.has(`${x},${y-1}`) || verticalEdges.has(`${x},${y}`))) {
+        paintHorizontal(x-1,y);
+      }
+    }
+    // At a junction the full vertical strip sits in front of both face rows.
+    for (const [x,y] of verticalEdges.values()) tiles.set(`${x-1},${y}`,[x-1,y,"wall-top"]);
+    return tiles;
+  }
+
+  function drawWallTiles(group,tiles) {
+    const rim=[];
+    for (const [x,y,kind] of tiles.values()) {
+      const left=x*cellSize, top=y*cellSize, right=left+cellSize, bottom=top+cellSize;
+      rect(group,`plan-${kind}`,[left,top,cellSize,cellSize]);
+      if(kind!=="wall-top") continue;
+      if(tiles.get(`${x},${y-1}`)?.[2]!=="wall-top") rim.push(`M${left},${top}H${right}`);
+      if(tiles.get(`${x},${y+1}`)?.[2]!=="wall-top") rim.push(`M${left},${bottom}H${right}`);
+      if(tiles.get(`${x-1},${y}`)?.[2]!=="wall-top") rim.push(`M${left},${top}V${bottom}`);
+      if(tiles.get(`${x+1},${y}`)?.[2]!=="wall-top") rim.push(`M${right},${top}V${bottom}`);
+    }
+    if(rim.length) path(group,"plan-wall-rim",rim.join(" "));
+  }
+
+  function drawJunctionExamples(parent,patterns) {
+    for (const [arms,label] of Object.entries(patterns)) {
+      const figure=document.createElement("figure");
+      const diagram=node(figure,"svg",{viewBox:"0 0 3.5 3.5",role:"img","aria-label":label});
+      const horizontalEdges=new Map(), verticalEdges=new Map();
+      for(let x=arms.includes("w")?0:4;x<(arms.includes("e")?7:4);x++) {
+        horizontalEdges.set(`${x},4`,[x,4]);
+      }
+      for(let y=arms.includes("n")?0:4;y<(arms.includes("s")?7:4);y++) {
+        verticalEdges.set(`4,${y}`,[4,y]);
+      }
+      for(let x=0;x<=7;x++) line(diagram,"plan-grid",[x*cellSize,0,x*cellSize,3.5]);
+      for(let y=0;y<=7;y++) line(diagram,"plan-grid",[0,y*cellSize,3.5,y*cellSize]);
+      drawWallTiles(diagram,wallTiles(horizontalEdges,verticalEdges));
+      const text=document.createElement("figcaption");
+      text.className="text-small";
+      text.textContent=label;
+      figure.append(text);
+      parent.append(figure);
+    }
+  }
+
+  function drawCellWalls(group,plan,doors) {
+    const owners=new Map();
+    const cell = value => Math.round(value/cellSize);
+    for (const [id,shape] of Object.entries(plan.rooms)) {
+      for (const [x,y,w,h] of boxesFor(shape)) {
+        for(let row=cell(y);row<cell(y+h);row++) {
+          for(let col=cell(x);col<cell(x+w);col++) owners.set(`${col},${row}`,id);
+        }
+      }
+    }
+    const verticalEdges=new Map(), horizontalEdges=new Map();
+    for (const [key,id] of owners) {
+      const [x,y]=key.split(",").map(Number);
+      if (owners.get(`${x-1},${y}`)!==id) verticalEdges.set(key,[x,y]);
+      if (owners.get(`${x+1},${y}`)!==id) verticalEdges.set(`${x+1},${y}`,[x+1,y]);
+      if (owners.get(`${x},${y-1}`)!==id) horizontalEdges.set(key,[x,y]);
+      if (owners.get(`${x},${y+1}`)!==id) horizontalEdges.set(`${x},${y+1}`,[x,y+1]);
+    }
+
+    const wallCells=wallTiles(horizontalEdges,verticalEdges);
+    const paint=(x,y,kind)=>wallCells.set(`${x},${y}`,[x,y,kind]);
+    for (const [[worldX,worldY,axis],appearance] of doors) {
+      const x=cell(worldX), y=cell(worldY);
+      const kind=appearance==="open" ? "threshold" : "threshold-closed";
+      if (axis==="h") {
+        for (const column of [x-1,x]) {
+          for(let index=0;index<wallBands.length;index++) paint(column,y+index-1,kind);
+        }
+      } else {
+        paint(x-1,y-1,kind);
+        paint(x-1,y,kind);
+      }
+    }
+    drawWallTiles(group,wallCells);
+  }
+
+  function drawCourtyard(group,[x,y,w,h],[doorX,doorY]) {
+    const center=x+w/2, fountain=y+h/2, front=y+h;
+    rect(group,"plan-yard",[x,y,w,h]);
+    rect(group,"plan-paving",[center-1,y,2,h+wallFaceHeight]);
+    rect(group,"plan-paving",[x+1,fountain-1.5,w-2,3]);
+    rect(group,"plan-paving",[center,doorY-cellSize,doorX-center,2*cellSize]);
+    for (const radius of [.66,.39]) {
+      node(group,"circle",{class:"plan-fixture",cx:center,cy:fountain,r:radius,"vector-effect":"non-scaling-stroke"});
+    }
+    path(group,"plan-yard-entry",`M${center},${front-.15}v-.95m-.23,.24 .23,-.24 .23,.24`);
+  }
+
+  function drawRearCourtyard(group,plan) {
+    rect(group,"plan-yard",plan.rearYard);
+    const [hallX,hallY]=plan.doors.rear;
+    const [archiveX,archiveY]=plan.doors.annex;
+    rect(group,"plan-paving",[archiveX-1,archiveY,hallX-archiveX+2,hallY-archiveY]);
+  }
+
+  function render() {
+    const width=sheet.clientWidth;
+    if(!width) return;
+    const plan=manor[state.floor];
+    const ground=state.floor==="ground";
+    const boxes=allBoxes(plan);
+    const [minX,minY,right,maxY]=limits(ground?[...boxes,plan.rearYard]:boxes);
+    const left=minX-cellSize, top=minY-cellSize, bottom=maxY+wallFaceHeight;
+    const side=17, marginTop=ground?14:12, marginBottom=ground?25:14;
+    const scale=Math.min((width-2*side)/(right-left),ground?30:37);
+    const dx=(width-scale*(right-left))/2-left*scale;
+    const dy=marginTop-top*scale;
+    sheet.replaceChildren();
+    sheet.setAttribute("viewBox",`0 0 ${width} ${scale*(bottom-top)+marginTop+marginBottom}`);
+    sheet.setAttribute("aria-label",`${manor.name}. ${state.floor==="ground"?"Жилой этаж":state.floor==="attic"?"Чердак":"Подвал"}. Стены высотой две клетки под верхним контуром.`);
+    const group=node(sheet,"g",{transform:`translate(${dx},${dy}) scale(${scale})`});
+    const doors=Object.entries(plan.doors).map(([id,position])=>{
+      if(state.repaired) return [position,"open"];
+      const appearance=plan.gates?.[id]??"open";
+      const room=plan.clearFrom?.[id];
+      if(!room) return [position,appearance];
+      const [x,y,axis]=position;
+      const [dx,dy]=axis==="v"?[1,0]:[0,1];
+      const inRoom=boxesFor(plan.rooms[room]).some(box=>within(box,x+dx*cellSize/2,y+dy*cellSize/2));
+      const side=inRoom?1:-1;
+      return [position,appearance,[dx*side,dy*side,room]];
+    });
+    if(ground) {
+      doors.push([plan.entry,"open"],[plan.greenhouseEntry,"open"],[plan.service,"latch"]);
+      drawCourtyard(group,plan.court,plan.greenhouseEntry);
+      drawRearCourtyard(group,plan);
+    }
+    for (const [id,shape] of Object.entries(plan.rooms)) for(const box of boxesFor(shape)) rect(group,`plan-floor ${moods[id]??""}`,box);
+    for(let x=left;x<=right;x+=cellSize) line(group,"plan-grid",[x,top,x,bottom]);
+    for(let y=top;y<=bottom;y+=cellSize) line(group,"plan-grid",[left,y,right,y]);
+    drawCellWalls(group,plan,doors);
+    for (const [id,shape] of Object.entries(plan.rooms)) {
+      const boxes=boxesFor(shape);
+      const [x,y,w,h]=id==="H"?boxes.at(-1):boxes[0];
+      drawFixtures(group,id,[x,y+wallFaceHeight,w-cellSize,h-wallFaceHeight-cellSize]);
+    }
+    for (const [x,y,x2,y2] of plan.windows??[]) {
+      const inset=cellSize/2;
+      line(group,"plan-glass",x===x2?[x-inset,y,x2-inset,y2]:[x,y+inset,x2,y2+inset]);
+    }
+    for (const [x,y,x2,y2] of plan.glazing??[]) {
+      const inset=cellSize/2;
+      line(group,"plan-greenhouse-glass",x===x2?[x-inset,y,x2-inset,y2]:[x,y+inset,x2,y2+inset]);
+    }
+    if(ground) {
+      stair(group,plan.up,{label:"Подъём на чердак"});
+      stair(group,plan.down,{horizontal:true,label:"Спуск в подвал через проём в полу"});
+      if(state.repaired) {
+        path(group,"plan-secret",trace(plan.secret));
+        node(group,"circle",{cx:plan.hatch[0],cy:plan.hatch[1],r:.24,class:"plan-secret","vector-effect":"non-scaling-stroke"});
+      }
+    } else if(state.floor==="attic") {
+      stair(group,manor.ground.up,{reverse:true,label:"Спуск в холл"});
+      if(state.repaired) {
+        const terminal=plan.hatchPath.at(-1);
+        const previous=plan.hatchPath.at(-2);
+        const approach=[between(left-.18,right+.18,previous[0]),between(top-.18,bottom+.18,previous[1])];
+        path(group,"plan-secret",trace([approach,terminal]));
+      }
+    } else stair(group,manor.ground.down,{horizontal:true,reverse:true,label:"Подъём в кладовку"});
+    for(const [position,appearance,clearance] of doors) drawDoor(group,position,appearance,clearance);
+    const font=Math.max(11,Math.min(14,(width-260)/120+11));
+    function printAt(x,y,value,aux=false) {
+      const px=dx+x*scale, py=dy+y*scale;
+      const attrs={class:`plan-label${aux?" aux":""}`,x:px,y:py,"text-anchor":"middle",
+        "dominant-baseline":"central","font-size":aux?Math.max(11,font-1):font};
+      node(sheet,"text",attrs).textContent=value;
+    }
+    for (const [id,shape] of Object.entries(plan.rooms)) {
+      const [x,y,w,h]=id==="H"?boxesFor(shape).at(-1):boxesFor(shape)[0];
+      const [labelX,labelY]=plan.labels?.[id]??[x+(w-cellSize)/2,y+(h+wallFaceHeight-cellSize)/2];
+      const [full,compact]=names[id];
+      const available=(w-cellSize)*scale;
+      printAt(labelX,labelY,full.length*font*.57+10<available?full:compact);
+    }
+    if(ground) {
+      const [x,y]=plan.entry;
+      printAt(x,y+wallFaceHeight+14/scale,"Вход",true);
+      const [yardX,yardY,yardW,yardH]=plan.court;
+      const center=yardX+yardW/2;
+      printAt(center,yardY+yardH*.27,width>520?"Открытый двор":"Двор",true);
+      printAt(center,bottom+14/scale,"С улицы",true);
+      printAt(16.7,-1.25,"Задний двор",true);
+    }
+  }
+
+  function settings() {
+    for(const button of root.querySelectorAll("[data-floor],[data-repaired]")) {
+      const active=button.hasAttribute("data-repaired")?state.repaired:
+        button.dataset.floor===state.floor;
+      button.setAttribute("aria-pressed",String(active));
+      button.classList.toggle("btn-primary",active);
+    }
+    for(const key of root.querySelectorAll("[data-ground-key]")) key.hidden=state.floor!=="ground";
+    root.querySelector("[data-clearance-key]").hidden=state.floor!=="ground" || state.repaired;
+    caption.querySelector("h3").textContent=manor.name;
+    caption.querySelector("p").textContent=state.floor==="ground"?manor.description:
+      state.floor==="attic"?"Мастерская и два расширяемых отсека внутри кровли. Основная лестница совмещена с площадкой в холле.":
+      "Лестница из кладовки выходит в щитовую под западным крылом.";
+    caption.querySelector(".text-small").textContent=state.floor==="ground"?manor.play:
+      state.floor==="attic"?"Отсеки открываются за обычные сферы. Служебный ход ведёт к люку Красной комнаты.":"От щитовой путь ведёт через котельную и цистерну в подвальные кладовые.";
+    render();
+  }
+
+  function restore(saved) {
+    if(!saved) return;
+    if(["ground","attic","basement"].includes(saved.floor)) state.floor=saved.floor;
+    state.repaired=saved.repaired===true;
+  }
+
+  root.querySelectorAll("[data-floor],[data-repaired]").forEach(button=>button.addEventListener("click",()=>{
+    if(button.dataset.floor) state.floor=button.dataset.floor;
+    if(button.hasAttribute("data-repaired")) state.repaired=!state.repaired;
+    settings();
+    window.openai?.setWidgetState?.({modelContent:{...state}})?.catch(()=>{});
+  }));
+  window.addEventListener("openai:set_globals",event=>{
+    restore(event.detail?.globals?.widgetState?.modelContent);
+    settings();
+  });
+  restore(window.openai?.widgetState?.modelContent);
+  drawJunctionExamples(teeExamples,tees);
+  drawJunctionExamples(cornerExamples,corners);
+  settings();
+  new ResizeObserver(()=>{
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(render);
+  }).observe(sheet);
+})();
+</script>

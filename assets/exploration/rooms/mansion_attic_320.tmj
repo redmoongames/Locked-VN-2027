@@ -120,12 +120,7 @@
     {
       "name": "floor_name",
       "type": "string",
-      "value": "Чердак"
-    },
-    {
-      "name": "vignette_opacity",
-      "type": "float",
-      "value": 0.2
+      "value": "Attic"
     },
     {
       "name": "dungeon",
@@ -789,7 +784,7 @@
       "objects": [
         {
           "id": 108,
-          "name": "Спуск в холл",
+          "name": "Down to the foyer",
           "x": 112,
           "y": 104,
           "width": 48,
@@ -813,10 +808,10 @@
         {
           "id": 112,
           "name": "Круглое окно",
-          "x": 119,
-          "y": 3,
-          "width": 34,
-          "height": 30,
+          "x": 112,
+          "y": 0,
+          "width": 32,
+          "height": 32,
           "rotation": 0,
           "visible": true,
           "type": "sprite",
@@ -824,83 +819,143 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "mansion_props/attic_window.png"
+              "value": "sprites/wall_objects/round_window/2x2.png"
+            },
+            {
+              "name": "mount",
+              "type": "string",
+              "value": "wall"
+            },
+            {
+              "name": "wall_object_id",
+              "type": "string",
+              "value": "round_window"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "value": "2x2"
+            },
+            {
+              "name": "wall_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_height",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "wall_x",
+              "type": "int",
+              "value": 112
+            },
+            {
+              "name": "wall_y",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "depth_offset",
+              "type": "int",
+              "value": -32
             }
           ]
         },
         {
           "id": 113,
           "name": "Скамья у ската",
-          "x": 39,
-          "y": 49,
+          "x": 32,
+          "y": 51,
           "width": 32,
-          "height": 25,
+          "height": 29,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/waiting_bench/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 346
+              "name": "furniture_id",
+              "type": "string",
+              "value": "waiting_bench"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 0
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
               "type": "int",
               "value": 32
             },
             {
-              "name": "source_height",
+              "name": "footprint_y",
               "type": "int",
-              "value": 25
+              "value": 64
             }
           ]
         },
         {
           "id": 115,
           "name": "Уложенный чемодан",
-          "x": 70,
-          "y": 26,
+          "x": 64,
+          "y": 23,
           "width": 32,
-          "height": 21,
+          "height": 25,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/travel_case/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 856
+              "name": "furniture_id",
+              "type": "string",
+              "value": "travel_case"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 64
+            },
+            {
+              "name": "footprint_y",
               "type": "int",
               "value": 32
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 21
             }
           ]
         },
@@ -908,113 +963,95 @@
           "id": 117,
           "name": "Старый чемодан",
           "x": 208,
-          "y": 31,
+          "y": 23,
           "width": 32,
-          "height": 21,
+          "height": 25,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/travel_case/front.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 856
+              "name": "furniture_id",
+              "type": "string",
+              "value": "travel_case"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 114
+              "name": "facing",
+              "type": "string",
+              "value": "front"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "footprint_depth",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "footprint_x",
+              "type": "int",
+              "value": 208
+            },
+            {
+              "name": "footprint_y",
               "type": "int",
               "value": 32
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 21
             }
           ]
         },
         {
           "id": 119,
           "name": "Ширма под чехлом",
-          "x": 225,
-          "y": 51,
-          "width": 7,
-          "height": 39,
+          "x": 224,
+          "y": 15,
+          "width": 16,
+          "height": 81,
           "rotation": 0,
           "visible": true,
-          "type": "atlas_sprite",
+          "type": "sprite",
           "properties": [
             {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "name": "sprite",
+              "type": "string",
+              "value": "sprites/objects/covered_screen/side.png"
             },
             {
-              "name": "source_x",
-              "type": "int",
-              "value": 52
+              "name": "furniture_id",
+              "type": "string",
+              "value": "covered_screen"
             },
             {
-              "name": "source_y",
-              "type": "int",
-              "value": 274
+              "name": "facing",
+              "type": "string",
+              "value": "side"
             },
             {
-              "name": "source_width",
+              "name": "footprint_width",
               "type": "int",
-              "value": 7
+              "value": 1
             },
             {
-              "name": "source_height",
+              "name": "footprint_depth",
               "type": "int",
-              "value": 39
-            }
-          ]
-        },
-        {
-          "id": 121,
-          "name": "Коробка с плёнкой",
-          "x": 173,
-          "y": 38,
-          "width": 12,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "type": "atlas_sprite",
-          "properties": [
-            {
-              "name": "tileset_firstgid",
-              "type": "int",
-              "value": 4096
+              "value": 3
             },
             {
-              "name": "source_x",
+              "name": "footprint_x",
               "type": "int",
-              "value": 110
+              "value": 224
             },
             {
-              "name": "source_y",
+              "name": "footprint_y",
               "type": "int",
-              "value": 196
-            },
-            {
-              "name": "source_width",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "source_height",
-              "type": "int",
-              "value": 16
+              "value": 48
             }
           ]
         }
@@ -2763,10 +2800,10 @@
         {
           "id": 114,
           "name": "Основание · Скамья у ската",
-          "x": 41,
-          "y": 68,
-          "width": 28,
-          "height": 6,
+          "x": 32,
+          "y": 64,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -2775,10 +2812,10 @@
         {
           "id": 116,
           "name": "Основание · Уложенный чемодан",
-          "x": 72,
-          "y": 41,
-          "width": 28,
-          "height": 6,
+          "x": 64,
+          "y": 32,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -2787,10 +2824,10 @@
         {
           "id": 118,
           "name": "Основание · Старый чемодан",
-          "x": 210,
-          "y": 46,
-          "width": 28,
-          "height": 6,
+          "x": 208,
+          "y": 32,
+          "width": 32,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -2799,22 +2836,10 @@
         {
           "id": 120,
           "name": "Основание · Ширма под чехлом",
-          "x": 227,
-          "y": 84,
-          "width": 3,
-          "height": 6,
-          "rotation": 0,
-          "visible": true,
-          "type": "",
-          "properties": []
-        },
-        {
-          "id": 122,
-          "name": "Основание · Коробка с плёнкой",
-          "x": 175,
+          "x": 224,
           "y": 48,
-          "width": 8,
-          "height": 6,
+          "width": 16,
+          "height": 48,
           "rotation": 0,
           "visible": true,
           "type": "",
@@ -2851,7 +2876,7 @@
             {
               "name": "message",
               "type": "string",
-              "value": "На стекле остался след ладони. С чердака видны крыши за оградой."
+              "value": "A palm print remains on the glass. From the attic you can see rooftops beyond the fence."
             }
           ]
         }
@@ -2869,7 +2894,7 @@
       "objects": [
         {
           "id": 111,
-          "name": "Спуск в холл",
+          "name": "Down to the foyer",
           "x": 119,
           "y": 104,
           "width": 34,

@@ -1,8 +1,5 @@
 #include "engine/app.h"
 
-#include <algorithm>
-#include <cmath>
-
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 
@@ -12,7 +9,7 @@ namespace vz {
 
 App::~App() { shutdown(); }
 
-bool App::init(const std::string& title, bool hidden) {
+bool App::init(const std::string& title, int width, int height, bool hidden) {
   if (!SDL_Init(SDL_INIT_VIDEO)) {
     log_warn("SDL_Init failed: %s", SDL_GetError());
     return false;
@@ -30,13 +27,17 @@ bool App::init(const std::string& title, bool hidden) {
     return false;
   }
   SDL_SetRenderVSync(renderer_, 1);
+  nativeW_ = width;
+  nativeH_ = height;
   target_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_TARGET,
-                              static_cast<int>(kVirtualWidth), static_cast<int>(kVirtualHeight));
+                              nativeW_, nativeH_);
   if (!target_) {
     log_warn("render target failed: %s", SDL_GetError());
     return false;
   }
-  SDL_SetTextureBlendMode(target_, SDL_BLENDMODE_BLEND);
+  SDL_SetTextureScaleMode(target_, SDL_SCALEMODE_NEAREST);
+  SDL_SetTextureBlendMode(target_, SDL_BLENDMODE_NONE);
+  SDL_SetWindowMinimumSize(window_, nativeW_, nativeH_);
   return true;
 }
 
@@ -52,47 +53,37 @@ void App::shutdown() {
 
 Rect App::viewport() const {
   int pw = 0, ph = 0;
-  SDL_GetWindowSizeInPixels(window_, &pw, &ph);
-  if (pw <= 0 || ph <= 0) return {0, 0, kVirtualWidth, kVirtualHeight};
-  if (pixelPerfect_) {
-    const int s = std::max(1, std::min(pw / nativeW_, ph / nativeH_));
-    const int w = nativeW_ * s, h = nativeH_ * s;
-    return {float((pw-w)/2), float((ph-h)/2), float(w), float(h)};
-  }
-  const float scale = std::min(static_cast<float>(pw) / kVirtualWidth,
-                               static_cast<float>(ph) / kVirtualHeight);
-  const float w = kVirtualWidth * scale;
-  const float h = kVirtualHeight * scale;
-  return {(static_cast<float>(pw) - w) * 0.5f, (static_cast<float>(ph) - h) * 0.5f, w, h};
+  SDL_GetRenderOutputSize(renderer_, &pw, &ph);
+  return pixel_viewport(pw, ph, nativeW_, nativeH_);
 }
 
 void App::map_mouse(float wx, float wy, float* vx, float* vy) const {
   int ww = 0, wh = 0, pw = 0, ph = 0;
   SDL_GetWindowSize(window_, &ww, &wh);
-  SDL_GetWindowSizeInPixels(window_, &pw, &ph);
+  SDL_GetRenderOutputSize(renderer_, &pw, &ph);
   const float sx = ww > 0 ? static_cast<float>(pw) / static_cast<float>(ww) : 1.0f;
   const float sy = wh > 0 ? static_cast<float>(ph) / static_cast<float>(wh) : 1.0f;
   const Rect vp = viewport();
-  *vx = (wx * sx - vp.x) / vp.w * kVirtualWidth;
-  *vy = (wy * sy - vp.y) / vp.h * kVirtualHeight;
-}
-
-void App::set_pixel_perfect(bool enabled, int nativeW, int nativeH) {
-  pixelPerfect_ = enabled;
-  nativeW_ = std::max(1, nativeW); nativeH_ = std::max(1, nativeH);
-  SDL_SetTextureScaleMode(target_, enabled ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
-  SDL_SetWindowMinimumSize(window_, enabled ? nativeW_ : 1, enabled ? nativeH_ : 1);
+  *vx = (wx * sx - vp.x) / vp.w * nativeW_;
+  *vy = (wy * sy - vp.y) / vp.h * nativeH_;
 }
 
 void App::toggle_fullscreen() {
-  fullscreen_ = !fullscreen_;
-  SDL_SetWindowFullscreen(window_, fullscreen_);
+  set_fullscreen(!fullscreen_);
+}
+
+bool App::set_fullscreen(bool enabled) {
+  if (fullscreen_ == enabled) return true;
+  if (!SDL_SetWindowFullscreen(window_, enabled)) return false;
+  fullscreen_ = enabled;
+  return true;
 }
 
 namespace {
 App::Key translate(SDL_Keycode code) {
   switch (code) {
     case SDLK_ESCAPE: return App::Key::Escape;
+    case SDLK_TAB: return App::Key::Tab;
     case SDLK_SPACE: return App::Key::Space;
     case SDLK_RETURN:
     case SDLK_KP_ENTER: return App::Key::Enter;
@@ -101,6 +92,7 @@ App::Key translate(SDL_Keycode code) {
     case SDLK_LEFT: return App::Key::Left;
     case SDLK_RIGHT: return App::Key::Right;
     case SDLK_F5: return App::Key::F5;
+    case SDLK_F10: return App::Key::F10;
     case SDLK_F11: return App::Key::F11;
     case SDLK_S: return App::Key::S;
     case SDLK_L: return App::Key::L;
@@ -125,9 +117,6 @@ void App::pump() {
         }
         map_mouse(e.button.x, e.button.y, &frame_.mouseX, &frame_.mouseY);
         break;
-      case SDL_EVENT_MOUSE_MOTION:
-        map_mouse(e.motion.x, e.motion.y, &frame_.mouseX, &frame_.mouseY);
-        break;
       case SDL_EVENT_MOUSE_WHEEL:
         frame_.wheel += static_cast<int>(e.wheel.y);
         break;
@@ -142,9 +131,11 @@ void App::pump() {
     }
   }
   // Keep the cursor position available on frames without a mouse event too.
-  float mouseX=0, mouseY=0;
-  SDL_GetMouseState(&mouseX,&mouseY);
-  map_mouse(mouseX,mouseY,&frame_.mouseX,&frame_.mouseY);
+  if (!frame_.click && !frame_.rightClick) {
+    float mouseX = 0, mouseY = 0;
+    SDL_GetMouseState(&mouseX, &mouseY);
+    map_mouse(mouseX, mouseY, &frame_.mouseX, &frame_.mouseY);
+  }
 }
 
 void App::begin_frame() {
@@ -165,8 +156,10 @@ void App::end_frame() {
 
 
 bool App::screenshot(const std::string& path) {
+  auto* previous = SDL_GetRenderTarget(renderer_);
   SDL_SetRenderTarget(renderer_, target_);
   SDL_Surface* surf = SDL_RenderReadPixels(renderer_, nullptr);
+  SDL_SetRenderTarget(renderer_, previous);
   if (!surf) {
     log_warn("SDL_RenderReadPixels failed: %s", SDL_GetError());
     return false;
@@ -174,8 +167,12 @@ bool App::screenshot(const std::string& path) {
   SDL_Surface* rgba = SDL_ConvertSurface(surf, SDL_PIXELFORMAT_RGBA32);
   SDL_DestroySurface(surf);
   if (!rgba) return false;
-  const bool ok = stbi_write_png(path.c_str(), rgba->w, rgba->h, 4, rgba->pixels, rgba->pitch) != 0;
+  // Keep the existing capture size, independent of the window and display density.
+  SDL_Surface* capture = SDL_ScaleSurface(rgba, 1920, 1080, SDL_SCALEMODE_NEAREST);
   SDL_DestroySurface(rgba);
+  if (!capture) return false;
+  const bool ok = stbi_write_png(path.c_str(), capture->w, capture->h, 4, capture->pixels, capture->pitch) != 0;
+  SDL_DestroySurface(capture);
   return ok;
 }
 

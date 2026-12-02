@@ -8,10 +8,10 @@
 
 namespace vz {
 
-// SDL bootstrap: window, renderer, 1920x1080 virtual framebuffer, input mapping.
+// SDL window, native-resolution framebuffer and pointer mapping.
 class App {
  public:
-  enum class Key { None, Escape, Space, Enter, Up, Down, Left, Right, F5, F11, S, L };
+  enum class Key { None, Escape, Tab, Space, Enter, Up, Down, Left, Right, F5, F10, F11, S, L };
 
   struct Frame {
     bool quit = false;
@@ -29,19 +29,20 @@ class App {
   App(const App&) = delete;
   App& operator=(const App&) = delete;
 
-  bool init(const std::string& title, bool hidden = false);
+  bool init(const std::string& title, int width, int height, bool hidden = false);
   void shutdown();
 
   Frame& frame() { return frame_; }
   SDL_Renderer* renderer() const { return renderer_; }
   SDL_Window* window() const { return window_; }
+  SDL_Texture* canvas() const { return target_; }
 
   void pump();
   void begin_frame();
   void end_frame();
   bool screenshot(const std::string& path);
   void toggle_fullscreen();
-  void set_pixel_perfect(bool enabled, int nativeW = 480, int nativeH = 270);
+  bool set_fullscreen(bool enabled);
   bool fullscreen() const { return fullscreen_; }
 
  private:
@@ -53,9 +54,8 @@ class App {
   SDL_Texture* target_ = nullptr;
   Frame frame_;
   bool fullscreen_ = false;
-  bool pixelPerfect_ = false;
   int nativeW_ = 480, nativeH_ = 270;
-  int winW_ = 1280, winH_ = 720;
+  int winW_ = 1440, winH_ = 810;
 };
 
 }  // namespace vz
