@@ -1,0 +1,158 @@
+Встроенный ImageGen
+
+Режим — редактирование каждой исходной иллюстрации для отдельного набора.
+
+sandcastle
+Исходник: assets/exploration/library_art/sandcastle.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Square composition 1:1, corresponding to a 2×2 wall frame.
+
+The scene: Hoshi and Alpina scrambling to save a falling seashell on the giant mansion sandcastle.
+
+Outfits:
+
+Hoshi, the freckled young adult woman with very long wavy bright copper-red hair. Replace her clothing with a sporty sunshine-yellow racerback tankini top with a single cream stripe and high-waisted turquoise swim shorts, clean 16-bit pixel color blocks. Sneakers are not needed on dry sand; preserve any sandal that is part of the visual joke.
+
+Alpina, the young adult woman with chestnut-mauve bob, bangs and pink glasses. Replace her clothing with a sporty short-sleeved plum one-piece rashguard swim suit, with a small silver front half-zip, soft mauve panels and practical short boyleg cut. Keep her glasses, short hair and posture.
+
+seashell
+Исходник: assets/exploration/library_art/seashell.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Square composition 1:1, corresponding to a 2×2 wall frame.
+
+The scene: Max and Alpina playing radio with two pink conches. Keep both shells and the fun surprised expressions.
+
+Outfits:
+
+Max, the young adult man with messy short chestnut hair. Replace his clothing with navy knee-length swim trunks with a narrow cobalt side stripe and a white short-sleeved swim rashguard with cobalt raglan shoulders. Remove jacket, open shirt and ordinary trousers. Preserve his footwear only if it's part of the joke.
+
+Alpina, the young adult woman with chestnut-mauve bob, bangs and pink glasses. Replace her clothing with a sporty short-sleeved plum one-piece rashguard swim suit, with a small silver front half-zip, soft mauve panels and practical short boyleg cut. Keep her glasses, short hair and posture.
+
+crab
+Исходник: assets/exploration/library_art/crab.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Square composition 1:1, corresponding to a 2×2 wall frame.
+
+The scene: Hoshi laughs because a crab is hanging onto Max's raised sandal. Crucially keep the crab and that sandal.
+
+Outfits:
+
+Hoshi, the freckled young adult woman with very long wavy bright copper-red hair. Replace her clothing with a sporty sunshine-yellow racerback tankini top with a single cream stripe and high-waisted turquoise swim shorts, clean 16-bit pixel color blocks. Sneakers are not needed on dry sand; preserve any sandal that is part of the visual joke.
+
+Max, the young adult man with messy short chestnut hair. Replace his clothing with navy knee-length swim trunks with a narrow cobalt side stripe and a white short-sleeved swim rashguard with cobalt raglan shoulders. Remove jacket, open shirt and ordinary trousers. Preserve his footwear only if it's part of the joke.
+
+sunblock
+Исходник: assets/exploration/library_art/sunblock.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Square composition 1:1, corresponding to a 2×2 wall frame.
+
+The scene: Mari points to a little sunscreen star on her own nose; Alpina laughs with a sunscreen bottle. Slightly open the crop to a waist-up close portrait so the contrasting swimsuits read clearly, with both faces still large.
+
+Outfits:
+
+Mari, the tall champagne-blonde woman with very long loose waves and teal eyes. Replace her clothing with a dark peacock-teal elegant athletic one-piece swimsuit with a subtle cream diagonal seam across the waist and a thin golden trim at the scoop neckline. Moderate, classic cut. It is visibly a swim garment with no skirt, no dress hem, no shorts layered on top; her hair and face are exactly as in the source.
+
+Alpina, the young adult woman with chestnut-mauve bob, bangs and pink glasses. Replace her clothing with a sporty short-sleeved plum one-piece rashguard swim suit, with a small silver front half-zip, soft mauve panels and practical short boyleg cut. Keep her glasses, short hair and posture.
+
+watermelon
+Исходник: assets/exploration/library_art/watermelon.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Square composition 1:1, corresponding to a 2×2 wall frame.
+
+The scene: A picnic where Hoshi uses a watermelon slice as a smile and Mari laughs. Keep both watermelon slices, colorful blanket and big faces. Open the crop slightly around the lower torso just enough to see the new waistline/piping.
+
+Outfits:
+
+Mari, the tall champagne-blonde woman with very long loose waves and teal eyes. Replace her clothing with a dark peacock-teal elegant athletic one-piece swimsuit with a subtle cream diagonal seam across the waist and a thin golden trim at the scoop neckline. Moderate, classic cut. It is visibly a swim garment with no skirt, no dress hem, no shorts layered on top; her hair and face are exactly as in the source.
+
+Hoshi, the freckled young adult woman with very long wavy bright copper-red hair. Replace her clothing with a sporty sunshine-yellow racerback tankini top with a single cream stripe and high-waisted turquoise swim shorts, clean 16-bit pixel color blocks. Sneakers are not needed on dry sand; preserve any sandal that is part of the visual joke.
+
+gull
+Исходник: assets/exploration/library_art/gull.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Landscape composition width 3 and height 2, corresponding to a horizontal 3×2 wall frame.
+
+The scene: The seagull stealing Mari's blue-backed playing card, Mari laughing on the left and Max laughing on the right, kneeling and reaching after the gull.
+
+Outfits:
+
+Mari, the tall champagne-blonde woman with very long loose waves and teal eyes. Replace her clothing with a dark peacock-teal elegant athletic one-piece swimsuit with a subtle cream diagonal seam across the waist and a thin golden trim at the scoop neckline. Moderate, classic cut. It is visibly a swim garment with no skirt, no dress hem, no shorts layered on top; her hair and face are exactly as in the source.
+
+Max, the young adult man with messy short chestnut hair. Replace his clothing with navy knee-length swim trunks with a narrow cobalt side stripe and a white short-sleeved swim rashguard with cobalt raglan shoulders. Remove jacket, open shirt and ordinary trousers. Preserve his footwear only if it's part of the joke.
+
+kite
+Исходник: assets/exploration/library_art/kite.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Landscape composition width 3 and height 2, corresponding to a horizontal 3×2 wall frame.
+
+The scene: Max holding the kite spool and Hoshi pointing to the big coral diamond kite in the sea breeze, exactly two people.
+
+Outfits:
+
+Max, the young adult man with messy short chestnut hair. Replace his clothing with navy knee-length swim trunks with a narrow cobalt side stripe and a white short-sleeved swim rashguard with cobalt raglan shoulders. Remove jacket, open shirt and ordinary trousers. Preserve his footwear only if it's part of the joke.
+
+Hoshi, the freckled young adult woman with very long wavy bright copper-red hair. Replace her clothing with a sporty sunshine-yellow racerback tankini top with a single cream stripe and high-waisted turquoise swim shorts, clean 16-bit pixel color blocks. Sneakers are not needed on dry sand; preserve any sandal that is part of the visual joke.
+
+volleyball
+Исходник: assets/exploration/library_art/volleyball.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Landscape composition width 3 and height 2, corresponding to a horizontal 3×2 wall frame.
+
+The scene: Hoshi and Mari laughing as the beach volleyball catches on the top of the net. Preserve the net, distinct ball, both athlete silhouettes and sand.
+
+Outfits:
+
+Hoshi, the freckled young adult woman with very long wavy bright copper-red hair. Replace her clothing with a sporty sunshine-yellow racerback tankini top with a single cream stripe and high-waisted turquoise swim shorts, clean 16-bit pixel color blocks. Sneakers are not needed on dry sand; preserve any sandal that is part of the visual joke.
+
+Mari, the tall champagne-blonde woman with very long loose waves and teal eyes. Replace her clothing with a dark peacock-teal elegant athletic one-piece swimsuit with a subtle cream diagonal seam across the waist and a thin golden trim at the scoop neckline. Moderate, classic cut. It is visibly a swim garment with no skirt, no dress hem, no shorts layered on top; her hair and face are exactly as in the source.
+
+raft
+Исходник: assets/exploration/library_art/raft.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Landscape composition width 3 and height 2, corresponding to a horizontal 3×2 wall frame.
+
+The scene: Mari and Alpina laughing as they spin a yellow raft by rowing in opposite directions. Preserve the raft, oars/splashes and both faces.
+
+Outfits:
+
+Mari, the tall champagne-blonde woman with very long loose waves and teal eyes. Replace her clothing with a dark peacock-teal elegant athletic one-piece swimsuit with a subtle cream diagonal seam across the waist and a thin golden trim at the scoop neckline. Moderate, classic cut. It is visibly a swim garment with no skirt, no dress hem, no shorts layered on top; her hair and face are exactly as in the source.
+
+Alpina, the young adult woman with chestnut-mauve bob, bangs and pink glasses. Replace her clothing with a sporty short-sleeved plum one-piece rashguard swim suit, with a small silver front half-zip, soft mauve panels and practical short boyleg cut. Keep her glasses, short hair and posture.
+
+wave
+Исходник: assets/exploration/library_art/wave.png
+
+Use case: stylized-concept. IMAGE EDIT. The sole attached local illustration is the edit target and visual style reference for the Locked VN. Make a separate tasteful SWIMWEAR edition of this specific wholesome beach snapshot. Replace only the named characters' outfits, preserving their facial features, hair, glasses, expressions, poses, activity, comedy, major props, setting and the saturated clean 16-bit pixel-art style of the input. All characters are adults. Maintain sharply stepped square pixel edges, sparse texture, strong color blocks, game-sprite style hand-placed square pixel clusters, and palette contrast. Full-bleed illustration. No text, logo, border, watermark, extra character, or avatar halo. No suggestive styling or posing; the beachwear looks practical for an afternoon in the water. Match the precise aspect ratio of the source.
+
+Landscape composition width 3 and height 2, corresponding to a horizontal 3×2 wall frame.
+
+The scene: Exactly four people, in this order left to right: Max, Mari, Hoshi, Alpina. They are caught by a small incoming wave, laughing and hopping in the surf during a group photo.
+
+Outfits:
+
+Max, the young adult man with messy short chestnut hair. Replace his clothing with navy knee-length swim trunks with a narrow cobalt side stripe and a white short-sleeved swim rashguard with cobalt raglan shoulders. Remove jacket, open shirt and ordinary trousers. Preserve his footwear only if it's part of the joke.
+
+Mari, the tall champagne-blonde woman with very long loose waves and teal eyes. Replace her clothing with a dark peacock-teal elegant athletic one-piece swimsuit with a subtle cream diagonal seam across the waist and a thin golden trim at the scoop neckline. Moderate, classic cut. It is visibly a swim garment with no skirt, no dress hem, no shorts layered on top; her hair and face are exactly as in the source.
+
+Hoshi, the freckled young adult woman with very long wavy bright copper-red hair. Replace her clothing with a sporty sunshine-yellow racerback tankini top with a single cream stripe and high-waisted turquoise swim shorts, clean 16-bit pixel color blocks. Sneakers are not needed on dry sand; preserve any sandal that is part of the visual joke.
+
+Alpina, the young adult woman with chestnut-mauve bob, bangs and pink glasses. Replace her clothing with a sporty short-sleeved plum one-piece rashguard swim suit, with a small silver front half-zip, soft mauve panels and practical short boyleg cut. Keep her glasses, short hair and posture.
+

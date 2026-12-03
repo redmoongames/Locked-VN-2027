@@ -1,0 +1,36 @@
+Built-in ImageGen
+
+Use case: stylized-concept. Asset type: a paired pixel-art sprite concept for the library of Locked, a dark atmospheric top-down mansion game. Output exactly two separate full cutouts of the SAME statue with its fixed pedestal on one transparent raster canvas: direct front view on the left, right-facing exact 90-degree side profile on the right, aligned at the bottom, same scale, same design and pose rotated in place. In both views the orthographic camera looks slightly down just enough to see the top plane of the pedestal, as in a traditional top-down tile game, without oblique three-quarter rotation. Plain low squared stone plinth with crisp pixel edges. Game palette: deep charcoal-violet outline #272633, gray violet shadows #535061, muted stone #837c8b, dusty highlights #b8b2ba, optional very restrained cool or warm stone tint. Hand-placed hard-edged pixel clusters, 4–7 colors, chunky low detail; the visible cutouts should look like 32 by 48 to 32 by 64 native pixels enlarged by nearest neighbor. Use real transparent alpha outside the artwork, enough margins, wide empty space between both sprites, no halo, no scene, no checkerboard drawn into the image, no extra objects, no floor cast shadow, no typography or labels.
+
+01-chronicle  Хранитель летописи
+Subject: A standing robed archivist with a bare stone head, holding an open folio in both hands at waist height and looking down. Compact upright silhouette, folio visibly projects in profile.
+
+02-reader  Сидящая читательница
+Subject: A seated woman with a simple bun reading an open book on her knees, on a low square stone seat. Distinct bent knees in profile, calm compact silhouette.
+
+03-owl  Сова на книгах
+Subject: A heavy stone owl with folded wings and strong ear tufts perched on two closed stacked stone books. Low broad silhouette; its hooked beak and tail clearly visible in profile.
+
+04-scribe  Переписчик
+Subject: A hoodless kneeling scribe leaning forward, one knee down, one forearm braced on a short stone writing lectern, a small carved quill held in the other hand. Energetic side silhouette.
+
+05-founder  Бюст основательницы
+Subject: A stern elderly woman’s bust with a high Victorian collar and swept-back hair, displayed on a slender tall square pedestal with a simple inset panel. Clear nose, chin and shoulder profile.
+
+06-sphinx  Сфинкс с книгой
+Subject: A reclining stone sphinx with a restrained human face and a folded lion body, its parallel front paws guarding a single closed stone book. A wide and very low silhouette from the side.
+
+07-lantern  Хранительница фонаря
+Subject: A standing woman in a weathered cloak holding a small unlit stone lantern slightly out and down in one hand. Lantern is visibly separated from her silhouette and projects forward in the profile.
+
+08-atlas  Небесный атлас
+Subject: An aged sculpted astronomer bent slightly back, holding a simple circular armillary sphere in a small fixed ring frame above chest height. Keep the ring large, graphic and readable; show its real rotation in profile.
+
+Уточнение ракурса
+Use case: precise-object-edit. Correct only the LEFT sprite in this transparent pixel-art turnaround of a stone astronomer holding an armillary sphere. The left sprite must be a true straight-on front elevation: feet symmetrically placed on the plinth, full chest and both shoulders visible equally, both sides of the nose visible, left and right eye equally visible, chin at center, face staring straight ahead under the sphere. Place the sphere directly above the CENTER of the head, held aloft by both raised hands, silhouette symmetrical left to right with each arm visible on its own side. Keep the sphere ring face-on and circular. Right sprite remains the same right-facing 90-degree side profile of the same astronomer holding an armillary sphere, allowing only small pose adjustments to match the changed arm height. Preserve the same pedestal, scale, baseline, dark muted violet stone material, hard-edged chunky pixel clusters, and wide empty gap between views. Exactly two sprite cutouts, no text, genuinely transparent background, no cast shadow or glow.
+
+09-raven  Ворон с ключом
+Subject: A compact blackened stone raven with one folded wing and a stone key clearly held from its beak, perched on a broken slender column. Sturdy column and angular bird silhouette.
+
+10-veil  Фигура под вуалью
+Subject: A tall standing veiled figure with a draped carved stone veil fully covering the face, clasping a single closed stone tome to the chest. Long quiet silhouette, distinct hood, elbows and book profile.

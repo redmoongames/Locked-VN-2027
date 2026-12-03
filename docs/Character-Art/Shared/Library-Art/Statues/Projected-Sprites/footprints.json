@@ -1,0 +1,200 @@
+{
+  "01-chronicle": {
+    "front": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        46
+      ]
+    },
+    "side": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        46
+      ]
+    }
+  },
+  "02-reader": {
+    "front": {
+      "footprint": [
+        2,
+        2
+      ],
+      "size": [
+        32,
+        53
+      ]
+    },
+    "side": {
+      "footprint": [
+        2,
+        2
+      ],
+      "size": [
+        32,
+        53
+      ]
+    }
+  },
+  "03-owl": {
+    "front": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        33
+      ]
+    },
+    "side": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        33
+      ]
+    }
+  },
+  "04-scribe": {
+    "front": {
+      "footprint": [
+        2,
+        2
+      ],
+      "size": [
+        32,
+        47
+      ]
+    },
+    "side": {
+      "footprint": [
+        2,
+        2
+      ],
+      "size": [
+        32,
+        47
+      ]
+    }
+  },
+  "05-founder": {
+    "front": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        42
+      ]
+    },
+    "side": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        42
+      ]
+    }
+  },
+  "06-sphinx": {
+    "front": {
+      "footprint": [
+        2,
+        3
+      ],
+      "size": [
+        32,
+        52
+      ]
+    },
+    "side": {
+      "footprint": [
+        3,
+        2
+      ],
+      "size": [
+        48,
+        46
+      ]
+    }
+  },
+  "07-lantern": {
+    "front": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        47
+      ]
+    },
+    "side": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        47
+      ]
+    }
+  },
+  "08-atlas": {
+    "front": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        49
+      ]
+    },
+    "side": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        49
+      ]
+    }
+  },
+  "10-veil": {
+    "front": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        47
+      ]
+    },
+    "side": {
+      "footprint": [
+        1,
+        1
+      ],
+      "size": [
+        16,
+        47
+      ]
+    }
+  }
+}

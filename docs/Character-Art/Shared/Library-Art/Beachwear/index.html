@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Пляжная серия в купальниках · Взаперти</title>
+  <style>
+    :root { background: #19171c; color: #f5eade; font: 16px/1.45 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { max-width: 1440px; margin: auto; padding: 38px 26px; }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0; }
+    h2 { font-size: 1.7rem; margin: 1.45em 0 .45em; color: #f0c79b; }
+    header p { margin: .35em 0 0; }
+    .gallery, .cast { display: grid; gap: 14px; }
+    .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .cast { margin-top: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    figure, .cast div { min-width: 0; margin: 0; background: #252029; border: 1px solid #443640; border-radius: 6px; overflow: hidden; }
+    .cast div { padding: .65em .8em; border-top: 3px solid var(--swatch); }
+    dt { font-weight: 650; }
+    dd { margin: .2em 0 0; }
+    figure a { display: block; }
+    a { color: #f0c79b; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #f0c79b; outline-offset: -3px; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { padding: .65em .8em; }
+    figcaption p, dd { color: #d7cac3; font-size: .9rem; }
+    figcaption p { margin: .2em 0 0; }
+    footer { margin-top: 1.6em; }
+    @media (max-width: 1060px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { body { padding: 20px 14px; } .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 380px) { .gallery, .cast { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Пляжная серия в купальниках</h1>
+    <p>Десять пиксельных иллюстраций для библиотеки «Взаперти».</p>
+  </header>
+  <main>
+    <dl class="cast" aria-label="Купальные костюмы персонажей">
+      <div style="--swatch:#397b7e"><dt>Мари</dt><dd>Тёмно-бирюзовый слитный купальник со светлой диагональю. Сдержанный крой и тонкий золотистый кант перекликаются с её коктейльным образом.</dd></div>
+      <div style="--swatch:#ebbf56"><dt>Хоши</dt><dd>Жёлтый спортивный танкини и бирюзовые плавательные шорты. Яркие цвета и свободный крой подходят для движения и игр.</dd></div>
+      <div style="--swatch:#b078a8"><dt>Альпина</dt><dd>Сливовый купальник с короткими рукавами и молнией. Простой спортивный силуэт в её приглушённой палитре.</dd></div>
+      <div style="--swatch:#6696dc"><dt>Макс</dt><dd>Тёмно-синие плавательные шорты и белая футболка для плавания с синими рукавами. Цветовая отсылка к его игровому спрайту.</dd></div>
+    </dl>
+  <section>
+    <h2>Квадратные · 2×2</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../Paintings/sandcastle.png" aria-label="Открыть иллюстрацию «Особняк из песка» в полном размере">
+          <img src="../Paintings/sandcastle.png" width="768" height="768" loading="lazy" alt="Особняк из песка">
+        </a>
+        <figcaption><strong>Особняк из песка</strong><p>Хоши построила особняк. Альпина отвечала за крышу. У прилива были другие планы.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/seashell.png" aria-label="Открыть иллюстрацию «Ракушка на связи» в полном размере">
+          <img src="../Paintings/seashell.png" width="768" height="768" loading="lazy" alt="Ракушка на связи">
+        </a>
+        <figcaption><strong>Ракушка на связи</strong><p>Макс вызывает с другого конца пляжа. Альпина докладывает, что слышно отлично.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/crab.png" aria-label="Открыть иллюстрацию «Новый хозяин» в полном размере">
+          <img src="../Paintings/crab.png" width="768" height="768" loading="lazy" alt="Новый хозяин">
+        </a>
+        <figcaption><strong>Новый хозяин</strong><p>Макс потерял сандалию. Хоши нашла её нового владельца.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/sunblock.png" aria-label="Открыть иллюстрацию «Крем на пять звёзд» в полном размере">
+          <img src="../Paintings/sunblock.png" width="768" height="768" loading="lazy" alt="Крем на пять звёзд">
+        </a>
+        <figcaption><strong>Крем на пять звёзд</strong><p>Мари нанесла один слой солнцезащитного крема и поставила себе звёздочку.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/watermelon.png" aria-label="Открыть иллюстрацию «Ломтик лета» в полном размере">
+          <img src="../Paintings/watermelon.png" width="768" height="768" loading="lazy" alt="Ломтик лета">
+        </a>
+        <figcaption><strong>Ломтик лета</strong><p>Мари принесла арбуз. Хоши изобразила свою лучшую арбузную улыбку.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <h2>Горизонтальные · 3×2</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../Paintings/gull.png" aria-label="Открыть иллюстрацию «Козырь чайки» в полном размере">
+          <img src="../Paintings/gull.png" width="1152" height="768" loading="lazy" alt="Козырь чайки">
+        </a>
+        <figcaption><strong>Козырь чайки</strong><p>Мари оставалась одна карта до победы. Макс подозревает, что чайка считала карты.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/kite.png" aria-label="Открыть иллюстрацию «Попутный ветер» в полном размере">
+          <img src="../Paintings/kite.png" width="1152" height="768" loading="lazy" alt="Попутный ветер">
+        </a>
+        <figcaption><strong>Попутный ветер</strong><p>Хоши запустила змея. Макс уверяет, что до этого ветер был на его стороне.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/volleyball.png" aria-label="Открыть иллюстрацию «Сетка побеждает» в полном размере">
+          <img src="../Paintings/volleyball.png" width="1152" height="768" loading="lazy" alt="Сетка побеждает">
+        </a>
+        <figcaption><strong>Сетка побеждает</strong><p>Хоши подала чуть низковато. Мари предложила засчитать очко сетке.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/raft.png" aria-label="Открыть иллюстрацию «По кругу» в полном размере">
+          <img src="../Paintings/raft.png" width="1152" height="768" loading="lazy" alt="По кругу">
+        </a>
+        <figcaption><strong>По кругу</strong><p>Мари гребла от берега, Альпина — к берегу. Лодка осталась на месте.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="../Paintings/wave.png" aria-label="Открыть иллюстрацию «Скажите «плюх»!» в полном размере">
+          <img src="../Paintings/wave.png" width="1152" height="768" loading="lazy" alt="Скажите «плюх»!">
+        </a>
+        <figcaption><strong>Скажите «плюх»!</strong><p>Все обещали не шевелиться для снимка. Море спросить забыли.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  </main>
+  <footer><a href="imagegen-prompts.txt">Промпты ImageGen</a></footer>
+</body>
+</html>

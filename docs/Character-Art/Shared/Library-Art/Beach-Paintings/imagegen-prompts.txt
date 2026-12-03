@@ -1,0 +1,34 @@
+Встроенный ImageGen
+
+seashell
+assets/exploration/characters/max_mana_strike.png
+assets/art/characters/alpina/portraits/c01-warning.png
+
+Use case: stylized-concept. A cheerful beach collectible illustration for the pixel-art game Locked. Use unmistakably coarse hand-placed square pixel art typical of a 16-bit pixel game: low-resolution effective grid (about 144 pixels wide), visible square staircase silhouette edges, clean broad clusters, sharply separate flat shadow steps, limited ~32-color palette, no blur, no fine texture, no watercolor, no gradients. Upscale with nearest-neighbor aesthetic. Keep bold facial emotions and recognizable hairstyles. Illustrated scene fills the canvas edge to edge, no text, signature, title, frame, border, UI, or photorealism.
+
+Square 1:1 painting. The attached references correspond to the listed characters in order: max, alpina. They establish visual identity only. All characters wear everyday summer clothes. No halos, no mascot. Max (young adult with messy short chestnut hair and dark blue open shirt over a white T-shirt) is solemnly whispering into a pink conch as if it were the mansion radio. Alpina (dark chestnut-mauve bob, bangs and pink glasses, lavender summer shirt) is holding an obviously much smaller shell to her ear and laughs at the pretend conversation. Close waist-up beach snapshot, seafoam-green ocean backdrop and creamy warm sand, simple clear hands. Exactly two people.
+
+crab
+assets/art/characters/hoshi/portraits/c04-relief.png
+assets/exploration/characters/max_mana_strike.png
+
+Use case: stylized-concept. A cheerful beach collectible illustration for the pixel-art game Locked. Use unmistakably coarse hand-placed square pixel art typical of a 16-bit pixel game: low-resolution effective grid (about 144 pixels wide), visible square staircase silhouette edges, clean broad clusters, sharply separate flat shadow steps, limited ~32-color palette, no blur, no fine texture, no watercolor, no gradients. Upscale with nearest-neighbor aesthetic. Keep bold facial emotions and recognizable hairstyles. Illustrated scene fills the canvas edge to edge, no text, signature, title, frame, border, UI, or photorealism.
+
+Square 1:1 painting. The attached references correspond to the listed characters in order: hoshi, max. They establish visual identity only. All characters wear everyday summer clothes. No halos, no mascot. A tiny lively orange crab has climbed onto Max's pool sandal. Hoshi (long wavy copper hair, freckles, yellow shirt) laughs crouching and points at it. Max (messy short chestnut hair, dark blue shirt, navy shorts) holds up one foot, comically off balance. The crab on the sandal is visible in the lower foreground as a distinct shape. Muted lavender and peach tidal pools and aqua water. Exactly two people.
+
+sunblock
+assets/art/Legacy/dialogue/mari.png
+assets/art/characters/alpina/portraits/c01-warning.png
+
+Use case: stylized-concept. A cheerful beach collectible illustration for the pixel-art game Locked. Use unmistakably coarse hand-placed square pixel art typical of a 16-bit pixel game: low-resolution effective grid (about 144 pixels wide), visible square staircase silhouette edges, clean broad clusters, sharply separate flat shadow steps, limited ~32-color palette, no blur, no fine texture, no watercolor, no gradients. Upscale with nearest-neighbor aesthetic. Keep bold facial emotions and recognizable hairstyles. Illustrated scene fills the canvas edge to edge, no text, signature, title, frame, border, UI, or photorealism.
+
+Square 1:1 painting. The attached references correspond to the listed characters in order: mari, alpina. They establish visual identity only. All characters wear everyday summer clothes. No halos, no mascot. Sitting by an umbrella, Mari (very long champagne blonde hair, teal eyes, dark teal summer top) proudly points to the tiny star she has dabbed in white sunscreen on her own nose. Alpina (short dark mauve bob with bangs, rose framed glasses, light dusty violet shirt) looks at her with a rare open grin, holding a square sunblock bottle in her other hand. Shoulder-up vacation photo composition with teal, cream and coral sunshade stripes. Exactly two people.
+
+kite
+assets/exploration/characters/max_mana_strike.png
+assets/art/characters/hoshi/portraits/c04-relief.png
+
+Use case: stylized-concept. A cheerful beach collectible illustration for the pixel-art game Locked. Use unmistakably coarse hand-placed square pixel art typical of a 16-bit pixel game: low-resolution effective grid (about 144 pixels wide), visible square staircase silhouette edges, clean broad clusters, sharply separate flat shadow steps, limited ~32-color palette, no blur, no fine texture, no watercolor, no gradients. Upscale with nearest-neighbor aesthetic. Keep bold facial emotions and recognizable hairstyles. Illustrated scene fills the canvas edge to edge, no text, signature, title, frame, border, UI, or photorealism.
+
+Wide landscape 3:2 painting, width 3 and height 2. The attached references correspond to the listed characters in order: max, hoshi. They establish visual identity only. All characters wear everyday summer clothes. No halos, no mascot. Windy afternoon on a broad beach. Max, a young adult with messy short chestnut hair and a blue shirt over a white tee, proudly holds a kite spool and walks backwards on the left. Hoshi has long wavy copper-red hair and freckles, in a light yellow T-shirt, and laughs pointing to the big coral diamond kite in the upper right, its ribbon tail curling in a sea breeze, not tangled around a person. Keep faces large and visible even in the landscape canvas with both characters shown thigh up. Grassy dune and turquoise breakers, huge simple color shapes. Exactly two people.
+

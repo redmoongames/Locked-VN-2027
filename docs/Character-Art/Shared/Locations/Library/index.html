@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Библиотека · Взаперти</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #17151a;
+      color: #f0e7dc;
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { max-width: 1440px; margin: auto; padding: 46px 32px 38px; }
+    header, footer { max-width: 76ch; }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.12; }
+    h1 { margin: 0 0 .35em; font-size: clamp(2.45rem, 5vw, 4.1rem); }
+    h2 { margin: 0 0 .32em; font-size: 1.72rem; color: var(--accent); }
+    p { margin: .55em 0; }
+    header p, footer, dl { color: #d3c8c0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid #edc5a5; outline-offset: 4px; }
+    main {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 28px 0;
+    }
+    article {
+      overflow: hidden;
+      background: #211d24;
+      border: 1px solid #403440;
+      border-radius: 8px;
+    }
+    .image { display: block; }
+    .image:focus-visible { outline-offset: -5px; }
+    img { display: block; width: 100%; height: auto; border-bottom: 1px solid #403440; }
+    .copy { padding: 18px 20px 20px; }
+    dl { margin: 1em 0 0; }
+    dt { color: #f0e7dc; font-weight: 650; }
+    dd { margin: 0 0 .75em; }
+    dd:last-child { margin-bottom: 0; }
+    footer a { color: #edc5a5; }
+    @media (max-width: 950px) {
+      main { grid-template-columns: 1fr; }
+      article { display: grid; grid-template-columns: 1fr .95fr; align-items: start; }
+      img { border-bottom: 0; }
+    }
+    @media (max-width: 660px) {
+      body { padding: 28px 16px; }
+      article { display: block; }
+      img { border-bottom: 1px solid #403440; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Библиотека</h1>
+    <p>Три варианта для первого визита Макса. Маршрут из предоперационной к рации, двору и двери в холл проходит через открытый центр. Журнал доступен с прохода, а вокруг крепления рации остаётся свободный участок стены.</p>
+  </header>
+  <main>
+    <article style="--accent:#e5b58c">
+      <a class="image" href="01-estate-archive.png" aria-label="Открыть концепт «Архив усадьбы» крупнее">
+        <img src="01-estate-archive.png" width="1402" height="1122" alt="Архив с картой усадьбы, картотекой, пюпитром и рацией">
+      </a>
+      <div class="copy">
+        <h2>Архив усадьбы</h2>
+        <p>По журналу видно, что Альпина уже изучала двор. Большой план над ним продолжает эту историю.</p>
+        <dl>
+          <dt>Мебель</dt>
+          <dd>Низкая картотека, пюпитр с журналом, связки бумаг в шкафах. Рабочий стол с рулонами планов лучше сдвинуть к торцу, освободив ось прохода.</dd>
+          <dt>Настенный декор</dt>
+          <dd>План усадьбы в тёмной раме, доска с архивными карточками, латунные таблички секций. На плане хватит одного крупного цветного кружка.</dd>
+          <dt>Уже есть</dt>
+          <dd><a href="../../../../../assets/exploration/sprites/objects/guest_book/front.png">Пюпитр</a>, <a href="../../../../../assets/exploration/hoshi_room/objects/archive_drawers/front.png">картотека</a> и <a href="../../../../../assets/exploration/sprites/wall_objects/investigation_notes/2x2.png">доска с заметками</a>.</dd>
+        </dl>
+      </div>
+    </article>
+    <article style="--accent:#adc1de">
+      <a class="image" href="02-reading-room.png" aria-label="Открыть концепт «Тихая читальня» крупнее">
+        <img src="02-reading-room.png" width="1402" height="1122" alt="Тихая читальня с синим креслом, пейзажем и светом из двора">
+      </a>
+      <div class="copy">
+        <h2>Тихая читальня</h2>
+        <p>Книга на столике и отодвинутое кресло создают ощущение, что читатель вышел всего минуту назад.</p>
+        <dl>
+          <dt>Мебель</dt>
+          <dd>Кресло, круглый столик и торшер на выцветшем синем ковре. Вся группа стоит у левого торца.</dd>
+          <dt>Настенный декор</dt>
+          <dd>Один широкий пейзаж с озером, остановившиеся круглые часы и латунные бра. Холодный свет идёт от двора, а теплится прежде всего индикатор рации.</dd>
+          <dt>Уже есть</dt>
+          <dd><a href="../../../../../assets/exploration/mari_room/objects/reading_chair/front.png">Кресло</a>, <a href="../../../../../assets/exploration/mari_room/objects/reading_table/front.png">столик</a>, <a href="../../../../../assets/exploration/sprites/hanging_objects/library_painting/lake.png">пейзаж</a> и <a href="../../../../../assets/exploration/mari_room/wall_objects/brass_sconce_unlit/front.png">погашенное бра</a>.</dd>
+        </dl>
+      </div>
+    </article>
+    <article style="--accent:#c5becf">
+      <a class="image" href="03-chroniclers-hall.png" aria-label="Открыть концепт «Зал летописца» крупнее">
+        <img src="03-chroniclers-hall.png" width="1402" height="1122" alt="Библиотека с каменным писцом, рукописью под стеклом и гравюрами">
+      </a>
+      <div class="copy">
+        <h2>Зал летописца</h2>
+        <p>Библиотека выглядит как место, где семья выставляла историю дома для гостей.</p>
+        <dl>
+          <dt>Мебель и предметы</dt>
+          <dd>Каменный переписчик на невысоком постаменте и витрина с рукописью у левого торца. Одна статуя даёт узнаваемый силуэт даже при слабом свете.</dd>
+          <dt>Настенный декор</dt>
+          <dd>Бронзовый рельеф с раскрытой книгой и две выцветшие гравюры с видами усадьбы. Мотив книги можно повторить на постаменте.</dd>
+          <dt>Уже есть</dt>
+          <dd><a href="../../Library-Art/Statues/Sprites/04-Scribe/front.png">Прототип переписчика</a> с фронтальным и <a href="../../Library-Art/Statues/Sprites/04-Scribe/side.png">боковым ракурсами</a>.</dd>
+        </dl>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p><strong>Для текущей сцены.</strong> Взять за основу архив и добавить в левый торец кресло из читальни. План и журнал будут работать вместе, а кресло покажет, что комнатой жили. Рядом с рацией хватит её собственного янтарного сигнала.</p>
+    <p>Расположение и размеры предметов на иллюстрациях приблизительные. Концепты созданы встроенным ImageGen. <a href="imagegen-prompts.txt">Промпты</a>.</p>
+  </footer>
+</body>
+</html>
