@@ -2,6 +2,7 @@
 
 ## Повседневные комплекты
 
+- Оригинальный повседневный костюм Хоши с розово-коричневым кардиганом, тёмным топом и джинсовыми шортами. [Пиксельный концепт](<Everyday-Outfits/(everyday)-original-pixel-outfit-concept.png>)
 - [Хоши в кардигане](Everyday-Outfits/hoshi-white-lock.png)
 - [Хоши без кардигана, в тёмном топе](Everyday-Outfits/hoshi-no-cardigan.png)
 - [Хоши в бралетте и закрытых трусах, босиком](Everyday-Outfits/hoshi-top-and-boyshorts.png)
