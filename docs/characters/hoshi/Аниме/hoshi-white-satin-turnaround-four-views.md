@@ -1,0 +1,1 @@
+../../../Character-Art/Hoshi/Costumes/Satin-References/hoshi-white-satin-turnaround-four-views.md

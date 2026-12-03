@@ -1,0 +1,1 @@
+../../../Character-Art/Mari/Anime/Poses/01-20/prompts.md
