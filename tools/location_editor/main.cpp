@@ -25,8 +25,7 @@ constexpr SDL_Color light{236, 234, 224, 255};
 constexpr SDL_Color muted{168, 172, 182, 255};
 constexpr SDL_Color accent{237, 191, 114, 255};
 constexpr SDL_Color danger{245, 139, 128, 255};
-constexpr std::array roomNames{"mansion_courtyard_320.tmj", "mansion_courtyard_attic_320.tmj",
-                               "mansion_courtyard_passage_320.tmj"};
+constexpr std::array roomNames{"mansion_courtyard_320.tmj", "mansion_courtyard_attic_320.tmj"};
 constexpr int topBar = 61, gap = 12, sidebar = 252, statusBar = 32, paletteCell = 36;
 constexpr int paletteColumns = 6;
 constexpr SDL_DialogFileFilter mapFilter{"Карты Tiled (.tmj)", "tmj"};
@@ -234,7 +233,7 @@ bool App::open(const fs::path& path, bool recover) {
         center();
         syncTitle();
         status(recover ? "Черновик открыт. Сохраните карту, чтобы применить правки." :
-               "F1 — 1-й этаж  ·  F2 — 2-й этаж  ·  F3 — подземелье  ·  F5 — перечитать карту");
+               "F1 — 1-й этаж  ·  F2 — 2-й этаж  ·  F5 — перечитать карту");
         return true;
     } catch (const std::exception& e) {
         SDL_Log("%s", e.what());
@@ -1077,7 +1076,7 @@ void App::key(const SDL_KeyboardEvent& e) {
         }
         commit();
     }
-    if (e.key >= SDLK_F1 && e.key <= SDLK_F3 && confirmClose()) {
+    if (e.key >= SDLK_F1 && e.key <= SDLK_F2 && confirmClose()) {
         const auto asset = findAsset(fs::path("exploration/rooms") / roomNames[e.key - SDLK_F1]);
         if (asset.empty()) status("Карта двора отсутствует рядом с редактором", true);
         else open(asset);

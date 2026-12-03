@@ -12,7 +12,6 @@
     [5.85, 4.5, "#8894b5", 36, 0.9]
   ],
   "inspect": [
-    {"id": "storage_crates", "at": [1.75, 7.35], "name": "Старые ящики", "text": "На крышке выцарапаны метки, прежде указывавшие дорогу к фотолаборатории."},
-    {"id": "storage_mirror", "at": [5.85, 4.65], "name": "Behind the mirror", "target": "mansion_courtyard_passage_320", "spawn": "from_storage"}
+    {"id": "storage_crates", "at": [1.75, 7.35], "name": "Старые ящики", "text": "На крышке выцарапаны старые метки."}
   ]
 }

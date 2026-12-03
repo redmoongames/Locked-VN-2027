@@ -11,6 +11,11 @@
     {"furniture": "lounge_chair", "cell": [19, 13]},
     {"asset": "courtyard/rose_vase.png", "at": [18, 3]}
   ],
+  "wall_paintings": [
+    {"id": "redmoon_summer_poster", "cell": [6.25, 0], "width": 2, "at": [7.25, 2.85],
+     "artwork": "library_art/redmoon_beach_270.png", "fullscreen": true,
+     "title": "Redmoon-chan at the Beach", "text": "Redmoon-chan with a chocolate-coated ice cream bar."}
+  ],
   "rugs": [
     [5, 2, 7, 6],
     [15, 3, 7, 5]

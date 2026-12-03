@@ -29,7 +29,7 @@ class GameMenu {
  private:
   enum class Screen { Title, Playing, Pause, Load, NewGame, Confirm, Settings };
   enum class Action { Continue, NewGame, Load, Settings, Title, Exit, Slot, Replace, Back,
-                      Language, Fullscreen, Volume, SpriteRoom };
+                      Language, Fullscreen, Volume, SpriteRoom, Artbook };
 
   struct Row {
     Action action;

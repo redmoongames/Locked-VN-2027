@@ -1,18 +1,30 @@
 {
   "name": "Холл и коридор холла",
   "floor": "hall",
+  "unlit": true,
   "rugs": [[4, 0, 3, 25]],
   "combat": {
-    "weak_roster": true,
     "title": "Главный холл",
     "area": [1.25, 9, 9.5, 6.5],
     "retreat_spawn": "yard",
+    "profiles": [
+      {
+        "condition": "entrance_power",
+        "roster": ["crawler", "blob", "bat"],
+        "ambush_rear": "lurker"
+      },
+      {
+        "roster": ["crawler", "blob", "bat"],
+        "ambush_rear": "lurker",
+        "retreat": {"approach_tiles": 3, "fade_tiles": 6, "escape_tiles": 7, "speed_tiles": 5.2}
+      }
+    ],
     "packs": [
       {"id": "hall_north", "area": [0, 0, 12, 13], "capacity": 3},
       {"id": "hall_south", "area": [0, 13, 12, 13], "capacity": 3},
       {"id": "corridor_north", "area": [-5, 0, 5, 14]},
-      {"id": "corridor_center", "area": [-5, 14, 5, 15], "ambush": true},
-      {"id": "corridor_south", "area": [-5, 29, 5, 8], "ambush": true}
+      {"id": "corridor_center", "area": [-5, 14, 5, 6], "ambush": true},
+      {"id": "corridor_south", "area": [-12, 20, 12, 6], "ambush": true}
     ],
     "monsters": [
       {"id": "hall_crawler", "kind": "crawler", "at": [3.25, 12.5], "patrol_to": 7, "speed": 25, "phase": 0.35},
@@ -40,10 +52,9 @@
     {"furniture": "guest_book", "cell": [9, 21]},
     {"furniture": "waiting_bench", "cell": [1, 23]},
     {"furniture": "umbrella_stand", "cell": [1, 18]},
-    {"wall_object": "sconce", "variant": "lit", "cell": [12, 16]},
+    {"wall_object": "sconce", "variant": "broken", "cell": [12, 16]},
     {"furniture": "standing_coat_rack", "cell": [0, 19]}
   ],
-  "lights": [[-1.15, 8.4, "#efb475", 64, 1.75], [1.65, 4.5, "#d58d64", 46, 1.2], [9.4, 7.8, "#9ebcd6", 49, 1.0], [6.5, 12, "#809ab4", 55, 1.0], [5.8, 20.8, "#809ab4", 58, 0.9], [10.9, 16.9, "#edd09a", 26, 0.9], [3.5, 4.5, "#dbc19b", 40, 0.68], [3.5, 9.5, "#dbc19b", 40, 0.68], [3.5, 14.5, "#dbc19b", 40, 0.68], [3.5, 19.5, "#dbc19b", 40, 0.68], [3.5, 24.5, "#dbc19b", 40, 0.68], [8.5, 4.5, "#dbc19b", 40, 0.68], [8.5, 9.5, "#dbc19b", 40, 0.68], [8.5, 14.5, "#dbc19b", 40, 0.68], [8.5, 19.5, "#dbc19b", 40, 0.68], [8.5, 24.5, "#dbc19b", 40, 0.68]],
   "actors": [
     {"id": "mari_bartender", "template": "npc_mari", "at": [0.35, 4.75], "condition": "mari_at_bar", "vendor": "mari",
      "lines": ["It’s easier to find me here now. You can hear the whole house from the upstairs hall."],

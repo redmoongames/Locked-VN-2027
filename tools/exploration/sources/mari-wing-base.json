@@ -10575,7 +10575,7 @@
             {
               "name": "palette_map",
               "type": "string",
-              "value": "palettes/mana_body.json"
+              "value": "palettes/mana_alpina_body.json"
             },
             {
               "name": "mana",
@@ -10585,7 +10585,7 @@
             {
               "name": "mana_layers",
               "type": "string",
-              "value": "[{\"sprite\": \"third_party/mana_seed/body.png\", \"palette\": \"palettes/mana_body.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/shoes.png\", \"palette\": \"palettes/mana_shoes.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/pants.png\", \"palette\": \"palettes/mansion_alpina_skirt.json\", \"crop\": 38}, {\"sprite\": \"third_party/mana_seed/shirt_female.png\", \"palette\": \"palettes/mansion_alpina_jacket.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/hair_hoshi.png\", \"palette\": \"palettes/mansion_alpina_hair.json\", \"crop\": 64}]"
+              "value": "[{\"sprite\": \"third_party/mana_seed/body.png\", \"palette\": \"palettes/mana_alpina_body.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/shoes.png\", \"palette\": \"palettes/mana_shoes.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/pants.png\", \"palette\": \"palettes/mansion_alpina_skirt.json\", \"crop\": 38}, {\"sprite\": \"third_party/mana_seed/shirt_female.png\", \"palette\": \"palettes/mansion_alpina_jacket.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/hair_hoshi.png\", \"palette\": \"palettes/mansion_alpina_hair.json\", \"crop\": 64}]"
             },
             {
               "name": "depth_offset",

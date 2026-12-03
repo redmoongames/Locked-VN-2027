@@ -30,7 +30,6 @@
     }
   ],
   "lights": [[7.35, 4.4, "#b2ccc7", 65, 1.38], [8, 4.3, "#dec29b", 66, 1.45], [7.2, -1.3, "#a3abbc", 42, 0.92]],
-  "inspect": [{"id": "wardrobe_mirror", "at": [2.4, 9.3], "name": "Behind the mirror", "target": "mansion_courtyard_passage_320", "spawn": "from_wardrobe"}],
   "wall": "clinical",
   "vignette": "weak"
 }

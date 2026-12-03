@@ -37,7 +37,6 @@ MATERIALS = {
     "kitchen": ("#dda482", "Кухонная плитка"),
     "mari_room": ("#bc90a1", "Пол комнаты Мари"),
     "parlor": ("#99b6d6", "Паркет гостиной"),
-    "tunnel": ("#a09986", "Пол подземелья"),
 }
 ROOM_FLOORS = {
     "hall": "Холл",
@@ -57,7 +56,6 @@ OLD_ROOM_FLOORS = {
     "electrical_main": "hall",
     "greenhouse": "greenhouse_concept_water",
     "kitchen": "hoshi_kitchen",
-    "tunnel": "archive",
 }
 DOOR_COLORS = {0: "#ffffff", 1: "#9aff00", 2: "#305cff", 3: "#ff00ad", "story": "#ff8544"}
 

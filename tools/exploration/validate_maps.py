@@ -23,9 +23,9 @@ def read(path):
 OWN_PALETTE = {'architecture_320/entry_door_16.png', 'characters/mari_idle.png',
                'architecture/hall_atrium/projection.png', 'architecture/operating_payphone.png'}
 @lru_cache(maxsize=None)
-def png(path, palette_path=None, allow_partial_alpha=False):
+def png(path, palette_path=None, allow_partial_alpha=False, own_palette=False):
  try:
-  check_colors = path.relative_to(R).as_posix() not in OWN_PALETTE
+  check_colors = not own_palette and path.relative_to(R).as_posix() not in OWN_PALETTE
   mapping=None;nearest=None
   if palette_path:
    palette=read(palette_path);mapping=palette.get('colors',{});drop_partial=palette.get('drop_partial_alpha',False);nearest=palette.get('nearest_colors');threshold=palette.get('alpha_threshold',-1)
@@ -233,6 +233,13 @@ for name,m in maps.items():
    ident=props(o).get('id',o.get('name',''));label=o.get('name','object')
    if not ident or ident in ids: err(name,f'{label}: missing or duplicate interactive id {ident}')
    ids.add(ident);p=props(o); target=p.get('target_room')
+   if o.get('type',o.get('class'))=='artwork':
+    artwork=p.get('artwork')
+    if (not isinstance(artwork,str) or not artwork or '..' in Path(artwork).parts or Path(artwork).is_absolute() or
+        not all(isinstance(p.get(key),str) and p[key].strip() for key in ('title','message','prompt'))):
+     err(name,f'{label}: artwork needs a relative image path, title, caption and prompt')
+    else:
+     png(R/artwork,own_palette=True)
    if o.get('type',o.get('class'))=='door':
     rise=p.get('sprite_rise',0)
     if type(rise) is not int or rise<0:

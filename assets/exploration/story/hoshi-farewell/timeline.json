@@ -1,0 +1,520 @@
+{
+  "size": [
+    480,
+    270
+  ],
+  "fps": 25,
+  "layers": {
+    "hoshi": {
+      "bounds": [
+        204,
+        1,
+        156,
+        172
+      ],
+      "count": 27,
+      "columns": 13,
+      "per_page": 143,
+      "pages": [
+        "hoshi-01.png"
+      ]
+    },
+    "floor": {
+      "bounds": [
+        0,
+        134,
+        480,
+        136
+      ],
+      "count": 18,
+      "columns": 4,
+      "per_page": 60,
+      "pages": [
+        "floor-01.png"
+      ]
+    },
+    "corners": {
+      "bounds": [
+        0,
+        134,
+        480,
+        136
+      ],
+      "count": 49,
+      "columns": 4,
+      "per_page": 60,
+      "pages": [
+        "corners-01.png"
+      ]
+    }
+  },
+  "idle": [
+    {
+      "actor": 0,
+      "floor": 0,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 1,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 2,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 3,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 4,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 5,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 6,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 7,
+      "ticks": 8
+    },
+    {
+      "actor": 0,
+      "floor": 8,
+      "ticks": 8
+    }
+  ],
+  "transformation": [
+    {
+      "actor": 0,
+      "floor": 0,
+      "ticks": 5
+    },
+    {
+      "actor": 0,
+      "floor": 1,
+      "ticks": 5
+    },
+    {
+      "actor": 0,
+      "floor": 2,
+      "ticks": 5
+    },
+    {
+      "actor": 0,
+      "floor": 3,
+      "ticks": 1
+    },
+    {
+      "actor": 1,
+      "floor": 3,
+      "ticks": 4
+    },
+    {
+      "actor": 2,
+      "floor": 4,
+      "ticks": 4
+    },
+    {
+      "actor": 3,
+      "floor": 4,
+      "ticks": 1
+    },
+    {
+      "actor": 3,
+      "floor": 5,
+      "ticks": 4
+    },
+    {
+      "actor": 4,
+      "floor": 5,
+      "ticks": 1
+    },
+    {
+      "actor": 4,
+      "floor": 6,
+      "ticks": 4
+    },
+    {
+      "actor": 5,
+      "floor": 6,
+      "ticks": 1
+    },
+    {
+      "actor": 5,
+      "floor": 7,
+      "ticks": 4
+    },
+    {
+      "actor": 6,
+      "floor": 7,
+      "ticks": 1
+    },
+    {
+      "actor": 6,
+      "floor": 8,
+      "ticks": 4
+    },
+    {
+      "actor": 7,
+      "floor": 8,
+      "ticks": 1
+    },
+    {
+      "actor": 7,
+      "floor": 0,
+      "ticks": 4
+    },
+    {
+      "actor": 8,
+      "floor": 0,
+      "ticks": 1
+    },
+    {
+      "actor": 8,
+      "floor": 1,
+      "ticks": 5
+    },
+    {
+      "actor": 9,
+      "floor": 2,
+      "ticks": 5
+    },
+    {
+      "actor": 9,
+      "floor": 3,
+      "ticks": 1
+    },
+    {
+      "actor": 10,
+      "floor": 3,
+      "ticks": 4
+    },
+    {
+      "actor": 10,
+      "floor": 4,
+      "ticks": 2
+    },
+    {
+      "actor": 11,
+      "floor": 4,
+      "ticks": 3
+    },
+    {
+      "actor": 11,
+      "floor": 5,
+      "ticks": 3
+    },
+    {
+      "actor": 12,
+      "floor": 5,
+      "ticks": 2
+    },
+    {
+      "actor": 12,
+      "floor": 6,
+      "ticks": 4
+    },
+    {
+      "actor": 13,
+      "floor": 6,
+      "ticks": 1
+    },
+    {
+      "actor": 13,
+      "floor": 7,
+      "ticks": 5
+    },
+    {
+      "actor": 14,
+      "floor": 8,
+      "ticks": 5
+    },
+    {
+      "actor": 14,
+      "floor": 0,
+      "ticks": 5
+    },
+    {
+      "actor": 14,
+      "floor": 1,
+      "ticks": 5
+    },
+    {
+      "actor": 14,
+      "floor": 2,
+      "ticks": 2
+    },
+    {
+      "actor": 15,
+      "floor": 2,
+      "ticks": 3
+    },
+    {
+      "actor": 15,
+      "floor": 3,
+      "ticks": 2
+    },
+    {
+      "actor": 16,
+      "floor": 3,
+      "ticks": 3
+    },
+    {
+      "actor": 16,
+      "floor": 4,
+      "ticks": 3
+    },
+    {
+      "actor": 17,
+      "floor": 4,
+      "ticks": 2
+    },
+    {
+      "actor": 17,
+      "floor": 5,
+      "ticks": 4
+    },
+    {
+      "actor": 18,
+      "floor": 5,
+      "ticks": 1
+    },
+    {
+      "actor": 18,
+      "floor": 6,
+      "ticks": 4
+    },
+    {
+      "actor": 19,
+      "floor": 6,
+      "ticks": 1
+    },
+    {
+      "actor": 19,
+      "floor": 7,
+      "ticks": 5
+    },
+    {
+      "actor": 20,
+      "floor": 8,
+      "ticks": 5
+    },
+    {
+      "actor": 20,
+      "floor": 0,
+      "ticks": 1
+    },
+    {
+      "actor": 21,
+      "floor": 9,
+      "ticks": 5
+    },
+    {
+      "actor": 22,
+      "floor": 9,
+      "ticks": 3
+    },
+    {
+      "actor": 22,
+      "floor": 10,
+      "ticks": 2
+    },
+    {
+      "actor": 23,
+      "floor": 10,
+      "ticks": 5
+    },
+    {
+      "actor": 24,
+      "floor": 10,
+      "ticks": 1
+    },
+    {
+      "actor": 24,
+      "floor": 11,
+      "ticks": 4
+    },
+    {
+      "actor": 25,
+      "floor": 11,
+      "ticks": 4
+    },
+    {
+      "actor": 26,
+      "floor": 12,
+      "ticks": 4
+    },
+    {
+      "actor": null,
+      "floor": 12,
+      "ticks": 3
+    },
+    {
+      "actor": null,
+      "floor": 13,
+      "ticks": 4
+    },
+    {
+      "actor": null,
+      "floor": 14,
+      "ticks": 7
+    },
+    {
+      "actor": null,
+      "floor": 15,
+      "ticks": 7
+    },
+    {
+      "actor": null,
+      "floor": 16,
+      "ticks": 7
+    },
+    {
+      "actor": null,
+      "floor": 17,
+      "ticks": 25
+    }
+  ],
+  "corner_ticks": [
+    12,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    25
+  ],
+  "question_tick": 55,
+  "silhouette_tick": 101,
+  "blackout": {
+    "ticks": 67,
+    "source_size": [
+      1672,
+      941
+    ],
+    "exposure_beats": [
+      [
+        0,
+        0.97
+      ],
+      [
+        0.11,
+        0.91
+      ],
+      [
+        0.2,
+        0.57
+      ],
+      [
+        0.28,
+        0.51
+      ],
+      [
+        0.37,
+        0.94
+      ],
+      [
+        0.49,
+        0.86
+      ],
+      [
+        0.6,
+        0.33
+      ],
+      [
+        0.69,
+        0.3
+      ],
+      [
+        0.79,
+        0.72
+      ],
+      [
+        0.93,
+        0.66
+      ],
+      [
+        1.035,
+        0.19
+      ],
+      [
+        1.13,
+        0.43
+      ],
+      [
+        1.24,
+        0.38
+      ],
+      [
+        1.4,
+        0.16
+      ],
+      [
+        1.66,
+        0.018
+      ],
+      [
+        1.82,
+        0
+      ],
+      [
+        2.68,
+        0
+      ]
+    ]
+  }
+}

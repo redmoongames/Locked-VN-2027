@@ -27,7 +27,7 @@ for blink in (False,True):
     def frame_source(name):
         im=Image.open(S/(name+'.png')).convert('RGBA');x=(cell%16)*64;y=(cell//16)*64
         return im.crop((x,y,x+64,y+64))
-    body=recolour(frame_source('body'),'mana_body.json')
+    body=recolour(frame_source('body'),'mana_mari_body.json')
     shoes=recolour(frame_source('shoes'),'mana_shoes.json')
     pants=recolour(frame_source('pants'),'mana_max_pants.json')
     shirt=recolour(frame_source('shirt_female'),'mana_max_shirt.json')
@@ -42,7 +42,7 @@ for blink in (False,True):
     frame.alpha_composite(hair)
     if blink:
         # Close the two eyes without changing the source body's pose or anatomy.
-        d=ImageDraw.Draw(frame);d.point((30,23),fill='#d2986a');d.point((33,23),fill='#d2986a')
+        d=ImageDraw.Draw(frame);d.point((30,23),fill='#df8462');d.point((33,23),fill='#df8462')
     frames.append(frame)
 atlas=Image.new('RGBA',(384,64))
 for i,idx in enumerate((0,0,0,0,1,0)):atlas.paste(frames[idx],(64*i,0))

@@ -25,7 +25,6 @@
         "dining_aisle": [[42, 82, 6, 10]]
       },
       "ghost_spawns": {
-        "hall": {"max_count": 4, "chance": 100},
         "library": {"max_count": 2, "chance": 65},
         "dining": {"max_count": 1, "chance": 35},
         "living": {"max_count": 1, "chance": 35},
@@ -203,8 +202,6 @@
         "from_attic": [82.65, 72.5],
         "from_attic_west": [42.65, 60.5],
         "from_basement": [75.65, 53.5],
-        "from_storage_tunnel": [46.8, 53.9],
-        "from_wardrobe_tunnel": [69.3, 57.55],
         "dining": [29.4, 81.2],
         "kitchen": [35.25, 76.4],
         "hoshi_entrance": [34.5, 74.5],
@@ -239,9 +236,10 @@
           "id": "west_path",
           "title": "West cemetery",
           "at": [12, 58, 14, 26],
+          "active_before_hoshi": true,
           "monsters": [
-            {"id": "west_crawler", "kind": "crawler", "at": [16.4, 77.5]},
-            {"id": "west_blob", "kind": "blob", "at": [20.75, 67.5]}
+            {"id": "west_crawler_north", "kind": "crawler", "at": [14.5, 65.5]},
+            {"id": "west_crawler_south", "kind": "crawler", "at": [22.5, 79.5]}
           ]
         },
         {
@@ -254,7 +252,6 @@
           ]
         }
       ],
-      "power_indicators": [[62.4, 74.45], [63.0, 74.45]],
       "cabinet": {
         "door": "dining_kitchen",
         "at": [37.5, 80.69],
@@ -263,12 +260,11 @@
       "radio_messages": {
         "alpina_contact": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c03-radio-question.png", "seconds": 9.0, "once": true, "text": "Max? It’s Alpina. I’ll help you get out of the mansion. Take the radio with you. The way out is through the hall."},
         "alpina_power": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c01-warning.png", "seconds": 11.0, "once": true, "text": "The hall door is open. Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance."},
-        "alpina_second_panel": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c02-skeptical-reply.png", "seconds": 8.0, "once": true, "text": "The blue cable is live. Follow it to panel 2. That will unlock the front entrance."},
+        "alpina_second_panel": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c02-skeptical-reply.png", "seconds": 8.0, "once": true, "text": "The right light by the front door is on. Switch on panel 2 by the dining room to light the left one and open the door."},
         "kitchen_radio": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c03-radio-anxiety.png", "sound": "hoshi_kitchen_radio", "seconds": 7.6, "text": "Max, the passage is clear. But there are strange shadows in the kitchen. I can’t get through. Can you light the kitchen?"},
-        "kitchen_ready": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c04-relief.png", "text": "The light reached the dining room. I unlocked the medical center and the service room off pre-op. The basement stairs are in the service room."},
+        "kitchen_ready": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c04-relief.png", "text": "The light reached the dining room. I unlocked the medical center and the basement hatch in the operating room."},
         "hoshi_moved": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c02-quiet-reply.png", "text": "I made it upstairs. The workshop door is ajar. If you’re going to see Mari, stop by."}
       },
-      "power_cable": [[71, 67], [71, 71], [44, 71], [44, 80], [50, 80], [50, 76]],
       "stairs": [
         {"name": "To the basement", "at": [68, 51, 7, 5], "sprite": "courtyard/stair_medical_down.png", "direction": -1, "target": "mansion_basement_320", "spawn": "from_hall", "axis": "x"},
         {"name": "Upstairs from the living room", "at": [75, 70, 7, 5], "flight": "walnut", "direction": -1, "target": "mansion_courtyard_attic_320", "spawn": "from_living", "axis": "x"},
@@ -326,21 +322,6 @@
         {"name": "To the living room", "at": [75, 70, 7, 5], "flight": "walnut", "direction": 1, "target": "mansion_courtyard_320", "spawn": "from_attic", "axis": "x"},
         {"name": "To the west wing", "at": [35, 58, 7, 5], "flight": "stone", "direction": 1, "axis": "x", "target": "mansion_courtyard_320", "spawn": "from_attic_west"}
       ]
-    },
-    "mansion_courtyard_passage_320": {
-      "title": "Courtyard house · Beneath the courtyard",
-      "rooms": {
-        "underpass": [[0, 0, 17, 5]]
-      },
-      "ghost_spawns": {
-        "underpass": {"max_count": 1, "chance": 30}
-      },
-      "doors": [],
-      "spawns": {
-        "start": [2, 2.8],
-        "from_wardrobe": [15, 2.8],
-        "from_storage": [2, 2.8]
-      }
     }
   }
 }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сравни телосложение Альпины, Мари и Хоши и собери свою комбинацию спрайтов.">
+  <meta name="theme-color" content="#19161c">
+  <title>Взаперти · Телосложение персонажей</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="sprite-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="studio">
+    <header class="masthead">
+      <p class="project-name">Взаперти</p>
+      <h1>Телосложение персонажей</h1>
+      <p class="intro">Выбери вариант для каждой героини и сравни их в полный рост.</p>
+    </header>
+
+    <div class="workspace">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-bar">
+          <h2 id="preview-title">Сравнение</h2>
+          <span>Рост 240 / 230 / 210</span>
+        </div>
+        <div class="stage">
+          <canvas id="lineup" width="1448" height="1086" role="img"
+                  aria-label="Альпина, Мари и Хоши на общей линии пола"></canvas>
+        </div>
+      </section>
+
+      <section class="sidebar" aria-labelledby="controls-title">
+        <h2 id="controls-title">Варианты</h2>
+        <p class="scale-caption">01 — самый полный · 10 — самый худой</p>
+        <form id="variants" aria-label="Настройки персонажей"></form>
+
+        <div class="summary">
+          <h2>Комбинация</h2>
+          <output id="combination" aria-live="polite"></output>
+          <div class="actions">
+            <button type="button" class="primary" id="copy">Скопировать</button>
+            <button type="button" class="secondary" id="download" disabled>Скачать PNG</button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <noscript>Включи JavaScript, чтобы выбирать варианты спрайтов.</noscript>
+  </main>
+</body>
+</html>

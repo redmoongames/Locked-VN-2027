@@ -5,6 +5,7 @@
 
 #include "engine/audio.h"
 #include "engine/localization.h"
+#include "engine/location_paths.h"
 #include "engine/preferences.h"
 #include "engine/ui.h"
 #include "exploration/hoshi_repairs.h"
@@ -16,6 +17,37 @@ namespace {
 
 using Key = App::Key;
 using json = nlohmann::json;
+
+constexpr auto artbookPath = "bonus/locked-artbook.pdf";
+
+bool open_artbook(const Assets& assets) {
+  namespace fs = std::filesystem;
+  std::error_code error;
+  const auto path = fs::absolute(location_paths::from_utf8(assets.path(artbookPath)), error);
+  if (error || !fs::is_regular_file(path, error)) return false;
+
+  const auto utf8 = location_paths::utf8(path);
+  std::string url = "file://";
+#ifdef _WIN32
+  if (utf8.starts_with("//")) url = "file:";
+#endif
+  if (!utf8.starts_with('/')) url += '/';
+  constexpr auto hex = "0123456789ABCDEF";
+  for (const unsigned char byte : utf8) {
+    if ((byte >= 'A' && byte <= 'Z') || (byte >= 'a' && byte <= 'z') ||
+        (byte >= '0' && byte <= '9') || byte == '-' || byte == '_' || byte == '.' ||
+        byte == '~' || byte == '/' || byte == ':') {
+      url += char(byte);
+    } else {
+      url += '%';
+      url += hex[byte >> 4];
+      url += hex[byte & 15];
+    }
+  }
+  if (SDL_OpenURL(url.c_str())) return true;
+  log_warn("Couldn't open the artbook: %s", SDL_GetError());
+  return false;
+}
 
 std::filesystem::file_time_type modified(const std::filesystem::path& path) {
   std::error_code error;
@@ -156,6 +188,7 @@ std::vector<GameMenu::Row> GameMenu::rows() const {
       if (latest_ >= 0) resume.value = locale_.format(source_text("Slot {0}"), {std::to_string(latest_ + 1)});
       return {std::move(resume), label(Action::NewGame, source_text("New game")), label(Action::Load, source_text("Load")),
               label(Action::Settings, source_text("Settings")), label(Action::SpriteRoom, source_text("Sprite room")),
+              label(Action::Artbook, source_text("Artbook (PDF)")),
               label(Action::Exit, source_text("Quit"))};
     }
     case Screen::Pause:
@@ -202,6 +235,9 @@ void GameMenu::activate(const Row& row, int direction) {
     case Action::Settings: show(Screen::Settings); break;
     case Action::SpriteRoom:
       if (!start_sprite_room()) notice_ = source_text("Could not open the sprite room.");
+      break;
+    case Action::Artbook:
+      if (!open_artbook(assets_)) notice_ = source_text("Could not open the artbook.");
       break;
     case Action::Title:
       audio_.clear_effects();
@@ -318,7 +354,8 @@ Rect GameMenu::panel() const {
 
 Rect GameMenu::row_box(std::size_t index) const {
   const auto box = panel();
-  const float first = screen_ == Screen::Title ? 74 : screen_ == Screen::Confirm ? 77 : 37;
+  if (screen_ == Screen::Title) return {box.x + 11, box.y + 74 + float(index) * 20, box.w - 22, 19};
+  const float first = screen_ == Screen::Confirm ? 77 : 37;
   return {box.x + 11, box.y + first + float(index) * 23, box.w - 22, 21};
 }
 

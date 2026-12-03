@@ -28,8 +28,7 @@
   ],
   "lights": [[3.3, 5.4, "#956f80", 48, 0.65], [1.5, 11.3, "#725d8a", 43, 0.9], [18, 4.3, "#b7a191", 48, 0.62]],
   "inspect": [
-    {"id": "negatives", "at": [3.35, 3.65], "name": "Negatives", "text": "The photograph shows the kitchen door. A sliver of light spills out."},
-    {"id": "storage_mirror", "at": [16.1, 5.25], "name": "Behind the mirror", "target": "mansion_courtyard_passage_320", "spawn": "from_storage"}
+    {"id": "negatives", "at": [3.35, 3.65], "name": "Negatives", "text": "The photograph shows the kitchen door. A sliver of light spills out."}
   ],
   "wall": "darkroom"
 }

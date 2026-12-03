@@ -9,7 +9,7 @@
     {
       "name": "base",
       "hidden": true,
-      "binaryDir": "${sourceDir}/build/${presetName}",
+      "binaryDir": "${sourceDir}/output/build/${presetName}",
       "generator": "Ninja",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
@@ -64,7 +64,10 @@
         "rhs": "Windows"
       },
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_DISABLE_FIND_PACKAGE_SDL3": true,
+        "CMAKE_DISABLE_FIND_PACKAGE_SDL3_ttf": true,
+        "VZ_SOURCE_ASSET_FALLBACK": false
       }
     },
     {
@@ -87,7 +90,10 @@
         "rhs": "Linux"
       },
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_DISABLE_FIND_PACKAGE_SDL3": true,
+        "CMAKE_DISABLE_FIND_PACKAGE_SDL3_ttf": true,
+        "VZ_SOURCE_ASSET_FALLBACK": false
       }
     }
   ],

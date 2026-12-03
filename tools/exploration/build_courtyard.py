@@ -9,7 +9,7 @@ import random
 from itertools import groupby
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 import courtyard_stair_art as stair_art
 from courtyard_door_art import LOCK_FRAMES, lock_sheet, paneled_doorway
@@ -59,7 +59,6 @@ FLOORS = {
     "yard": ("#263e3c", "#2d4643", "#3b5146", "#273635", "grass"),
     "yard_path": ("#4e585b", "#414e54", "#596264", "#303f46", "tile"),
     "attic": ("#544238", "#473831", "#625447", "#362e30", "plank"),
-    "tunnel": ("#41434e", "#353943", "#505562", "#2c313d", "tile"),
 }
 SIDES = {
     "n": (0, -1, "h", 0, 0), "s": (0, 1, "h", 0, 1),
@@ -134,7 +133,6 @@ WALL_PAPERS = {
     "kitchen": ("#535f5d", "#647471", "#97978a", "#364448"),
     "greenhouse": ("#3a5350", "#4d665d", "#849083", "#2c4144"),
     "attic": ("#54474a", "#655456", "#897668", "#373036"),
-    "tunnel": ("#434b56", "#535c68", "#737d7d", "#303642"),
 }
 
 
@@ -209,7 +207,7 @@ def wall_face(style, variant, course, window=False):
     paper, pattern, plaster, dado = WALL_PAPERS[style]
     art, draw = image(TILE, 2*TILE)
     draw.rectangle((0, 0, 15, 31), fill=paper)
-    if style in ("kitchen", "greenhouse", "tunnel"):
+    if style in ("kitchen", "greenhouse"):
         for y in range(1, 25, 6):
             draw.line((0, y, 15, y), fill=dado)
             x = 4 if y % 4 == 1 else 12
@@ -323,6 +321,18 @@ def front_door_style(door):
 
 def open_door_stem(axis, style):
     return f"open_{style}_h" if axis == "h" and style != "paneled" else f"open_{axis}"
+
+
+def entrance_threshold_art(powered):
+    art, draw = image(40, 6)
+    draw.rounded_rectangle((0, 0, 39, 5), radius=1, fill="#414447", outline="#25292d")
+    draw.line((2, 0, 37, 0), fill="#786e5e")
+    draw.rectangle((3, 1, 36, 4), fill="#1b2425")
+    lens, shine = ("#80ffc0", "#ccffe0") if powered else ("#35453d", "#4b5c53")
+    for left in (5, 16, 27):
+        draw.rectangle((left, 2, left+7, 3), fill=lens)
+        draw.line((left+1, 2, left+6, 2), fill=shine)
+    return art
 
 
 def front_doorway(style, opened=False, barricade=None):
@@ -654,6 +664,18 @@ def edge_neighbors(edge):
     return ((x, y-1) if axis == "h" else (x-1, y)), (x, y)
 
 
+def power_cable_cells(bends):
+    route = []
+    for (x, y), (next_x, next_y) in zip(bends, bends[1:]):
+        dx, dy = next_x-x, next_y-y
+        if bool(dx) == bool(dy):
+            raise ValueError(f"Power cable segments must run along a grid axis: {(x, y)} -> {(next_x, next_y)}")
+        length = abs(dx) + abs(dy)
+        route.extend((x + dx*i//length, y + dy*i//length) for i in range(length))
+    route.append(tuple(bends[-1]))
+    return route
+
+
 def tile_rectangles(positions):
     # Merge identical horizontal runs between adjacent rows.
     runs = {}
@@ -679,6 +701,7 @@ class CourtyardMap:
         self.wall_cells = {}
         self.wall_types = {}
         self.detail_ids = set()
+        self.unlit_combat_sectors = []
         tile_layers = ("floor", "carpets", "walls", "props_back", "props_front", "overhead")
         layers = ("floor", "carpets", "walls", "props_back", "props_depth", "props_front",
                   "overhead", "collision", "entities", "triggers", "spawns", "lights")
@@ -756,10 +779,13 @@ class CourtyardMap:
             self.mounted_prop(item, room, origin_x, origin_y)
         else:
             self.sprite(item, (origin_x + x, origin_y + y))
+        obj = self.layers["props_depth"]["objects"][-1]
+        if flag := self.suite.rooms.get(room, {}).get("vacated_after"):
+            for detail in [obj, *collisions[before:]]:
+                detail.setdefault("properties", []).extend(tiled_properties({"vacated_after": flag}))
         if any(key in item for key in ("hanging_object", "power_panel", "repair", "condition")):
             return
         kind = "wall" if "wall_object" in item else "floor"
-        obj = self.layers["props_depth"]["objects"][-1]
         signature = {key: item[key] for key in ("cell", "at", "wall_object", "furniture",
                                                "floor_object", "asset", "atlas") if key in item}
         identifier = self.tag_detail(obj, f"{room}/{kind}", signature, kind, item.get("editor_id"))
@@ -1053,18 +1079,30 @@ class CourtyardMap:
         terrain = {color: style for style, color in map_editing.FLOOR_COLORS.items()}
         walls = {color: role for role, (color, _) in map_editing.WALL_TYPES.items()}
         locks = {color: kind for kind, color in map_editing.DOOR_COLORS.items()}
+        circuits = {cable["panel"]: power_cable_cells(cable["bends"]) for cable in routes.get("power_cables", ())}
+        cable_points = {point for route in circuits.values() for point in route}
+        if len(cable_points) != sum(len(route) for route in circuits.values()):
+            raise ValueError(f"{floor['mapId']}: the cable routes overlap")
+        cable_color = "#46d4cf"
+        # A cable can be drawn over the tile that belongs to a door or its lintel.
+        if {point for point, color in shades.items() if color == cable_color} != {
+                point for point in cable_points if shades.get(point) not in walls}:
+            raise ValueError(f"{floor['mapId']}: the cable routes do not match the edited plan")
         door_points = {point for point, color in shades.items() if color in locks}
         doors = []
         original_doors = {door["id"]: door for door in self.plan["doors"]}
         for route in routes["doors"]:
             name, (x, y) = route["id"], route["at"]
             color = shades[x, y]
-            length = 0
-            while shades.get((x + length, y)) == color:
-                length += 1
+            length = route.get("length", 0)
+            if not length:
+                while shades.get((x + length, y)) == color:
+                    length += 1
             footprint = set(cells((x, y, length, 2)))
-            if color not in locks or length not in (2, 3, 4) or not footprint <= door_points or any(
-                    shades[p] != color for p in footprint):
+            uncovered = footprint - cable_points
+            if (color not in locks or length not in (2, 3, 4) or not uncovered <= door_points or
+                    any(shades[p] != color for p in uncovered) or
+                    any(shades[p] != cable_color for p in footprint & cable_points)):
                 raise ValueError(f"Door {name} has no matching rectangle in the edited plan")
             door_points -= footprint
             inherited = original_doors.get(name, {})
@@ -1167,6 +1205,13 @@ class CourtyardMap:
         ]
         for door in doors:
             self.emit_door(door)
+        for panel, route in circuits.items():
+            self.power_cable(route, panel)
+        if circuits:
+            front = next(door for door in doors if door["id"] == "front")
+            for panel, route in circuits.items():
+                self.entrance_indicator(front, panel, route[-1])
+            self.entrance_threshold(front)
         self.apply_plan_placements(routes.get("placements", []))
         room["nextobjectid"] = self.next_object
         next(prop for prop in room["properties"] if prop["name"] == map_editing.WALL_MOUNTS_PROPERTY)["value"] = "".join(
@@ -1331,6 +1376,49 @@ class CourtyardMap:
                  sprite_closed=closed, sprite_open=opened, sprite_rise=h-TILE,
                  starts_open=False, service_gate=True, interaction_distance=18)
 
+    def wall_painting(self, item, room, origin_x, origin_y):
+        x, y = item["cell"]
+        x, y = x + origin_x, y + origin_y
+        columns = item["width"]
+        width, height = columns*TILE, 2*TILE
+        left, top = px(x), px(y)
+        mounted = any((col, row) in self.wall_cells
+                      for col in range(math.floor(x), math.ceil(x + columns))
+                      for row in range(math.floor(y), math.ceil(y + 2)))
+        if columns not in (2, 3) or not mounted:
+            raise ValueError(f"{item['id']} needs a 2×2 or 3×2 wall mount in {room}")
+
+        frame = Image.new("RGBA", (width, height))
+        draw = ImageDraw.Draw(frame)
+        with Image.open(ASSETS / item["artwork"]) as picture:
+            picture = picture.convert("RGB")
+            if item.get("fullscreen"):
+                inset = ImageOps.contain(picture, (width - 2, height - 2), Image.Resampling.BOX)
+                inset = inset.quantize(colors=32, dither=Image.Dither.NONE).convert("RGB")
+                inset_x, inset_y = (width - inset.width)//2, (height - inset.height)//2
+                right, bottom = inset_x + inset.width, inset_y + inset.height
+                draw.rectangle((inset_x-1, inset_y-1, right, bottom), fill="#68453a")
+                draw.line((inset_x-1, inset_y-1, right, inset_y-1), fill="#d0a570")
+                draw.line((inset_x-1, inset_y, inset_x-1, bottom-1), fill="#a07450")
+                frame.paste(inset, (inset_x, inset_y))
+            else:
+                inset = ImageOps.fit(picture, (width - 8, height - 8), Image.Resampling.LANCZOS)
+                draw.rounded_rectangle((1, 1, width - 2, height - 2), radius=2, fill="#2b2229")
+                draw.rectangle((2, 2, width - 3, height - 3), fill="#68453a")
+                draw.line((3, 2, width - 4, 2), fill="#bd9364")
+                draw.line((2, 3, 2, height - 4), fill="#a07450")
+                draw.rectangle((3, 3, width - 4, height - 4), outline="#d0a570")
+                frame.paste(inset, (4, 4))
+
+        sprite = f"library_art/{item['id']}_frame.png"
+        self.suite.generated_sprites[sprite] = frame
+        prop = self.add("props_depth", item["title"], left, top, width, height, "sprite",
+                        mount="wall", depth_offset=-height, sprite=sprite)
+        view_x, view_y = item["at"]
+        target = self.interaction({"name": "View painting", **item}, origin_x + view_x, origin_y + view_y)
+        identifier = self.tag_detail(prop, f"{room}/wall", item["cell"], "wall", item["id"])
+        map_editing.tag(target, identifier, "companion")
+
     def wall_call(self, item, room, x, y):
         identifier = item["id"]
         size = 2*TILE
@@ -1376,6 +1464,11 @@ class CourtyardMap:
         for room, parts in self.plan["rooms"].items():
             spec = self.suite.rooms[room]
             origin_x, origin_y = parts[0][:2]
+            vacated_after = spec.get("vacated_after")
+            room_state = {"vacated_after": vacated_after} if vacated_after else {}
+            if vacated_after:
+                for x, y, w, h in parts:
+                    self.add("atmosphere", room, px(x), px(y), w*TILE, h*TILE, "vacated_room", **room_state)
 
             def at(x, y):
                 return origin_x+x, origin_y+y
@@ -1405,6 +1498,8 @@ class CourtyardMap:
                     self.tile("walls" if wall else "floor", *position, first + index)
             for item in spec.get("props", []):
                 self.placed_detail(item, room, origin_x, origin_y)
+            for item in spec.get("wall_paintings", []):
+                self.wall_painting(item, room, origin_x, origin_y)
             for item in spec.get("wall_calls", []):
                 self.wall_call(item, room, *at(*item["cell"]))
             if "service_gate" in spec:
@@ -1417,18 +1512,19 @@ class CourtyardMap:
                         if row == 2080 and 0 < x < w-1:
                             gid = 2075+(x+y)%3
                         self.tile("carpets", *at(rx+x, ry+y), gid)
-            for index, (x, y, color, radius, intensity, *repair) in enumerate(spec.get("lights", [])):
+            lights = () if spec.get("unlit", False) else spec.get("lights", ())
+            for index, (x, y, color, radius, intensity, *repair) in enumerate(lights):
                 extras = {"repair_prop": repair[0]} if repair else {}
                 gx, gy = at(x, y)
                 light = self.add("lights", f"{room}_light_{index}", px(gx), px(gy), kind="light",
-                                 color=color, radius=radius, intensity=intensity, **extras)
+                                 color=color, radius=radius, intensity=intensity, **extras, **room_state)
                 self.tag_detail(light, f"{room}/light", [x, y], "light")
             for actor in spec.get("actors", []):
                 self.actor(actor, at(*actor["at"]))
             for ghost in spec.get("fleeing_characters", []):
                 self.fleeing_character(ghost, at(*ghost["at"]))
             if "combat" in spec:
-                self.combat(spec["combat"], origin_x, origin_y)
+                self.combat(spec["combat"], origin_x, origin_y, unlit=spec.get("unlit", False))
             for item in spec.get("inspect", []):
                 x, y = at(*item["at"])
                 self.interaction(item, x, y)
@@ -1438,10 +1534,11 @@ class CourtyardMap:
                 self.add("atmosphere", section["id"], px(origin_x+x), px(origin_y+y),
                          w*TILE, h*TILE, "restoration", story_room=room, memory_cost=section["cost"], **requirements)
                 x, y = at(*section["station"])
-                self.interaction({"fixture": "lamp", **section, "action": "restore", "memory_cost": section["cost"]}, x, y)
+                self.interaction({"fixture": "lamp", **section, "action": "restore", "memory_cost": section["cost"]},
+                                 x, y, **room_state)
                 lx, ly, color, radius, intensity = section["light"]
                 light = self.add("lights", section["id"], px(origin_x+lx), px(origin_y+ly), kind="light",
-                                 color=color, radius=radius, intensity=intensity, lit_section=section["id"])
+                                 color=color, radius=radius, intensity=intensity, lit_section=section["id"], **room_state)
                 self.tag_detail(light, f"{room}/light", section["id"], "light", section["id"])
 
     def vignette(self, name, bounds, level):
@@ -1535,13 +1632,17 @@ class CourtyardMap:
                      frame_width=64, frame_height=64, frames=8, fps=5, mansion_patrol=True,
                      foot_width=12, foot_height=6, solid=False)
 
-    def combat(self, spec, origin_x, origin_y):
+    def combat(self, spec, origin_x, origin_y, unlit):
         x, y, w, h = spec["area"]
+        settings = ({"ghost_profiles": json.dumps(spec["profiles"])} if "profiles" in spec else
+                    {"weak_roster": spec.get("weak_roster", False)})
         self.add("atmosphere", spec["title"], px(origin_x+x), px(origin_y+y),
                  round(w*TILE), round(h*TILE), "combat_area",
-                 retreat_spawn=spec["retreat_spawn"], weak_roster=spec.get("weak_roster", False))
+                 retreat_spawn=spec["retreat_spawn"], **settings)
         for pack in spec.get("packs", []):
             x, y, w, h = pack["area"]
+            if unlit:
+                self.unlit_combat_sectors.append((origin_x+x, origin_y+y, w, h))
             settings = {"ambush": True} if pack.get("ambush") else {}
             self.add("atmosphere", pack["id"], px(origin_x+x), px(origin_y+y),
                      round(w*TILE), round(h*TILE), "ghost_pack", capacity=pack.get("capacity", 2), **settings)
@@ -1614,7 +1715,7 @@ class CourtyardMap:
         self.add("entities", identifier, px(x)-w//2,
                  px(y)-h-props.get("foot_offset", 0), w, h, "character", **props)
 
-    def interaction(self, item, x, y):
+    def interaction(self, item, x, y, **room_state):
         extras = {"prompt": item["name"], "interaction_distance": 17}
         if "dialogue" in item:
             extras["dialogue"] = json.dumps([{"text": line} for line in item["dialogue"]], ensure_ascii=False)
@@ -1644,44 +1745,72 @@ class CourtyardMap:
             extras["courtyard_action"] = item["action"]
         elif "target" in item:
             kind = "transition"
-        self.add("entities", item["id"], px(x)-3, px(y)-3, 6, 6, kind, **extras)
+        elif "artwork" in item:
+            kind = "artwork"
+            extras.update(artwork=item["artwork"], title=item["title"])
+            if item.get("fullscreen"):
+                extras["artwork_fullscreen"] = True
+        return self.add("entities", item["id"], px(x)-3, px(y)-3, 6, 6, kind, **extras, **room_state)
 
-    def power_cable(self, bends, connect_panels=False):
-        if not bends:
-            return
-        route = []
-        for (x, y), (next_x, next_y) in zip(bends, bends[1:]):
-            dx, dy = next_x-x, next_y-y
-            if bool(dx) == bool(dy):
-                raise ValueError(f"Power cable segments must run along a grid axis: {(x, y)} -> {(next_x, next_y)}")
-            length = abs(dx) + abs(dy)
-            route.extend((x + dx*i//length, y + dy*i//length) for i in range(length))
-        route.append(tuple(bends[-1]))
+    def power_cable(self, route, panel=None):
+        condition = "entrance_power" if panel == 2 else "first_power"
         for index, (x, y) in enumerate(route):
             if (x, y) in self.wall_cells or self.owner.get((x, y)) in (None, "#yard"):
                 raise ValueError(f"Power cable crosses a wall or leaves the house at {(x, y)}")
             adjacent = route[max(0, index-1):index] + route[index+1:index+2]
             terminal = len(adjacent) == 1
-            if connect_panels and terminal and (x, y-1) in self.wall_cells:
-                adjacent.append((x, y-1))
+            if panel and terminal:
+                adjacent.append((x, y+1 if index else y-1))
             ports = tuple(sorted((nx-x, ny-y) for nx, ny in adjacent))
             gid = self.atlas.tile(("power_cable", ports), lambda: power_cable_art(ports))
             self.tile("props_back", x, y, gid)
             directions = ((1, 0), (-1, 0), (0, 1), (0, -1))
             self.add("atmosphere", "Кабель", px(x+.5), px(y+.5), kind="cable",
-                     ports=sum(1 << directions.index(port) for port in ports))
-            if terminal or index % 4 == 0:
+                     ports=sum(1 << directions.index(port) for port in ports), story_condition=condition)
+            room = self.suite.rooms.get(self.owner.get((x, y)), {})
+            unlit = room.get("unlit", False) or any(
+                left <= x+.5 < left+w and top <= y+.5 < top+h
+                for left, top, w, h in self.unlit_combat_sectors)
+            if (terminal or index % 4 == 0) and not unlit:
                 self.add("lights", "Подсветка кабеля", px(x+.5), px(y+.5), kind="light",
                          color="#69d1d1", radius=31. if terminal else 24.,
-                         intensity=1.15 if terminal else .62, story_condition="first_power")
+                         intensity=1.15 if terminal else .62, story_condition=condition)
+
+    def entrance_indicator(self, door, panel, terminal):
+        _, door_x, door_y = door["at"]
+        x, y = terminal
+        outside = door_y + 2
+        on_side = x >= door_x + door["length"] if panel == 1 else x < door_x
+        if (y >= door_y or not on_side or
+                (x, outside - 1) not in self.wall_cells or
+                (x, outside) in self.wall_cells or self.owner.get((x, outside)) != "#yard"):
+            raise ValueError(f"Panel {panel} must reach its side of the front door facade")
+        # Mount the lens on the wall and cast light from just beyond its exterior edge.
+        off, on = ("before_first_power", "first_power") if panel == 1 else ("before_full_power", "entrance_power")
+        for state, condition, color, radius, intensity in (
+                ("off", off, "#ff4a42", 32., .62),
+                ("on", on, "#73ff9d", 68., 2.05)):
+            self.add("lights", f"indicator_{panel}_{state}", px(x+.5), px(outside)-6,
+                     kind="entrance_indicator", color=color, radius=radius, intensity=intensity,
+                     shadow_origin_y=px(outside)+3, story_condition=condition)
+
+    def entrance_threshold(self, door):
+        _, x, y = door["at"]
+        center = px(x + door["length"] / 2)
+        top = px(y + 2) + 4
+        for state, condition in (("off", "before_full_power"), ("on", "entrance_power")):
+            stem = f"entrance_threshold_{state}"
+            width, height = self.suite.pictures[stem].size
+            self.add("props_depth", stem, center - width / 2, top, width, height, "sprite",
+                     sprite=f"courtyard/{stem}.png", story_condition=condition, depth_offset=-100)
+        self.add("lights", "entrance_threshold", center, top + 3, kind="light", color="#90ffc0",
+                 radius=64., radius_y=72., intensity=1.65, story_condition="entrance_power")
 
     def campaign_fixtures(self):
         if chase := self.plan.get("darkness_chase"):
             x, y, w, h = chase["at"]
             self.add("triggers", "darkness_chase", px(x), px(y), w*TILE, h*TILE, "darkness_corridor",
                      entry_end=px(chase["entry_end"]), escape_x=px(chase["escape_x"]), retry_spawn=chase["retry_spawn"])
-        for index, (x, y) in enumerate(self.plan.get("power_indicators", []), 1):
-            self.add("atmosphere", f"indicator_{index}", px(x), px(y), kind="indicator", panel=index)
         if cabinet := self.plan.get("cabinet"):
             self.kitchen_cabinet(cabinet)
         for notice_id, notice in self.plan.get("radio_messages", {}).items():
@@ -1728,13 +1857,14 @@ class CourtyardMap:
             x, y, w, h = encounter["at"]
             self.add("atmosphere", encounter["id"], px(x), px(y), w*TILE, h*TILE, "encounter",
                      title=encounter["title"])
+            activation = {"active_before_hoshi": True} if encounter.get("active_before_hoshi") else {}
             for enemy in encounter["monsters"]:
                 ex, ey = enemy["at"]
                 kind = enemy["kind"]
                 self.add("entities", enemy["id"], px(ex)-16, px(ey)-29, 32, 32, "character",
                          enemy_kind=kind, sprite=f"monsters/{kind}_corridor.png", encounter=encounter["id"],
                          frame_width=64, frame_height=64, frames=8, fps=5, mansion_patrol=True,
-                         foot_width=12, foot_height=6, foot_offset=-3, depth_offset=-3, solid=False)
+                         foot_width=12, foot_height=6, foot_offset=-3, depth_offset=-3, solid=False, **activation)
 
     def yard_clear(self, bounds):
         return all(self.owner.get(point) == "#yard" and point not in self.wall_cells
@@ -1822,7 +1952,7 @@ class CourtyardMap:
                 self.add("props_depth", stair["name"], left, top, width, height,
                          "sprite", sprite=sprite, depth_offset=-height-1)
                 self.add("triggers", stair["name"], left, top, width, height, "stairs", direction=direction,
-                         axis=axis, target_room=stair["target"], target_spawn=stair["spawn"])
+                         axis=axis, target_room=stair["target"], target_spawn=stair["spawn"], **extras)
                 continue
             if material := stair.get("flight"):
                 if axis != "x" or (width, height) != (stair_art.WIDTH, stair_art.HEIGHT):
@@ -1863,9 +1993,8 @@ class CourtyardMap:
         self.walls()
         self.collisions()
         self.room_content()
-        self.power_cable(self.plan.get("power_cable"), connect_panels=True)
         for bends in self.plan.get("power_cable_branches", []):
-            self.power_cable(bends)
+            self.power_cable(power_cable_cells(bends))
         self.campaign_fixtures()
         self.campaign_encounters()
         for name, (x, y) in self.plan["spawns"].items():
@@ -1964,6 +2093,8 @@ class Suite:
             raise ValueError("The stair flights that connect both floors must occupy identical cells")
         self.unique_ghosts = read(SOURCE / "unique_ghosts.json")
         self.pictures["open_v"] = side_doorway("door", opened=True)
+        self.pictures["entrance_threshold_off"] = entrance_threshold_art(False)
+        self.pictures["entrance_threshold_on"] = entrance_threshold_art(True)
         for style in FRONT_DOOR_COLORS:
             self.pictures[open_door_stem("h", style)] = front_doorway(style, opened=True)
             self.pictures[f"{style}_h"] = front_doorway(style)

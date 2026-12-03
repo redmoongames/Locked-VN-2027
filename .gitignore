@@ -1,9 +1,11 @@
-/build/
-/dist/
-/out/
+/output/build/
+/output/dist/
+/output/exports/
 /install/
 /DerivedData/
 /shots/
+/.chatgpt/
+/output/project-folder-tree.html
 
 .DS_Store
 .idea/

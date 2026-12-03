@@ -3,13 +3,13 @@
   "floor": "electrical_main",
   "vignette": "weak",
   "lights": [
-    [4.5, 2.45, "#c8bb91", 52, 1.15]
+    [3.5, 2.45, "#c8bb91", 52, 1.15]
   ],
   "inspect": [
-    {"id": "panel_1", "at": [4.5, 2.55], "name": "Turn on breaker 1", "action": "panel_1"}
+    {"id": "panel_1", "at": [3.5, 2.55], "name": "Turn on breaker 1", "action": "panel_1"}
   ],
   "props": [
-    {"wall_object": "electrical_panel_1", "variant": "front", "cell": [3.5, 0], "power_panel": 1},
+    {"wall_object": "electrical_panel_1", "variant": "front", "cell": [2.5, 0], "power_panel": 1},
     {"wall_object": "electrical_vent", "variant": "front", "cell": [5.8, 0.4]},
     {"furniture": "electrical_locker", "cell": [0, 4]},
     {"floor_object": "electrical_coil", "cell": [1, 3]},

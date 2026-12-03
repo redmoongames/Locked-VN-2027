@@ -807,6 +807,34 @@
         "has_hoshi"
       ]
     },
+    "hoshi_farewell_open": {
+      "speaker": "Hoshi",
+      "lines": ["I felt it the moment you put it down. The lamp was warm a second ago."]
+    },
+    "hoshi_farewell_question": {
+      "speaker": "Hoshi",
+      "lines": ["When you set my Polaroid on the stone, did you know what would happen to me?"],
+      "options": [
+        {"text": "I knew. I put it down anyway.", "next": "hoshi_farewell_admit"},
+        {"text": "I thought I could still come back for you.", "next": "hoshi_farewell_hope"}
+      ]
+    },
+    "hoshi_farewell_admit": {
+      "speaker": "Hoshi",
+      "lines": ["I’m glad you told me while I can still hear you."]
+    },
+    "hoshi_farewell_hope": {
+      "speaker": "Hoshi",
+      "lines": ["You did come back. Look at me while I can still see you."]
+    },
+    "hoshi_farewell_silhouette": {
+      "speaker": "Hoshi",
+      "lines": ["Max. Keep talking. I can’t see the lamp anymore.", ["Max", "I’m here."]]
+    },
+    "hoshi_farewell_empty": {
+      "speaker": "Max",
+      "lines": ["The shadow is still moving."]
+    },
     "offer_mari": {
       "speaker": "Max",
       "lines": [

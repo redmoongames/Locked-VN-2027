@@ -4,8 +4,8 @@
   "tilewidth": 16,
   "tileheight": 16,
   "columns": 8,
-  "tilecount": 161,
+  "tilecount": 149,
   "image": "terrain.png",
   "imagewidth": 128,
-  "imageheight": 336
+  "imageheight": 304
 }

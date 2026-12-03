@@ -10,7 +10,7 @@
   "width": 116,
   "height": 120,
   "nextlayerid": 14,
-  "nextobjectid": 248,
+  "nextobjectid": 252,
   "properties": [
     {
       "name": "player_sprite",
@@ -135,7 +135,7 @@
     {
       "name": "vz_plan_revision",
       "type": "string",
-      "value": "07430c4db33363bc"
+      "value": "253661722612f421"
     }
   ],
   "tilesets": [
@@ -55915,6 +55915,11 @@
               "name": "story_condition",
               "type": "string",
               "value": "redmoon_beach_poster"
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -55987,6 +55992,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 816
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56054,6 +56064,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 880
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56126,6 +56141,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 800
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56193,6 +56213,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 784
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56260,6 +56285,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 848
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56327,6 +56357,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 864
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56394,6 +56429,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 944
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56461,6 +56501,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1056
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56528,6 +56573,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1031
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56595,6 +56645,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1056
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56672,6 +56727,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 800
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56749,6 +56809,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 800
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56826,6 +56891,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 800
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56903,6 +56973,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 944
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -56980,6 +57055,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 976
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -57057,6 +57137,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 804
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88609,6 +88694,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 832
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88641,6 +88731,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 896
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88673,6 +88768,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 832
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88705,6 +88805,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 832
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88737,6 +88842,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 880
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88769,6 +88879,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 912
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88801,6 +88916,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 976
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88833,6 +88953,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1072
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88865,6 +88990,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1040
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -88897,6 +89027,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1072
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -90190,6 +90325,11 @@
               "name": "courtyard_action",
               "type": "string",
               "value": "restore"
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -90237,6 +90377,11 @@
               "name": "courtyard_action",
               "type": "string",
               "value": "restore"
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -90284,6 +90429,11 @@
               "name": "courtyard_action",
               "type": "string",
               "value": "restore"
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -90511,7 +90661,7 @@
             {
               "name": "palette_map",
               "type": "string",
-              "value": "palettes/mana_body.json"
+              "value": "palettes/mana_alpina_body.json"
             },
             {
               "name": "mana",
@@ -90521,7 +90671,7 @@
             {
               "name": "mana_layers",
               "type": "string",
-              "value": "[{\"sprite\": \"third_party/mana_seed/body.png\", \"palette\": \"palettes/mana_body.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/shoes.png\", \"palette\": \"palettes/mana_shoes.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/pants.png\", \"palette\": \"palettes/mansion_alpina_skirt.json\", \"crop\": 38}, {\"sprite\": \"third_party/mana_seed/shirt_female.png\", \"palette\": \"palettes/mansion_alpina_jacket.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/hair_hoshi.png\", \"palette\": \"palettes/mansion_alpina_hair.json\", \"crop\": 64}]"
+              "value": "[{\"sprite\": \"third_party/mana_seed/body.png\", \"palette\": \"palettes/mana_alpina_body.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/shoes.png\", \"palette\": \"palettes/mana_shoes.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/pants.png\", \"palette\": \"palettes/mansion_alpina_skirt.json\", \"crop\": 38}, {\"sprite\": \"third_party/mana_seed/shirt_female.png\", \"palette\": \"palettes/mansion_alpina_jacket.json\", \"crop\": 64}, {\"sprite\": \"third_party/mana_seed/hair_hoshi.png\", \"palette\": \"palettes/mansion_alpina_hair.json\", \"crop\": 64}]"
             },
             {
               "name": "depth_offset",
@@ -91110,6 +91260,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 818
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -91157,6 +91312,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 1077
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -91204,6 +91364,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 893
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -91251,6 +91416,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 998
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -91303,6 +91473,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 964
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -91355,6 +91530,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 861
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -91407,6 +91587,11 @@
               "name": "vz_detail_base_y",
               "type": "float",
               "value": 861
+            },
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         },
@@ -92624,6 +92809,74 @@
               "name": "requires",
               "type": "string",
               "value": "hoshi_upstairs"
+            }
+          ]
+        },
+        {
+          "id": 248,
+          "name": "workshop",
+          "type": "vacated_room",
+          "visible": true,
+          "x": 320,
+          "y": 800,
+          "width": 496,
+          "height": 160,
+          "properties": [
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
+            }
+          ]
+        },
+        {
+          "id": 249,
+          "name": "workshop",
+          "type": "vacated_room",
+          "visible": true,
+          "x": 512,
+          "y": 960,
+          "width": 304,
+          "height": 96,
+          "properties": [
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
+            }
+          ]
+        },
+        {
+          "id": 250,
+          "name": "workshop",
+          "type": "vacated_room",
+          "visible": true,
+          "x": 464,
+          "y": 1056,
+          "width": 352,
+          "height": 64,
+          "properties": [
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
+            }
+          ]
+        },
+        {
+          "id": 251,
+          "name": "workshop",
+          "type": "vacated_room",
+          "visible": true,
+          "x": 464,
+          "y": 1120,
+          "width": 192,
+          "height": 160,
+          "properties": [
+            {
+              "name": "vacated_after",
+              "type": "string",
+              "value": "hoshi_farewell_complete"
             }
           ]
         }

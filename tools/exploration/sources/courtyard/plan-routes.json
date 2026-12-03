@@ -9,7 +9,7 @@
       {"id": "corridor_darkroom", "at": [42, 48]},
       {"id": "corridor_bar", "at": [51, 48]},
       {"id": "hall_library", "at": [58, 48], "condition": "carrying_radio"},
-      {"id": "operating_anteroom", "at": [84, 48], "unlock_after": "kitchen_restored", "lock_level": 1},
+      {"id": "operating_anteroom", "at": [84, 48], "condition": "payphone_answered"},
       {"id": "start_medical", "at": [91, 48], "unlock_after": "kitchen_restored"},
       {"id": "medical_east", "at": [96, 48]},
       {"id": "living_wardrobe", "at": [84, 54]},
@@ -17,7 +17,7 @@
       {"id": "cellar_stair_room", "at": [43, 56], "condition": "cabinet_moved", "open_passage": true},
       {"id": "darkroom_kitchen", "at": [30, 64], "open_passage": true},
       {"id": "hall_west_stairs", "at": [43, 68]},
-      {"id": "hall_electrical_2", "at": [43, 74], "condition": "before_full_power"},
+      {"id": "hall_electrical_2", "at": [43, 74], "length": 3, "condition": "before_full_power"},
       {"id": "front", "at": [58, 74], "condition": "entrance_power"},
       {"id": "living_electrical", "at": [69, 74]},
       {"id": "dining_kitchen", "at": [36, 78], "condition": "cabinet_moved", "open_passage": true},
@@ -25,14 +25,17 @@
       {"id": "yard_dining", "at": [26, 86], "open_passage": true},
       {"id": "greenhouse_yard", "at": [75, 92]}
     ],
-    "openings": [[65, 42], [65, 43], [80, 48], [80, 49], [66, 51], [66, 52]],
+    "openings": [[65, 42], [65, 43]],
+    "power_cables": [
+      {"panel": 1, "bends": [[70, 67], [70, 71], [63, 71], [63, 72]]},
+      {"panel": 2, "bends": [[50, 76], [50, 80], [44, 80], [44, 71], [56, 71], [56, 72]]}
+    ],
     "stairs": {
-      "To the basement": {"at": [82, 50, 4, 3], "axis": "x", "direction": -1, "hatch": true},
+      "To the basement": {"at": [82, 50, 4, 3], "axis": "x", "direction": -1, "hatch": true, "restored_room": "kitchen"},
       "Upstairs from the living room": {"at": [79, 64, 7, 5]}
     },
     "spawns": {"start": [75.65, 52.75], "archive": [75.65, 52.75], "operating_room": [75.65, 52.75], "preop": [79.5, 45.75], "medical_center": [92.125, 51.25], "from_attic": [86.65, 66.5], "living": [77, 70.5], "electrical": [70.5, 69.65], "from_basement": [86.625, 51.5], "wardrobe": [70.5, 54.75]},
     "placements": [
-      {"detail": "dining/floor/675a652fef872b53a0cc", "by": [0, -1]},
       {"detail": "wardrobe/floor/f991254494d7f8bca988", "by": [20, 2]},
       {"detail": "wardrobe/floor/f1a7f2bebf5e034b8974", "by": [18, -3]},
       {"detail": "wardrobe/floor/19234e27bdb70948a2e0", "by": [20, -2]},
@@ -79,8 +82,7 @@
       {"layer": "entities", "name": "operating_table", "by": [-9.75, 2.375]},
       {"layer": "entities", "name": "clinical_chart", "by": [-10, 0]},
       {"layer": "entities", "name": "roses", "by": [1.5, 0]}
-    ],
-    "lintels": [[80, 47]]
+    ]
   },
   "mansion_courtyard_attic_320": {
     "doors": [

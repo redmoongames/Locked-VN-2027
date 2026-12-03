@@ -6,6 +6,7 @@
 #include "exploration/camera.h"
 #include "exploration/courtyard_progress.h"
 #include "exploration/dungeon_enemies.h"
+#include "exploration/hoshi_farewell.h"
 #include "exploration/hoshi_repairs.h"
 #include "exploration/inventory_panel.h"
 #include "exploration/mana_animation.h"
@@ -24,6 +25,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <span>
 #include <string_view>
 #include <iterator>
@@ -112,6 +114,7 @@ struct Object {
  std::optional<SDL_FRect> encounter;
  SDL_FPoint encounterHome{};
  std::string ghostSpawnRoom;
+ bool packGhost = false;
 };
 struct Layer { std::string name,type; bool visible=true; std::vector<unsigned> data; std::vector<Object> objects; };
 struct Tileset { unsigned first=0,count=0,columns=0; int tw=0,th=0,margin=0,spacing=0; std::string image,palette; SDL_Texture* texture=nullptr; };
@@ -131,6 +134,14 @@ struct CampaignDialogue {
  std::size_t selected = 0;
  bool choosing = false;
  bool radio = false;
+};
+constexpr char hoshiFarewellComplete[] = "hoshi_farewell_complete";
+enum class FarewellPhase { Opening, Rise, Question, Cover, Silhouette, Fall, Empty, Finale, Save };
+struct HoshiFarewell {
+ FarewellPhase phase = FarewellPhase::Opening;
+ float tick = 0.f;
+ bool artReady = false;
+ bool admitted = false;
 };
 enum class ShopVendor { Mari, Hoshi };
 struct ShopItem {
@@ -198,6 +209,17 @@ struct HallGhostPack {
  std::size_t firstGhost = 0;
  std::optional<SDL_FPoint> anchor{};
 };
+struct GhostRetreat {
+ float approachTiles, fadeTiles, escapeTiles, speedTiles;
+ bool operator==(const GhostRetreat&) const = default;
+};
+struct GhostPackProfile {
+ std::string condition;
+ std::array<EnemyKind, 3> roster;
+ EnemyKind ambushRear;
+ std::optional<GhostRetreat> retreat;
+ bool operator==(const GhostPackProfile&) const = default;
+};
 struct RoomGhostSpawn {
  std::string room;
  int maxCount, chance;
@@ -209,6 +231,11 @@ struct CombatArea {
  std::vector<HallGhostPack> packs{};
  std::map<EnemyKind, Object> ghostTypes{};
  bool weakRoster = false;
+ std::vector<GhostPackProfile> profiles{};
+ std::size_t activeProfile = 0;
+ const GhostPackProfile* profile() const {
+  return profiles.empty() ? nullptr : &profiles[activeProfile];
+ }
 };
 struct RestorationSection {
  std::string id, room, requirement;
@@ -272,7 +299,7 @@ SDL_Texture* createPlayerLightMask(SDL_Renderer* renderer) {
  return nullptr;
 }
 
-struct Map { int w=0,h=0,tile=32,playerW=32,playerH=48,footW=14,footH=8,walkFrames=3,idleFrames=1,rows[4]={0,1,2,3}; float speed=0,walkFps=7,idleFps=2,manaWalkCycle=0; bool playerMana=false; std::string playerSprite,playerIdle,playerPalette,playerManaSpec; std::string name; std::vector<int> manaWalk[3]={{48,49,50,48,49,50},{52,53,54,52,53,54},{64,65,66,67,68,69}}; std::vector<SpriteLayer> playerManaLayers; std::vector<Layer> layers; std::vector<Tileset> tiles; std::optional<SDL_FRect> windowRepair; std::vector<CameraFocus> cameraFoci; std::optional<CombatArea> combatArea; std::map<std::string, SDL_FRect, std::less<>> encounters; std::optional<DarknessCorridor> darkness; std::vector<RoomGhostSpawn> roomGhostSpawns; };
+struct Map { int w=0,h=0,tile=32,playerW=32,playerH=48,footW=14,footH=8,walkFrames=3,idleFrames=1,rows[4]={0,1,2,3}; float speed=0,walkFps=7,idleFps=2,manaWalkCycle=0; bool playerMana=false; std::string playerSprite,playerIdle,playerPalette,playerManaSpec; std::string name; std::vector<int> manaWalk[3]={{48,49,50,48,49,50},{52,53,54,52,53,54},{64,65,66,67,68,69}}; std::vector<SpriteLayer> playerManaLayers; std::vector<Layer> layers; std::vector<Tileset> tiles; std::optional<SDL_FRect> windowRepair; std::vector<CameraFocus> cameraFoci; std::optional<CombatArea> combatArea; std::map<std::string, SDL_FRect, std::less<>> encounters; std::optional<DarknessCorridor> darkness; std::vector<RoomGhostSpawn> roomGhostSpawns; std::vector<SDL_FRect> hoshiRoom; };
 constexpr float stairFadeOut = .16f, stairFadeIn = .24f;
 constexpr float stairWalkingFactor = .82f;
 constexpr int dungeonMaxHealth = 5;
@@ -381,11 +408,20 @@ struct Exploration::Impl {
  std::vector<std::string_view> dialogueReceipts;
  json campaignScript;
  std::optional<CampaignDialogue> campaignDialogue;
+ HoshiFarewellArt hoshiFarewellArt;
+ std::optional<HoshiFarewell> hoshiFarewell;
+ float hoshiReveal = 0.f;
  bool campaignJournal = false, campaignExit = false;
  std::size_t campaignJournalPage = 0;
  float endingElapsed = 0.f;
  bool dialogueBottomPortrait=false;
  std::optional<ShopVisit> shop;
+ struct ArtworkView {
+  SDL_Texture* image;
+  std::string title, caption;
+  bool fullscreen;
+ };
+ std::optional<ArtworkView> artwork;
  float speedBoost = 0.f;
  Audio& audio;
  HoshiRepairs repairs;
@@ -405,6 +441,7 @@ struct Exploration::Impl {
  std::deque<std::string> pendingRadio;
  std::optional<RadioPlayback> radio;
  std::string spriteRoomRadioZone;
+ bool spriteRoomComparison = false;
  std::optional<SDL_FPoint> libraryRadioAt;
  std::set<std::string, std::less<>> deliveredRadioCalls;
  bool noticedLibraryDoor = false;
@@ -459,12 +496,14 @@ struct Exploration::Impl {
   if (!courtyardMode()) return false;
   const auto& progress = courtyard();
   if (condition == "first_power") return progress.power != MansionPower::Off;
+  if (condition == "before_first_power") return progress.power == MansionPower::Off;
   if (condition == "entrance_power") return progress.power == MansionPower::BothPanels;
   if (condition == "radio_in_dock") return !progress.tookLibraryRadio;
   if (condition == "carrying_radio") return progress.tookLibraryRadio;
   if (condition == "library_call_pending") return !progress.tookLibraryRadio;
+  if (condition == "payphone_answered") return progress.completedScenes.contains(payphoneCall);
   if (condition == "payphone_call_pending")
-   return !progress.has_radio() && !progress.completedScenes.contains(payphoneCall) &&
+   return !progress.completedScenes.contains(payphoneCall) &&
           (dialogue.empty() || dialogueActor != "operating_payphone");
   if (condition == "before_full_power") return progress.power != MansionPower::BothPanels;
   if (condition == "met_hoshi") return progress.metHoshi;
@@ -484,7 +523,8 @@ struct Exploration::Impl {
   return false;
  }
  bool objectActive(const Object& object) const {
-  if (!object.visible || (object.encounter && !courtyard().metHoshi)) return false;
+  if (!object.visible || vacated(object) || (object.encounter && !courtyard().metHoshi &&
+                          !property(object, "active_before_hoshi", false))) return false;
   if (object.type == "campaign_action") return campaignActionVisible(object.name);
   if (const auto flag = property(object, "campaign_flag", std::string()); !flag.empty() && !plot(flag)) return false;
   if (object.type == "courtyard_action" && courtyardMode()) {
@@ -495,6 +535,10 @@ struct Exploration::Impl {
       courtyard().litSections.contains(property(object, "before_restoration", std::string()))) return false;
   if (object.type == "door" || !object.props.contains("story_condition")) return true;
   return storyCondition(property(object, "story_condition", std::string()));
+ }
+ bool vacated(const Object& object) const {
+  const auto flag = property(object, "vacated_after", std::string());
+  return !flag.empty() && plot(flag);
  }
  bool doorOpen(const Object& door) {
   if (door.props.contains("story_condition"))
@@ -556,6 +600,51 @@ struct Exploration::Impl {
   SDL_SetTextureScaleMode(texture,SDL_SCALEMODE_NEAREST);
   return texture;
  }
+ std::vector<GhostPackProfile> readGhostPackProfiles(const Object& zone) const {
+  if (!zone.props.contains("ghost_profiles")) return {};
+  const auto entries = json::parse(zone.props.at("ghost_profiles").get<std::string>());
+  if (!entries.is_array() || entries.empty())
+   throw std::runtime_error("expected ghost profiles in " + zone.name);
+  const auto readKind = [](const json& value) {
+   const auto kind = hall_enemy_kind(value.get<std::string>());
+   if (kind == EnemyKind::Empty || room_miniboss(kind))
+    throw std::runtime_error("invalid ghost pack enemy: " + value.dump());
+   return kind;
+  };
+  std::vector<GhostPackProfile> profiles;
+  for (const auto& entry : entries) {
+   const auto& roster = entry.at("roster");
+   if (!roster.is_array() || roster.size() != 3)
+    throw std::runtime_error("ghost profiles need three roster entries in " + zone.name);
+   const auto condition = entry.value("condition", std::string());
+   if (condition.empty() != (profiles.size() + 1 == entries.size()) ||
+       std::any_of(profiles.begin(), profiles.end(), [&](const auto& profile) {
+        return profile.condition == condition;
+       }))
+    throw std::runtime_error("ghost profiles need distinct conditions and one unconditional profile last in " + zone.name);
+   GhostPackProfile profile{condition, {readKind(roster[0]), readKind(roster[1]), readKind(roster[2])},
+                            readKind(entry.at("ambush_rear")), {}};
+   if (entry.contains("retreat")) {
+    const auto& values = entry.at("retreat");
+    const GhostRetreat retreat{values.at("approach_tiles").get<float>(), values.at("fade_tiles").get<float>(),
+                               values.at("escape_tiles").get<float>(), values.at("speed_tiles").get<float>()};
+    if (!std::isfinite(retreat.approachTiles) || !std::isfinite(retreat.fadeTiles) ||
+        !std::isfinite(retreat.escapeTiles) || !std::isfinite(retreat.speedTiles) ||
+        retreat.approachTiles <= 0.f || retreat.fadeTiles <= retreat.approachTiles ||
+        retreat.escapeTiles <= retreat.fadeTiles || retreat.speedTiles <= 0.f)
+     throw std::runtime_error("invalid ghost retreat distances or speed in " + zone.name);
+    profile.retreat = retreat;
+   }
+   profiles.push_back(std::move(profile));
+  }
+  return profiles;
+ }
+ std::size_t selectGhostPackProfile(const CombatArea& area) const {
+  const auto match = std::find_if(area.profiles.begin(), area.profiles.end(), [&](const auto& profile) {
+   return storyCondition(profile.condition);
+  });
+  return std::size_t(match - area.profiles.begin());
+ }
  void prepareHallGhostPacks(Map& incoming) {
   auto& area = *incoming.combatArea;
   auto& actors = std::find_if(incoming.layers.begin(), incoming.layers.end(),
@@ -564,17 +653,29 @@ struct Exploration::Impl {
    if (!actor.combat || actor.encounter || !actor.props.contains("enemy_kind") || room_miniboss(actor.combat->kind)) continue;
    area.ghostTypes.insert_or_assign(actor.combat->kind, actor);
   }
-  if (!area.ghostTypes.contains(EnemyKind::Crawler) ||
-      (area.weakRoster ? !area.ghostTypes.contains(EnemyKind::Bat) || !area.ghostTypes.contains(EnemyKind::Blob) :
-                         !area.ghostTypes.contains(EnemyKind::Wisp)))
-   throw std::runtime_error("hall ghost packs are missing their regular enemy templates");
-  if (!area.ghostTypes.contains(EnemyKind::Lurker) && std::any_of(area.packs.begin(), area.packs.end(),
-       [](const HallGhostPack& pack) { return pack.ambush; }))
-   throw std::runtime_error("ambush packs need a lurker template");
+  const bool hasAmbush = std::any_of(area.packs.begin(), area.packs.end(), [](const auto& pack) { return pack.ambush; });
+  const auto requireTemplate = [&](EnemyKind kind) {
+   if (!area.ghostTypes.contains(kind))
+    throw std::runtime_error(std::string("missing ghost pack template: ") + enemy_profile(kind).sprite);
+  };
+  if (area.profiles.empty()) {
+   requireTemplate(EnemyKind::Crawler);
+   requireTemplate(area.weakRoster ? EnemyKind::Bat : EnemyKind::Wisp);
+   if (area.weakRoster) requireTemplate(EnemyKind::Blob);
+   if (hasAmbush) requireTemplate(EnemyKind::Lurker);
+  } else {
+   for (const auto& profile : area.profiles) {
+    for (const auto kind : profile.roster) requireTemplate(kind);
+    if (hasAmbush) requireTemplate(profile.ambushRear);
+   }
+   area.activeProfile = selectGhostPackProfile(area);
+  }
   std::erase_if(actors, [](const Object& actor) {
    return actor.combat && !actor.encounter && actor.props.contains("enemy_kind") && !room_miniboss(actor.combat->kind);
   });
-  const bool sameFloor = map.name == incoming.name && map.combatArea.has_value();
+  const bool sameFloor = map.name == incoming.name && map.combatArea &&
+      map.combatArea->profiles == area.profiles && map.combatArea->activeProfile == area.activeProfile &&
+      map.combatArea->weakRoster == area.weakRoster;
   for (auto& pack : area.packs) {
    pack.firstGhost = actors.size();
    if (sameFloor) {
@@ -592,7 +693,7 @@ struct Exploration::Impl {
     }
    }
    while (actors.size() < pack.firstGhost + pack.capacity) {
-    Object ghost = area.ghostTypes.at(EnemyKind::Crawler);
+     Object ghost = area.ghostTypes.at(area.profile() ? area.profile()->roster.front() : EnemyKind::Crawler);
     ghost.visible = false;
     ghost.name = "ghost_" + pack.name + "_" + std::to_string(actors.size() - pack.firstGhost);
     actors.push_back(std::move(ghost));
@@ -749,6 +850,10 @@ struct Exploration::Impl {
     else if (key == "dungeon") dungeon = value.at("value").get<bool>();
    }
    for (const auto& layer : m.layers) if (layer.name == "atmosphere" && layer.visible) {
+    for (const auto& zone : layer.objects) if (zone.visible && zone.type == "vacated_room" &&
+        property(zone, "vacated_after", std::string()) == hoshiFarewellComplete) {
+     m.hoshiRoom.push_back({zone.x, zone.y, zone.w, zone.h});
+    }
     for (const auto& zone : layer.objects) if (zone.visible &&
          (zone.type == "restoration" || zone.type == "encounter")) {
      const SDL_FRect bounds{zone.x, zone.y, zone.w, zone.h};
@@ -780,6 +885,7 @@ struct Exploration::Impl {
       throw std::runtime_error("invalid combat area: " + zone.name);
      m.combatArea = CombatArea{{zone.x, zone.y, zone.w, zone.h}, zone.name, spawn};
      m.combatArea->weakRoster = property(zone, "weak_roster", false);
+     m.combatArea->profiles = readGhostPackProfiles(zone);
     }
     for (const auto& zone : layer.objects) if (zone.visible && zone.type == "ghost_pack") {
      const int capacity = property(zone, "capacity", 2);
@@ -1059,6 +1165,7 @@ struct Exploration::Impl {
     darknessVignetteStrength = 0.f;
     cameraShake = {};
     shop.reset();
+    artwork.reset();
     for (auto& actor : layer("entities")->objects)
      if (actor.combat && pointLit(characterFeet(actor))) actor.visible = false;
     memoryDrops.clear();
@@ -1078,7 +1185,7 @@ struct Exploration::Impl {
     vignette = targetVignette();
     ghostVignetteStrength = 0.f;
    }
-   if (enteredFloor) {
+   if (enteredFloor || !preserve) {
     nextHallSpawnCheck = idleTime;
     updateHallGhostPacks();
    }
@@ -1098,6 +1205,7 @@ struct Exploration::Impl {
  }
  Layer* layer(const std::string& n){for(auto& l:map.layers)if(l.name==n)return &l;return nullptr;}
  bool collisionActive(const Object& obstacle) const {
+  if (vacated(obstacle)) return false;
   if (obstacle.props.contains("story_condition") && !objectActive(obstacle)) return false;
   if (obstacle.repair == RepairProp::None) return true;
   const bool unfinished = repairs.next(obstacle.repair) != nullptr;
@@ -1125,7 +1233,7 @@ struct Exploration::Impl {
  }
  void refreshMap() {
   const Uint64 now = SDL_GetTicks();
-  if (now < nextMapCheck || repairs.active() || stairTransition || !dialogue.empty() || shop) return;
+  if (now < nextMapCheck || repairs.active() || stairTransition || !dialogue.empty() || shop || artwork || hoshiFarewell) return;
   nextMapCheck = now + 350;
   SDL_PathInfo stamp{};
   if (loadedMapFile.empty() || !SDL_GetPathInfo(loadedMapFile.c_str(), &stamp)) return;
@@ -1493,6 +1601,88 @@ struct Exploration::Impl {
   }
   session.choosing = true;
  }
+ void beginFarewellDialogue(const char* node) {
+  beginCampaignScene(node);
+  dialogueFullPortrait.clear();
+ }
+ bool tryHoshiFarewell() {
+  if (!plot("offered_hoshi") || plot(hoshiFarewellComplete) || !inHoshiRoom({x, y}) ||
+      !dialogue.empty() || campaignDialogue || campaignJournal || !campaignEnding().empty() ||
+      stairTransition || shop || inventoryPanel || languageMenu || repairs.active() || darknessChase ||
+      progressResetDelay > 0.f) return false;
+  hoshiFarewell.emplace();
+  hoshiFarewell->artReady = hoshiFarewellArt.load(assets);
+  audio.clear_effects();
+  beginFarewellDialogue("hoshi_farewell_open");
+  return true;
+ }
+ bool finishHoshiFarewell() {
+  auto next = courtyard();
+  next.storyFlags.insert(hoshiFarewellComplete);
+  next.storyFlags.insert(hoshiFarewell->admitted ? "hoshi_farewell_admitted" : "hoshi_farewell_hoped");
+  if (!commitCourtyard(std::move(next))) return false;
+  hoshiFarewell.reset();
+  addHoshiRoomShadows();
+  dungeonGrace = std::max(dungeonGrace, 1.4f);
+  hoshiReveal = .65f;
+  vignette = targetVignette();
+  resetCamera();
+  return true;
+ }
+ void updateHoshiFarewell(float dt, const bool* k) {
+  using Phase = FarewellPhase;
+  auto& scene = *hoshiFarewell;
+  const auto key = app.frame().key;
+  const bool enter = edge(k, SDL_SCANCODE_RETURN) || edge(k, SDL_SCANCODE_KP_ENTER) || key == App::Key::Enter;
+  if (campaignDialogue) {
+   const bool up = edge(k, SDL_SCANCODE_UP) || edge(k, SDL_SCANCODE_W) || key == App::Key::Up;
+   const bool down = edge(k, SDL_SCANCODE_DOWN) || edge(k, SDL_SCANCODE_S) || key == App::Key::Down;
+   if (scene.phase == Phase::Opening) scene.tick += dt * hoshiFarewellArt.fps();
+   advanceCampaignDialogue(int(down) - int(up), enter, false);
+   dialogueFullPortrait.clear();
+   if (campaignDialogue) {
+    if (campaignDialogue->node == "hoshi_farewell_admit") scene.admitted = true;
+    return;
+   }
+   switch (scene.phase) {
+    case Phase::Opening: scene.phase = Phase::Rise; scene.tick = 0.f; break;
+    case Phase::Question: scene.phase = Phase::Cover; break;
+    case Phase::Silhouette: scene.phase = Phase::Fall; break;
+    case Phase::Empty: scene.phase = Phase::Finale; scene.tick = float(hoshiFarewellArt.collapse_end()); break;
+    default: break;
+   }
+   return;
+  }
+  if (scene.phase == Phase::Save) {
+   if (enter) finishHoshiFarewell();
+   return;
+  }
+  scene.tick += dt * hoshiFarewellArt.fps();
+  const auto pauseAt = [&](int tick, Phase phase, const char* node) {
+   if (scene.tick < tick) return;
+   scene.tick = float(tick);
+   scene.phase = phase;
+   beginFarewellDialogue(node);
+  };
+  switch (scene.phase) {
+   case Phase::Rise:
+    pauseAt(hoshiFarewellArt.question_tick(), Phase::Question, "hoshi_farewell_question");
+    break;
+   case Phase::Cover:
+    pauseAt(hoshiFarewellArt.silhouette_tick(), Phase::Silhouette, "hoshi_farewell_silhouette");
+    break;
+   case Phase::Fall:
+    pauseAt(hoshiFarewellArt.collapse_end() - 1, Phase::Empty, "hoshi_farewell_empty");
+    break;
+   case Phase::Finale:
+    if (scene.tick >= hoshiFarewellArt.blackout_end()) {
+     scene.phase = Phase::Save;
+     finishHoshiFarewell();
+    }
+    break;
+   default: break;
+  }
+ }
  bool hoshiRoomReady() const { return courtyard().litSections.contains("hoshi_bed") && courtyard().litSections.contains("hoshi_workbench"); }
  bool mariRoomReady() const { return plot("mari_room_bed") && plot("mari_room_music"); }
  bool beginCampaignTalk(const Object& actor) {
@@ -1675,11 +1865,17 @@ struct Exploration::Impl {
  SDL_FRect campaignWing(bool hoshi) const {
   if (map.name == courtyardRoom)
    return hoshi ? SDL_FRect{464, 1104, 240, 176} : SDL_FRect{1184, 1000, 300, 184};
-  if (map.name == courtyardUpstairs)
-   return hoshi ? SDL_FRect{456, 816, 296, 168} : SDL_FRect{1150, 855, 324, 196};
+  if (map.name == courtyardUpstairs && !hoshi)
+   return {1150, 855, 324, 196};
   return {0, 0, 0, 0};
  }
+ bool inHoshiRoom(SDL_FPoint point) const {
+  return std::any_of(map.hoshiRoom.begin(), map.hoshiRoom.end(), [&](const SDL_FRect& part) {
+   return SDL_PointInRectFloat(&point, &part);
+  });
+ }
  bool campaignWingDark(SDL_FPoint point) const {
+  if (plot(hoshiFarewellComplete) && inHoshiRoom(point)) return true;
   for (const bool hoshi : {true, false}) {
    const auto wing = campaignWing(hoshi);
    if (plot(hoshi ? "offered_hoshi" : "offered_mari") && SDL_PointInRectFloat(&point, &wing)) return true;
@@ -1744,6 +1940,57 @@ struct Exploration::Impl {
     actors.push_back(std::move(ghost));
    }
   }
+  addHoshiRoomShadows();
+ }
+ void addHoshiRoomShadows() {
+  if (!plot(hoshiFarewellComplete) || map.hoshiRoom.empty() || map.encounters.contains("hoshi_room_0")) return;
+  const auto* stairs = layer("triggers");
+  std::vector<SDL_FPoint> positions;
+  for (const auto& part : map.hoshiRoom) {
+   for (float py = part.y + map.tile * 1.75f; py < part.y + part.h - map.tile; py += map.tile * 2)
+    for (float px = part.x + map.tile * 1.5f; px < part.x + part.w - map.tile; px += map.tile * 2) {
+     const SDL_FPoint point{px, py};
+     const bool onStairs = std::any_of(stairs->objects.begin(), stairs->objects.end(), [&](const Object& stair) {
+      const SDL_FRect bounds{stair.x - 12, stair.y - 12, stair.w + 24, stair.h + 24};
+      return stair.type == "stairs" && SDL_PointInRectFloat(&point, &bounds);
+     });
+     if (!onStairs && campaignWalkable(point)) positions.push_back(point);
+    }
+  }
+  std::vector<SDL_FPoint> selected;
+  constexpr std::array kinds{EnemyKind::Blob, EnemyKind::Crawler, EnemyKind::Wisp,
+                             EnemyKind::Blob, EnemyKind::Crawler, EnemyKind::Wisp};
+  const auto spacing = [&](SDL_FPoint point) {
+   float distance = std::numeric_limits<float>::max();
+   for (const auto other : selected)
+    distance = std::min(distance, std::hypot(point.x - other.x, point.y - other.y));
+   return distance;
+  };
+  for (std::size_t i = 0; i < kinds.size() && !positions.empty(); ++i) {
+   const auto position = std::max_element(positions.begin(), positions.end(), [&](SDL_FPoint a, SDL_FPoint b) {
+    return spacing(a) < spacing(b);
+   });
+   selected.push_back(*position);
+   positions.erase(position);
+   const auto feet = selected.back();
+   const auto kind = kinds[i];
+   const auto& enemy = enemy_profile(kind);
+   Object ghost;
+   ghost.name = "hoshi_room_shadow_" + std::to_string(i + 1);
+   ghost.type = "character";
+   ghost.x = feet.x - 16.f;
+   ghost.y = feet.y - 32.f;
+   ghost.w = ghost.h = 32.f;
+   ghost.encounter = map.hoshiRoom.front();
+   ghost.encounterHome = feet;
+   ghost.props = {{"frame_width", 64}, {"frame_height", 64}, {"frames", 8}, {"fps", 5},
+                  {"solid", false}, {"hoshi_room_shadow", true}, {"active_before_hoshi", true}};
+   ghost.combat = MonsterCombat{enemy.health, enemy.health, kind};
+   ghost.art = loadCharacterArt(enemy.sprite, "", 64 * (8 + ReactionCount), 64);
+   layer("entities")->objects.push_back(std::move(ghost));
+  }
+  for (std::size_t i = 0; i < map.hoshiRoom.size(); ++i)
+   map.encounters.emplace("hoshi_room_" + std::to_string(i), map.hoshiRoom[i]);
  }
  void updateCampaignShadows(float dt) {
   const SDL_FPoint player{x, y};
@@ -1810,7 +2057,7 @@ struct Exploration::Impl {
  }
  float libraryRadioGain() const {
    if (map.name != courtyardRoom || !libraryRadioAt || courtyard().tookLibraryRadio || stairTransition ||
-       languageMenu || !dialogue.empty() || shop) return 0.f;
+       languageMenu || !dialogue.empty() || shop || artwork) return 0.f;
    const float distance = std::hypot(x - libraryRadioAt->x, y - libraryRadioAt->y);
    const float proximity = std::clamp(1.f - distance / (30.f * map.tile), 0.f, 1.f);
    return proximity * proximity;
@@ -1975,10 +2222,12 @@ struct Exploration::Impl {
    pixel_ui::chevron(renderer, right - 11, bottom - 12);
  }
 
- void drawFullDialogue(SDL_Renderer* renderer, const DialogueLine& line, SDL_Texture* portrait) {
+ void drawFullDialogue(SDL_Renderer* renderer, const DialogueLine& line, SDL_Texture* portrait,
+                       std::string_view posePath) {
    float w = 0, h = 0;
    const bool hasSize = SDL_GetTextureSize(portrait, &w, &h) && w > 0 && h > 0;
-   const bool nativePose = hasSize && h == 250.f;
+   const bool characterPose = posePath.starts_with("art/characters/") && posePath.find("/poses/") != std::string_view::npos;
+   const bool nativePose = hasSize && (characterPose || h == 250.f);
    const float textWidth = std::floor(canvasW * (nativePose ? .50f : .64f));
    const float stageWidth = canvasW - textWidth - 16.f;
    if (hasSize) {
@@ -2018,9 +2267,10 @@ struct Exploration::Impl {
    }
    const auto& line = dialogue[dialogueIndex];
    auto* pose = dialoguePoseTexture(line.pose);
-   if (!pose) pose = dialoguePoseTexture(dialogueFullPortrait);
+   const auto& posePath = pose ? line.pose : dialogueFullPortrait;
+   if (!pose) pose = dialoguePoseTexture(posePath);
    if (pose) {
-     drawFullDialogue(renderer, line, pose);
+     drawFullDialogue(renderer, line, pose, posePath);
      return;
    }
    if (auto* portrait = line.portrait.empty() ? nullptr : assets.texture(line.portrait)) {
@@ -2039,7 +2289,8 @@ struct Exploration::Impl {
    layouts.push_back(text.layout(text.body(), localized(option.first), width - 46));
    height += 9.f + 15.f * layouts.back().lines.size();
   }
-  const Rect box{(canvasW - width) / 2.f, (canvasH - height) / 2.f, width, height};
+  const Rect box{(canvasW - width) / 2.f, hoshiFarewell ? canvasH - height - 8.f : (canvasH - height) / 2.f,
+                 width, height};
   pixel_ui::panel(renderer, box);
   text.draw_line(renderer, text.body(), localized(session.radio ? source_text("Reply over the radio") : source_text("Choose an action")),
                  box.x + 12, box.y + 8, pixel_ui::amber);
@@ -2050,7 +2301,8 @@ struct Exploration::Impl {
    text.draw(renderer, text.body(), layouts[i], box.x + 17, row + 4, 15, pixel_ui::paper);
    row += h;
   }
-  text.draw_line(renderer, text.small(), "↑ ↓    Enter    Esc", box.x + 12, row + 2, pixel_ui::amber);
+  text.draw_line(renderer, text.small(), hoshiFarewell ? "↑ ↓    Enter" : "↑ ↓    Enter    Esc",
+                 box.x + 12, row + 2, pixel_ui::amber);
  }
  std::string campaignObjective() const {
   if (!courtyard().has_radio()) return source_text("Act I. Find the radio in the library.");
@@ -2058,6 +2310,8 @@ struct Exploration::Impl {
   if (!plot("altar_open")) return source_text("Act I. Find Alpina in the cottage beyond the east fence.");
   if (!roomRestored("kitchen", courtyardRoom)) return source_text("Act II. Help Hoshi clear the kitchen and open the medical wing.");
   if (!hoshiUpstairs()) return source_text("Act II. Light up the west stairs and the upper landing.");
+  if (plot("offered_hoshi") && !plot(hoshiFarewellComplete))
+   return source_text("Act III. Return to Hoshi’s room upstairs.");
   if (plot("has_alpina")) return source_text("Act IV. Return to the altar. You need all three artifacts to wake up.");
   if (plot("offered_hoshi") && plot("offered_mari"))
    return source_text("Acts III–IV. Answer Alpina at the altar or explore the route to level 100.");
@@ -2313,7 +2567,8 @@ struct Exploration::Impl {
        float targetX = std::clamp(x, object.x, object.x + object.w);
        float targetY = std::clamp(y, object.y, object.y + object.h);
        if (local && object.type == "character") {
-         if (object.props.count("dialogue") || !object.props.count("message")) continue;
+         const bool hoshiShadow = object.haunt && object.haunt->hoshi;
+         if (!hoshiShadow && (object.props.count("dialogue") || !object.props.count("message"))) continue;
          const auto feet = characterFeet(object);
          targetX = feet.x;
          targetY = feet.y;
@@ -2413,8 +2668,9 @@ struct Exploration::Impl {
      }
      next.power = first ? MansionPower::FirstPanel : MansionPower::BothPanels;
      if (commitCourtyard(std::move(next))) {
+       updateHallGhostPacks();
        audio.play_sound("Flash_Light");
-       message = first ? source_text("Power is flowing through the blue cable.") : source_text("The front entrance is unlocked. The dining room is now your checkpoint.");
+       message = first ? source_text("The right light by the front door is on.") : source_text("The front entrance is unlocked. The dining room is now your checkpoint.");
        if (first) queueRadio("alpina_second_panel");
      }
    } else if (action == "cabinet_lever") {
@@ -2477,6 +2733,8 @@ struct Exploration::Impl {
        audio.play_sound("mansion_door_locked");
      }
      message = source_text("The door to the hall is locked. The radio on the library wall is ringing.");
+   } else if (door.name == "operating_anteroom") {
+     message = source_text("Answer the phone in the operating room.");
    } else if (door.name == "front") {
      if (!courtyard().inspectedFront) {
        auto next = courtyard();
@@ -2488,7 +2746,7 @@ struct Exploration::Impl {
      if (onApproach && courtyard().has_radio())
        message = source_text("The lock has no power.");
      else if (courtyard().power == MansionPower::FirstPanel)
-       message = source_text("Switch on panel 2 to unlock this door. It’s by the dining room, at the end of the blue cable.");
+       message = source_text("Switch on panel 2 by the dining room to unlock this door.");
      else message = source_text("The lock has no power. You can reach the panels through the dining room entrance from the yard.");
    } else if (door.name == "hall_electrical_2") {
      message = source_text("The breaker room door shut when the power came on.");
@@ -2526,6 +2784,7 @@ struct Exploration::Impl {
    const Object object = *target; // A transition may replace the map.
    const auto targetRoom = property(object, "target_room", std::string());
    const auto targetSpawn = property(object, "target_spawn", std::string("start"));
+   const bool hoshiShadow = object.haunt && object.haunt->hoshi;
    if (object.type == "repair") {
      if (object.repair == RepairProp::KitchenFloor && repairs.next(RepairProp::KitchenLeak)) {
        message = source_text("Fix the leak under the sink first.");
@@ -2584,6 +2843,21 @@ struct Exploration::Impl {
    } else if (object.type == "pickup") {
      picked.insert(key(object));
      message = property(object, "message", std::string(source_text("Picked up.")));
+   } else if (object.type == "artwork" || hoshiShadow) {
+     const auto path = hoshiShadow ? "story/hoshi-shadow.png" : property(object, "artwork", std::string());
+     if (!path.empty() && path.find("..") == std::string::npos && !fs::path(path).is_absolute()) {
+       if (auto* image = assets.texture("exploration/" + path)) {
+         artwork = ArtworkView{image, property(object, "title", std::string()),
+                               property(object, "message", std::string()),
+                               hoshiShadow || property(object, "artwork_fullscreen", false)};
+         if (artwork->fullscreen) SDL_SetTextureScaleMode(image, SDL_SCALEMODE_NEAREST);
+         moving = false;
+         strikeTime = -1.f;
+         messageTime = 0.f;
+         return;
+       }
+     }
+     message = property(object, "message", std::string());
    } else {
      message = property(object, "message", std::string(source_text("Nothing unusual.")));
      if (courtyardMode() && property(object, "story_clue", false)) {
@@ -2599,6 +2873,51 @@ struct Exploration::Impl {
    messageTime = 3;
  }
 
+ void drawArtwork(SDL_Renderer* renderer) {
+   float width = 0.f, height = 0.f;
+   if (!SDL_GetTextureSize(artwork->image, &width, &height) || width <= 0.f || height <= 0.f) return;
+   if (artwork->fullscreen) {
+     const float fit = std::min(canvasW / width, canvasH / height);
+     const float scale = fit >= 1.f ? std::floor(fit) : fit;
+     const float artWidth = std::round(width * scale), artHeight = std::round(height * scale);
+     const SDL_FRect image{std::floor((canvasW - artWidth) / 2), std::floor((canvasH - artHeight) / 2),
+                           artWidth, artHeight};
+     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+     SDL_RenderClear(renderer);
+     SDL_RenderTexture(renderer, artwork->image, nullptr, &image);
+     if (image.x >= 40.f)
+       pixel_ui::keycap(renderer, text, {canvasW - 37.f, canvasH - 23.f, 27, 14}, "Esc");
+     return;
+   }
+   ui::fill(renderer, {0, 0, float(canvasW), float(canvasH)}, {8, 8, 14, 215});
+   constexpr float inset = 12.f, lineHeight = 15.f, gap = 7.f, footer = 16.f;
+   const float panelWidth = std::min(350.f, canvasW - 2 * inset);
+   const auto title = text.layout(text.body(), localized(artwork->title), panelWidth - 2 * inset);
+   const auto caption = text.layout(text.small(), localized(artwork->caption), panelWidth - 2 * inset);
+   const float textSpace = lineHeight * (title.lines.size() + caption.lines.size()) + 3 * gap + footer;
+   const float scale = std::min((panelWidth - 2 * inset) / width,
+                                (canvasH - 4 * inset - textSpace) / height);
+   if (scale <= 0.f) return;
+   const float artWidth = std::floor(width * scale), artHeight = std::floor(height * scale);
+   const float panelHeight = artHeight + 2 * inset + textSpace;
+   const Rect box{std::floor((canvasW - panelWidth) / 2), std::floor((canvasH - panelHeight) / 2),
+                  panelWidth, panelHeight};
+   pixel_ui::panel(renderer, box);
+   const SDL_FRect image{std::floor((canvasW - artWidth) / 2), box.y + inset, artWidth, artHeight};
+   ui::fill(renderer, {image.x - 1, image.y - 1, image.w + 2, image.h + 2}, pixel_ui::brass);
+   SDL_RenderTexture(renderer, artwork->image, nullptr, &image);
+
+   float lineY = image.y + image.h + gap;
+   text.draw(renderer, text.body(), title, box.x + inset, lineY, lineHeight, pixel_ui::amber);
+   lineY += lineHeight * title.lines.size();
+   text.draw(renderer, text.small(), caption, box.x + inset, lineY, lineHeight, pixel_ui::paper);
+   lineY += lineHeight * caption.lines.size() + gap;
+   pixel_ui::keycap(renderer, text, {box.x + inset, lineY, 14, 14}, "E");
+   pixel_ui::keycap(renderer, text, {box.x + inset + 18, lineY, 27, 14}, "Esc");
+   text.draw_line(renderer, text.small(), localized(source_text("Close")), box.x + inset + 51, lineY + 1,
+                  pixel_ui::mutedPaper);
+ }
+
  void drawNotice(SDL_Renderer* renderer) {
    constexpr float lineHeight = 15;
    auto* font = text.body();
@@ -2610,16 +2929,18 @@ struct Exploration::Impl {
  }
  void drawMansionInspection(SDL_Renderer* renderer, bool hasDialogueHint) {
    if (!dialogue.empty() || repairs.active() || shop) return;
-   if (messageTime > 0 && !message.empty()) {
+   const auto* target = inspectionTarget();
+   const bool hoshiShadow = target && target->haunt && target->haunt->hoshi;
+   if (!hoshiShadow && messageTime > 0 && !message.empty()) {
      drawNotice(renderer);
      return;
    }
-   const auto* target = inspectionTarget();
    const auto* repair = target && target->type == "repair" ? repairs.next(target->repair) : nullptr;
-   if (!target || (hasDialogueHint && !repair && !target->props.contains("shop_vendor") &&
+   if (!target || (hasDialogueHint && !hoshiShadow && !repair && !target->props.contains("shop_vendor") &&
                    target->type != "campaign_action")) return;
 
-   std::string source = repair ? repair->prompt : target->type == "character" ? source_text("Talk") : source_text("Inspect");
+   std::string source = repair ? repair->prompt : hoshiShadow ? source_text("Hoshi") :
+                        target->type == "character" ? source_text("Talk") : source_text("Inspect");
    int keyLevel = 0;
    if (courtyardMode() && !repair) {
      source = property(*target, "prompt", source);
@@ -2690,6 +3011,13 @@ struct Exploration::Impl {
  SDL_FPoint characterFeet(const Object& o) const {
   return {o.x+o.w/2,o.y+o.h+property(o,"foot_offset",0.f)};
  }
+ const GhostPackProfile* ghostPackProfile() const {
+  return map.combatArea ? map.combatArea->profile() : nullptr;
+ }
+ const GhostRetreat* ghostRetreat(const Object& actor) const {
+  const auto* profile = ghostPackProfile();
+  return actor.packGhost && profile && profile->retreat ? &*profile->retreat : nullptr;
+ }
  float characterOpacity(const Object& o) const {
   if (!objectActive(o)) return 0.f;
   if (o.flight && o.flight->elapsed >= 0.f)
@@ -2701,6 +3029,10 @@ struct Exploration::Impl {
    if (!map.combatArea || o.encounter || room_miniboss(o.combat->kind)) return deathOpacity;
    const auto feet = characterFeet(o);
    const float distance = std::hypot(x - feet.x, y - feet.y);
+   if (ghostPackProfile()) {
+    const auto* retreat = ghostRetreat(o);
+    return retreat ? deathOpacity * proximityOpacity(distance, 0.f, retreat->fadeTiles * map.tile) : deathOpacity;
+   }
    return deathOpacity * (1.f - proximityOpacity(distance,
        (hallGhostRangeTiles - hallGhostFadeTiles) * map.tile, hallGhostRangeTiles * map.tile));
   }
@@ -2758,6 +3090,7 @@ struct Exploration::Impl {
   ghost = type;
   ghost.name = std::move(name);
   ghost.visible = true;
+  ghost.packGhost = true;
   ghost.x = feet.x - ghost.w / 2.f;
   ghost.y = feet.y - ghost.h - property(ghost, "foot_offset", 0.f);
   ghost.combat->patrolDelay = idleTime;
@@ -2810,12 +3143,19 @@ struct Exploration::Impl {
    std::sort(formation.begin(), formation.begin() + count,
              [&](SDL_FPoint a, SDL_FPoint b) { return playerDistance(a) < playerDistance(b); });
    auto rearType = EnemyKind::Crawler;
-   if (pack.ambush) rearType = EnemyKind::Lurker;
-   else if (map.combatArea->weakRoster) rearType = pack.capacity == 3 ? EnemyKind::Bat : EnemyKind::Blob;
-   else if (count == 3 || std::bernoulli_distribution(.75)(hallRandom)) rearType = EnemyKind::Wisp;
+   const auto* profile = ghostPackProfile();
+   if (!profile) {
+    if (pack.ambush) rearType = EnemyKind::Lurker;
+    else if (map.combatArea->weakRoster) rearType = pack.capacity == 3 ? EnemyKind::Bat : EnemyKind::Blob;
+    else if (count == 3 || std::bernoulli_distribution(.75)(hallRandom)) rearType = EnemyKind::Wisp;
+   }
    for (int i = 0; i < count; ++i) {
-    auto kind = i == count - 1 ? rearType : EnemyKind::Crawler;
-    if (i == 1 && count == 3 && map.combatArea->weakRoster) kind = EnemyKind::Blob;
+    auto kind = profile ? profile->roster[i] : EnemyKind::Crawler;
+    if (i == count - 1) {
+     kind = profile ? (pack.ambush ? profile->ambushRear : kind) : rearType;
+    } else if (!profile && i == 1 && count == 3 && map.combatArea->weakRoster) {
+     kind = EnemyKind::Blob;
+    }
     const auto& type = map.combatArea->ghostTypes.at(kind);
     placeHallGhost(actors[pack.firstGhost + i], type, formation[i], pack.bounds);
    }
@@ -2825,17 +3165,28 @@ struct Exploration::Impl {
   }
  }
  void updateHallGhostPacks() {
-  if (!map.combatArea || map.combatArea->packs.empty() || idleTime < nextHallSpawnCheck) return;
-  nextHallSpawnCheck = idleTime + hallSpawnCheckInterval;
+  if (!map.combatArea || map.combatArea->packs.empty()) return;
+  auto& area = *map.combatArea;
   auto& actors = layer("entities")->objects;
-  for (auto& pack : map.combatArea->packs) {
+  const auto selected = selectGhostPackProfile(area);
+  if (selected != area.activeProfile) {
+   area.activeProfile = selected;
+   for (auto& pack : area.packs) {
+    pack.anchor.reset();
+    const auto first = actors.begin() + pack.firstGhost;
+    for (auto ghost = first; ghost != first + pack.capacity; ++ghost) ghost->visible = false;
+   }
+   nextHallSpawnCheck = idleTime;
+  }
+  if (idleTime < nextHallSpawnCheck) return;
+  nextHallSpawnCheck = idleTime + hallSpawnCheckInterval;
+  for (auto& pack : area.packs) {
    if (pack.anchor && std::hypot(x - pack.anchor->x, y - pack.anchor->y) <= hallGhostRespawnTiles * map.tile) continue;
    const auto first = actors.begin() + pack.firstGhost;
    if (std::any_of(first, first + pack.capacity,
                    [](const Object& actor) { return actor.visible && actor.combat->health > 0; })) continue;
    spawnHallGhostPack(pack, actors);
-   // If the entry position leaves no room for a pack, treat the sector as empty for this visit.
-   if (!pack.anchor) pack.anchor = center(pack.bounds);
+   if (!pack.anchor && !area.profile()) pack.anchor = center(pack.bounds);
   }
  }
  void spawnRoomGhosts() {
@@ -2926,7 +3277,8 @@ struct Exploration::Impl {
   bool hallGhostKilled = false;
   std::vector<const Object*> splits;
   for(auto& o:entities->objects) {
-   if(!objectActive(o)||!o.combat||o.combat->health==0||o.combat->hitTime>=0.f||!strikeReaches(o,direction))continue;
+   if(!objectActive(o)||!o.combat||o.combat->health==0||o.combat->hitTime>=0.f||
+      ghostRetreat(o)||!strikeReaches(o,direction))continue;
    auto& combat=*o.combat;
    const auto feet = characterFeet(o);
    const bool unique = room_miniboss(combat.kind);
@@ -2936,7 +3288,7 @@ struct Exploration::Impl {
        dot(combat.facing, unitDirection(feet, {x,y})) >= .6f) continue;
    combat.health = std::max(0, combat.health - 1 - int(playerUpgrade("strike_power")));
    if (combatMap() && combat.health == 0) {
-    hallGhostKilled |= map.combatArea.has_value() && !unique && !o.encounter;
+    hallGhostKilled |= map.combatArea.has_value() && !ghostPackProfile() && !unique && !o.encounter;
     if (dungeonDepth && combat.kind == EnemyKind::TwoHeaded) splits.push_back(&o);
     if (combat.kind == EnemyKind::Blob) blobPuddles.push_back({feet,idleTime+blobPuddleTime});
     if (unique) {
@@ -3029,8 +3381,9 @@ struct Exploration::Impl {
  int enemiesRemaining() {
   const auto* entities = layer("entities");
   if (!entities) return 0;
-  return int(std::count_if(entities->objects.begin(), entities->objects.end(), [](const Object& o) {
-   return o.visible && o.combat && !o.encounter && o.combat->health>0 && !room_miniboss(o.combat->kind);
+  return int(std::count_if(entities->objects.begin(), entities->objects.end(), [&](const Object& o) {
+   return o.visible && o.combat && !o.encounter && o.combat->health>0 &&
+          !room_miniboss(o.combat->kind) && !ghostRetreat(o);
   }));
  }
  void rewardCourtyardClear() {
@@ -3091,6 +3444,7 @@ struct Exploration::Impl {
   return dungeonDepth && feet.y >= arenaTop && feet.y <= arenaBottom;
  }
  bool arenaContains(SDL_FPoint feet, const Object* actor = nullptr) const {
+  if (actor && property(*actor, "hoshi_room_shadow", false)) return inHoshiRoom(feet);
   if (actor && actor->encounter) return SDL_PointInRectFloat(&feet, &*actor->encounter);
   if (!actor && std::any_of(map.encounters.begin(), map.encounters.end(), [&](const auto& entry) {
        return SDL_PointInRectFloat(&feet, &entry.second);
@@ -3151,7 +3505,7 @@ struct Exploration::Impl {
    const bool lostMemory = dungeonDepth && repairs.memory_orbs() > 0;
    if (courtyardMode()) {
     const auto spawn = campaignCheckpoint();
-    message = spawn == "from_basement" ? source_text("Max woke up in the service room.") :
+    message = spawn == "from_basement" ? source_text("Max woke up in the operating room.") :
               spawn == "kitchen" ? source_text("Max woke up in the kitchen.") :
               spawn == "dining" ? source_text("Max woke up in the dining room.") : source_text("Max woke up by the library.");
     if (lostMemory) {
@@ -3395,8 +3749,8 @@ struct Exploration::Impl {
    combat.attackTime = enemy.recovery;
   }
  }
- void fleeHallGhost(Object& ghost, SDL_FPoint away, float distance, float dt, float speed) {
-  const float escapeRange = hallGhostEscapeTiles * map.tile;
+ void fleeHallGhost(Object& ghost, SDL_FPoint away, float distance, float dt, float speed, float escapeTiles) {
+  const float escapeRange = escapeTiles * map.tile;
   if (distance > escapeRange) {
    ghost.visible = false;
    return;
@@ -3449,6 +3803,15 @@ struct Exploration::Impl {
     combat.alerted = false;
     continue;
    }
+   if (const auto* retreat = ghostRetreat(monster)) {
+    if (combat.phase == AttackPhase::Flee ||
+        (distance <= retreat->approachTiles * map.tile && clearCombatPath({x, y}, feet, true))) {
+     combat.phase = AttackPhase::Flee;
+     combat.alerted = true;
+     fleeHallGhost(monster, {-dx, -dy}, distance, dt, retreat->speedTiles, retreat->escapeTiles);
+    }
+    continue;
+   }
    if (combat.hitTime>=0.f && combat.phase==AttackPhase::Recover) continue;
    const auto& enemy = enemy_profile(combat.kind);
    combat.attackTime = std::max(0.f, combat.attackTime - dt);
@@ -3467,7 +3830,7 @@ struct Exploration::Impl {
    }
    switch (combat.phase) {
     case AttackPhase::Flee:
-     fleeHallGhost(monster, {-dx, -dy}, distance, dt, enemy.fleeSpeedTiles);
+     fleeHallGhost(monster, {-dx, -dy}, distance, dt, enemy.fleeSpeedTiles, hallGhostEscapeTiles);
      continue;
     case AttackPhase::Charge:
      advanceCharge(monster, feet, enemy);
@@ -4225,7 +4588,7 @@ struct Exploration::Impl {
    });
    if (boss != actors.end()) roomBoss = &*boss;
    if (!roomBoss && (!playerInArena() || std::none_of(actors.begin(), actors.end(), [&](const Object& actor) {
-        return actor.combat && !room_miniboss(actor.combat->kind) && actor.combat->health > 0 &&
+        return actor.combat && !room_miniboss(actor.combat->kind) && actor.combat->health > 0 && !ghostRetreat(actor) &&
                arenaContains({x,y}, &actor) && characterOpacity(actor) > 0.f;
        }))) return;
    const SDL_FPoint feet{x,y};
@@ -4291,7 +4654,7 @@ struct Exploration::Impl {
                                                    : (backward ? "W / ↑   " : "S / ↓   ");
     const std::string name = stairFlight(stair) ? (backward ? source_text("Up to the upper floor") : source_text("Down to the ground floor"))
                              : courtyardMode() && property(*stair, "target_room", std::string()) == mansionRoom
-                                 ? source_text("Up to the service room") : stair->name;
+                                 ? source_text("Up to the operating room") : stair->name;
     label = stairLocked(*stair) ? std::string(localized(stair->props.contains("restored_room") ?
         source_text("Light the room first") : source_text("The gate opens after the fight"))) : std::string(controls) + std::string(localized(name));
    }
@@ -4509,6 +4872,20 @@ struct Exploration::Impl {
   return true;
  }
  void update(float dt,const bool* k) {
+  if (artwork) {
+   if (edge(k, SDL_SCANCODE_E) || edge(k, SDL_SCANCODE_ESCAPE) || app.frame().key == App::Key::Escape)
+    artwork.reset();
+   updateLibraryRadio();
+   std::copy(k, k + SDL_SCANCODE_COUNT, keys);
+   return;
+  }
+  const bool beganFarewell = !hoshiFarewell && tryHoshiFarewell();
+  if (hoshiFarewell) {
+   if (!beganFarewell) updateHoshiFarewell(dt, k);
+   std::copy(k, k + SDL_SCANCODE_COUNT, keys);
+   return;
+  }
+  hoshiReveal = std::max(0.f, hoshiReveal - dt);
   if (updateCampaignInput(dt, k)) {
    updateLibraryRadio();
    std::copy(k, k + SDL_SCANCODE_COUNT, keys);
@@ -4522,6 +4899,15 @@ struct Exploration::Impl {
    updateLibraryRadio();
    std::copy(k, k + SDL_SCANCODE_COUNT, keys);
    return;
+  }
+  if (spriteRoomMode() && dialogue.empty()) {
+   const bool toggleComparison = edge(k, SDL_SCANCODE_C);
+   if (spriteRoomComparison || toggleComparison) {
+    if (toggleComparison) spriteRoomComparison = !spriteRoomComparison;
+    else if (edge(k, SDL_SCANCODE_ESCAPE) || app.frame().key == App::Key::Escape) spriteRoomComparison = false;
+    std::copy(k, k + SDL_SCANCODE_COUNT, keys);
+    return;
+   }
   }
   const bool talking = !dialogue.empty();
   updateGameplay(dt, k);
@@ -4607,7 +4993,7 @@ struct Exploration::Impl {
    }
   }
   if(edge(k,SDL_SCANCODE_E) && !darknessChase)interact();
-  if (repairs.active() || cabinetSlide > 0.f || shop) {
+  if (repairs.active() || cabinetSlide > 0.f || shop || artwork) {
    std::copy(k,k+SDL_SCANCODE_COUNT,keys);
    return;
   }
@@ -4668,6 +5054,7 @@ struct Exploration::Impl {
     checkStairExit(previousX, previousY);
    }
   }
+  if (tryHoshiFarewell()) return;
   if (!stairTransition) updateDarkness(dt, previousFeet);
   if (!stairTransition && !memoryDrops.empty()) collectMemoryDrops(dt);
   if (!stairTransition) noticeCourtyardDoors();
@@ -4826,6 +5213,8 @@ struct Exploration::Impl {
   if (const auto& shadow = character.haunt) {
    tint = shadow->hoshi ? Color{102, 78, 123} : Color{67, 117, 129};
    opacity *= shadow->pursuing ? .92f : .65f;
+  } else if (property(character, "hoshi_room_shadow", false)) {
+   tint = Color{137, 109, 170};
   }
   if(!character.manaLayers.empty()) {
    const int cell=std::fmod(idleTime,3.5f)<0.35f?48:0;
@@ -4934,7 +5323,6 @@ struct Exploration::Impl {
   }
  }
  void drawProp(const Object& prop) {
-  if (!objectActive(prop)) return;
   if (!lighting && property(prop, "light_overlay", false)) return;
   const bool unlit = prop.props.contains("sprite_unlit") &&
                      !courtyard().litSections.contains(property(prop, "lit_section", std::string()));
@@ -4982,7 +5370,7 @@ struct Exploration::Impl {
   if (!atmosphere || !storyCondition("first_power")) return;
   constexpr std::array<SDL_FPoint, 4> directions{{{1,0},{-1,0},{0,1},{0,-1}}};
   for (const auto& cable : atmosphere->objects) {
-   if (cable.type != "cable") continue;
+   if (cable.type != "cable" || !objectActive(cable)) continue;
    const auto from = screen(cable.x, cable.y, 0.f, 0.f);
    const auto ports = property(cable, "ports", 0);
    SDL_SetRenderDrawColor(renderer, 101, 225, 251, 255);
@@ -5003,15 +5391,8 @@ struct Exploration::Impl {
   };
   constexpr SDL_Color housing{23, 30, 36, 255}, edge{82, 98, 103, 255};
   constexpr SDL_Color red{236, 65, 64, 255}, green{96, 235, 138, 255};
-  if (const auto* atmosphere = layer("atmosphere")) for (const auto& item : atmosphere->objects) {
-   if (item.type != "indicator") continue;
-   const bool active = static_cast<int>(courtyard().power) >= property(item, "panel", 1);
-   fill(item.x - 3, item.y - 3, 7, 7, housing);
-   fill(item.x - 2, item.y - 2, 5, 5, active ? green : red);
-   fill(item.x - 1, item.y - 1, 2, 2, active ? SDL_Color{196,255,199,255} : SDL_Color{255,176,145,255});
-  }
   for (const auto& item : layer("entities")->objects) {
-   if (!item.props.contains("story_fixture")) continue;
+   if (!item.props.contains("story_fixture") || vacated(item)) continue;
    const float x = item.x + item.w / 2, y = item.y + item.h / 2;
    const auto fixture = property(item, "story_fixture", std::string());
    if (fixture == "switch") {
@@ -5108,6 +5489,22 @@ struct Exploration::Impl {
   }
  }
  void drawDoorIndicators(SDL_Renderer* renderer) {
+  const auto* lights = layer("lights");
+  if (lights && lights->visible) for (const auto& lamp : lights->objects) {
+   if (lamp.type != "entrance_indicator" || mapLightBrightness(lamp) <= 0.f) continue;
+   const auto fill = [&](float dx, float dy, float w, float h, Color color) {
+    const auto rect = screen(lamp.x + dx, lamp.y + dy, w, h);
+    ui::fill(renderer, {rect.x, rect.y, rect.w, rect.h}, color);
+   };
+   const unsigned color = mapLightColor(lamp);
+   const Color lens{Uint8(color >> 16), Uint8(color >> 8), Uint8(color)};
+   fill(-5, -5, 10, 10, {23, 25, 27, 255});
+   fill(-4, -4, 8, 8, {75, 68, 61, 255});
+   fill(-3, -3, 6, 6, {35, 29, 27, 255});
+   fill(-2, -2, 4, 4, lens);
+   fill(-1, -2, 2, 1, {Uint8((lens.r + 255) / 2), Uint8((lens.g + 255) / 2),
+                        Uint8((lens.b + 255) / 2), 255});
+  }
   const auto* entities = layer("entities");
   if (!entities) return;
   for (const auto& door : entities->objects) {
@@ -5182,11 +5579,71 @@ struct Exploration::Impl {
             trigger.y + 8, pixel_ui::paper, text.small());
   }
  }
+ void drawSpriteRoomComparisonHint(SDL_Renderer* renderer) {
+  const auto label = localized(source_text("Compare heights"));
+  auto* font = text.small();
+  const float width = text.measure(font, label) + 32.f;
+  const Rect box{std::floor((canvasW - width) / 2.f), 6.f, width, 18.f};
+  pixel_ui::panel(renderer, box);
+  pixel_ui::keycap(renderer, text, {box.x + 5.f, box.y + 2.f, 14.f, 14.f}, "C");
+  text.draw_line(renderer, font, label, box.x + 23.f, box.y + 3.f, pixel_ui::paper);
+ }
+ void drawSpriteRoomComparison(SDL_Renderer* renderer) {
+  constexpr std::array poses{
+   std::pair{"Alpina", "art/characters/alpina/poses/thigh-up/n01-neutral.png"},
+   std::pair{"Mari", "art/characters/mari/poses/thigh-up/n01-neutral.png"},
+   std::pair{"Hoshi", "art/characters/hoshi/poses/thigh-up/n01-neutral.png"},
+  };
+  const float baseline = float(canvasH) - 19.f;
+  const float columnWidth = float(canvasW) / poses.size();
+  ui::fill(renderer, {0, 0, float(canvasW), float(canvasH)}, {29, 30, 39});
+  for (float y = baseline - 30.f; y > 0.f; y -= 30.f)
+   ui::fill(renderer, {0, y, float(canvasW), 1}, {40, 41, 52});
+  ui::fill(renderer, {0, baseline, float(canvasW), 1}, {133, 119, 106});
+  pixel_ui::keycap(renderer, text, {8, 8, 27, 14}, "Esc");
+
+  auto* font = text.body();
+  for (std::size_t i = 0; i < poses.size(); ++i) {
+   const auto& [name, path] = poses[i];
+   auto* texture = assets.texture(path);
+   float width = 0, height = 0;
+   if (!texture || !SDL_GetTextureSize(texture, &width, &height)) continue;
+   const float center = std::round(columnWidth * (float(i) + .5f));
+   const SDL_FRect destination{std::round(center - width / 2.f), baseline - height, width, height};
+   SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
+   SDL_RenderTexture(renderer, texture, nullptr, &destination);
+   const auto label = std::string(localized(name)) + " · " + std::to_string(int(height)) + " px";
+   text.draw_line(renderer, font, label, std::round(center - text.measure(font, label) / 2.f),
+                  baseline + 3.f, pixel_ui::paper);
+  }
+ }
+ void drawHoshiFarewell(SDL_Renderer* renderer) {
+  const auto& scene = *hoshiFarewell;
+  const SDL_FRect viewport{0.f, 0.f, float(canvasW), float(canvasH)};
+  if (scene.artReady)
+   hoshiFarewellArt.draw(renderer, viewport, scene.tick, scene.phase == FarewellPhase::Opening);
+  if (campaignDialogue) {
+   if (campaignDialogue->choosing) drawCampaignChoices(renderer);
+   else drawPixelDialogue(renderer, dialogue[dialogueIndex]);
+  } else if (scene.phase == FarewellPhase::Save) {
+   drawNotice(renderer);
+   pixel_ui::keycap(renderer, text, {float(canvasW) - 56.f, float(canvasH) - 28.f, 38.f, 14.f}, "Enter");
+  }
+ }
  void draw(bool showInterface = true){
   auto r=app.renderer();if(!canvas)return;
   const bool useSceneLighting = lighting && !showInterface;
   cameraShake = darknessShake();
-  SDL_Texture* previous=SDL_GetRenderTarget(r);SDL_SetRenderTarget(r,canvas);SDL_SetRenderDrawColor(r,0,0,0,255);SDL_RenderClear(r);for(auto& l:map.layers){if(!l.visible)continue;if(l.name=="props_depth"){if(spriteRoomMode())drawSpriteRoomFloor(r);drawCampaignStage(r);struct Item{float y;const Object* o;};std::vector<Item> items{{y,nullptr}};for(auto&o:l.objects)if(o.visible&&(o.gid||o.type=="sprite"||o.type=="atlas_sprite"))items.push_back({propDepth(o),&o});if(auto e=layer("entities"))for(auto& o:e->objects)if(objectActive(o)&&(o.type=="door"||o.type=="pickup"||o.type=="character")&&!picked.count(key(o))&&!((dialogueBottomPortrait||!dialogueFullPortrait.empty())&&!dialogue.empty()&&o.name==dialogueActor))items.push_back({o.y+o.h+property(o,"depth_offset",0.f),&o});std::stable_sort(items.begin(),items.end(),[](auto&a,auto&b){return a.y<b.y;});for(auto& i:items)if(i.o){if(i.o->type=="door")drawDoor(*i.o);else if(i.o->type=="pickup") {auto path=property(*i.o,"sprite",std::string());if(path.empty())tile(26,i.o->x+(map.tile==16?4:8),i.o->y+4,float(map.tile/2),float(map.tile/2));else {auto tex=assets.texture("exploration/"+path);float w=0,h=0;if(tex&&SDL_GetTextureSize(tex,&w,&h)){auto dst=screen(i.o->x+(i.o->w-w)/2,i.o->y+(i.o->h-h)/2,w,h);SDL_RenderTexture(r,tex,nullptr,&dst);}}}else if(i.o->type=="atlas_sprite") {auto& o=*i.o;unsigned first=property(o,"tileset_firstgid",0u);auto ts=std::find_if(map.tiles.begin(),map.tiles.end(),[&](const Tileset& t){return t.first==first;});if(ts!=map.tiles.end()){SDL_FRect src{property(o,"source_x",0.f),property(o,"source_y",0.f),property(o,"source_width",0.f),property(o,"source_height",0.f)};auto dst=screen(o.x,o.y,o.w,o.h);SDL_RenderTexture(r,ts->texture,&src,&dst);}}else if(i.o->type=="sprite")drawProp(*i.o);else if(i.o->type=="character")drawCharacter(*i.o);else tile(i.o->gid,i.o->x,i.o->y-i.o->h,i.o->w,i.o->h);}else if(showInterface)drawPlayer();} else if(l.type=="tilelayer"&&(l.name=="floor"||l.name=="carpets"||l.name=="walls"||l.name=="props_back"||l.name=="props_front"||l.name=="overhead")) {tiles(l); if (l.name == "props_back") drawPowerCable(r);} }
+  SDL_Texture* previous=SDL_GetRenderTarget(r);
+  SDL_SetRenderTarget(r,canvas);
+  SDL_SetRenderDrawColor(r,0,0,0,255);
+  SDL_RenderClear(r);
+  if (hoshiFarewell) {
+   drawHoshiFarewell(r);
+   SDL_SetRenderTarget(r, previous);
+   return;
+  }
+  for(auto& l:map.layers){if(!l.visible)continue;if(l.name=="props_depth"){if(spriteRoomMode())drawSpriteRoomFloor(r);drawCampaignStage(r);struct Item{float y;const Object* o;};std::vector<Item> items{{y,nullptr}};for(auto&o:l.objects)if((o.gid||o.type=="sprite"||o.type=="atlas_sprite")&&objectActive(o))items.push_back({propDepth(o),&o});if(auto e=layer("entities"))for(auto& o:e->objects)if(objectActive(o)&&(o.type=="door"||o.type=="pickup"||o.type=="character")&&!picked.count(key(o))&&!((dialogueBottomPortrait||!dialogueFullPortrait.empty())&&!dialogue.empty()&&o.name==dialogueActor))items.push_back({o.y+o.h+property(o,"depth_offset",0.f),&o});std::stable_sort(items.begin(),items.end(),[](auto&a,auto&b){return a.y<b.y;});for(auto& i:items)if(i.o){if(i.o->type=="door")drawDoor(*i.o);else if(i.o->type=="pickup") {auto path=property(*i.o,"sprite",std::string());if(path.empty())tile(26,i.o->x+(map.tile==16?4:8),i.o->y+4,float(map.tile/2),float(map.tile/2));else {auto tex=assets.texture("exploration/"+path);float w=0,h=0;if(tex&&SDL_GetTextureSize(tex,&w,&h)){auto dst=screen(i.o->x+(i.o->w-w)/2,i.o->y+(i.o->h-h)/2,w,h);SDL_RenderTexture(r,tex,nullptr,&dst);}}}else if(i.o->type=="atlas_sprite") {auto& o=*i.o;unsigned first=property(o,"tileset_firstgid",0u);auto ts=std::find_if(map.tiles.begin(),map.tiles.end(),[&](const Tileset& t){return t.first==first;});if(ts!=map.tiles.end()){SDL_FRect src{property(o,"source_x",0.f),property(o,"source_y",0.f),property(o,"source_width",0.f),property(o,"source_height",0.f)};auto dst=screen(o.x,o.y,o.w,o.h);SDL_RenderTexture(r,ts->texture,&src,&dst);}}else if(i.o->type=="sprite")drawProp(*i.o);else if(i.o->type=="character")drawCharacter(*i.o);else tile(i.o->gid,i.o->x,i.o->y-i.o->h,i.o->w,i.o->h);}else if(showInterface)drawPlayer();} else if(l.type=="tilelayer"&&(l.name=="floor"||l.name=="carpets"||l.name=="walls"||l.name=="props_back"||l.name=="props_front"||l.name=="overhead")) {tiles(l); if (l.name == "props_back") drawPowerCable(r);} }
   drawCombatScene(r);
   drawEnemyShots(r);
   if(useSceneLighting){SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND);SDL_SetRenderDrawColor(r,0,0,0,75);auto d=screen(0,0,map.w*map.tile,map.h*map.tile);SDL_RenderFillRect(r,&d);if(auto l=layer("lights")) { for(auto&o:l->objects) {
@@ -5219,9 +5676,22 @@ struct Exploration::Impl {
    SDL_SetRenderTarget(r, previous);
    return;
   }
+  if (spriteRoomComparison) {
+   drawSpriteRoomComparison(r);
+   SDL_SetRenderTarget(r, previous);
+   return;
+  }
+  if (artwork) {
+   drawArtwork(r);
+   SDL_SetRenderTarget(r, previous);
+   return;
+  }
   const bool interactionVisible = dialogue.empty() && !repairs.active() && !shop && !inventoryPanel &&
                                   !darknessChase && !stairTransition;
-  if (interactionVisible) drawCampaignMarkers(r);
+  if (interactionVisible) {
+   drawCampaignMarkers(r);
+   if (spriteRoomMode()) drawSpriteRoomComparisonHint(r);
+  }
   const auto* dialogueHint = interactionVisible ? nearbyDialogue() : nullptr;
   if (dialogueHint) drawDialogueHint(r, *dialogueHint);
   if(grid)for(int yy=0;yy<map.h;yy++)for(int xx=0;xx<map.w;xx++)outline(xx*map.tile,yy*map.tile,float(map.tile),float(map.tile),100,100,100);if(coll){if(auto l=layer("collision"))for(auto&o:l->objects)if(collisionActive(o))outline(o.x,o.y,o.w,o.h,255,50,50);outline(x-map.footW/2.f,y-map.footH,float(map.footW),float(map.footH),255,255,0);}if(debug)for(auto n:{"entities","triggers","spawns"})if(auto l=layer(n))for(auto&o:l->objects)outline(o.x-3,o.y-3,std::max(o.w,6.f),std::max(o.h,6.f),50,220,255);
@@ -5254,6 +5724,8 @@ struct Exploration::Impl {
     text.draw_line(r, text.small(), localized(hint), 8, float(canvasH) - 15, pixel_ui::amber);
    }
   }
+  if (hoshiReveal > 0.f)
+   ui::fill(r, {0, 0, float(canvasW), float(canvasH)}, {0, 0, 0, Uint8(hoshiReveal / .65f * 255.f)});
   SDL_SetRenderTarget(r,previous);
  }
 };
@@ -5303,8 +5775,20 @@ bool Exploration::self_test_sprite_room(const std::string& screenshots) {
  };
 
  if (!capture("room")) return fail("room screenshot");
+ const SDL_FPoint start{p_->x, p_->y};
+ press(SDL_SCANCODE_C);
+ if (!p_->spriteRoomComparison || !has_open_panel()) return fail("open the height comparison with C");
+ press(SDL_SCANCODE_RIGHT, .14f);
+ if (p_->x != start.x || p_->y != start.y) return fail("walking while comparing heights");
+ if (!capture("comparison")) return fail("height comparison screenshot");
+ press(SDL_SCANCODE_ESCAPE);
+ if (p_->spriteRoomComparison || has_open_panel()) return fail("close the height comparison with Escape");
  const auto& actors = p_->layer("entities")->objects;
- if (actors.size() != 6) return fail("expected two stations per character");
+ if (actors.size() != 7) return fail("expected seven character stations");
+ const std::map<std::string_view, float> thighUpHeights{
+   {"hoshi_thigh_up", 210.f}, {"mari_thigh_up", 230.f}, {"alpina_thigh_up", 240.f},
+ };
+ std::size_t thighUpStations = 0;
  std::set<std::string> seen;
  for (const auto& actor : actors) {
   const auto feet = p_->characterFeet(actor);
@@ -5314,16 +5798,31 @@ bool Exploration::self_test_sprite_room(const std::string& screenshots) {
   press(SDL_SCANCODE_UP, .14f);
   press(SDL_SCANCODE_RETURN);
   if (p_->dialogueActor != actor.name || p_->dialogue.size() < 2) return fail(actor.name);
+  const auto expectedHeight = thighUpHeights.find(actor.name);
+  const bool thighUp = expectedHeight != thighUpHeights.end();
+  if (thighUp) {
+   ++thighUpStations;
+   if (p_->dialogue.size() != 5) return fail(actor.name + ": expected five thigh-up poses");
+  }
   if (!capture(actor.name)) return fail("dialogue screenshot");
   while (!p_->dialogue.empty()) {
    const auto& line = p_->dialogue.at(p_->dialogueIndex);
    const auto& path = line.pose.empty() ? line.portrait : line.pose;
    auto* texture = p_->dialogueTexture(path);
    if (!texture || (!line.pose.empty() && p_->dialoguePoseTexture(path) != texture)) return fail(path);
-   seen.insert(path);
+   const bool firstUse = seen.insert(path).second;
+   if (thighUp) {
+    float width = 0, height = 0;
+    if (!firstUse || line.pose.find("/poses/thigh-up/") == std::string::npos ||
+        !SDL_GetTextureSize(texture, &width, &height) || width > 224.f || height != expectedHeight->second)
+     return fail(path + ": invalid thigh-up pose");
+    if (p_->dialogueIndex > 0 && !capture(actor.name + "-" + std::to_string(p_->dialogueIndex + 1)))
+     return fail("thigh-up pose screenshot");
+   }
    press(SDL_SCANCODE_RETURN);
   }
  }
+ if (thighUpStations != thighUpHeights.size()) return fail("expected a thigh-up station for each character");
 
  if (p_->radioScripts.size() != 11) return fail("expected eleven radio zones");
  for (const auto& zone : p_->layer("triggers")->objects) {
@@ -5343,7 +5842,7 @@ bool Exploration::self_test_sprite_room(const std::string& screenshots) {
   press(SDL_SCANCODE_DOWN, .14f);
   if (!p_->radio || p_->radio->id != zone.name) return fail("re-entering a pad did not replay it");
  }
- if (seen.size() != 77) return fail("expected all 77 saved dialogue sprites");
+ if (seen.size() != 59) return fail("expected all 59 dialogue textures");
  return true;
 }
 bool Exploration::start_campaign(MansionLayout layout, const fs::path& save, bool newGame) {
@@ -5375,7 +5874,7 @@ void Exploration::update(float dt) {
 void Exploration::draw(bool showInterface) { p_->draw(showInterface); }
 bool Exploration::has_open_panel() const {
  return p_->languageMenu || !p_->dialogue.empty() || p_->shop || p_->inventoryPanel ||
-        p_->campaignJournal || !p_->campaignEnding().empty();
+        p_->artwork || p_->hoshiFarewell || p_->spriteRoomComparison || p_->campaignJournal || !p_->campaignEnding().empty();
 }
 bool Exploration::campaign_exit_requested() const { return p_->campaignExit; }
 bool Exploration::Impl::selfTestHallShadows() {
@@ -5679,14 +6178,16 @@ bool Exploration::self_test_story() {
   if (!station || p_->blocked(station->x + station->w / 2.f, station->y + station->h / 2.f))
    return fail("reach both call stations on the floor");
  }
- if (!p_->storyCondition("payphone_call_pending") || !use("operating_payphone") || p_->dialogue.empty() ||
-     p_->storyCondition("payphone_call_pending")) return fail("answer the ringing payphone with E");
+ const auto* operatingDoor = find("operating_anteroom");
+ if (!operatingDoor || p_->doorOpen(*operatingDoor) || !p_->storyCondition("payphone_call_pending") ||
+     !use("operating_payphone") || p_->dialogue.empty() || p_->storyCondition("payphone_call_pending"))
+  return fail("answer the ringing payphone while the operating room door is closed");
  press(SDL_SCANCODE_ESCAPE);
- if (!p_->storyCondition("payphone_call_pending") || !use("operating_payphone"))
-  return fail("retry the interrupted payphone call");
+ if (p_->doorOpen(*operatingDoor) || !p_->storyCondition("payphone_call_pending") || !use("operating_payphone"))
+  return fail("keep the door closed and retry the interrupted payphone call");
  press(SDL_SCANCODE_RETURN);
  HoshiRepairs restored;
- if (!p_->dialogue.empty() || p_->storyCondition("payphone_call_pending") ||
+ if (!p_->dialogue.empty() || !p_->doorOpen(*operatingDoor) || p_->storyCondition("payphone_call_pending") ||
      !p_->storyCondition("library_call_pending") || restored.load(path, true) != SaveStatus::Ready ||
      !restored.courtyard_progress().completedScenes.contains(payphoneCall))
   return fail("save the answered phone while leaving the library call available");
@@ -5707,6 +6208,8 @@ bool Exploration::self_test_story() {
  next.litSections = {"kitchen_preparation", "kitchen_center", "kitchen_passage", "west_stairs_landing",
                      "upper_west_stairs_landing", "hoshi_workbench", "hoshi_bed"};
  if (!p_->commitCourtyard(next) || !p_->load(courtyardUpstairs, "start")) return fail("upstairs");
+ p_->update(.03f, keys.data());
+ if (p_->hoshiFarewell) return fail("leave Hoshi's room intact before the sacrifice");
  if (!talk("hoshi_upstairs") || !finish({"hoshi_refuse"}) || !p_->plot("plan_hoshi") ||
      !use("artifact_hoshi") || !finish({"leave_hoshi"}) || !p_->plot("know_hoshi")) return fail("Hoshi history and proposal");
  if (!talk("npc_mari") || !finish() || !p_->courtyard().hasMariKey) return fail("Mari introduction");
@@ -5761,7 +6264,6 @@ bool Exploration::self_test_story() {
      !find("haunt_hoshi") || !find("haunt_mari") || !p_->plot("offered_mari") || p_->plot("has_mari"))
   return fail("irreversible offerings and haunted wings");
 
- if (!p_->load(courtyardUpstairs, "start")) return fail("revisit the darkened wings");
  const auto checkHaunt = [&](const char* id, const char* companion, float warning) {
   auto* shadow = find(id);
   const auto* ghost = find(companion);
@@ -5779,6 +6281,14 @@ bool Exploration::self_test_story() {
    return false;
   };
   if (!approach(28.f) || !p_->campaignWingDark({p_->x, p_->y}) || p_->pointLit({p_->x, p_->y})) return false;
+  if (shadow->haunt->hoshi) {
+   if (p_->inspectionTarget() != shadow) return false;
+   press(SDL_SCANCODE_E);
+   if (!p_->artwork || !p_->artwork->fullscreen) return false;
+   draw();
+   press(SDL_SCANCODE_ESCAPE);
+   if (p_->artwork) return false;
+  }
   p_->updateCampaignShadows(.03f);
   if (shadow->haunt->warningTime != warning || shadow->haunt->pursuing || ghost->visible) return false;
   p_->updateCampaignShadows(warning - .1f);
@@ -5788,8 +6298,99 @@ bool Exploration::self_test_story() {
   return shadow->haunt->pursuing && ghost->visible &&
       std::hypot(p_->x - followed.x, p_->y - followed.y) < 28.f;
  };
- if (!checkHaunt("haunt_hoshi", "haunt_hoshi_1", .55f) ||
-     !checkHaunt("haunt_mari", "haunt_mari_1", 2.45f)) return fail("distinct warning cues and delayed pursuit");
+ if (!checkHaunt("haunt_hoshi", "haunt_hoshi_1", .55f)) return fail("keep the ground-floor haunt");
+ const auto pendingFarewell = p_->courtyard();
+ const auto tick = [&](int steps) {
+  for (int step = 0; step < steps; ++step) p_->update(.04f, keys.data());
+ };
+ const auto roomShadows = [&] {
+  return std::count_if(p_->layer("entities")->objects.begin(), p_->layer("entities")->objects.end(), [&](const Object& o) {
+   return o.name.starts_with("hoshi_room_shadow_") && o.combat && p_->objectActive(o) &&
+          p_->inHoshiRoom(p_->characterFeet(o)) && p_->campaignWalkable(p_->characterFeet(o));
+  });
+ };
+ const auto roomState = [&](bool dark) {
+  const auto* bed = find("hoshi_bed");
+  const auto* exit = find("upper_workshop_west_room");
+  if (!bed || !exit || !p_->objectActive(*exit) || p_->objectActive(*bed) == dark) return false;
+  const auto checkProps = [&](const char* layer, auto active) {
+   bool found = false;
+   for (const auto& object : p_->layer(layer)->objects) {
+    if (property(object, "vacated_after", std::string()) != hoshiFarewellComplete) continue;
+    if (active(object) == dark && property(object, "story_condition", std::string()).empty()) return false;
+    found = true;
+   }
+   return found;
+  };
+  const auto bedside = center(SDL_FRect{bed->x, bed->y, bed->w, bed->h});
+  return p_->pointLit(bedside) != dark && p_->campaignWingDark(bedside) == dark &&
+         !p_->campaignWingDark(p_->campaignAnchor("upper_gallery")) &&
+         checkProps("props_depth", [&](const Object& o) { return p_->objectActive(o); }) &&
+         checkProps("collision", [&](const Object& o) { return p_->collisionActive(o); }) &&
+         checkProps("lights", [&](const Object& o) { return p_->mapLightBrightness(o) > 0.f; });
+ };
+ for (const bool stairs : {true, false}) {
+  if (!p_->commitCourtyard(pendingFarewell)) return fail("restore the offered-but-unvisited save");
+  if (stairs) {
+   if (!p_->load(courtyardRoom, "from_attic_west")) return fail("approach the west staircase");
+   const auto& triggers = p_->layer("triggers")->objects;
+   const auto west = std::find_if(triggers.begin(), triggers.end(), [](const Object& o) { return o.name == "Stairs up"; });
+   if (west == triggers.end()) return fail("find the west staircase");
+   p_->x = west->x + 25.f;
+   p_->y = west->y + west->h / 2.f;
+   keys[SDL_SCANCODE_A] = true;
+   for (int step = 0; step < 20 && !p_->stairTransition; ++step) tick(1);
+   keys[SDL_SCANCODE_A] = false;
+   if (!p_->stairTransition || p_->hoshiFarewell) return fail("wait for the stair transition");
+   tick(40);
+  } else {
+   if (!p_->load(courtyardUpstairs, "upper_gallery")) return fail("approach Hoshi's room from the corridor");
+   p_->x = 504.f;
+   p_->y = 796.f;
+   if (!p_->campaignWalkable({p_->x, p_->y})) return fail("stand in the workshop doorway");
+   tick(1);
+   if (p_->hoshiFarewell) return fail("leave the corridor outside the farewell trigger");
+   keys[SDL_SCANCODE_S] = true;
+   tick(5);
+   keys[SDL_SCANCODE_S] = false;
+  }
+  if (!p_->hoshiFarewell || p_->stairTransition || !p_->hoshiFarewell->artReady || !roomState(false) ||
+      find("haunt_hoshi") || roomShadows() || p_->campaignDialogue->node != "hoshi_farewell_open")
+   return fail(stairs ? "begin the layered farewell after climbing the west stairs" :
+                        "begin the layered farewell while walking in from the corridor");
+  draw();
+  press(SDL_SCANCODE_ESCAPE);
+  if (!p_->campaignDialogue || !finish()) return fail("advance the idle dialogue without skipping it");
+  tick(60);
+  if (!p_->campaignDialogue || p_->campaignDialogue->node != "hoshi_farewell_question" ||
+      p_->hoshiFarewell->tick != p_->hoshiFarewellArt.question_tick())
+   return fail("pause the rising ink for Hoshi's question");
+  const char* reply = stairs ? "hoshi_farewell_admit" : "hoshi_farewell_hope";
+  if (!finish({reply})) return fail("answer Hoshi's question");
+  tick(50);
+  if (!p_->campaignDialogue || p_->campaignDialogue->node != "hoshi_farewell_silhouette" || !finish())
+   return fail("pause on the silhouette before it collapses");
+  draw();
+  tick(120);
+  if (!p_->campaignDialogue || p_->campaignDialogue->node != "hoshi_farewell_empty" ||
+      p_->plot(hoshiFarewellComplete) || !finish()) return fail("pause on the empty room before the corner spread");
+  tick(165);
+  if (p_->plot(hoshiFarewellComplete) || !roomState(false) || roomShadows())
+   return fail("keep the map intact while the shadows spread and the light flickers");
+  draw();
+  tick(30);
+  const auto receipt = stairs ? "hoshi_farewell_admitted" : "hoshi_farewell_hoped";
+  if (p_->hoshiFarewell || !p_->plot(receipt) || !p_->plot(hoshiFarewellComplete) || !roomState(true) || roomShadows() != 6 ||
+      restored.load(path, true) != SaveStatus::Ready || !restored.courtyard_progress().storyFlags.contains(receipt))
+   return fail("save the answer and exchange the furniture and lights for six room shadows");
+  if (p_->repairs.load(path, true) != SaveStatus::Ready || !p_->load(courtyardUpstairs, "from_west"))
+   return fail("load the extinguished room from disk");
+  tick(1);
+  if (p_->hoshiFarewell || !roomState(true) || roomShadows() != 6)
+   return fail("keep the new room state on revisits without replaying the farewell");
+  draw();
+ }
+ if (!checkHaunt("haunt_mari", "haunt_mari_1", 2.45f)) return fail("keep Mari's warning cue and delayed pursuit");
  if (!p_->load(courtyardRoom, "altar")) return fail("return to the altar after encountering the shadows");
 
  p_->updateRadio(.01f);
@@ -5856,7 +6457,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   p_->camera = playerCamera;
   return p_->app.screenshot((fs::path(screenshots) / (std::string(name) + ".png")).string());
  };
- const auto seek = [&](auto goal, bool follow) {
+ const auto seek = [&](auto goal, bool follow, bool advanceWorld = false) {
   const Point start{std::lround(p_->x), std::lround(p_->y)};
   std::vector<Point> queue{start};
   constexpr std::array<Point, 4> moves{{{4, 0}, {-4, 0}, {0, 4}, {0, -4}}};
@@ -5883,6 +6484,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
                 << p_->x << ',' << p_->y << " before " << it->first << ',' << it->second << '\n';
       return false;
      }
+     if (advanceWorld) p_->update(4.f / p_->walkingSpeed(), keys.data());
     }
     return true;
    }
@@ -5911,9 +6513,9 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
                               [&](const Object& o) { return o.name == name; });
   return it == group->objects.end() ? nullptr : &*it;
  };
- const auto reach = [&](std::string_view spawn, bool follow = true) {
+ const auto reach = [&](std::string_view spawn, bool follow = true, bool advanceWorld = false) {
   const auto* point = find("spawns", spawn);
-  return point && seek([&] { return std::hypot(p_->x-point->x, p_->y-point->y) < 4.f; }, follow);
+  return point && seek([&] { return std::hypot(p_->x-point->x, p_->y-point->y) < 4.f; }, follow, advanceWorld);
  };
  const auto action = [&](std::string_view name, std::string_view side = {}) {
   const auto* expected = find("entities", name);
@@ -6049,8 +6651,56 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   if (!merchant || p_->objectActive(*merchant)) return fail("hide shops before their story milestones");
  }
  const float frontX = front->x + front->w/2;
- if (!reach("library", false) || !reach("electrical", false) || !reach("electrical_2", false))
-  return fail("reach the library and both electrical rooms from the operating room");
+ const auto* basementHatch = find("triggers", "To the basement");
+ if (!doorState("operating_anteroom", false) || !doorState("living_wardrobe", false) ||
+     !basementHatch || !p_->stairLocked(*basementHatch) || reach("preop", false) || reach("living", false))
+  return fail("keep the two operating room doors and the basement hatch closed at the start");
+ if (!action("operating_payphone") || p_->dialogue.empty()) return fail("reach and answer the operating room phone");
+ while (!p_->dialogue.empty()) press(SDL_SCANCODE_RETURN);
+ if (!doorState("operating_anteroom", true) || !reach("preop", false))
+  return fail("walk through the operating room door after the call");
+ if (!reach("library", false)) return fail("reach the library from the operating room after the call");
+ if (!p_->load(courtyardRoom, "hall") || !reach("electrical", false) || !reach("electrical_2", false))
+  return fail("reach both electrical rooms from the hall");
+ const auto cablePowered = [&](std::string_view condition) {
+  const auto& fixtures = p_->layer("atmosphere")->objects;
+  const auto cable = std::find_if(fixtures.begin(), fixtures.end(), [&](const auto& fixture) {
+   return fixture.type == "cable" && property(fixture, "story_condition", std::string()) == condition;
+  });
+  return cable != fixtures.end() && p_->objectActive(*cable);
+ };
+ const auto entranceLights = [&](bool rightOn, bool leftOn, const char* shot) {
+  const auto* door = find("entities", "front");
+  const bool powered = rightOn && leftOn;
+  const auto* threshold = find("lights", "entrance_threshold");
+  const auto* stripOff = find("props_depth", "entrance_threshold_off");
+  const auto* stripOn = find("props_depth", "entrance_threshold_on");
+  if (!door || !doorState("front", powered) || !threshold || !stripOff || !stripOn ||
+      (p_->mapLightBrightness(*threshold) > 0.f) != powered ||
+      p_->objectActive(*stripOff) == powered || p_->objectActive(*stripOn) != powered)
+   return false;
+  for (const auto& [panel, powered] : {std::pair{1, rightOn}, std::pair{2, leftOn}}) {
+   const auto name = "indicator_" + std::to_string(panel);
+   const auto* off = find("lights", name + "_off");
+   const auto* on = find("lights", name + "_on");
+   if (!off || !on || off->type != "entrance_indicator" || on->type != off->type ||
+       off->x != on->x || off->y != on->y ||
+       (panel == 1 ? on->x <= door->x + door->w : on->x >= door->x) ||
+       property(*on, "shadow_origin_y", on->y) <= door->y + door->h ||
+       (p_->mapLightBrightness(*off) > 0.f) == powered ||
+       (p_->mapLightBrightness(*on) > 0.f) != powered)
+    return false;
+  }
+  if (screenshots.empty()) return true;
+  const SDL_FPoint player{p_->x, p_->y};
+  p_->x = door->x + door->w + tile;
+  p_->y = door->y + door->h + tile * 1.5f;
+  const bool captured = captureFrame(shot, SDL_FPoint{door->x + door->w / 2.f, p_->y});
+  p_->x = player.x;
+  p_->y = player.y;
+  p_->resetCamera();
+  return captured;
+ };
  const auto leverTravel = [&](std::size_t panel) {
   if (p_->powerLeverPosition[panel] != 0.f) return false;
   p_->update(powerLeverDuration / 2.f, keys.data());
@@ -6058,14 +6708,23 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   p_->update(powerLeverDuration, keys.data());
   return p_->powerLeverPosition[panel] == 1.f;
  };
- if (!action("panel_2") || p_->courtyard().power != MansionPower::Off || !captureFrame("electrical-2-off"))
+ if (!action("panel_2") || p_->courtyard().power != MansionPower::Off ||
+     cablePowered("first_power") || cablePowered("entrance_power") || !captureFrame("electrical-2-off"))
   return fail("keep the unpowered second panel off");
+ if (!entranceLights(false, false, "entrance-panels-off"))
+  return fail("show two red lights outside the locked entrance");
  if (!action("panel_1") || p_->courtyard().power != MansionPower::FirstPanel ||
+     !cablePowered("first_power") || cablePowered("entrance_power") ||
      !leverTravel(0) || !captureFrame("electrical-1-on"))
   return fail("play the first panel animation when switching on");
+ if (!entranceLights(true, false, "entrance-panel-1-on"))
+  return fail("light only the right lamp green after panel 1");
  if (!action("panel_2") || p_->courtyard().power != MansionPower::BothPanels ||
+     !cablePowered("first_power") || !cablePowered("entrance_power") ||
      !leverTravel(1) || !captureFrame("electrical-2-on"))
   return fail("play the second panel animation when switching on");
+ if (!entranceLights(true, true, "entrance-panels-on"))
+  return fail("light both lamps and the threshold and open the entrance after panel 2");
  if (!doorState("hall_library", false))
   return fail("keep the hall door locked without the radio even after powering both panels");
  p_->resetCamera();
@@ -6079,7 +6738,23 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const auto* start = find("spawns", "start");
  if (!start || p_->x != start->x || p_->y != start->y || p_->powerLeverPosition[1] != 0.f)
   return fail("return to the starting checkpoint with the panel off");
+ if (!entranceLights(false, false, "entrance-panels-reset"))
+  return fail("restore both red lights after the power reset");
  std::cout << "Electrical panels: activation and reset animations passed.\n";
+ constexpr std::array cemeteryEnemies{"west_crawler_north", "west_crawler_south"};
+ if (!p_->load(courtyardRoom, "dining") || p_->courtyard().metHoshi)
+  return fail("check the west cemetery before meeting Hoshi");
+ for (const auto* id : cemeteryEnemies) {
+  const auto* enemy = find("entities", id);
+  if (!enemy || !enemy->encounter || !enemy->combat || !p_->objectActive(*enemy) ||
+      enemy->combat->kind != dungeon_roster(1).front() || enemy->combat->tier != EnemyTier::Normal ||
+      !p_->arenaSpaceFree(p_->characterFeet(*enemy), enemy))
+   return fail("place the first-floor crawlers on clear ground in the west cemetery");
+ }
+ const int cemeteryHealth = p_->dungeonHealth;
+ if (!reach("west_path", true, true) || !reach("veranda", true, true) || p_->dungeonHealth != cemeteryHealth ||
+     !p_->load(courtyardRoom, "start"))
+  return fail("walk from the dining room through the west cemetery without fighting or taking damage");
  for (const auto& object : p_->layer("entities")->objects) {
   if (object.type != "door" || object.props.contains("story_condition")) continue;
   const bool serviceGate = property(object, "service_gate", false);
@@ -6180,6 +6855,11 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
      ringAt(.08f, "operating-payphone-ringing", *phoneEffect) != 1 ||
      ringAt(.39f, nullptr, *phoneEffect) != 2 || ringAt(.8f, nullptr, *phoneEffect) != 0)
   return fail("animate two visible pulses on the operating room payphone");
+ if (!action("operating_payphone") || p_->dialogue.empty()) return fail("answer the operating room phone after respawning");
+ while (!p_->dialogue.empty()) press(SDL_SCANCODE_RETURN);
+ if (p_->repairs.load(campaignSave, true) != SaveStatus::Ready ||
+     !doorState("operating_anteroom", true) || !reach("start"))
+  return fail("keep the operating room door open after reloading the save");
  const float radioAtSpawn = p_->libraryRadioGain();
  const auto* libraryDoor = find("entities", "hall_library");
  const auto* dock = find("props_depth", "Рация в креплении");
@@ -6190,16 +6870,43 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return fail("hear the radio from the start and find the locked library door without a handheld radio");
  const SDL_FPoint hallDoorFocus{libraryDoor->x + libraryDoor->w / 2.f, libraryDoor->y + libraryDoor->h / 2.f};
  if (!captureFrame("hall-door-locked", hallDoorFocus)) return fail("capture the red hall door indicator");
+ int squarePaintings = 0, widePaintings = 0;
+ for (const auto& target : p_->layer("entities")->objects) {
+  if (!target.name.starts_with("library_beach_")) continue;
+  const auto* frame = find("props_depth", property(target, "title", std::string()));
+  if (target.type != "artwork" || !frame || frame->h != 2 * p_->map.tile ||
+      (frame->w != 2 * p_->map.tile && frame->w != 3 * p_->map.tile))
+   return fail("mount each beach painting in a 2×2 or 3×2 frame");
+  if (!action(target.name) || !p_->artwork || !has_open_panel() ||
+      p_->artwork->title != property(target, "title", std::string()) ||
+      p_->artwork->caption != property(target, "message", std::string())) {
+   std::cerr << "Could not view painting " << target.name << '\n';
+   return fail("walk up to and open every beach painting with E");
+  }
+  const SDL_FPoint feet{p_->x, p_->y};
+  press(SDL_SCANCODE_D);
+  if (p_->x != feet.x || p_->y != feet.y)
+   return fail("pause player movement while viewing a painting");
+  if (frame->w == 2 * p_->map.tile) ++squarePaintings;
+  else ++widePaintings;
+  if ((target.name == "library_beach_crab" || target.name == "library_beach_kite") &&
+      !captureFrame(target.name.c_str())) return fail("capture the painting and its caption");
+  press(frame->w == 2 * p_->map.tile ? SDL_SCANCODE_ESCAPE : SDL_SCANCODE_E);
+  if (p_->artwork || has_open_panel()) return fail("close the painting with Escape or E");
+ }
+ if (squarePaintings != 3 || widePaintings != 1) return fail("hang three square paintings and one wide painting");
  if (!p_->libraryRadioAt || !seek([&] {
        return std::hypot(p_->x - p_->libraryRadioAt->x, p_->y - p_->libraryRadioAt->y) < 14.f;
-      }, true) || p_->libraryRadioGain() <= radioAtSpawn ||
-     ringAt(.14f, "library-radio-ringing", *radioEffect) != 2 || !action("library_radio") ||
-     !p_->courtyard().tookLibraryRadio || p_->libraryRadioGain() != 0.f || p_->objectActive(*dock) ||
+      }, true) || p_->libraryRadioGain() <= radioAtSpawn)
+  return fail("hear a louder radio ring near the library wall");
+ if (ringAt(.14f, "library-radio-ringing", *radioEffect) != 2 || !action("library_radio"))
+  return fail("take the ringing library radio");
+ if (!p_->courtyard().tookLibraryRadio || p_->libraryRadioGain() != 0.f || p_->objectActive(*dock) ||
      !p_->objectActive(*emptyDock) || ringAt(.08f, "library-radio-dock-empty", *radioEffect) != 0 ||
-     ringAt(.08f, nullptr, *phoneEffect) != 0 ||
-     !p_->radio || p_->radio->id != "alpina_contact" || !p_->dialogue.empty() ||
-     !captureFrame("alpina-first-call"))
-  return fail("hear a louder ring near the wall, take the radio and answer Alpina without opening a dialogue");
+     ringAt(.08f, nullptr, *phoneEffect) != 0)
+  return fail("silence both call stations after the calls");
+ if (!p_->radio || p_->radio->id != "alpina_contact" || !p_->dialogue.empty() || !captureFrame("alpina-first-call"))
+  return fail("answer Alpina on the radio without opening a dialogue");
  if (!doorState("hall_library", true) || !doorState("front", false) ||
      p_->courtyard().power != MansionPower::Off || !captureFrame("hall-door-unlocked", hallDoorFocus))
   return fail("unlock the hall door with the radio while the front door and both panels remain off");
@@ -6229,13 +6936,63 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
      !p_->courtyard().inspectedFront || p_->storyCondition("first_power") ||
      !action("panel_2") || p_->courtyard().power != MansionPower::Off)
   return fail("inspect the locked entrance and reject the second panel without power");
+ const auto hallHasNoLights = [&] {
+  const auto* lights = p_->layer("lights");
+  return std::none_of(lights->objects.begin(), lights->objects.end(), [&](const Object& light) {
+   return p_->hallArenaContains({light.x, light.y}) && p_->mapLightBrightness(light) > 0.f;
+  });
+ };
+ if (!p_->ghostPackProfile() || !p_->ghostPackProfile()->retreat || !hallHasNoLights())
+  return fail("load a dark hall with retreating shadows before power");
+ {
+  const SDL_FPoint before{p_->x, p_->y};
+  auto& actors = p_->layer("entities")->objects;
+  auto ghost = p_->map.combatArea->ghostTypes.at(EnemyKind::Crawler);
+  ghost.packGhost = true;
+  const auto feet = p_->characterFeet(ghost);
+  const float tile = float(p_->map.tile);
+  const auto opacityAt = [&](float distance) {
+   p_->x = feet.x + distance * tile;
+   p_->y = feet.y;
+   return p_->characterOpacity(ghost);
+  };
+  if (opacityAt(0.f) != 0.f || opacityAt(3.f) != .5f || opacityAt(6.f) != 1.f)
+   return fail("fade the weak shadows as Max approaches");
+  const std::array<SDL_FPoint, 4> directions{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
+  const auto direction = std::find_if(directions.begin(), directions.end(), [&](SDL_FPoint axis) {
+   const SDL_FPoint player{feet.x + axis.x * (3.f * tile + 1.f), feet.y + axis.y * (3.f * tile + 1.f)};
+   return p_->hallArenaContains(player) && p_->clearCombatPath(player, feet, true);
+  });
+  if (direction == directions.end()) return fail("find clear floor for the retreat test");
+  actors.push_back(std::move(ghost));
+  auto& shadow = actors.back();
+  p_->x = feet.x + direction->x * (3.f * tile + 1.f);
+  p_->y = feet.y + direction->y * (3.f * tile + 1.f);
+  const int health = p_->dungeonHealth;
+  p_->updateCombat(.05f);
+  if (shadow.combat->phase != AttackPhase::Ready) return fail("wait until Max reaches three tiles");
+  p_->x -= direction->x;
+  p_->y -= direction->y;
+  p_->updateCombat(.10f);
+  const auto flight = p_->characterFeet(shadow);
+  if (shadow.combat->phase != AttackPhase::Flee || std::hypot(p_->x - flight.x, p_->y - flight.y) <= 3.f * tile ||
+      p_->dungeonHealth != health)
+   return fail("flee at three tiles without attacking");
+  for (int i = 0; i < 30 && shadow.visible; ++i) p_->updateCombat(.05f);
+  if (shadow.visible) return fail("despawn the retreating shadow beyond seven tiles");
+  actors.pop_back();
+  p_->x = before.x;
+  p_->y = before.y;
+ }
  if (!action("panel_1") || p_->courtyard().power != MansionPower::FirstPanel ||
      !p_->storyCondition("first_power") || !p_->radio || p_->radio->id != "alpina_second_panel" ||
+     !p_->ghostPackProfile() || !p_->ghostPackProfile()->retreat || !hallHasNoLights() ||
      !doorState("hall_library", true) || !doorState("front", false) || !dieAt("hall", "start"))
   return fail("power the cable and keep the first checkpoint until the second panel");
  p_->repairs.load(campaignSave, true);
  if (p_->courtyard().power != MansionPower::FirstPanel) return fail("reload the first panel before powering the second");
- if (!action("panel_2") || p_->courtyard().power != MansionPower::BothPanels)
+ if (!action("panel_2") || p_->courtyard().power != MansionPower::BothPanels ||
+     !p_->ghostPackProfile() || p_->ghostPackProfile()->retreat || !hallHasNoLights())
   return fail("reach and power the second panel after reloading");
  if (!doorState("front", true) || !doorState("hall_library", true) || !doorState("hall_electrical_2", false))
   return fail("open the front door and seal the hall-side door after powering the second panel");
@@ -6390,7 +7147,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   }
   return false;
  };
- for (const auto* enemy : {"west_crawler", "west_blob", "kitchen_wisp", "kitchen_crawler"})
+ for (const auto* enemy : {cemeteryEnemies[0], cemeteryEnemies[1], "kitchen_wisp", "kitchen_crawler"})
   if (!takeEncounterMemory(enemy)) return fail(enemy);
  const auto* shadow = find("entities", "kitchen_braid_ghost");
  if (!shadow || !action("kitchen_center") || !p_->pointLit({p_->x,p_->y}) ||
@@ -6549,7 +7306,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
      p_->courtyard().alpinaQuest != AlpinaQuest::ReachTenthFloor)
   return fail("accept Alpina's quest only after the scene completes");
  if (!stair("To the basement", "mansion_basement_320", "from_hall"))
-  return fail("start Alpina's expedition from the service room");
+  return fail("start Alpina's expedition from the operating room");
  for (std::uint64_t depth = 1; depth < alpinaTargetDepth; ++depth) {
   if (p_->dungeonDepth != depth || p_->courtyard().alpinaQuest != AlpinaQuest::ReachTenthFloor)
    return fail("keep Alpina's objective pending on floors one through nine");
@@ -6611,6 +7368,20 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
                            "greenhouse", "living", "wardrobe", "veranda"}) {
   if (!reach(spawn)) return fail("cannot reach open room or yard: " + std::string(spawn));
  }
+ const auto* redmoonPoster = find("entities", "redmoon_summer_poster");
+ const auto* redmoonFrame = find("props_depth", "Redmoon-chan at the Beach");
+ float posterWidth = 0.f, posterHeight = 0.f;
+ if (!redmoonPoster || !redmoonFrame || redmoonFrame->w != 2 * p_->map.tile ||
+     redmoonFrame->h != 2 * p_->map.tile || !action(redmoonPoster->name) ||
+     !p_->artwork || !p_->artwork->fullscreen ||
+     !SDL_GetTextureSize(p_->artwork->image, &posterWidth, &posterHeight) ||
+     posterHeight != p_->canvasH || 3 * posterWidth != 2 * posterHeight ||
+     !captureFrame("redmoon-poster-open"))
+  return fail("view the Redmoon-chan poster at the full native height from a 2×2 wall mount");
+ press(SDL_SCANCODE_ESCAPE);
+ if (p_->artwork || !captureFrame("redmoon-poster-wall",
+     SDL_FPoint{redmoonFrame->x + redmoonFrame->w / 2, redmoonFrame->y + 22.f}))
+  return fail("return to the Redmoon-chan wall mount");
  if (!exerciseDoor("yard_iron_gate") ||
      !exerciseDoor("yard_veranda_gate", true, "e"))
   return fail("initially open doors can close and reopen without trapping the player");
@@ -6670,11 +7441,6 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
 
  if (!exerciseDoor("bar_service_gate", false))
   return fail("open, cross, close and reopen the bar service gate");
- if (!action("wardrobe_mirror") || p_->map.name != "mansion_courtyard_passage_320" ||
-     !action("tunnel_storage") || p_->map.name != courtyardRoom || !reach("storage") ||
-     !action("storage_mirror") || p_->map.name != "mansion_courtyard_passage_320" ||
-     !action("tunnel_wardrobe") || p_->map.name != courtyardRoom || !reach("wardrobe"))
-  return fail("walk through the passage under the courtyard in both directions");
  if (!stair("Upstairs from the living room", "mansion_courtyard_attic_320", "from_living"))
   return fail("reach the second floor from the living room");
  const auto* beachPoster = find("props_depth", "hoshi_beach_poster");
@@ -6768,7 +7534,8 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const auto enterCourtyardFloor = [&] {
   return p_->load("mansion_courtyard_attic_320", "start") && p_->load(courtyardRoom, "start");
  };
- if (!enterCourtyardFloor() || !p_->map.combatArea || !p_->map.combatArea->weakRoster || p_->map.combatArea->packs.empty())
+ if (!enterCourtyardFloor() || !p_->ghostPackProfile() || p_->ghostPackProfile()->retreat ||
+     p_->map.combatArea->packs.empty())
   return fail("spawning groups across the hall and the entire corridor");
  const auto packActors = [&](std::size_t packIndex) {
   const auto& pack = p_->map.combatArea->packs[packIndex];
@@ -6841,7 +7608,6 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  p_->nextHallSpawnCheck = INFINITY;
  auto& hallActors = p_->layer("entities")->objects;
  for (auto& actor : hallActors) if (actor.combat) actor.visible = false;
- hallActors.reserve(hallActors.size() + 1);
  const auto fixture = packActors(0).first;
  *fixture = p_->map.combatArea->ghostTypes.at(EnemyKind::Crawler);
  const auto& batTemplate = p_->map.combatArea->ghostTypes.at(EnemyKind::Bat);
@@ -6861,10 +7627,9 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const SDL_FPoint hallPosition{p_->x, p_->y};
  const auto secondCrawlerFeet = p_->characterFeet(*secondCrawler);
  p_->y = secondCrawlerFeet.y;
- for (const auto& [tiles, opacity] : std::array{std::pair{4.f, 1.f}, std::pair{4.5f, .5f},
-                                               std::pair{5.f, 0.f}, std::pair{6.f, 0.f}}) {
+ for (const float tiles : {1.f, 3.f, 6.f}) {
   p_->x = secondCrawlerFeet.x + tiles * p_->map.tile;
-  if (p_->characterOpacity(*secondCrawler) != opacity) return fail("fading hall ghosts by distance");
+  if (p_->characterOpacity(*secondCrawler) != 1.f) return fail("keep powered hall shadows opaque at any distance");
  }
  p_->x = hallPosition.x;
  p_->y = hallPosition.y;
@@ -6878,48 +7643,16 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const int health = p_->dungeonHealth;
  for (int i = 0; i < 50 && p_->dungeonHealth == health; ++i) p_->update(.03f, keys.data());
  if (p_->dungeonHealth != health - 1) return fail("taking damage from a hall monster");
- Object distantGhost = *secondCrawler;
- distantGhost.y += 14 * p_->map.tile;
- distantGhost.combat->phase = AttackPhase::Ready;
- distantGhost.combat->alerted = false;
- hallActors.push_back(std::move(distantGhost));
  for (int i = 0; i < 2; ++i) {
   standByCrawler();
   press(SDL_SCANCODE_SPACE);
   for (int j = 0; j < (i == 0 ? 17 : 5); ++j) p_->update(.03f, keys.data());
  }
- if (secondCrawler->combat->phase != AttackPhase::Flee || hallActors.back().combat->phase == AttackPhase::Flee)
-  return fail("frightening only hall ghosts within five tiles at the time of the kill");
- hallActors.pop_back();
- if (p_->enemiesRemaining() != 1) return fail("keeping the fleeing ghost alive within seven tiles");
- const auto flightStart = p_->characterFeet(*secondCrawler);
- const SDL_FPoint away{flightStart.x - p_->x, flightStart.y - p_->y};
- const float flightDistance = std::hypot(away.x, away.y);
- if (flightDistance == 0.f) return fail("placing the fleeing ghost away from Max");
- constexpr float flightTime = .10f;
- const float flightStep = enemy_profile(EnemyKind::Crawler).fleeSpeedTiles * p_->map.tile * flightTime;
- SDL_FPoint flightTarget = flightStart;
- if (std::abs(away.x) >= std::abs(away.y)) flightTarget.x += std::copysign(flightStep,away.x);
- else flightTarget.y += std::copysign(flightStep,away.y);
- auto& obstacles = p_->layer("collision")->objects;
- Object obstacle;
- obstacle.x = flightTarget.x - 8.f;
- obstacle.y = flightTarget.y - 8.f;
- obstacle.w = obstacle.h = 16.f;
- obstacles.push_back(std::move(obstacle));
- p_->update(flightTime, keys.data());
- const auto flightEnd = p_->characterFeet(*secondCrawler);
- const bool flewThroughObstacle = p_->blocked(flightEnd.x, flightEnd.y) &&
-     std::hypot(flightEnd.x - flightTarget.x, flightEnd.y - flightTarget.y) < .001f;
- obstacles.pop_back();
- if (!flewThroughObstacle) return fail("flying directly away from Max through a collider");
- for (int i = 0; i < 160 && secondCrawler->visible; ++i) p_->update(.025f, keys.data());
- const auto escaped = p_->characterFeet(*secondCrawler);
- if (p_->enemiesRemaining() != 0 || secondCrawler->visible || p_->characterOpacity(*secondCrawler) != 0.f ||
-     std::hypot(p_->x - escaped.x, p_->y - escaped.y) <= 7.f * p_->map.tile)
-  return fail("despawning a fleeing ghost beyond seven tiles");
- if (!p_->load(courtyardRoom, "", true) || p_->enemiesRemaining() != 0)
-  return fail("keeping the fleeing ghost despawned after reloading the current map");
+ if (crawler->combat->health != 0 || !secondCrawler->visible ||
+     secondCrawler->combat->phase == AttackPhase::Flee || p_->enemiesRemaining() != 1)
+  return fail("keep nearby shadows in combat after one is killed");
+ if (!p_->load(courtyardRoom, "", true) || p_->enemiesRemaining() != 1)
+  return fail("keep the surviving shadow after reloading the current map");
  if (!reach("yard")) return fail("leaving the hall after the encounter");
  p_->update(.6f, keys.data());
  if (p_->playerInArena() || p_->vignette.opacity != mediumVignette.opacity)
@@ -7045,8 +7778,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
    if (!capture(courtyardRoom, spawn, spawn)) return fail(spawn);
   if (!capture("mansion_courtyard_attic_320", "start", "workshop") ||
       !capture("mansion_courtyard_attic_320", "upper_gallery", "upper_gallery") ||
-      !capture("mansion_courtyard_attic_320", "upper_landing", "upper_landing") ||
-      !capture("mansion_courtyard_passage_320", "start", "underpass")) return fail("supporting rooms");
+      !capture("mansion_courtyard_attic_320", "upper_landing", "upper_landing")) return fail("supporting rooms");
  }
  std::cout << "Courtyard walkthrough: power, dialogue, radio, restoration, checkpoints, routes, combat, tea and upgrades passed.\n";
  return true;

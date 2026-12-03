@@ -1,5 +1,6 @@
 {
   "name": "Комната Хоши",
+  "vacated_after": "hoshi_farewell_complete",
   "floor": "bedroom",
   "wall": "attic",
   "hoshi_tiles": [

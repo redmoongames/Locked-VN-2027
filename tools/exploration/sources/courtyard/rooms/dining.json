@@ -3,18 +3,18 @@
   "floor": "archive",
   "wall": "parlor",
   "props": [
-    {"furniture": "dining_table", "cell": [7, 4]},
+    {"furniture": "dining_table", "cell": [9, 10]},
     {"asset": "sprites/objects/pantry/front.png", "at": [1.65, 3.85], "feet": [1.4, 0.65]},
-    {"asset": "sprites/objects/chair/side.png", "at": [7.65, 3.5999999999999996], "feet": [0.71, 0.63]},
-    {"asset": "sprites/objects/chair/side.png", "at": [9.5, 3.5999999999999996], "feet": [0.71, 0.63]},
-    {"asset": "sprites/objects/chair/side.png", "at": [11.35, 3.5999999999999996], "feet": [0.71, 0.63]},
-    {"asset": "sprites/objects/chair/side.png", "at": [7.65, 7.1], "feet": [0.71, 0.63]},
-    {"asset": "sprites/objects/chair/side.png", "at": [11.35, 7.1], "feet": [0.71, 0.63]}
+    {"asset": "sprites/objects/chair/front.png", "at": [9.75, 9.75], "feet": [0.71, 0.63]},
+    {"asset": "sprites/objects/chair/front.png", "at": [11.5, 9.75], "feet": [0.71, 0.63]},
+    {"asset": "sprites/objects/chair/front.png", "at": [13.25, 9.75], "feet": [0.71, 0.63]},
+    {"asset": "sprites/objects/chair/front.png", "at": [10, 12.875], "feet": [0.71, 0.63]},
+    {"asset": "sprites/objects/chair/front.png", "at": [13, 12.875], "feet": [0.71, 0.63]}
   ],
-  "rugs": [[6, 3, 7, 4]],
-  "lights": [[9.45, 4.3, "#e1ab89", 64, 1.48], [13.2, 3.6, "#8499ad", 45, 1.1]],
+  "rugs": [[8, 9, 7, 4]],
+  "lights": [[11.5, 10.3, "#e1ab89", 64, 1.48], [13.2, 3.6, "#8499ad", 45, 1.1]],
   "actors": [
-    {"template": "npc_redhead", "at": [3.5, 4.85], "condition": "hoshi_dining", "pose": "a01-guarded-cuff",
+    {"template": "npc_redhead", "at": [9.3125, 8.875], "condition": "hoshi_dining", "pose": "a01-guarded-cuff",
      "lines": [
        "Max? You smell like medicine. Did you come from the operating room?",
        {"speaker": "Max", "text": "I woke up by the table. Have you been here long?"},
@@ -28,12 +28,12 @@
        "dialogue_dark": ["The passage is open. I can see the kitchen shadows from here now. There are three places where you can bring the light back."],
        "dialogue_partial": ["It’s brighter now. Shadows are still coming out of the dark corners. I’ll wait here."]
      }},
-    {"id": "hoshi_merchant", "template": "npc_redhead", "at": [5.4, 4.4], "condition": "hoshi_at_shop", "vendor": "hoshi", "pose": "b06-offer-provisions",
+    {"id": "hoshi_merchant", "template": "npc_redhead", "at": [9.3125, 8.875], "condition": "hoshi_at_shop", "vendor": "hoshi", "pose": "b06-offer-provisions",
      "lines": ["Leave the dishes at the edge of the table. I’ll get them when I go back upstairs."],
      "variants": {"dialogue_first": ["I come down here to cook. If you’re heading into the basement, you can get a meal and some punch for the road."]}}
   ],
   "inspect": [
-    {"id": "dining_shop", "at": [5.4, 5.55], "name": "Buy food and drinks from Hoshi", "action": "shop", "condition": "hoshi_at_shop", "vendor": "hoshi"},
-    {"id": "dining_table", "at": [9.35, 6.45], "name": "Dining table", "text": "You can feel initials carved beneath the tablecloth."}
+    {"id": "dining_shop", "at": [10.5, 8.375], "name": "Buy food and drinks from Hoshi", "action": "shop", "condition": "hoshi_at_shop", "vendor": "hoshi"},
+    {"id": "dining_table", "at": [14.625, 11.125], "name": "Dining table", "text": "You can feel initials carved beneath the tablecloth."}
   ]
 }

@@ -37,7 +37,6 @@ METAL_DARK = "#37252b"
 BRONZE = "#866044"
 BRASS = "#c39767"
 WAX = "#d8c7ae"
-FLAME = "#f6d096"
 
 
 def load(path):
@@ -136,7 +135,7 @@ def chandelier(x, foot):
         draw.line((cx, cy, px, py), fill=BRONZE, width=2)
         draw.line((cx+1, cy-1, px, py-1), fill=BRASS)
     draw.ellipse(ovals[0], outline=BRASS, width=2)
-    draw.arc(ovals[0], 180, 335, fill=FLAME)
+    draw.arc(ovals[0], 180, 335, fill=BRONZE)
     draw.line((cx, 0, cx, cy+2), fill=METAL_DARK, width=3)
     for y in range(1, cy-3, 5):
         draw.rectangle((cx-1, y, cx+1, y+3), outline=BRONZE)
@@ -147,8 +146,7 @@ def chandelier(x, foot):
         draw.ellipse((px-3, py-2, px+3, py+2), fill=METAL_DARK)
         draw.ellipse((px-2, py-2, px+2, py), fill=BRASS)
         rectangle(draw, px-1, py-5, 3, 4, WAX)
-        draw.polygon(((px-1, py-6), (px, py-10), (px+1, py-6)), fill=FLAME)
-        draw.point((px, py-7), fill=WAX)
+        draw.point((px, py-6), fill=METAL_DARK)
     return Art("chandelier", x-cx, foot-85, art)
 
 
@@ -373,10 +371,6 @@ def build(exploration):
             if solid:
                 ground_object("collision", f"foot_{row}_{index}", "Основание колонны", "",
                               (x-7,y-7,14,12))
-    for index,(x,y) in enumerate(CHANDELIERS,1):
-        source = ground_object("lights", f"chandelier_light_{index}", "Свет люстры", "light", (x,y,0,0),
-                               color="#f0c083", radius=42, intensity=1.3)
-        map_editing.tag(source, f"atrium/light/chandelier_{index}", "light")
     map_editing.apply_details((rooms / GROUND).with_suffix(".details.json"), ground, atrium=True)
 
     sprite(upper_object, "projection", "Холл этажом ниже", projection(exploration,ground), depth_offset=-500)

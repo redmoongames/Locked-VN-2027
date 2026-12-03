@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(LockedVN2027 VERSION 0.1.0 LANGUAGES C CXX)
+project(LockedVN2027 VERSION 0.0.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(VZ_BUILD_TESTS "Build tests for the mansion" ON)
 option(VZ_WERROR "Treat warnings as errors" OFF)
 option(VZ_SOURCE_ASSET_FALLBACK "Load development assets directly from the source checkout" ON)
+set(VZ_RELEASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/output/dist" CACHE PATH "Directory for versioned game releases")
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
@@ -67,6 +68,7 @@ add_library(vzcore STATIC
   src/exploration/courtyard_progress.cpp
   src/exploration/exploration.cpp
   src/exploration/game_menu.cpp
+  src/exploration/hoshi_farewell.cpp
   src/exploration/hoshi_repairs.cpp
   src/exploration/inventory.cpp
   src/exploration/inventory_panel.cpp
@@ -93,10 +95,15 @@ endif()
 
 add_executable(locked src/main.cpp)
 target_link_libraries(locked PRIVATE vzcore)
-target_compile_definitions(locked PRIVATE VZ_VERSION="${PROJECT_VERSION}")
+target_compile_definitions(locked PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:VZ_VERSION=\"${PROJECT_VERSION}\">")
+if(WIN32)
+  enable_language(RC)
+  configure_file(packaging/windows/Version.rc.in "${CMAKE_CURRENT_BINARY_DIR}/locked-version.rc" @ONLY)
+  target_sources(locked PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/locked-version.rc")
+endif()
 if(MSVC)
   target_compile_options(vzcore PRIVATE /W4 /permissive- /utf-8)
-  target_compile_options(locked PRIVATE /utf-8)
+  target_compile_options(locked PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/utf-8>")
 else()
   target_compile_options(vzcore PRIVATE -Wall -Wextra -Wno-unused-parameter)
   if(VZ_WERROR)
@@ -121,8 +128,21 @@ if(APPLE)
     COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:locked>" "${bundle_dir}/Contents/MacOS/locked"
     COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/assets/"
             "${bundle_dir}/Contents/Resources/assets/"
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+            "${bundle_dir}/Contents/Resources/docs/Character-Art" "${bundle_dir}/Contents/Resources/docs/characters"
+    COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/docs/Character-Art/"
+            "${bundle_dir}/Contents/Resources/docs/Character-Art/"
+    COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/docs/characters/"
+            "${bundle_dir}/Contents/Resources/docs/characters/"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${bundle_dir}/Contents/Resources/docs/Story/Characters"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/docs/Story/STORY.txt"
+            "${bundle_dir}/Contents/Resources/docs/Story/STORY.txt"
+    COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/docs/Story/Characters/"
+            "${bundle_dir}/Contents/Resources/docs/Story/Characters/"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/locked.icns"
             "${bundle_dir}/Contents/Resources/locked.icns"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+            "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE-ASSETS" "${bundle_dir}/Contents/Resources/"
     COMMAND ${CMAKE_COMMAND} -E copy "${bundle_plist}" "${bundle_dir}/Contents/Info.plist"
     COMMAND /usr/bin/codesign --force --deep --sign - "${bundle_dir}"
     COMMAND /usr/bin/codesign --verify --deep --strict "${bundle_dir}"
@@ -132,6 +152,38 @@ if(APPLE)
 
   add_custom_target(bundle_courtyard)
   add_dependencies(bundle_courtyard bundle)
+
+  if(CMAKE_OSX_ARCHITECTURES MATCHES "(^|;)arm64(;|$)" AND CMAKE_OSX_ARCHITECTURES MATCHES "(^|;)x86_64(;|$)")
+    set(release_arch universal)
+  elseif(CMAKE_OSX_ARCHITECTURES)
+    set(release_arch "${CMAKE_OSX_ARCHITECTURES}")
+  else()
+    set(release_arch "${CMAKE_SYSTEM_PROCESSOR}")
+  endif()
+  add_custom_target(release
+    COMMAND ${CMAKE_COMMAND}
+            "-Drelease_dir=${VZ_RELEASE_DIR}/${PROJECT_VERSION}/MacOS"
+            "-Drelease_name=Locked-VN-${PROJECT_VERSION}-macOS-${release_arch}"
+            "-Dsource_app=${bundle_dir}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/packaging/Release.cmake"
+    DEPENDS bundle VERBATIM)
+else()
+  set(release_platform "${CMAKE_SYSTEM_NAME}")
+  install(TARGETS locked RUNTIME DESTINATION . COMPONENT game)
+  if(WIN32)
+    install(FILES $<TARGET_RUNTIME_DLLS:locked> DESTINATION . COMPONENT game)
+  endif()
+  install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION . COMPONENT game
+          PATTERN ".DS_Store" EXCLUDE)
+  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE" "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE-ASSETS"
+          DESTINATION . COMPONENT game)
+  add_custom_target(release
+    COMMAND ${CMAKE_COMMAND}
+            "-Drelease_dir=${VZ_RELEASE_DIR}/${PROJECT_VERSION}/${release_platform}"
+            "-Drelease_name=Locked-VN-${PROJECT_VERSION}-${release_platform}-${CMAKE_SYSTEM_PROCESSOR}"
+            "-Dbuild_dir=${CMAKE_CURRENT_BINARY_DIR}" "-Dconfiguration=$<CONFIG>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/packaging/Release.cmake"
+    DEPENDS locked VERBATIM)
 endif()
 
 if(VZ_BUILD_TESTS)
@@ -202,3 +254,25 @@ if(VZ_BUILD_TESTS)
 endif()
 
 add_subdirectory(tools/location_editor)
+
+if(APPLE)
+  set(dev_dir "${VZ_RELEASE_DIR}/Development")
+  set(dev_game "${dev_dir}/${bundle_display_name}.app")
+  set(dev_editor "${dev_dir}/Детальный редактор.app")
+  file(RELATIVE_PATH dev_assets "${dev_dir}" "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+  file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/bundle-info/location-assets.txt" CONTENT "${dev_assets}\n")
+  add_custom_target(development_apps
+    COMMAND ${CMAKE_COMMAND} -E rm -rf "${dev_game}" "${dev_editor}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${dev_game}/Contents/MacOS" "${dev_game}/Contents/Resources"
+    COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:locked>" "${dev_game}/Contents/MacOS/locked"
+    COMMAND ${CMAKE_COMMAND} -E copy "${bundle_plist}" "${dev_game}/Contents/Info.plist"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/locked.icns"
+            "${dev_game}/Contents/Resources/locked.icns"
+    COMMAND /usr/bin/ditto "$<TARGET_BUNDLE_DIR:locked_tile_editor>" "${dev_editor}"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_BINARY_DIR}/bundle-info/location-assets.txt"
+            "${dev_dir}/location-assets.txt"
+    COMMAND /usr/bin/codesign --force --deep --sign - "${dev_game}"
+    COMMAND /usr/bin/codesign --force --deep --sign - "${dev_editor}"
+    DEPENDS locked VERBATIM)
+  add_dependencies(development_apps locked_tile_editor)
+endif()

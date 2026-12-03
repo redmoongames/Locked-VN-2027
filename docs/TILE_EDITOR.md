@@ -12,7 +12,7 @@
 
 ## Детальный редактор
 
-Приложение открывает актуальные игровые карты в формате Tiled `.tmj`. При запуске открывается первый этаж. **F1**, **F2** и **F3** переключают первый этаж, второй этаж и ход под двором. **F5** перечитывает текущую карту с диска.
+Приложение открывает актуальные игровые карты в формате Tiled `.tmj`. При запуске открывается первый этаж. **F1** открывает первый этаж, **F2** — второй. **F5** перечитывает текущую карту с диска.
 
 | Клавиша | Режим | Управление |
 | --- | --- | --- |
@@ -39,7 +39,7 @@
 
 ## Где лежат карты и объекты
 
-Карты лежат в `assets/exploration/rooms`. В дистрибутиве редактора эта папка находится рядом с приложением. Рабочий файл жилого этажа называется `mansion_courtyard_320.tmj`. Чердак и ход под двором хранятся в отдельных `mansion_courtyard_attic_320.tmj` и `mansion_courtyard_passage_320.tmj`.
+Карты лежат в `assets/exploration/rooms`. В дистрибутиве редактора эта папка находится рядом с приложением. Рабочий файл первого этажа — `mansion_courtyard_320.tmj`, второго — `mansion_courtyard_attic_320.tmj`.
 
 В самом `.tmj` хранятся тайлы, координаты и свойства экземпляров мебели, их коллизии, двери, лестницы, точки входа и свет. Мебель из общего каталога `assets/exploration/sprites/catalog.json` лежит в `assets/exploration/sprites/objects/<id>`. В каталоге указаны размеры кадра и основания для каждого ракурса. Один спрайт можно использовать для нескольких экземпляров.
 
@@ -55,7 +55,7 @@
 
 ## Общая карта с игрой
 
-Файл `location-assets.txt` рядом с приложением задаёт папку ресурсов. В нём одна строка с абсолютным путём или путём относительно самого файла. В `dist/Детальный редактор macOS` указан путь к рабочей папке `assets` проекта. Для проверки правок используйте этот же набор ресурсов при запуске игры.
+Файл `location-assets.txt` рядом с приложением задаёт папку ресурсов. В нём одна строка с абсолютным путём или путём относительно самого файла. В `output/dist/Development/` игра и редактор читают один файл с путём к рабочей папке `assets/` проекта.
 
 При обычном запуске игра открывает `exploration/rooms/mansion_courtyard_320.tmj` из этой папки. После **Cmd/Ctrl+S** открытая в игре карта перечитывается автоматически. Если сейчас идёт диалог, ремонт или переход между этажами, обновление ждёт его завершения. **F5** принудительно перечитывает текущую карту. Новая позиция NPC появляется при обновлении карты, а новая точка старта игрока применяется при следующем запуске. Для разовой проверки можно указать игре `--assets DIR` или запустить обе программы с переменной среды `VZ_ASSETS`.
 
@@ -77,7 +77,7 @@ cmake --preset macos-release
 cmake --build --preset macos-release --target locked_tile_editor
 ```
 
-Готовая программа лежит в `build/macos-release/tools/location_editor/locked_tile_editor.app`.
+Готовая программа лежит в `output/build/macos-release/tools/location_editor/locked_tile_editor.app`.
 
 На Windows выполните команды в **Developer PowerShell for Visual Studio** с установленными CMake и Ninja:
 
@@ -86,12 +86,12 @@ cmake --preset windows-release
 cmake --build --preset windows-release --target locked_tile_editor
 ```
 
-Готовая программа лежит в `build/windows-release/tools/location_editor/locked_tile_editor.exe`.
+Готовая программа лежит в `output/build/windows-release/tools/location_editor/locked_tile_editor.exe`.
 
 Чтобы собрать отдельную папку с программой, шрифтом и картами:
 
 ```sh
-cmake --install build/macos-release --component tile_editor --prefix "dist/Детальный редактор macOS"
+cmake --install output/build/macos-release --component tile_editor --prefix output/dist/Editor/MacOS
 ```
 
-На Windows укажите `build/windows-release` в команде установки.
+На Windows укажите `output/build/windows-release` и `--prefix output/dist/Editor/Windows`.
