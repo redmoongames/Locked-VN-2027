@@ -66,6 +66,6 @@ endif()
 install(DIRECTORY "${PROJECT_SOURCE_DIR}/Assets" DESTINATION . COMPONENT tile_editor
   PATTERN ".DS_Store" EXCLUDE)
 install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" "${PROJECT_SOURCE_DIR}/LICENSE-ASSETS"
-  "${PROJECT_SOURCE_DIR}/Concepts/General-Documents/TILE_EDITOR.md"
+  "${PROJECT_SOURCE_DIR}/Concepts/Development/TILE_EDITOR.md"
   "${CMAKE_CURRENT_SOURCE_DIR}/location-assets.txt"
   DESTINATION . COMPONENT tile_editor)

@@ -12,6 +12,6 @@
 | [Комната Мари](Mari-Room/index.html) | Планировки, мебель и листы спрайтов. |
 | [Оранжерея Мари](Mari-Greenhouse/index.html) | Варианты композиции и прототипы объектов. |
 | [Домик Альпины](Alpina-Cabin/) | Интерьер, экстерьер и лист спрайтов. |
-| [Двор](Courtyard/) | [Превью особняка](Courtyard/Previews/courtyard-rooms.png) и [уличные объекты](Courtyard/Outdoor-Studies/). |
+| [Дом со двором](Courtyard/README.md) | Планировка, маршрут, прогресс и [уличные объекты](Courtyard/Outdoor-Studies/). |
 
-[Бестиарий](../General-Documents/Bestiary/README.md)
+[Бестиарий](../Bestiary/README.md)

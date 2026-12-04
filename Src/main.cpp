@@ -197,6 +197,11 @@ int main(int argc, char** argv) {
   console.add_command("reload_map", "Reload the current exploration map", [&] {
     return menu.reload_map() ? "Map reloaded." : "Map reload unavailable or failed. Check the Log tab.";
   });
+  console.add_command("darkness", "Toggle visual darkness in exploration", [&] {
+    const auto enabled = menu.toggle_darkness();
+    if (!enabled) return "Darkness can be toggled while exploring.";
+    return *enabled ? "Darkness enabled." : "Darkness disabled.";
+  });
   Uint64 last = SDL_GetTicks();
   int rendered = 0;
   while (true) {

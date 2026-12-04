@@ -2,8 +2,8 @@
 
 ## Актуальные референсы
 
-- [Основной аниме-лист в полный рост, пять ракурсов](../../Key-References/mari-anime-full-body-five-views.png) · [Лист в трёх ракурсах](../../Key-References/mari-anime-full-body-three-views.png) · [Ранние ракурсы со спины](../../Key-References/mari-white-satin-turnaround-four-views-balanced-skin-palette.png)
-- [Основной аниме-лист по грудь, три ракурса](../../Key-References/mari-anime-portrait-three-views-open-eyes.png)
+- [Основной аниме-лист в полный рост, пять ракурсов](../References/mari-anime-full-body-five-views.png) · [Лист в трёх ракурсах](../References/mari-anime-full-body-three-views.png) · [Ранние ракурсы со спины](../References/mari-white-satin-turnaround-four-views-balanced-skin-palette.png)
+- [Основной аниме-лист по грудь, три ракурса](../References/mari-anime-portrait-three-views-open-eyes.png)
 
 ## Исходный лист
 
@@ -11,9 +11,9 @@
 
 ### Референсы в порядке загрузки
 
-1. [Лист Хоши](../Anime-Style/hoshi-white-satin-cut.png) для компоновки и кроя сатинового комплекта.
-2. [Лист Мари в бирюзовом комплекте](../../Key-References/mari-teal-top-and-shorts.png) для черт лица, причёски и украшений.
-3. [Мари машет рукой](../Anime-Style/mari-82-wave-hello.png) для пропорций и покраса последней серии.
+1. [Лист Хоши](../../Character-Hoshi/Arts/hoshi-white-set-thin-straps.png) для компоновки и кроя сатинового комплекта.
+2. [Лист Мари в бирюзовом комплекте](../References/mari-teal-top-and-shorts.png) для черт лица, причёски и украшений.
+3. [Мари машет рукой](../Poses/mari-82-wave-hello.png) для пропорций и покраса последней серии.
 4. [Лист Альпины](../../Character-Alpina/Outfits/turnaround-bralette-and-briefs.png) для сравнения пропорций.
 
 ### Промпт
@@ -136,7 +136,7 @@ Preserve the exact left profile head, face, neck, hair, earring, eye, shoulder s
 
 ## Уточнение пропорций на двух листах
 
-Во встроенном ImageGen слегка уменьшен объём груди Мари. Ориентир — середина между [Хоши](../../Character-Hoshi/Outfits/hoshi-white-satin-bust-three-views.png) и [Альпиной](../../Character-Alpina/Outfits/white-satin-bust-three-views-fuller.png) с учётом пропорций торса. [Четыре ракурса в полный рост](white-satin-turnaround-four-views-balanced.png) и [три ракурса по грудь](../../Key-References/mari-white-satin-bust-three-views-balanced.png).
+Во встроенном ImageGen слегка уменьшен объём груди Мари. Ориентир — середина между [Хоши](../../Character-Hoshi/Arts/hoshi-white-satin-bust-three-views.png) и [Альпиной](../../Character-Alpina/Outfits/white-satin-bust-three-views-fuller.png) с учётом пропорций торса. [Четыре ракурса в полный рост](white-satin-turnaround-four-views-balanced.png) и [три ракурса по грудь](../References/mari-white-satin-bust-three-views-balanced.png).
 
 ### По грудь
 

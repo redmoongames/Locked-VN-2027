@@ -396,6 +396,7 @@ struct Exploration::Impl {
  SDL_Texture* strikePoses=nullptr;
  float strikeTime=-1.f;
  bool rgbLighting = true;
+ bool darknessEnabled = true;
  SDL_Point playerLightDirection{0, 1};
  std::optional<InventoryPanel> inventoryPanel;
  SceneLighting sceneLighting;
@@ -4993,7 +4994,7 @@ struct Exploration::Impl {
   if(edge(k,SDL_SCANCODE_F1))grid=!grid;
   if(edge(k,SDL_SCANCODE_F2))coll=!coll;
   if(edge(k,SDL_SCANCODE_F3))debug=!debug;
-  if(edge(k,SDL_SCANCODE_F4))lighting=!lighting;
+  if(edge(k,SDL_SCANCODE_F4))toggleDarkness();
   if(edge(k,SDL_SCANCODE_F5))load(map.name,"",true);
   if(edge(k,SDL_SCANCODE_F6))stats=!stats;
   if(edge(k,SDL_SCANCODE_F7)) {
@@ -5657,10 +5658,15 @@ struct Exploration::Impl {
    pixel_ui::keycap(renderer, text, {float(canvasW) - 56.f, float(canvasH) - 28.f, 38.f, 14.f}, "Enter");
   }
  }
+ bool toggleDarkness() {
+  darknessEnabled = !darknessEnabled;
+  return darknessEnabled;
+ }
  void draw(bool showInterface = true){
   auto r=app.renderer();if(!canvas)return;
-  const bool useSceneLighting = lighting && !showInterface;
-  cameraShake = darknessShake();
+  const bool renderLighting = lighting && darknessEnabled;
+  const bool useSceneLighting = renderLighting && !showInterface;
+  cameraShake = darknessEnabled ? darknessShake() : SDL_FPoint{};
   SDL_Texture* previous=SDL_GetRenderTarget(r);
   SDL_SetRenderTarget(r,canvas);
   SDL_SetRenderDrawColor(r,0,0,0,255);
@@ -5689,8 +5695,8 @@ struct Exploration::Impl {
   drawMemoryDrops(r);
   drawStoryFixtures(r);
   if (useSceneLighting) drawVignette(r);
-  drawDarkness(r);
-  if (lighting && showInterface) {
+  if (darknessEnabled) drawDarkness(r);
+  if (renderLighting && showInterface) {
    if (rgbLighting && !drawRgbLighting(r)) {
     SDL_LogWarn(SDL_LOG_CATEGORY_RENDER, "Cannot apply RGB lighting: %s", SDL_GetError());
     rgbLighting = false;
@@ -5900,6 +5906,7 @@ void Exploration::update(float dt) {
  p_->update(dt, SDL_GetKeyboardState(nullptr));
 }
 void Exploration::draw(bool showInterface) { p_->draw(showInterface); }
+bool Exploration::toggle_darkness() { return p_->toggleDarkness(); }
 bool Exploration::has_open_panel() const {
  return p_->languageMenu || !p_->dialogue.empty() || p_->shop || p_->inventoryPanel ||
         p_->artwork || p_->hoshiFarewell || p_->spriteRoomComparison || p_->campaignJournal || !p_->campaignEnding().empty();

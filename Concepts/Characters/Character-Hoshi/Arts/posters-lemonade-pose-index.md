@@ -1,16 +1,16 @@
 # Posters · Lemonade-Pose
 
-- [hoshi-lemonade-final.png](<hoshi-lemonade-final.png>)
+- [posters-lemonade-pose-final.png](<posters-lemonade-pose-final.png>)
 - [imagegen-prompts.txt](<posters-lemonade-pose-imagegen-prompts.txt>)
 - [mannequin.png](<posters-lemonade-pose-mannequin.png>)
-- [pose-checks.png](<pose-checks.png>)
-- [skeleton.png](<skeleton.png>)
+- [posters-lemonade-pose-checks.png](<posters-lemonade-pose-checks.png>)
+- [posters-lemonade-pose-skeleton.png](<posters-lemonade-pose-skeleton.png>)
 
 ## Barefoot
 
-- [foot-rotation-views.png](<foot-rotation-views.png>)
-- [hoshi-waist-up-anime.png](<hoshi-waist-up-anime.png>)
+- [posters-lemonade-pose-barefoot-foot-rotation-views.png](<posters-lemonade-pose-barefoot-foot-rotation-views.png>)
+- [posters-lemonade-pose-barefoot-anime-waist-up.png](<posters-lemonade-pose-barefoot-anime-waist-up.png>)
 - [imagegen-prompts.txt](<posters-lemonade-pose-barefoot-imagegen-prompts.txt>)
 - [mannequin.png](<posters-lemonade-pose-barefoot-mannequin.png>)
-- [realistic-pose-reference.png](<realistic-pose-reference.png>)
-- [realistic-waist-up.png](<realistic-waist-up.png>)
+- [posters-lemonade-pose-barefoot-realistic-reference.png](<posters-lemonade-pose-barefoot-realistic-reference.png>)
+- [posters-lemonade-pose-barefoot-realistic-waist-up.png](<posters-lemonade-pose-barefoot-realistic-waist-up.png>)

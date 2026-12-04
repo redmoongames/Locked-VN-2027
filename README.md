@@ -2,21 +2,21 @@
 
 **Материалы проекта** собраны в [Concepts](Concepts/README.md).
 
-**Главный сценарий игры** — [STORY.txt](Concepts/Quests/Story/STORY.txt). Персонажи, акты, квесты, диалоги и концовки. [Квесты и сценарные материалы](Concepts/Quests/README.md).
+**Главный сценарий игры** — [STORY.txt](Concepts/Story/STORY.txt). Персонажи, акты, квесты, диалоги и концовки. [Сценарные материалы](Concepts/Story/README.md) · [Оглавление квестов](Concepts/Story/Quests.md).
 
-**Персонажи** — [карточки и художественные материалы](Concepts/Characters/README.md).
+**Персонажи** — [карточки и художественные материалы](Concepts/Characters/Arts/characters-index.md).
 
-**Особняк** — [локации и библиотечные экспонаты](Concepts/Locations/README.md) · [бестиарий](Concepts/General-Documents/Bestiary/README.md).
+**Особняк** — [локации и библиотечные экспонаты](Concepts/Locations/README.md) · [бестиарий](Concepts/Bestiary/README.md).
 
 **Артбук для игроков** можно [открыть как PDF](Assets/Bonus/locked-artbook.pdf) или выбрать **Артбук (PDF)** в главном меню.
 
 ## Размеры персонажей
 
-[Ключевые размеры персонажей](Concepts/Characters/Key-References/README.md#ключевые-размеры) содержат листы кадрирования, кропы 480 × 270 px и лысые анфасы и профили с направляющими для пиксель-арта, аниме и 3D-wireframe.
+[Ключевые размеры персонажей](Concepts/Characters/Arts/Key-References.md#ключевые-размеры) содержат ростовые ориентиры, исходные листы кадрирования и игровые кропы. [Оглавление ключевых листов](Concepts/Characters/Arts/Key-References.md#комплект-ключевых-листов) связывает пропорции и палитры трёх стилей.
 
-Эталон для новых спрайтов — [три фигуры в белых комплектах на холсте 960 × 420 px](Concepts/Characters/Key-References/white-outfits-viewport-guide-skin-palette.png). Синяя рамка показывает игровой экран **480 × 270 px** в масштабе **1:1** на примере Мари. Красная линия на `y = 270` задаёт общий срез по бёдра. Высота в игровом кадре измеряется от этого среза до макушки.
+Эталон для новых спрайтов — [три фигуры в белых комплектах на холсте 960 × 420 px](Concepts/Characters/Key-References/pixel-colors-hair-000-front.png). Синяя рамка показывает игровой экран **480 × 270 px** в масштабе **1:1** для трёх фигур. Красная линия на `y = 270` задаёт общий срез по бёдра. Высота в игровом кадре измеряется от этого среза до макушки.
 
-Листы с одной героиней слева, в центре и справа — [Мари](Concepts/Characters/Key-References/white-outfits-viewport-guide-mari-skin-palette.png) · [Хоши](Concepts/Characters/Key-References/08-pixel-template-hoshi.png) · [Альпина](Concepts/Characters/Key-References/white-outfits-viewport-guide-alpina-skin-palette.png).
+Листы с одной героиней слева, в центре и справа — [Мари](Concepts/Characters/Arts/white-outfits-viewport-guide-mari-skin-palette.png) · [Хоши](Concepts/Characters/Character-Hoshi/References/08-pixel-template-hoshi.png) · [Альпина](Concepts/Characters/Arts/white-outfits-viewport-guide-alpina-skin-palette.png).
 
 | Персонаж | Телосложение в подборщике | Высота от среза до макушки | Отступ макушки сверху | Полный рост на эталоне |
 | --- | --- | ---: | ---: | ---: |
@@ -64,6 +64,8 @@
 
 Клавиша **`~` / `Ё`** открывает консоль разработчика поверх любой сцены. Пока она открыта, игра на паузе. Во вкладке **Лог** видны сообщения с запуска и путь к файлу сессии. **Tab** переключает на вкладку **Команды**. Введите `help`, чтобы увидеть список, или нажмите **Esc**, чтобы вернуться к игре.
 
+Во время исследования **F4** или команда `darkness` в консоли отключают затемнение. Повторное нажатие или ввод возвращает его. Переключатель действует в текущем сеансе исследования и меняет только изображение.
+
 HD-сцены описаны в секции `reality` [сценария новеллы](Assets/Visual-Novel/Scenes/reality.json). Поле `background` задаёт путь к иллюстрации относительно `Assets/`. Поле `pose` у реплики выводит поверх неё отдельное изображение персонажа.
 
 Доступны русский, английский, испанский, немецкий, французский и бразильский португальский. Меню открывается по **F10** или кнопке с кодом языка в правом верхнем углу. При первом запуске используется поддерживаемый язык системы, а при следующих — сохранённый выбор. Для однократного запуска можно передать, например, `locked --lang es`.
@@ -72,7 +74,7 @@ HD-сцены описаны в секции `reality` [сценария нов�
 
 `python3 Tools/check_localization.py` показывает покрытие по языкам и места, где используются фразы с пропущенным переводом или ошибкой в параметрах. `--all` выводит статус каждой фразы, а `--lang ru` ограничивает отчёт одним языком.
 
-У продавцов **E** открывает покупки, **Enter** начинает разговор. Сообщения Хоши по рации появляются во время игры. Сценарий и состояния описаны в [карте диалогов](Concepts/Quests/Story/CHARACTER_DIALOGUES.md).
+У продавцов **E** открывает покупки, **Enter** начинает разговор. Сообщения Хоши по рации появляются во время игры. Сценарий и состояния описаны в [карте диалогов](Concepts/Story/CHARACTER_DIALOGUES.md).
 
 ## Подвал
 
@@ -113,15 +115,15 @@ cmake --build --preset macos-release --target release
 open 'Output/Dist/0.0.1/MacOS/Взаперти — дом со двором.app'
 ```
 
-Цель `release` сохраняет приложение и ZIP в папку версии. Сборка macOS поддерживает Apple Silicon и Intel и включает ресурсы и локальную подпись. Для запуска карт нужен локальный комплект спрайтов Mana Seed. [Версии, ресурсы и сохранения](Concepts/General-Documents/BUILD.md)
+Цель `release` сохраняет приложение и ZIP в папку версии. Сборка macOS поддерживает Apple Silicon и Intel и включает ресурсы и локальную подпись. Для запуска карт нужен локальный комплект спрайтов Mana Seed. [Версии, ресурсы и сохранения](Concepts/Development/BUILD.md)
 
 ## Где менять игру
 
 - [`Src/main.cpp`](Src/main.cpp) — выбор карты и точки появления Макса.
 - [`Tools/Exploration/sources/courtyard/`](Tools/Exploration/sources/courtyard/) — исходники контура особняка, комнат и проходов. Сгенерированные карты `mansion_courtyard*.tmj` можно открыть в Tiled.
 - [`Src/Exploration/`](Src/Exploration/) — движение, диалоги, ремонт, сохранения и бой.
-- [`Tools/Exploration/`](Tools/Exploration/) — генерация графики и карты. Инструкция по ручным правкам и пересборке есть в [документации сборки](Concepts/General-Documents/BUILD.md).
+- [`Tools/Exploration/`](Tools/Exploration/) — генерация графики и карты. Инструкция по ручным правкам и пересборке есть в [документации сборки](Concepts/Development/BUILD.md).
 
-Маршруты, цены проходов и исходники комнат описаны в [документации карты](Concepts/General-Documents/COURTYARD.md).
+Маршруты и условия открытия проходов описаны в [документации двора](Concepts/Locations/Courtyard/README.md). Исходники комнат и порядок пересборки описаны в [инструкции по подготовке карты](Concepts/Development/Map-Pipeline.md).
 
 Прежнюю карту можно открыть через `locked --mari-wing`, а её чулан Хоши — через `locked --hoshi-room`.

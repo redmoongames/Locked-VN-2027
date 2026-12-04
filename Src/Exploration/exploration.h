@@ -35,6 +35,7 @@ class Exploration {
   bool self_test_sprite_room(const std::string& screenshots = {});
   void update(float dt);
   void draw(bool showInterface = true);
+  bool toggle_darkness();
   bool has_open_panel() const;
   bool campaign_exit_requested() const;
   std::optional<NovelScene> novel_scene(std::optional<NovelPosition> position = {}) const;

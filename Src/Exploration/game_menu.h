@@ -27,6 +27,7 @@ class GameMenu {
   App::Canvas canvas() const;
   std::string scene_description() const;
   bool reload_map();
+  std::optional<bool> toggle_darkness();
   void pause_for_console(bool paused);
   bool quit() const { return quit_; }
 

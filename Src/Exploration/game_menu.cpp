@@ -219,6 +219,11 @@ bool GameMenu::reload_map() {
   return screen_ == Screen::Playing && !novel_ && game_->reload_map();
 }
 
+std::optional<bool> GameMenu::toggle_darkness() {
+  if (screen_ != Screen::Playing || novel_) return std::nullopt;
+  return game_->toggle_darkness();
+}
+
 void GameMenu::pause_for_console(bool paused) {
   if (screen_ != Screen::Playing) return;
   audio_.pause_effects(paused);

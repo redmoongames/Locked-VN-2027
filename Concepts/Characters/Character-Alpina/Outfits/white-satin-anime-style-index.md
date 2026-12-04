@@ -14,17 +14,17 @@
 
 ## Turnaround
 
-- [(default)-alpina-profile-03c-comparison.png](<../../Key-References/(default)-alpina-profile-03c-comparison.png>)
+- [(default)-alpina-profile-03c-comparison.png](<../References/(default)-alpina-profile-03c-comparison.png>)
 - [(default)-alpina-wireframe-90-135-180.png](<(default)-alpina-wireframe-90-135-180.png>)
 - [(default)-alpina-wireframe-covered-ears.png](<(default)-alpina-wireframe-covered-ears.png>)
 - [(default)-alpina-wireframe-silver-hoop-earrings.png](<(default)-alpina-wireframe-silver-hoop-earrings.png>)
-- [alpina-full-body-five-views.md](<../../Key-References/alpina-full-body-five-views.md>)
-- [alpina-full-body-five-views.png](<../../Key-References/alpina-full-body-five-views.png>)
-- [alpina-full-body-render.png](<../../Key-References/alpina-full-body-render.png>)
-- [alpina-portrait-render.png](<../../Key-References/alpina-portrait-render.png>)
+- [alpina-full-body-five-views.md](<../References/alpina-full-body-five-views.md>)
+- [alpina-full-body-five-views.png](<../References/alpina-full-body-five-views.png>)
+- [alpina-full-body-render.png](<../References/alpina-full-body-render.png>)
+- [alpina-portrait-render.png](<../References/alpina-portrait-render.png>)
 - [imagegen-prompts.md](<white-satin-anime-style-turnaround-imagegen-prompts.md>)
 
 ## Turnaround · Head-Turnaround
 
-- [alpina-bald-head-five-views.png](<../../Key-References/alpina-bald-head-five-views.png>)
+- [alpina-bald-head-five-views.png](<../References/alpina-bald-head-five-views.png>)
 - [imagegen-prompts.md](<white-satin-anime-style-turnaround-head-turnaround-imagegen-prompts.md>)

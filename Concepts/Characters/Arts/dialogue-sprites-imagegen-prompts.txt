@@ -1,0 +1,21 @@
+Встроенный ImageGen, прозрачный фон.
+
+Общий текст для трёх запросов
+
+Use case: stylized-concept. A single production-ready dialogue sprite for a 480×270 indie visual novel, matching the same restrained low-detail anime-inspired pixel-art set as its other characters. Generate one isolated standing character, centered with generous fully transparent empty space to both sides and above. Show from the very top of the hair down to an absolutely straight crop line through mid-thigh, including the waist and hips and a short section of the thighs, no knees or feet. Keep the entire head and silhouette within the canvas. Eye-level, slight three-quarter turn, face readable, neutral conversational pose and adult proportions. Design it as if drawn with a pencil tool on a low-resolution native pixel grid, with conspicuous deliberate stair steps on diagonals, big clean flat color clusters, two to three shades per material, and selective dark outlines. Big simple hair masses, simple eyes, very few fabric folds, no skin texture, no micro-patterns, no dithering, no soft brush gradients, no anti-aliased outlines, no rim glow. Genuine transparent alpha background, no ground, no shadow outside the silhouette, no borders, no labels, no grid, no extra perspectives or figures.
+
+Альпина
+Concepts/Characters/Character-Alpina/Studies/dialogue-pose-sheet.png
+
+Input image is the project concept sheet for Alpina. Use the same chestnut chin-length side-parted bob, olive eyes, graphite fitted jacket and matching skirt, deep wine turtleneck and dark tights. Match her poised, serious expression and the asymmetric three-quarter silhouette of the top-left pose. Hands comfortably relaxed and simple, no book or props. Simplify the jacket to broad lapels and a couple of folds. Target final visible silhouette height 240 pixels. Render the hem of the skirt near the bottom and show just enough of the dark tights below it to establish the mid-thigh crop.
+
+Мари
+Concepts/Characters/Character-Mari/Outfits/teal-stage-dress.png
+
+Input image is the project concept sheet for Mari, specifically the deep blue-green stage gown with slim straps, straight neckline and broad drape gathered at one hip. Preserve her very long light warm-blonde waves, blue eyes, pale warm skin, graceful upright posture, and self-possessed expression. Relaxed arms close to her sides, no props, no jewelry needed. Group hair into a few distinct broad S-shaped locks. Use the reference gown and cut straight through its fabric at imaginary mid-thigh level. Target final visible silhouette height 230 pixels.
+
+Хоши
+Concepts/Characters/Character-Hoshi/Arts/hoshi-everyday-cardigan.png
+
+Input image is the project concept sheet for Hoshi in her everyday cardigan. Preserve the very distinctive bright copper-orange shoulder-length tousled hair with upturned locks and crown cowlick, one uninterrupted broad ivory-white forelock on viewer-right, lively green eyes, single oval green pendant, dusty rose-brown cardigan with wine trim, charcoal-plum tank top and blue denim shorts with dark belt. Relaxed hands low and close to her sides, no objects. Show a short length of bare thigh below the shorts, cut well above the knee. Target final visible silhouette height 210 pixels.
+

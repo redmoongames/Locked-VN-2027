@@ -10,7 +10,7 @@
 
 [Размеры персонажей и линия среза](../README.md#размеры-персонажей) — эталон для новых спрайтов.
 
-[Карточки персонажей и референс-листы](../Concepts/Characters/README.md)
+[Карточки персонажей и референс-листы](../Concepts/Characters/Arts/characters-index.md)
 
 [Артбук «Взаперти»](Bonus/locked-artbook.pdf) входит в ресурсы игры и открывается из главного меню.
 
@@ -45,4 +45,4 @@ Visual-Novel/
 | Мари | 230 px | [PNG](Visual-Novel/characters/mari/poses/thigh-up-n01-neutral.png) |
 | Хоши | 210 px | [PNG](Visual-Novel/characters/hoshi/poses/thigh-up-n01-neutral.png) |
 
-Файлы из локального образца Mana Seed и производные спрайты хранятся по правилам, указанным в [документации сборки](../Concepts/General-Documents/BUILD.md). Условия использования образца хранятся вместе с ним. Оригинальные ресурсы Redmoon Games распространяются по [CC0](../LICENSE-ASSETS).
+Файлы из локального образца Mana Seed и производные спрайты хранятся по правилам, указанным в [документации сборки](../Concepts/Development/BUILD.md). Условия использования образца хранятся вместе с ним. Оригинальные ресурсы Redmoon Games распространяются по [CC0](../LICENSE-ASSETS).

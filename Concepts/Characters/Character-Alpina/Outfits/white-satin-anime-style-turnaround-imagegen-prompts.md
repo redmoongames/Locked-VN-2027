@@ -1,6 +1,6 @@
 # Альпина · основные референсы
 
-Изображения созданы во встроенном ImageGen с максимальным доступным качеством. [Портрет](../../Key-References/alpina-portrait-render.png) и [лист в полный рост](../../Key-References/alpina-full-body-render.png) сохранены как прозрачные PNG 1536 × 1024.
+Изображения созданы во встроенном ImageGen с максимальным доступным качеством. [Портрет](../References/alpina-portrait-render.png) и [лист в полный рост](../References/alpina-full-body-render.png) сохранены как прозрачные PNG 1536 × 1024.
 
 
 
@@ -34,7 +34,7 @@ Exact local edit on a transparent game asset, maximum native quality. IMAGE 1 is
 
 ## Лист в полный рост
 
-[Основной портрет](../../Key-References/alpina-portrait-render.png) задаёт лицо, каре, кафф и тон кожи. [Предыдущий лист в полный рост](white-satin-turnaround-four-views-skin-palette.png) задаёт телосложение и крой белого сатинового комплекта. Порядок ракурсов совпадает с портретом. Слева профиль, в центре передние три четверти, справа анфас.
+[Основной портрет](../References/alpina-portrait-render.png) задаёт лицо, каре, кафф и тон кожи. [Предыдущий лист в полный рост](white-satin-turnaround-four-views-skin-palette.png) задаёт телосложение и крой белого сатинового комплекта. Порядок ракурсов совпадает с портретом. Слева профиль, в центре передние три четверти, справа анфас.
 
 ### Построение
 

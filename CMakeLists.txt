@@ -133,17 +133,14 @@ if(APPLE)
     COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/Assets/"
             "${bundle_dir}/Contents/Resources/Assets/"
     COMMAND ${CMAKE_COMMAND} -E make_directory
-            "${bundle_dir}/Contents/Resources/Concepts/General-Documents"
-            "${bundle_dir}/Contents/Resources/Concepts/Quests/Story"
+            "${bundle_dir}/Contents/Resources/Concepts/Story"
     COMMAND /usr/bin/rsync -a --exclude=.DS_Store
             "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/Characters"
             "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/Locations"
+            "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/Bestiary"
             "${bundle_dir}/Contents/Resources/Concepts/"
-    COMMAND /usr/bin/rsync -a --exclude=.DS_Store
-            "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/General-Documents/Bestiary"
-            "${bundle_dir}/Contents/Resources/Concepts/General-Documents/"
-    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/Quests/Story/STORY.txt"
-            "${bundle_dir}/Contents/Resources/Concepts/Quests/Story/STORY.txt"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/Story/STORY.txt"
+            "${bundle_dir}/Contents/Resources/Concepts/Story/STORY.txt"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/Packaging/MacOS/locked.icns"
             "${bundle_dir}/Contents/Resources/locked.icns"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
