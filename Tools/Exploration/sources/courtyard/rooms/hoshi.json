@@ -1,0 +1,16 @@
+{
+  "name": "Комната Хоши",
+  "floor": "bedroom",
+  "vignette": "weak",
+  "props": [
+    {"furniture": "single_bed", "cell": [7, 10]},
+    {"furniture": "photo_desk", "cell": [9, 15]},
+    {"asset": "Locations/Mari-Wing/boxes_stacked.png", "at": [8.1, 14.4], "feet": [0.9, 0.55], "editor_id": "8166d6377245ab8b1594"},
+    {"asset": "Locations/Courtyard/rose_vase.png", "at": [10.2, 15.2], "editor_id": "3d369eb3da5eebf58b39"}
+  ],
+  "lights": [
+    [7.8, 11.3, "#b4a1ba", 55, 1.12],
+    [10.45, 15.5, "#e3b182", 44, 1.22],
+    [9.4, 5.25, "#a396b8", 48, 0.94]
+  ]
+}

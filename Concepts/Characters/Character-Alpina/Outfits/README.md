@@ -1,9 +1,9 @@
 # Костюмы Альпины
 
-- [Уличные наряды](Outdoor/Anime-Style/)
-- [Наряд для хижины](Cabin/Anime-Style/)
-- [Наряд для алтаря](Altar/Anime-Style/)
-- Белый сатиновый комплект. [3D-wireframe](White-Satin/Three-D-Wireframe/README.md) · [Пиксель-арт](White-Satin/Pixel-Art/README.md) · [Аниме](White-Satin/Anime-Style/)
-- [Кошачий костюм](../../Arts/Group-Outfits/Cat-Costume/README.md) · [Праздничный бархатный костюм](../../Arts/Group-Outfits/Holiday-Velvet/README.md)
+- [Уличные наряды](outdoor-anime-style-index.md)
+- [Наряд для хижины](cabin-anime-style-index.md)
+- [Наряд для алтаря](altar-anime-style-index.md)
+- Белый сатиновый комплект. [3D-wireframe](white-satin-three-d-wireframe.md) · [Пиксель-арт](white-satin-pixel-art.md) · [Аниме](white-satin-anime-style-index.md)
+- [Кошачий костюм](../../Arts/cat-costume.md) · [Праздничный бархатный костюм](../../Arts/holiday-velvet.md)
 
-[Утверждённые референсы](../References/README.md)
+[Утверждённые референсы](../../Key-References/alpina-references.md)

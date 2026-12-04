@@ -1,6 +1,6 @@
 ImageGen (built-in)
 Style and layout references (paths relative to project):
-output/mansion-room-sprite-audit/images/library.png
+Output/Mansion-Room-Sprite-Audit/images/library.png
 Concepts/Locations/Mari-Room/comparison.png
 
 01-estate-archive.png

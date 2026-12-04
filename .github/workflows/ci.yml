@@ -37,13 +37,13 @@ jobs:
           libxi-dev libxfixes-dev libxss-dev libxkbcommon-dev libxtst-dev libxrender-dev
       - name: Configure
         run: >
-          cmake -S . -B output/build/linux-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B Output/Build/linux-release -G Ninja -DCMAKE_BUILD_TYPE=Release
           -DSDL_WAYLAND=OFF -DSDL_KMSDRM=OFF -DSDL_HIDAPI=OFF -DSDL_LIBUDEV=OFF
           -DSDL_ALSA=ON -DSDL_PULSEAUDIO=OFF -DSDL_JACK=OFF -DSDL_PIPEWIRE=OFF
       - name: Build
-        run: cmake --build output/build/linux-release -j 4
+        run: cmake --build Output/Build/linux-release -j 4
       - name: Test
-        run: ctest --test-dir output/build/linux-release --output-on-failure
+        run: ctest --test-dir Output/Build/linux-release --output-on-failure
 
   windows:
     name: game (Windows, SDL from source)
@@ -51,8 +51,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -S . -B output/build/windows-release -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B Output/Build/windows-release -DCMAKE_BUILD_TYPE=Release
       - name: Build
-        run: cmake --build output/build/windows-release --config Release -j 4
+        run: cmake --build Output/Build/windows-release --config Release -j 4
       - name: Test
-        run: ctest --test-dir output/build/windows-release -C Release --output-on-failure
+        run: ctest --test-dir Output/Build/windows-release -C Release --output-on-failure

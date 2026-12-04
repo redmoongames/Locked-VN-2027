@@ -1,11 +1,11 @@
-/output/build/
-/output/dist/
-/output/exports/
+/Output/Build/
+/Output/Dist/
+/Output/Exports/
 /install/
 /DerivedData/
-/shots/
+/Shots/
 /.chatgpt/
-/output/project-folder-tree.html
+/Output/project-folder-tree.html
 
 .DS_Store
 .idea/
@@ -17,6 +17,6 @@ __pycache__/
 *.py[cod]
 
 # Locally supplied character art from the Mana Seed sample.
-/assets/exploration/third_party/
-/assets/exploration/characters/mari_idle.png
-/assets/exploration/characters/max_mana_strike.png
+/Assets/Mansion/Third-Party/Mana-Seed/
+/Assets/Mansion/Characters/mari_idle.png
+/Assets/Mansion/Characters/max_mana_strike.png

@@ -1,0 +1,32 @@
+# Satin-Sets · Anime-Style
+
+- [hoshi-emerald-satin-01.png](<hoshi-emerald-satin-01.png>)
+- [hoshi-emerald-satin-02.png](<hoshi-emerald-satin-02.png>)
+- [hoshi-emerald-satin-03.png](<hoshi-emerald-satin-03.png>)
+- [hoshi-emerald-satin-04.png](<hoshi-emerald-satin-04.png>)
+- [hoshi-emerald-satin-turnaround.png](<hoshi-emerald-satin-turnaround.png>)
+- [hoshi-satin-01-black.png](<hoshi-satin-01-black.png>)
+- [hoshi-satin-02-graphite.png](<hoshi-satin-02-graphite.png>)
+- [hoshi-satin-03-medium-gray.png](<hoshi-satin-03-medium-gray.png>)
+- [hoshi-satin-04-light-gray.png](<hoshi-satin-04-light-gray.png>)
+- [hoshi-satin-05-white.png](<hoshi-satin-05-white.png>)
+- [hoshi-satin-rose.png](<hoshi-satin-rose.png>)
+- [hoshi-stitching-comparison.png](<hoshi-stitching-comparison.png>)
+- [hoshi-white-satin-bust-three-views-skin-palette.png](<hoshi-white-satin-bust-three-views-skin-palette.png>)
+- [hoshi-white-satin-bust-three-views.md](<hoshi-white-satin-bust-three-views.md>)
+- [hoshi-white-satin-bust-three-views.png](<hoshi-white-satin-bust-three-views.png>)
+- [hoshi-white-satin-cross-stitch.png](<hoshi-white-satin-cross-stitch.png>)
+- [hoshi-white-satin-turnaround-four-views-skin-palette.png](<hoshi-white-satin-turnaround-four-views-skin-palette.png>)
+- [hoshi-white-satin-turnaround-four-views.md](<hoshi-white-satin-turnaround-four-views.md>)
+- [hoshi-white-satin-turnaround-four-views.png](<hoshi-white-satin-turnaround-four-views.png>)
+- [hoshi-white-set-thin-straps.png](<hoshi-white-set-thin-straps.png>)
+- [hoshi-white-set.png](<hoshi-white-set.png>)
+
+## White-Satin-Detail
+
+- [README.md](<satin-sets-anime-style-white-satin-detail.md>)
+- [bust-front.png](<bust-front.png>)
+- [bust-profile.png](<bust-profile.png>)
+- [bust-three-quarter.png](<bust-three-quarter.png>)
+- [full-body-front-pair.png](<full-body-front-pair.png>)
+- [full-body-rear-pair.png](<full-body-rear-pair.png>)

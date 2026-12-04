@@ -1,0 +1,16 @@
+{
+  "name": "Галерея",
+  "floor": "parlor",
+  "props": [
+    {"furniture": "card_table", "cell": [10, 2]},
+    {"furniture": "chair", "cell": [13, 4]},
+    {"furniture": "lounge_chair", "cell": [2, 2]},
+    {"asset": "Props/Sprites/hanging_objects/library_painting/valley.png", "at": [5, 1.94], "depth": -60, "editor_id": "49945045ac3bfca8df96"},
+    {"asset": "Props/Sprites/hanging_objects/library_painting/lake.png", "at": [13, 1.94], "depth": -60, "editor_id": "d7a5d5efa4520afaefa8"},
+    {"asset": "Props/Sprites/hanging_objects/library_painting/hills.png", "at": [16, 1.94], "depth": -60, "editor_id": "7e9c621a47a819d1f2c4"}
+  ],
+  "lights": [
+    [4.5, 5, "#99aab5", 49, 1],
+    [12, 4.25, "#c6a889", 62, 1.29]
+  ]
+}

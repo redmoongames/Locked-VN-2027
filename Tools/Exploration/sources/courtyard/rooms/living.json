@@ -1,0 +1,33 @@
+{
+  "name": "Гостиная",
+  "vignette": "weak",
+  "floor": "parlor",
+  "props": [
+    {"asset": "Props/Sprites/objects/card_table/front.png", "at": [7.25, 6.25], "feet": [2, 1.1], "editor_id": "1bb45bc012b1c70bcdc7"},
+    {"asset": "Props/Sprites/objects/chair/side.png", "at": [9.1, 7.1], "feet": [0.66, 0.66], "editor_id": "00494f0ca6c487a93c9c"},
+    {"furniture": "rolltop", "cell": [10, 3]},
+    {"asset": "Props/Sprites/objects/screen/front.png", "at": [20.9, 6.6], "feet": [1.6, 0.6], "editor_id": "681f65d996476adbfc7d"},
+    {"furniture": "mari_bed", "cell": [16, 4], "repair": "mari_bed"},
+    {"furniture": "lounge_chair", "cell": [19, 13]},
+    {"asset": "Locations/Courtyard/rose_vase.png", "at": [18, 3], "editor_id": "c622fe6cc23a41b176b9"}
+  ],
+  "wall_paintings": [
+    {"id": "redmoon_summer_poster", "cell": [6.25, 0], "width": 2, "at": [7.25, 2.85],
+     "artwork": "Props/Library-Art/redmoon_beach_270.png", "fullscreen": true,
+     "title": "Redmoon-chan at the Beach", "text": "Redmoon-chan with a chocolate-coated ice cream bar."}
+  ],
+  "rugs": [
+    [5, 2, 7, 6],
+    [15, 3, 7, 5]
+  ],
+  "lights": [
+    [7.25, 5.7, "#f1ae93", 63, 1.65],
+    [18.5, 6.15, "#b497b7", 47, 1.16],
+    [8.5, 11.8, "#8eabc2", 55, 0.86]
+  ],
+  "inspect": [
+    {"id": "mari_cards", "at": [7.25, 7.1], "name": "Mari’s deck", "clue": true,
+     "text": "“October 16” is written on the back of the queen of spades. Below the date is the outline of a dried petal."},
+    {"id": "mari_bed", "at": [17.9, 7.75], "name": "Mari’s bed", "repair": "mari_bed"}
+  ]
+}

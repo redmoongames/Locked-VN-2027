@@ -8,13 +8,15 @@
 
 **Особняк** — [локации и библиотечные экспонаты](Concepts/Locations/README.md) · [бестиарий](Concepts/General-Documents/Bestiary/README.md).
 
-**Артбук для игроков** можно [открыть как PDF](assets/bonus/locked-artbook.pdf) или выбрать **Артбук (PDF)** в главном меню.
+**Артбук для игроков** можно [открыть как PDF](Assets/Bonus/locked-artbook.pdf) или выбрать **Артбук (PDF)** в главном меню.
 
 ## Размеры персонажей
 
-Эталон для новых спрайтов — [три фигуры в белых комплектах на холсте 960 × 420 px](Concepts/Characters/Key-References/Pixel-Art/white-outfits-viewport-guide-skin-palette.png). Синяя рамка показывает игровой экран **480 × 270 px** в масштабе **1:1** на примере Мари. Красная линия на `y = 270` задаёт общий срез по бёдра. Высота в игровом кадре измеряется от этого среза до макушки.
+[Ключевые размеры персонажей](Concepts/Characters/Key-References/README.md#ключевые-размеры) содержат листы кадрирования, кропы 480 × 270 px и лысые анфасы и профили с направляющими для пиксель-арта, аниме и 3D-wireframe.
 
-Листы с одной героиней слева, в центре и справа — [Мари](Concepts/Characters/Character-Mari/Pixel-Art/Framing/white-outfits-viewport-guide-mari-skin-palette.png) · [Хоши](Concepts/Characters/Character-Hoshi/References/Outfits/Default/With-Hair/08-pixel-template-hoshi.png) · [Альпина](Concepts/Characters/Character-Alpina/Pixel-Art/Framing/white-outfits-viewport-guide-alpina-skin-palette.png).
+Эталон для новых спрайтов — [три фигуры в белых комплектах на холсте 960 × 420 px](Concepts/Characters/Key-References/white-outfits-viewport-guide-skin-palette.png). Синяя рамка показывает игровой экран **480 × 270 px** в масштабе **1:1** на примере Мари. Красная линия на `y = 270` задаёт общий срез по бёдра. Высота в игровом кадре измеряется от этого среза до макушки.
+
+Листы с одной героиней слева, в центре и справа — [Мари](Concepts/Characters/Key-References/white-outfits-viewport-guide-mari-skin-palette.png) · [Хоши](Concepts/Characters/Key-References/08-pixel-template-hoshi.png) · [Альпина](Concepts/Characters/Key-References/white-outfits-viewport-guide-alpina-skin-palette.png).
 
 | Персонаж | Телосложение в подборщике | Высота от среза до макушки | Отступ макушки сверху | Полный рост на эталоне |
 | --- | --- | ---: | ---: | ---: |
@@ -58,13 +60,17 @@
 
 ## Интерфейс и языки
 
-Игра рисует интерфейс на холсте 480×270. В окне и на полном экране кадр увеличивается до ближайшего подходящего целого масштаба. Свободное место заполняется чёрными полями.
+Особняк, его интерфейс и диалоги рисуются на холсте **480 × 270**. В окне и на полном экране кадр увеличивается до ближайшего подходящего целого масштаба. Свободное место заполняется чёрными полями. Пролог и сцены реального мира рисуются в **1920 × 1080** и вписываются в окно с сохранением пропорций. Прогресс в этих сценах сохраняется после каждой реплики.
+
+Клавиша **`~` / `Ё`** открывает консоль разработчика поверх любой сцены. Пока она открыта, игра на паузе. Во вкладке **Лог** видны сообщения с запуска и путь к файлу сессии. **Tab** переключает на вкладку **Команды**. Введите `help`, чтобы увидеть список, или нажмите **Esc**, чтобы вернуться к игре.
+
+HD-сцены описаны в секции `reality` [сценария новеллы](Assets/Visual-Novel/Scenes/reality.json). Поле `background` задаёт путь к иллюстрации относительно `Assets/`. Поле `pose` у реплики выводит поверх неё отдельное изображение персонажа.
 
 Доступны русский, английский, испанский, немецкий, французский и бразильский португальский. Меню открывается по **F10** или кнопке с кодом языка в правом верхнем углу. При первом запуске используется поддерживаемый язык системы, а при следующих — сохранённый выбор. Для однократного запуска можно передать, например, `locked --lang es`.
 
-Английские фразы в коде, сценарии и картах служат ключами для [каталогов переводов](assets/locales/). В коде новую фразу помечайте как `source_text("English text")`. Параметры `{0}`, `{1}` можно переставлять в переводе. При пропуске игра показывает английскую фразу. Для редких символов Galmuri дополняют Montserrat и Noto Sans Symbols 2.
+Английские фразы в коде, сценарии и картах служат ключами для [каталогов переводов](Assets/Locales/). В коде новую фразу помечайте как `source_text("English text")`. Параметры `{0}`, `{1}` можно переставлять в переводе. При пропуске игра показывает английскую фразу. Для редких символов Galmuri дополняют Montserrat и Noto Sans Symbols 2.
 
-`python3 tools/check_localization.py` показывает покрытие по языкам и места, где используются фразы с пропущенным переводом или ошибкой в параметрах. `--all` выводит статус каждой фразы, а `--lang ru` ограничивает отчёт одним языком.
+`python3 Tools/check_localization.py` показывает покрытие по языкам и места, где используются фразы с пропущенным переводом или ошибкой в параметрах. `--all` выводит статус каждой фразы, а `--lang ru` ограничивает отчёт одним языком.
 
 У продавцов **E** открывает покупки, **Enter** начинает разговор. Сообщения Хоши по рации появляются во время игры. Сценарий и состояния описаны в [карте диалогов](Concepts/Quests/Story/CHARACTER_DIALOGUES.md).
 
@@ -93,7 +99,7 @@
 brew install cmake ninja sdl3 sdl3_ttf
 cmake --preset macos
 cmake --build --preset macos
-./output/build/macos/locked
+./Output/Build/macos/locked
 ctest --preset macos
 ```
 
@@ -104,17 +110,17 @@ ctest --preset macos
 ```sh
 cmake --preset macos-release
 cmake --build --preset macos-release --target release
-open 'output/dist/0.0.1/MacOS/Взаперти — дом со двором.app'
+open 'Output/Dist/0.0.1/MacOS/Взаперти — дом со двором.app'
 ```
 
 Цель `release` сохраняет приложение и ZIP в папку версии. Сборка macOS поддерживает Apple Silicon и Intel и включает ресурсы и локальную подпись. Для запуска карт нужен локальный комплект спрайтов Mana Seed. [Версии, ресурсы и сохранения](Concepts/General-Documents/BUILD.md)
 
 ## Где менять игру
 
-- [`src/main.cpp`](src/main.cpp) — выбор карты и точки появления Макса.
-- [`tools/exploration/sources/courtyard/`](tools/exploration/sources/courtyard/) — исходники контура особняка, комнат и проходов. Сгенерированные карты `mansion_courtyard*.tmj` можно открыть в Tiled.
-- [`src/exploration/`](src/exploration/) — движение, диалоги, ремонт, сохранения и бой.
-- [`tools/exploration/`](tools/exploration/) — генерация графики и карты. Инструкция по ручным правкам и пересборке есть в [документации сборки](Concepts/General-Documents/BUILD.md).
+- [`Src/main.cpp`](Src/main.cpp) — выбор карты и точки появления Макса.
+- [`Tools/Exploration/sources/courtyard/`](Tools/Exploration/sources/courtyard/) — исходники контура особняка, комнат и проходов. Сгенерированные карты `mansion_courtyard*.tmj` можно открыть в Tiled.
+- [`Src/Exploration/`](Src/Exploration/) — движение, диалоги, ремонт, сохранения и бой.
+- [`Tools/Exploration/`](Tools/Exploration/) — генерация графики и карты. Инструкция по ручным правкам и пересборке есть в [документации сборки](Concepts/General-Documents/BUILD.md).
 
 Маршруты, цены проходов и исходники комнат описаны в [документации карты](Concepts/General-Documents/COURTYARD.md).
 

@@ -1,7 +1,7 @@
 ImageGen (built-in)
 
 References, relative to the project:
-output/mansion-room-sprite-audit/images/dining.png
+Output/Mansion-Room-Sprite-Audit/images/dining.png
 Concepts/Locations/Kitchen/01-art.png
 
 01-family-dining-room.png

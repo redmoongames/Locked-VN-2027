@@ -1,0 +1,171 @@
+{
+  "tile_size": 16,
+  "anchor": "bottom-center",
+  "props": {
+    "hydrangea": {
+      "name": "Гортензия",
+      "asset": "Locations/Garden/props/hydrangea.png",
+      "size": [
+        32,
+        32
+      ],
+      "feet": [
+        2,
+        1
+      ]
+    },
+    "old_tree": {
+      "name": "Старое дерево",
+      "asset": "Locations/Garden/props/old_tree.png",
+      "size": [
+        64,
+        64
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "rose_bed": {
+      "name": "Клумба с розами",
+      "asset": "Locations/Garden/props/rose_bed.png",
+      "size": [
+        48,
+        32
+      ],
+      "feet": [
+        3,
+        1
+      ],
+      "rotated": {
+        "asset": "Locations/Garden/props/rose_bed_side.png",
+        "size": [
+          16,
+          48
+        ],
+        "feet": [
+          1,
+          3
+        ]
+      }
+    },
+    "herb_bed": {
+      "name": "Грядка с травами",
+      "asset": "Locations/Garden/props/herb_bed.png",
+      "size": [
+        48,
+        32
+      ],
+      "feet": [
+        3,
+        1
+      ],
+      "rotated": {
+        "asset": "Locations/Garden/props/herb_bed_side.png",
+        "size": [
+          16,
+          48
+        ],
+        "feet": [
+          1,
+          3
+        ]
+      }
+    },
+    "rose_trellis": {
+      "name": "Шпалера с розами",
+      "asset": "Locations/Garden/props/rose_trellis.png",
+      "size": [
+        32,
+        48
+      ],
+      "feet": [
+        2,
+        1
+      ]
+    },
+    "birdbath": {
+      "name": "Каменная поилка",
+      "asset": "Locations/Garden/props/birdbath.png",
+      "size": [
+        32,
+        32
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "watering_can": {
+      "name": "Лейка",
+      "asset": "Locations/Garden/props/watering_can.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "terracotta_planter": {
+      "name": "Цветок в горшке",
+      "asset": "Locations/Garden/props/terracotta_planter.png",
+      "size": [
+        16,
+        32
+      ],
+      "feet": [
+        1,
+        1
+      ]
+    },
+    "ivy_patch": {
+      "name": "Плющ",
+      "asset": "Locations/Garden/props/ivy_patch.png",
+      "size": [
+        32,
+        16
+      ]
+    },
+    "broken_pot": {
+      "name": "Разбитый горшок",
+      "asset": "Locations/Garden/props/broken_pot.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "seedling_tray": {
+      "name": "Ящик с рассадой",
+      "asset": "Locations/Garden/props/seedling_tray.png",
+      "size": [
+        32,
+        32
+      ],
+      "feet": [
+        2,
+        1
+      ]
+    },
+    "empty_herb_bed": {
+      "name": "Грядка после сбора",
+      "asset": "Locations/Garden/props/empty_herb_bed.png",
+      "size": [
+        48,
+        32
+      ],
+      "feet": [
+        3,
+        1
+      ],
+      "rotated": {
+        "asset": "Locations/Garden/props/empty_herb_bed_side.png",
+        "size": [
+          16,
+          48
+        ],
+        "feet": [
+          1,
+          3
+        ]
+      }
+    }
+  }
+}

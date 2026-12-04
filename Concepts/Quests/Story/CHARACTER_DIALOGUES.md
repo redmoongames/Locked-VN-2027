@@ -43,7 +43,7 @@
 
 У чайника учитывается доступ в парник, наличие мелиссы и готового чая. До выдачи ключа Альпины сбор мелиссы остаётся будущей возможностью. Если тьма ловит Макса в северном коридоре, игра подсказывает направление и возвращает его на западную площадку. Рассказ о тьме он может передать Мари позже.
 
-[Столовая](../../../tools/exploration/sources/courtyard/rooms/dining.json) · [Кухня](../../../tools/exploration/sources/courtyard/rooms/kitchen.json) · [Мастерская](../../../tools/exploration/sources/courtyard/rooms/workshop.json)
+[Столовая](../../../Tools/Exploration/sources/courtyard/rooms/dining.json) · [Кухня](../../../Tools/Exploration/sources/courtyard/rooms/kitchen.json) · [Мастерская](../../../Tools/Exploration/sources/courtyard/rooms/workshop.json)
 
 ## Мари
 
@@ -55,7 +55,7 @@
 | Осмотрены карта и журнал | Макс спрашивает про 16 октября. Мари рассказывает, что срезанная роза утром снова оказалась на стебле. Совпавшая дата даёт основание для разговора, детали произошедшего остаются предметом расследования. |
 | Кровать в гостиной восстановлена | Мари один раз отмечает ремонт и говорит, что оставила плед. Наград и нового задания эта сцена не выдаёт. |
 
-[Комната Мари](../../../tools/exploration/sources/courtyard/rooms/upper_east_landing.json) · [Бар](../../../tools/exploration/sources/courtyard/rooms/hall.json) · [Гостиная](../../../tools/exploration/sources/courtyard/rooms/living.json) · [Парник](../../../tools/exploration/sources/courtyard/rooms/greenhouse.json)
+[Комната Мари](../../../Tools/Exploration/sources/courtyard/rooms/upper_east_landing.json) · [Бар](../../../Tools/Exploration/sources/courtyard/rooms/hall.json) · [Гостиная](../../../Tools/Exploration/sources/courtyard/rooms/living.json) · [Парник](../../../Tools/Exploration/sources/courtyard/rooms/greenhouse.json)
 
 ## Альпина
 
@@ -67,7 +67,7 @@
 | Макс был на десятом ярусе до первой просьбы | Альпина принимает уже полученные сведения и вручает ключ в этой же сцене. Если подтверждена победа над рогатым Стражем, Макс упоминает его до передачи ключа. |
 | Альпина переехала | В домике остаётся записка. В новой комнате она добавляет ярус на свой план. После осмотра диктофона или планов становятся доступны отдельные разговоры о них. |
 
-[Домик и записи](../../../tools/exploration/sources/courtyard/rooms/alpina.json) · [Комната на втором этаже](../../../tools/exploration/sources/courtyard/rooms/upper_southwest.json)
+[Домик и записи](../../../Tools/Exploration/sources/courtyard/rooms/alpina.json) · [Комната на втором этаже](../../../Tools/Exploration/sources/courtyard/rooms/upper_southwest.json)
 
 ## Крайние случаи и сохранения
 
@@ -85,18 +85,18 @@
 
 В сцене на кухне благодарность заменена наблюдением Хоши о звуке вытяжки, чтобы разговор не повторял карточку. Первая озвученная рация оставлена с исходным текстом для совпадения со звуком. Мотив Альпины возникает из противоречия на снимках. Рассказ о Страже перенесён до выдачи ключа, когда у Альпины ещё есть повод расспрашивать Макса. Осмотр колоды даёт дату и след лепестка, разговор с Мари даёт воспоминание, которое игрок пока не может объяснить.
 
-[Личные сцены и рация](../../../src/exploration/exploration.cpp) · [Сохранённые состояния](../../../src/exploration/courtyard_progress.h) · [События рации](../../../tools/exploration/sources/courtyard/layout.json)
+[Личные сцены и рация](../../../Src/Exploration/exploration.cpp) · [Сохранённые состояния](../../../Src/Exploration/courtyard_progress.h) · [События рации](../../../Tools/Exploration/sources/courtyard/layout.json)
 
 ## Иллюстрации для личных сцен
 
-У Хоши теперь два варианта сценических спрайтов высотой 250 пикселей. По умолчанию используются позы по бёдра. Ключ `--hoshi-full-body` включает те же позы в полный рост. Смена позы привязана к реплике или сцене. [Позы Хоши](../../../assets/Visual-Novel/characters/hoshi/poses)
+У Хоши теперь два варианта сценических спрайтов высотой 250 пикселей. По умолчанию используются позы по бёдра. Ключ `--hoshi-full-body` включает те же позы в полный рост. Смена позы привязана к реплике или сцене. [Позы Хоши](../../../Assets/Visual-Novel/characters/hoshi/poses)
 
-Рация использует отдельные прозрачные портреты 64 × 64. После расчистки прохода Хоши тревожно говорит в рацию, после включения света выдыхает с облегчением, при переезде отвечает спокойнее. Портрет срочного предупреждения остаётся доступен для сцены, где Хоши действительно должна окликнуть Макса. [Портреты Хоши](../../../assets/Visual-Novel/characters/hoshi/portraits)
+Рация использует отдельные прозрачные портреты 64 × 64. После расчистки прохода Хоши тревожно говорит в рацию, после включения света выдыхает с облегчением, при переезде отвечает спокойнее. Портрет срочного предупреждения остаётся доступен для сцены, где Хоши действительно должна окликнуть Макса. [Портреты Хоши](../../../Assets/Visual-Novel/characters/hoshi/portraits)
 
 Первый комплект полнофигурных портретов хранится в `Legacy`. Для него использовались следующие промпты ImageGen.
 
 > Use case: stylized-concept. A game-ready full-body dialogue sprite for the original pixel-art mystery game Locked VN. One adult character only. Genuine transparent background, no floor, no shadow, no outline outside the silhouette, no vignette, no interface, no lettering. Match the reference’s crisp 16-bit pixel clusters, muted late-night colors and hand-placed hard edges. One centered standing figure in a relaxed three-quarter view facing slightly left, framed head to shoe soles with narrow transparent margins above and below. Distinct simple silhouette that reads at 172 pixels tall, natural nonsexual characterization.
 
-- **Хоши.** Reference image is Hoshi, use as identity and style reference. Preserve her approachable face, long auburn hair, pendant that she holds when nervous, pale slate-blue tee and dark blue shorts. Extend the design to her feet with plain socks and worn sensible brown house shoes. She is anxious but actively listening. [Ранний спрайт Хоши](../../../assets/Visual-Novel/Legacy/dialogue/hoshi.png)
-- **Мари.** Reference image is Mari, use as identity and style reference. Preserve her wavy pale-blonde hair, knowing reserved face, dark teal flowing dress, and a small set of playing cards held at her waist. Show her dark flat shoes below the dress hem. Remove the reference backdrop completely. [Спрайт Мари](../../../assets/Visual-Novel/Legacy/dialogue/mari.png)
-- **Альпина.** Reference images are Hoshi and Mari, use for palette and style only. The new character Alpina is an adult woman with straight muted chestnut-brown shoulder-length hair, serious observant expression, muted plum jacket, charcoal knee-length skirt, and dark practical flat shoes. She holds a closed, slim, unlabeled notebook, with her free hand at her side. [Спрайт Альпины](../../../assets/Visual-Novel/Legacy/dialogue/alpina.png)
+- **Хоши.** Reference image is Hoshi, use as identity and style reference. Preserve her approachable face, long auburn hair, pendant that she holds when nervous, pale slate-blue tee and dark blue shorts. Extend the design to her feet with plain socks and worn sensible brown house shoes. She is anxious but actively listening. [Ранний спрайт Хоши](../../../Assets/Visual-Novel/Legacy/dialogue/hoshi.png)
+- **Мари.** Reference image is Mari, use as identity and style reference. Preserve her wavy pale-blonde hair, knowing reserved face, dark teal flowing dress, and a small set of playing cards held at her waist. Show her dark flat shoes below the dress hem. Remove the reference backdrop completely. [Спрайт Мари](../../../Assets/Visual-Novel/Legacy/dialogue/mari.png)
+- **Альпина.** Reference images are Hoshi and Mari, use for palette and style only. The new character Alpina is an adult woman with straight muted chestnut-brown shoulder-length hair, serious observant expression, muted plum jacket, charcoal knee-length skirt, and dark practical flat shoes. She holds a closed, slim, unlabeled notebook, with her free hand at her side. [Спрайт Альпины](../../../Assets/Visual-Novel/Legacy/dialogue/alpina.png)

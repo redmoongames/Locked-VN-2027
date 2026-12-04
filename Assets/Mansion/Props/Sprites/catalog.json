@@ -1,0 +1,6934 @@
+{
+  "objects": {
+    "sink": {
+      "name": "Мойка",
+      "frames": 8,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/sink/front.png",
+          "size": [
+            32,
+            37
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/sink/side.png",
+          "size": [
+            16,
+            53
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "kitchen_sink": {
+      "name": "Мойка Хоши",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_sink/front.png",
+          "size": [
+            32,
+            37
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_sink/side.png",
+          "size": [
+            16,
+            53
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "counter": {
+      "name": "Разделочный стол у стены",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/counter/front.png",
+          "size": [
+            48,
+            35
+          ],
+          "footprint": [
+            3,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/counter/side.png",
+          "size": [
+            16,
+            67
+          ],
+          "footprint": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    "prep_table": {
+      "name": "Разделочный стол",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/prep_table/front.png",
+          "size": [
+            48,
+            50
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/prep_table/side.png",
+          "size": [
+            32,
+            66
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "stove": {
+      "name": "Эмалированная плита с духовкой",
+      "frames": 10,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/stove/front.png",
+          "size": [
+            32,
+            36
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/stove/side.png",
+          "size": [
+            16,
+            52
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "stove_hoshi": {
+      "name": "Чугунная плита с духовкой",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/stove_hoshi/front.png",
+          "size": [
+            32,
+            36
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/stove_hoshi/side.png",
+          "size": [
+            16,
+            52
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "hob_base": {
+      "name": "Тумба с двумя конфорками",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/hob_base/front.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/hob_base/side.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "pantry": {
+      "name": "Полка для припасов",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/pantry/front.png",
+          "size": [
+            32,
+            52
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/pantry/side.png",
+          "size": [
+            16,
+            68
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "fuel": {
+      "name": "Ящик с дровами",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/fuel/front.png",
+          "size": [
+            16,
+            21
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/fuel/side.png",
+          "size": [
+            16,
+            21
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "buffet": {
+      "name": "Застеклённый буфет",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/buffet/front.png",
+          "size": [
+            48,
+            60
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/buffet/side.png",
+          "size": [
+            32,
+            76
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "card_table": {
+      "name": "Карточный стол",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/card_table/front.png",
+          "size": [
+            48,
+            44
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/card_table/side.png",
+          "size": [
+            32,
+            60
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "chair": {
+      "name": "Стул",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/chair/front.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "stored": {
+            "sprite": "Props/Sprites/objects/chair/stored/front.png",
+            "frames": 10
+          }
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/chair/side.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "stored": {
+            "sprite": "Props/Sprites/objects/chair/stored/side.png",
+            "frames": 10
+          }
+        }
+      }
+    },
+    "fallen_chair": {
+      "name": "Опрокинутый стул",
+      "frames": 10,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/fallen_chair/front.png",
+          "size": [
+            32,
+            19
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/fallen_chair/side.png",
+          "size": [
+            16,
+            35
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "drawer": {
+      "name": "Выпавший ящик",
+      "frames": 9,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/drawer/front.png",
+          "size": [
+            16,
+            21
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/drawer/side.png",
+          "size": [
+            16,
+            21
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "armchair": {
+      "name": "Продавленное кресло",
+      "frames": 9,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/armchair/front.png",
+          "size": [
+            32,
+            45
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/armchair/side.png",
+          "size": [
+            32,
+            45
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "lounge_chair": {
+      "name": "Кресло",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/lounge_chair/front.png",
+          "size": [
+            32,
+            45
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/lounge_chair/side.png",
+          "size": [
+            32,
+            45
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "loose_top": {
+      "name": "Столешница на ребре",
+      "frames": 9,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/loose_top/front.png",
+          "size": [
+            32,
+            28
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/loose_top/side.png",
+          "size": [
+            16,
+            44
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "basin": {
+      "name": "Эмалированный таз",
+      "frames": 8,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/basin/front.png",
+          "size": [
+            16,
+            18
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "stored": {
+            "sprite": "Props/Sprites/objects/basin/stored/front.png",
+            "frames": 8
+          }
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/basin/side.png",
+          "size": [
+            16,
+            18
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "stored": {
+            "sprite": "Props/Sprites/objects/basin/stored/side.png",
+            "frames": 8
+          }
+        }
+      }
+    },
+    "mari_bed": {
+      "name": "Двуспальная кровать Мари",
+      "frames": 29,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/mari_bed/front.png",
+          "size": [
+            48,
+            61
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/mari_bed/side.png",
+          "size": [
+            48,
+            61
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "screen": {
+      "name": "Складная ширма",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/screen/front.png",
+          "size": [
+            32,
+            37
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/screen/side.png",
+          "size": [
+            16,
+            53
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "covered_screen": {
+      "name": "Ширма под чехлом",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/covered_screen/front.png",
+          "size": [
+            48,
+            49
+          ],
+          "footprint": [
+            3,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/covered_screen/side.png",
+          "size": [
+            16,
+            81
+          ],
+          "footprint": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    "umbrella_stand": {
+      "name": "Зонтичница с тростью",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/umbrella_stand/front.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/umbrella_stand/side.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "travel_case": {
+      "name": "Старый чемодан",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/travel_case/front.png",
+          "size": [
+            32,
+            25
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/travel_case/side.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "tall_supply_cabinet": {
+      "name": "Высокий шкаф с припасами",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/tall_supply_cabinet/front.png",
+          "size": [
+            32,
+            63
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/tall_supply_cabinet/side.png",
+          "size": [
+            16,
+            79
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "standing_coat_rack": {
+      "name": "Напольная вешалка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/standing_coat_rack/front.png",
+          "size": [
+            32,
+            59
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/standing_coat_rack/side.png",
+          "size": [
+            16,
+            75
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "bed": {
+      "name": "Односпальная кровать Хоши",
+      "frames": 33,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/bed/front.png",
+          "size": [
+            32,
+            61
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/bed/side.png",
+          "size": [
+            48,
+            45
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "single_bed": {
+      "name": "Односпальная кровать",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/single_bed/front.png",
+          "size": [
+            32,
+            61
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/single_bed/side.png",
+          "size": [
+            48,
+            45
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "floor_mattress": {
+      "name": "Матрас на полу",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/floor_mattress/front.png",
+          "size": [
+            32,
+            55
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/floor_mattress/side.png",
+          "size": [
+            48,
+            39
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "photo_desk": {
+      "name": "Стол со снимками",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/photo_desk/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/photo_desk/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "photo_box": {
+      "name": "Ящик Хоши",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/photo_box/front.png",
+          "size": [
+            16,
+            20
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/photo_box/side.png",
+          "size": [
+            16,
+            20
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "darkroom_enlarger": {
+      "name": "Стол с фотоувеличителем",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/darkroom_enlarger/front.png",
+          "size": [
+            32,
+            50
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/darkroom_enlarger/side.png",
+          "size": [
+            16,
+            66
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "darkroom_rinse_sink": {
+      "name": "Ванна для промывки снимков",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/darkroom_rinse_sink/front.png",
+          "size": [
+            32,
+            38
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/darkroom_rinse_sink/side.png",
+          "size": [
+            16,
+            54
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "darkroom_drying_cabinet": {
+      "name": "Шкаф для сушки плёнки",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/darkroom_drying_cabinet/front.png",
+          "size": [
+            16,
+            50
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/darkroom_drying_cabinet/side.png",
+          "size": [
+            16,
+            50
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "darkroom_tray_cart": {
+      "name": "Тележка с фотокюветами",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/darkroom_tray_cart/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/darkroom_tray_cart/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_mossy_marker": {
+      "name": "Мшистое надгробие",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_mossy_marker/front.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_mossy_marker/side.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_grave_slab": {
+      "name": "Надгробная плита",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_slab/front.png",
+          "size": [
+            16,
+            39
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_slab/side.png",
+          "size": [
+            32,
+            23
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_grave_1x1": {
+      "name": "Малая могила",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_1x1/front.png",
+          "size": [
+            16,
+            36
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_1x1/side.png",
+          "size": [
+            16,
+            36
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_grave_1x2": {
+      "name": "Могила с арочным надгробием",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_1x2/front.png",
+          "size": [
+            16,
+            59
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_1x2/side.png",
+          "size": [
+            32,
+            43
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_grave_1x3": {
+      "name": "Могила с крестом",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_1x3/front.png",
+          "size": [
+            16,
+            80
+          ],
+          "footprint": [
+            1,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_1x3/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_grave_2x2": {
+      "name": "Могила с треснувшим надгробием",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_2x2/front.png",
+          "size": [
+            32,
+            58
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_2x2/side.png",
+          "size": [
+            32,
+            58
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_grave_2x3": {
+      "name": "Двойная могила",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_2x3/front.png",
+          "size": [
+            32,
+            75
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_2x3/side.png",
+          "size": [
+            48,
+            59
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x2_arcade": {
+      "name": "Надгробие с тремя арками",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_arcade/front.png",
+          "size": [
+            48,
+            62
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_arcade/side.png",
+          "size": [
+            32,
+            78
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x2_crosses": {
+      "name": "Могила с двумя крестами",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_crosses/front.png",
+          "size": [
+            48,
+            66
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_crosses/side.png",
+          "size": [
+            32,
+            82
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x2_sarcophagus": {
+      "name": "Каменный саркофаг",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_sarcophagus/front.png",
+          "size": [
+            48,
+            49
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_sarcophagus/side.png",
+          "size": [
+            32,
+            65
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x2_ruin": {
+      "name": "Разрушенное надгробие",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_ruin/front.png",
+          "size": [
+            48,
+            58
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x2_ruin/side.png",
+          "size": [
+            32,
+            74
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x3_crypt": {
+      "name": "Семейный склеп",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_crypt/front.png",
+          "size": [
+            48,
+            93
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_crypt/side.png",
+          "size": [
+            48,
+            93
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x3_fenced": {
+      "name": "Могила за оградой",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_fenced/front.png",
+          "size": [
+            48,
+            76
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_fenced/side.png",
+          "size": [
+            48,
+            76
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x3_obelisk": {
+      "name": "Могила с обелиском",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_obelisk/front.png",
+          "size": [
+            48,
+            93
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_obelisk/side.png",
+          "size": [
+            48,
+            93
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_grave_3x3_triple": {
+      "name": "Тройное захоронение",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_triple/front.png",
+          "size": [
+            48,
+            81
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_3x3_triple/side.png",
+          "size": [
+            48,
+            81
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      }
+    },
+    "cemetery_plaque_2x1_limestone": {
+      "name": "Светлая каменная табличка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_limestone/front.png",
+          "size": [
+            32,
+            30
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_limestone/side.png",
+          "size": [
+            16,
+            46
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_plaque_2x1_iron": {
+      "name": "Чугунная табличка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_iron/front.png",
+          "size": [
+            32,
+            34
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_iron/side.png",
+          "size": [
+            16,
+            50
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_plaque_2x1_bronze": {
+      "name": "Наклонная бронзовая табличка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_bronze/front.png",
+          "size": [
+            32,
+            26
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_bronze/side.png",
+          "size": [
+            16,
+            42
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_plaque_2x1_slate": {
+      "name": "Треснувшая сланцевая табличка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_slate/front.png",
+          "size": [
+            32,
+            38
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_plaque_2x1_slate/side.png",
+          "size": [
+            16,
+            54
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_grave_earth": {
+      "name": "Могильная земля",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_earth/front.png",
+          "size": [
+            16,
+            37
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_grave_earth/side.png",
+          "size": [
+            32,
+            21
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_monument": {
+      "name": "Каменный обелиск",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_monument/front.png",
+          "size": [
+            32,
+            73
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_monument/side.png",
+          "size": [
+            32,
+            73
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_lantern": {
+      "name": "Кладбищенский фонарь",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_lantern/front.png",
+          "size": [
+            16,
+            52
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_lantern/side.png",
+          "size": [
+            16,
+            52
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_iron_fence": {
+      "name": "Чугунная ограда",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_iron_fence/front.png",
+          "size": [
+            32,
+            38
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_iron_fence/side.png",
+          "size": [
+            16,
+            54
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_iron_fence_short": {
+      "name": "Короткая чугунная ограда",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_iron_fence_short/front.png",
+          "size": [
+            16,
+            38
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_iron_fence_short/side.png",
+          "size": [
+            16,
+            38
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_stone_bench": {
+      "name": "Каменная скамья",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_stone_bench/front.png",
+          "size": [
+            32,
+            28
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_stone_bench/side.png",
+          "size": [
+            16,
+            44
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_flower_urn": {
+      "name": "Каменная ваза с цветами",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/cemetery_flower_urn/front.png",
+          "size": [
+            16,
+            31
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/cemetery_flower_urn/side.png",
+          "size": [
+            16,
+            31
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "workbench": {
+      "name": "Верстак",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/workbench/front.png",
+          "size": [
+            64,
+            49
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/workbench/side.png",
+          "size": [
+            32,
+            81
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        }
+      }
+    },
+    "dining_table": {
+      "name": "Обеденный стол",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/dining_table/front.png",
+          "size": [
+            80,
+            47
+          ],
+          "footprint": [
+            5,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/dining_table/side.png",
+          "size": [
+            32,
+            95
+          ],
+          "footprint": [
+            2,
+            5
+          ]
+        }
+      }
+    },
+    "photo_bench": {
+      "name": "Стол для проявки",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/photo_bench/front.png",
+          "size": [
+            80,
+            35
+          ],
+          "footprint": [
+            5,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/photo_bench/side.png",
+          "size": [
+            16,
+            99
+          ],
+          "footprint": [
+            1,
+            5
+          ]
+        }
+      }
+    },
+    "waiting_bench": {
+      "name": "Скамья",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/waiting_bench/front.png",
+          "size": [
+            32,
+            29
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/waiting_bench/side.png",
+          "size": [
+            16,
+            45
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "archive_shelf": {
+      "name": "Архивная секция",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/archive_shelf/front.png",
+          "size": [
+            64,
+            44
+          ],
+          "footprint": [
+            4,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/archive_shelf/side.png",
+          "size": [
+            16,
+            92
+          ],
+          "footprint": [
+            1,
+            4
+          ]
+        }
+      }
+    },
+    "rolltop": {
+      "name": "Письменный стол",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/rolltop/front.png",
+          "size": [
+            64,
+            61
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/rolltop/side.png",
+          "size": [
+            32,
+            93
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        }
+      }
+    },
+    "guest_book": {
+      "name": "Консоль с гостевой книгой",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/guest_book/front.png",
+          "size": [
+            32,
+            33
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/guest_book/side.png",
+          "size": [
+            16,
+            49
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "card_index": {
+      "name": "Картотека",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/card_index/front.png",
+          "size": [
+            16,
+            46
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/card_index/side.png",
+          "size": [
+            16,
+            46
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "floor_clock_narrow": {
+      "name": "Узкие напольные часы",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/floor_clock_narrow/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/floor_clock_narrow/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "floor_clock_wide": {
+      "name": "Широкие напольные часы",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/floor_clock_wide/front.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/floor_clock_wide/side.png",
+          "size": [
+            16,
+            64
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "bar_counter": {
+      "name": "Барная стойка · прямой модуль",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/bar_counter/front.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/bar_counter/side.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "bar_corner": {
+      "name": "Барная стойка · угловой модуль",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/bar_corner/front.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/bar_corner/side.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "bar_corner_reverse": {
+      "name": "Барная стойка · обратный угловой модуль",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/bar_corner_reverse/front.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/bar_corner_reverse/side.png",
+          "size": [
+            16,
+            34
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "bar_service": {
+      "name": "Барная стойка · бутылки и бокалы",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/bar_service/front.png",
+          "size": [
+            16,
+            43
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/bar_service/side.png",
+          "size": [
+            16,
+            43
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "bar_stool": {
+      "name": "Барный табурет",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/bar_stool/front.png",
+          "size": [
+            16,
+            30
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/bar_stool/side.png",
+          "size": [
+            16,
+            30
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "operating_table": {
+      "name": "Операционный стол",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/operating_table/front.png",
+          "size": [
+            48,
+            68
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/operating_table/side.png",
+          "size": [
+            48,
+            62
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "clinical_trolley": {
+      "name": "Тележка с инструментами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/clinical_trolley/front.png",
+          "size": [
+            32,
+            40
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/clinical_trolley/side.png",
+          "size": [
+            16,
+            56
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "clinical_scrub_sink": {
+      "name": "Мойка для рук",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/clinical_scrub_sink/front.png",
+          "size": [
+            32,
+            43
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/clinical_scrub_sink/side.png",
+          "size": [
+            16,
+            59
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "clinical_iv_stand": {
+      "name": "Стойка для капельницы",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/clinical_iv_stand/front.png",
+          "size": [
+            16,
+            52
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/clinical_iv_stand/side.png",
+          "size": [
+            16,
+            52
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "clinical_cabinet": {
+      "name": "Шкаф для стерильных материалов",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/clinical_cabinet/front.png",
+          "size": [
+            32,
+            56
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/clinical_cabinet/side.png",
+          "size": [
+            16,
+            72
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_wardian_case": {
+      "name": "Стеклянная витрина с папоротником",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_wardian_case/front.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_wardian_case/side.png",
+          "size": [
+            16,
+            64
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_potting_bench": {
+      "name": "Стол для пересадки",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_potting_bench/front.png",
+          "size": [
+            48,
+            43
+          ],
+          "footprint": [
+            3,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_potting_bench/side.png",
+          "size": [
+            16,
+            75
+          ],
+          "footprint": [
+            1,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cask": {
+      "name": "Бочка для дождевой воды",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cask/front.png",
+          "size": [
+            16,
+            36
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cask/side.png",
+          "size": [
+            16,
+            36
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_seed_crates": {
+      "name": "Подписанные ящики для рассады",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_seed_crates/front.png",
+          "size": [
+            32,
+            26
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_seed_crates/side.png",
+          "size": [
+            16,
+            42
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cloche": {
+      "name": "Папоротник под колпаком",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cloche/front.png",
+          "size": [
+            16,
+            38
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cloche/side.png",
+          "size": [
+            16,
+            38
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_grafted_rose": {
+      "name": "Привитая роза с подвязкой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_grafted_rose/front.png",
+          "size": [
+            16,
+            49
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_grafted_rose/side.png",
+          "size": [
+            16,
+            49
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cart": {
+      "name": "Тачка с землёй",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cart/front.png",
+          "size": [
+            32,
+            30
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cart/side.png",
+          "size": [
+            16,
+            46
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_bed_2x3": {
+      "name": "Открытая грядка 2 × 3",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_2x3/front.png",
+          "size": [
+            32,
+            60
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_2x3/side.png",
+          "size": [
+            48,
+            44
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cold_frame_2x3": {
+      "name": "Мини-парник 2 × 3",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_2x3/front.png",
+          "size": [
+            32,
+            72
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_2x3/side.png",
+          "size": [
+            48,
+            56
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_bed_2x2": {
+      "name": "Открытая грядка 2 × 2",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_2x2/front.png",
+          "size": [
+            32,
+            44
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_2x2/side.png",
+          "size": [
+            32,
+            44
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cold_frame_2x2": {
+      "name": "Мини-парник 2 × 2",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_2x2/front.png",
+          "size": [
+            32,
+            56
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_2x2/side.png",
+          "size": [
+            32,
+            56
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_bed_3x3": {
+      "name": "Открытая грядка 3 × 3",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_3x3/front.png",
+          "size": [
+            48,
+            60
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_3x3/side.png",
+          "size": [
+            48,
+            60
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cold_frame_3x3": {
+      "name": "Мини-парник 3 × 3",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_3x3/front.png",
+          "size": [
+            48,
+            72
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_3x3/side.png",
+          "size": [
+            48,
+            72
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_bed_2x4": {
+      "name": "Открытая грядка 2 × 4",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_2x4/front.png",
+          "size": [
+            32,
+            76
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_bed_2x4/side.png",
+          "size": [
+            64,
+            44
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_cold_frame_2x4": {
+      "name": "Мини-парник 2 × 4",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_2x4/front.png",
+          "size": [
+            32,
+            88
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_cold_frame_2x4/side.png",
+          "size": [
+            64,
+            56
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_recording_desk": {
+      "name": "Стол с диктофоном и планами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/alpina_recording_desk/front.png",
+          "size": [
+            48,
+            49
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/alpina_recording_desk/side.png",
+          "size": [
+            32,
+            65
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_tape_case": {
+      "name": "Ящик с подписанными кассетами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/alpina_tape_case/front.png",
+          "size": [
+            32,
+            26
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/alpina_tape_case/side.png",
+          "size": [
+            16,
+            42
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_talisman_cloth": {
+      "name": "Талисман с винным лоскутом",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/alpina_talisman_cloth/front.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/alpina_talisman_cloth/side.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_talisman_keys": {
+      "name": "Талисман со старыми ключами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/alpina_talisman_keys/front.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/alpina_talisman_keys/side.png",
+          "size": [
+            16,
+            41
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_talisman_wire": {
+      "name": "Талисман с проволочным глазом",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/alpina_talisman_wire/front.png",
+          "size": [
+            32,
+            41
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/alpina_talisman_wire/side.png",
+          "size": [
+            16,
+            57
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_rose_long_bed": {
+      "name": "Длинная грядка с розами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_long_bed/front.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_long_bed/side.png",
+          "size": [
+            64,
+            48
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_rose_mixed_bed": {
+      "name": "Грядка с розами и папоротником",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_mixed_bed/front.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_mixed_bed/side.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_mixed_bed/front_damaged.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_mixed_bed/side_damaged.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_rose_standard": {
+      "name": "Роза на штамбе",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_standard/front.png",
+          "size": [
+            16,
+            64
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_standard/side.png",
+          "size": [
+            16,
+            64
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_rose_table": {
+      "name": "Консоль для обрезки роз",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_table/front.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_table/side.png",
+          "size": [
+            16,
+            80
+          ],
+          "footprint": [
+            1,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_rose_cabinet": {
+      "name": "Витрина с отдельным кустом",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_cabinet/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_rose_cabinet/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_nursery_bench": {
+      "name": "Длинный стол для пересадки",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bench/front.png",
+          "size": [
+            64,
+            48
+          ],
+          "footprint": [
+            4,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bench/side.png",
+          "size": [
+            16,
+            96
+          ],
+          "footprint": [
+            1,
+            4
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bench/front_damaged.png",
+          "size": [
+            64,
+            48
+          ],
+          "footprint": [
+            4,
+            1
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bench/side_damaged.png",
+          "size": [
+            16,
+            96
+          ],
+          "footprint": [
+            1,
+            4
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_nursery_tray": {
+      "name": "Лоток с ячейками рассады",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_tray/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_tray/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_nursery_bed": {
+      "name": "Открытая грядка с рассадой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bed/front.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bed/side.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bed/front_damaged.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_bed/side_damaged.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_nursery_cold_frame": {
+      "name": "Стеклянный мини-парник",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_cold_frame/front.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_cold_frame/side.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_nursery_long_frame": {
+      "name": "Длинный стеклянный мини-парник",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_long_frame/front.png",
+          "size": [
+            32,
+            96
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_long_frame/side.png",
+          "size": [
+            64,
+            64
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_long_frame/front_damaged.png",
+          "size": [
+            32,
+            96
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_long_frame/side_damaged.png",
+          "size": [
+            64,
+            64
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_nursery_crates": {
+      "name": "Подписанные ящики для рассады",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_crates/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_nursery_crates/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_water_small_bed": {
+      "name": "Грядка мелиссы и садовых трав",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_small_bed/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_small_bed/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_small_bed/front_damaged.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_small_bed/side_damaged.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_water_long_bed": {
+      "name": "Длинная грядка трав",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_long_bed/front.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_long_bed/side.png",
+          "size": [
+            64,
+            48
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_water_barrel": {
+      "name": "Бочка для дождевой воды",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_barrel/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_barrel/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_barrel/front_damaged.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_barrel/side_damaged.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_water_cistern": {
+      "name": "Стеклянный резервуар для полива",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_cistern/front.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_cistern/side.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_cistern/front_damaged.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_cistern/side_damaged.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_water_can": {
+      "name": "Лейка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_can/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_can/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_can/front_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_water_can/side_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_night_bed": {
+      "name": "Грядка белых ночных цветов",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_bed/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_bed/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_night_case": {
+      "name": "Большая витрина с папоротником",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_case/front.png",
+          "size": [
+            48,
+            80
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_case/side.png",
+          "size": [
+            48,
+            80
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_night_cloches": {
+      "name": "Столик с двумя колпаками",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_cloches/front.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_cloches/side.png",
+          "size": [
+            16,
+            64
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_night_lamp": {
+      "name": "Столик с лампой для осмотра",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_lamp/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_lamp/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_night_specimen": {
+      "name": "Высокий стеклянный колпак",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_specimen/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_specimen/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_specimen/front_damaged.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_night_specimen/side_damaged.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_storm_roses": {
+      "name": "Сохранённая грядка роз",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_roses/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_roses/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_storm_herbs": {
+      "name": "Сохранённая грядка трав",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_herbs/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_herbs/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_storm_frame": {
+      "name": "Парник с заменённой вставкой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_frame/front.png",
+          "size": [
+            32,
+            96
+          ],
+          "footprint": [
+            2,
+            4
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_frame/side.png",
+          "size": [
+            64,
+            64
+          ],
+          "footprint": [
+            4,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_storm_bench": {
+      "name": "Рабочий стол с тканью и горшками",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_bench/front.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_bench/side.png",
+          "size": [
+            16,
+            80
+          ],
+          "footprint": [
+            1,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_storm_boards": {
+      "name": "Запасные доски для ремонта",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_boards/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/greenhouse_concept_storm_boards/side.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_tea_table": {
+      "name": "Стол на двоих",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_tea_table/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_tea_table/side.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_stool": {
+      "name": "Деревянный табурет",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_stool/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_stool/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_firewood": {
+      "name": "Ящик с дровами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_firewood/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_firewood/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_island": {
+      "name": "Разделочный остров",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_island/front.png",
+          "size": [
+            48,
+            64
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_island/side.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_pantry": {
+      "name": "Открытая полка для припасов",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_pantry/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_pantry/side.png",
+          "size": [
+            16,
+            80
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_crates": {
+      "name": "Ящики для припасов",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_crates/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_crates/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_repair_bench": {
+      "name": "Ремонтная лавка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_repair_bench/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_repair_bench/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_bucket": {
+      "name": "Эмалированное ведро",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_bucket/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_bucket/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_metal_rack": {
+      "name": "Эмалированный стеллаж",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_metal_rack/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_metal_rack/side.png",
+          "size": [
+            16,
+            80
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_cart": {
+      "name": "Кухонная тележка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_cart/front.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_cart/side.png",
+          "size": [
+            16,
+            48
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_glazed_buffet": {
+      "name": "Застеклённый буфет",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_glazed_buffet/front.png",
+          "size": [
+            48,
+            80
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_glazed_buffet/side.png",
+          "size": [
+            32,
+            96
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_herb_table": {
+      "name": "Стол для разбора трав",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_herb_table/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_herb_table/side.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_herb_cupboard": {
+      "name": "Шкаф для трав и припасов",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/kitchen_herb_cupboard/front.png",
+          "size": [
+            32,
+            64
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/kitchen_herb_cupboard/side.png",
+          "size": [
+            16,
+            80
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "electrical_locker": {
+      "name": "Шкаф электрика",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/electrical_locker/front.png",
+          "size": [
+            32,
+            34
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/electrical_locker/side.png",
+          "size": [
+            16,
+            50
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "electrical_transformer": {
+      "name": "Запасной трансформатор",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/electrical_transformer/front.png",
+          "size": [
+            32,
+            23
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/objects/electrical_transformer/side.png",
+          "size": [
+            16,
+            39
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "med_bedside_table": {
+      "name": "Прикроватная тумба",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/med_bedside_table/front.png",
+          "size": [
+            16,
+            35
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "med_recovery_bed": {
+      "name": "Палатная койка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/med_recovery_bed/front.png",
+          "size": [
+            32,
+            80
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "med_preop_locker": {
+      "name": "Санитарный шкаф",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/med_preop_locker/front.png",
+          "size": [
+            16,
+            57
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "med_linen_rack": {
+      "name": "Стеллаж с бельём и футляром",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/objects/med_linen_rack/front.png",
+          "size": [
+            32,
+            44
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    }
+  },
+  "floor_objects": {
+    "debris_1x1": {
+      "name": "Мусор на полу 1 × 1",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/debris_1x1/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/debris_1x1/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "debris_1x2": {
+      "name": "Мусор на полу 1 × 2",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/debris_1x2/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/debris_1x2/side.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "debris_2x1": {
+      "name": "Мусор на полу 2 × 1",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/debris_2x1/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/debris_2x1/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "debris_2x2": {
+      "name": "Мусор на полу 2 × 2",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/debris_2x2/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/debris_2x2/side.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "darkroom_rubber_mat": {
+      "name": "Резиновая дорожка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_rubber_mat/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_rubber_mat/side.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "darkroom_drain": {
+      "name": "Решётка слива",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_drain/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_drain/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "darkroom_loose_prints": {
+      "name": "Снимки на полу",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_loose_prints/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_loose_prints/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "darkroom_chemical_spill": {
+      "name": "Пролитый раствор",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_chemical_spill/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/darkroom_chemical_spill/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "cemetery_wreath": {
+      "name": "Венок",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/cemetery_wreath/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/cemetery_wreath/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_petals": {
+      "name": "Опавшие лепестки",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/cemetery_petals/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/cemetery_petals/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "cemetery_broken_pavers": {
+      "name": "Обломки плит",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/cemetery_broken_pavers/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/cemetery_broken_pavers/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "clinical_drain": {
+      "name": "Напольный слив",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/clinical_drain/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/clinical_drain/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "clinical_mat": {
+      "name": "Резиновый коврик",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/clinical_mat/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/clinical_mat/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_grate": {
+      "name": "Решётка для стока воды",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_grate/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_grate/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_moss": {
+      "name": "Мох вдоль доски",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_moss/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_moss/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_wet_patch": {
+      "name": "Влажный след под поливом",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_wet_patch/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_wet_patch/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_pot_chips": {
+      "name": "Черепки терракотового горшка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_pot_chips/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_pot_chips/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_wet_labels": {
+      "name": "Намокшие этикетки",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_wet_labels/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_wet_labels/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_hose": {
+      "name": "Свёрнутый поливочный шланг",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_hose/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_hose/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_muddy_tracks": {
+      "name": "Следы садовых ботинок",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_muddy_tracks/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_muddy_tracks/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_seed_husks": {
+      "name": "Рассыпанные семена и шелуха",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_seed_husks/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_seed_husks/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_scraps": {
+      "name": "Обрывки записей",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/alpina_scraps/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/alpina_scraps/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_scatter": {
+      "name": "Разбросанные листы",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/alpina_scatter/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/alpina_scatter/side.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_plans": {
+      "name": "Забракованные планы",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/alpina_plans/front.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/alpina_plans/side.png",
+          "size": [
+            32,
+            48
+          ],
+          "footprint": [
+            2,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_chalk": {
+      "name": "Меловая отметка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/alpina_chalk/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/alpina_chalk/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_cassette": {
+      "name": "Кассета с оборванной лентой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/alpina_cassette/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/alpina_cassette/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "alpina_false_door": {
+      "name": "Обведённый мелом дверной проём",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/alpina_false_door/front.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/alpina_false_door/side.png",
+          "size": [
+            48,
+            48
+          ],
+          "footprint": [
+            3,
+            3
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_water_drain": {
+      "name": "Решётка для стока воды",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_concept_water_drain/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_concept_water_drain/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_concept_water_drain/front_damaged.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_concept_water_drain/side_damaged.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "greenhouse_concept_storm_shards": {
+      "name": "Керамические осколки",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_concept_storm_shards/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/greenhouse_concept_storm_shards/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_wet_patch": {
+      "name": "Влажный след под трубой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/kitchen_wet_patch/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/kitchen_wet_patch/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_ceramic_chips": {
+      "name": "Рассыпанные черепки кафеля",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/kitchen_ceramic_chips/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/kitchen_ceramic_chips/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "kitchen_runner": {
+      "name": "Коврик у рабочей линии",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/kitchen_runner/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/kitchen_runner/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      },
+      "frames": 1
+    },
+    "electrical_coil": {
+      "name": "Бухта кабеля",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/electrical_coil/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "electrical_grate": {
+      "name": "Кабельная решётка",
+      "frames": 1,
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/floor_objects/electrical_grate/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ]
+        },
+        "side": {
+          "sprite": "Props/Sprites/floor_objects/electrical_grate/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "wall_objects": {
+    "mirror": {
+      "name": "Зеркало",
+      "views": {
+        "1x2_intact": {
+          "sprite": "Props/Sprites/wall_objects/mirror/1x2_intact.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "1x2_broken": {
+          "sprite": "Props/Sprites/wall_objects/mirror/1x2_broken.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "2x2_intact": {
+          "sprite": "Props/Sprites/wall_objects/mirror/2x2_intact.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "2x2_broken": {
+          "sprite": "Props/Sprites/wall_objects/mirror/2x2_broken.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "pipe": {
+      "name": "Настенная труба",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/pipe/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        },
+        "3x1": {
+          "sprite": "Props/Sprites/wall_objects/pipe/3x1.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        },
+        "4x1": {
+          "sprite": "Props/Sprites/wall_objects/pipe/4x1.png",
+          "size": [
+            64,
+            16
+          ],
+          "footprint": [
+            4,
+            1
+          ],
+          "frames": 1
+        },
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/pipe/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "3x2": {
+          "sprite": "Props/Sprites/wall_objects/pipe/3x2.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        },
+        "4x2": {
+          "sprite": "Props/Sprites/wall_objects/pipe/4x2.png",
+          "size": [
+            64,
+            32
+          ],
+          "footprint": [
+            4,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "sconce": {
+      "name": "Настенное бра",
+      "views": {
+        "broken": {
+          "sprite": "Props/Sprites/wall_objects/sconce/broken.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        },
+        "lit": {
+          "sprite": "Props/Sprites/wall_objects/sconce/lit.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "wall_coat_rack": {
+      "name": "Настенная вешалка",
+      "views": {
+        "1x2": {
+          "sprite": "Props/Sprites/wall_objects/wall_coat_rack/1x2.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/wall_coat_rack/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "investigation_notes": {
+      "name": "Записки с нитками",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/investigation_notes/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "passage_lamp": {
+      "name": "Настенная лампа",
+      "views": {
+        "lit": {
+          "sprite": "Props/Sprites/wall_objects/passage_lamp/lit.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "round_window": {
+      "name": "Круглое окно",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/round_window/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "mari_window": {
+      "name": "Окно Мари",
+      "views": {
+        "3x2": {
+          "sprite": "Props/Sprites/wall_objects/mari_window/3x2.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 40
+        }
+      }
+    },
+    "clinical_xray_viewer": {
+      "name": "Панель для рентгеновских снимков",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/clinical_xray_viewer/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        },
+        "3x2": {
+          "sprite": "Props/Sprites/wall_objects/clinical_xray_viewer/3x2.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "clinical_oxygen_panel": {
+      "name": "Настенная панель с разъёмами",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/clinical_oxygen_panel/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "clinical_chart": {
+      "name": "Карта пациента",
+      "views": {
+        "1x1": {
+          "sprite": "Props/Sprites/wall_objects/clinical_chart/1x1.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_vent": {
+      "name": "Фрамуга",
+      "views": {
+        "2x2_closed": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_vent/2x2_closed.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "2x2_open": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_vent/2x2_open.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_gauge": {
+      "name": "Термометр и гигрометр",
+      "views": {
+        "1x2": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_gauge/1x2.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_manifold": {
+      "name": "Медная разводка с вентилями",
+      "views": {
+        "3x1": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_manifold/3x1.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_tags": {
+      "name": "Доска с бирками растений",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_tags/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_seed_shelf": {
+      "name": "Полка с пакетами семян",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_seed_shelf/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_wall_trellis": {
+      "name": "Шпалера с побегами",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_wall_trellis/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_climbing_rose": {
+      "name": "Шпалера с плетистой розой",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_climbing_rose/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_moth_box": {
+      "name": "Витрина с ночной бабочкой",
+      "views": {
+        "1x1": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_moth_box/1x1.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_herb_rack": {
+      "name": "Сушилка для трав",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_herb_rack/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_wall_ivy": {
+      "name": "Плющ в углу стены",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_wall_ivy/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_shade_crank": {
+      "name": "Рукоять затеняющей шторы",
+      "views": {
+        "1x2": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_shade_crank/1x2.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_bell": {
+      "name": "Садовый колокольчик",
+      "views": {
+        "1x1": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_bell/1x1.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "alpina_investigation_board": {
+      "name": "Доска с двумя версиями особняка",
+      "views": {
+        "5x2": {
+          "sprite": "Props/Sprites/wall_objects/alpina_investigation_board/5x2.png",
+          "size": [
+            80,
+            32
+          ],
+          "footprint": [
+            5,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "alpina_repeat_photos": {
+      "name": "Три снимка одной двери",
+      "views": {
+        "3x2": {
+          "sprite": "Props/Sprites/wall_objects/alpina_repeat_photos/3x2.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "alpina_tallies": {
+      "name": "Зарубки на стене",
+      "views": {
+        "1x2": {
+          "sprite": "Props/Sprites/wall_objects/alpina_tallies/1x2.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_rose_trellis": {
+      "name": "Широкая шпалера с розами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_trellis/front.png",
+          "size": [
+            80,
+            32
+          ],
+          "footprint": [
+            5,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_trellis/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_trellis/front_damaged.png",
+          "size": [
+            80,
+            32
+          ],
+          "footprint": [
+            5,
+            2
+          ],
+          "frames": 1
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_trellis/side_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_rose_sconce": {
+      "name": "Янтарный фонарь",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_sconce/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_sconce/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_sconce/front_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_sconce/side_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_rose_tags": {
+      "name": "Доска с бирками роз",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_tags/front.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_tags/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_tags/front_damaged.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_rose_tags/side_damaged.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_nursery_tools": {
+      "name": "Рейка с садовыми инструментами",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_tools/front.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_tools/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_nursery_seeds": {
+      "name": "Полка с пакетами семян",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_seeds/front.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_seeds/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_nursery_gauge": {
+      "name": "Прибор учёта температуры и влажности",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_gauge/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_gauge/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_gauge/front_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_nursery_gauge/side_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_water_pipe": {
+      "name": "Труба с тремя вентилями",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_pipe/front.png",
+          "size": [
+            64,
+            32
+          ],
+          "footprint": [
+            4,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_pipe/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_pipe/front_damaged.png",
+          "size": [
+            64,
+            32
+          ],
+          "footprint": [
+            4,
+            2
+          ],
+          "frames": 1
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_pipe/side_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_water_gutter": {
+      "name": "Жёлоб конденсата с отводом",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_gutter/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_gutter/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_water_hose": {
+      "name": "Шланг на настенном крюке",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_hose/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_water_hose/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_night_vent": {
+      "name": "Лунная фрамуга",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_vent/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_vent/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "front_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_vent/front_damaged.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side_damaged": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_vent/side_damaged.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_night_specimens": {
+      "name": "Полка с пробирками и бирками",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_specimens/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_specimens/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_night_moth": {
+      "name": "Рамка с ночной бабочкой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_moth/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_night_moth/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_storm_window": {
+      "name": "Треснувшая фрамуга",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_storm_window/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_storm_window/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_storm_blind": {
+      "name": "Заплатанная свёрнутая штора",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_storm_blind/front.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_storm_blind/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "greenhouse_concept_storm_bell": {
+      "name": "Колокольчик у притвора",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_storm_bell/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/greenhouse_concept_storm_bell/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_cup_rail": {
+      "name": "Рейка с чашками",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_cup_rail/front.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_cup_rail/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_utensil_rail": {
+      "name": "Рейка с половниками и лопатками",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_utensil_rail/front.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_utensil_rail/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_service_shelf": {
+      "name": "Настенная полка с посудой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_service_shelf/front.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_service_shelf/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_patched_pipe": {
+      "name": "Труба с ремонтной латкой",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_patched_pipe/front.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_patched_pipe/side.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_wall_lamp": {
+      "name": "Кухонное бра",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_wall_lamp/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "front_off": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_wall_lamp/front_off.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_wall_lamp/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "side_off": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_wall_lamp/side_off.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_herb_rail": {
+      "name": "Сушилка для трав",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_herb_rail/front.png",
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_herb_rail/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_towel_peg": {
+      "name": "Крючок с полотенцем",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_towel_peg/front.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        },
+        "side": {
+          "sprite": "Props/Sprites/wall_objects/kitchen_towel_peg/side.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "electrical_panel_1": {
+      "name": "Настенный щиток №1",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/electrical_panel_1/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 6
+        }
+      }
+    },
+    "electrical_panel_2": {
+      "name": "Настенный щиток №2",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/electrical_panel_2/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 6
+        }
+      }
+    },
+    "electrical_vent": {
+      "name": "Настенная решётка",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/wall_objects/electrical_vent/front.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_cage_sconce": {
+      "name": "Бра в защитной решётке",
+      "views": {
+        "1x1": {
+          "sprite": "Props/Sprites/wall_objects/med_cage_sconce/1x1.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_towel_rail": {
+      "name": "Держатель с полотенцами",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/med_towel_rail/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_wall_basin": {
+      "name": "Подвесная раковина",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/med_wall_basin/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_mask_box": {
+      "name": "Диспенсер масок",
+      "views": {
+        "1x2": {
+          "sprite": "Props/Sprites/wall_objects/med_mask_box/1x2.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_glove_box": {
+      "name": "Диспенсер перчаток",
+      "views": {
+        "1x2": {
+          "sprite": "Props/Sprites/wall_objects/med_glove_box/1x2.png",
+          "size": [
+            16,
+            32
+          ],
+          "footprint": [
+            1,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_dial_phone": {
+      "name": "Дисковый телефон",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/wall_objects/med_dial_phone/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "med_bed_services": {
+      "name": "Панель над койкой",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/wall_objects/med_bed_services/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    }
+  },
+  "hanging_objects": {
+    "photo_line": {
+      "name": "Полароиды на прищепках",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/hanging_objects/photo_line/photo_line_2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        },
+        "3x1": {
+          "sprite": "Props/Sprites/hanging_objects/photo_line/photo_line_3x1.png",
+          "size": [
+            48,
+            16
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "frames": 1
+        },
+        "4x1": {
+          "sprite": "Props/Sprites/hanging_objects/photo_line/photo_line_4x1.png",
+          "size": [
+            64,
+            16
+          ],
+          "footprint": [
+            4,
+            1
+          ],
+          "frames": 1
+        },
+        "6x1": {
+          "sprite": "Props/Sprites/hanging_objects/photo_line/photo_line_6x1.png",
+          "size": [
+            96,
+            16
+          ],
+          "footprint": [
+            6,
+            1
+          ],
+          "frames": 1
+        },
+        "6x1_double": {
+          "sprite": "Props/Sprites/hanging_objects/photo_line/photo_line_6x1_double.png",
+          "size": [
+            96,
+            16
+          ],
+          "footprint": [
+            6,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "safelight": {
+      "name": "Красный фонарь",
+      "views": {
+        "2x1": {
+          "sprite": "Props/Sprites/hanging_objects/safelight/2x1.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        },
+        "2x1_unlit": {
+          "sprite": "Props/Sprites/hanging_objects/safelight/2x1_unlit.png",
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "cobweb": {
+      "name": "Паутина",
+      "views": {
+        "1x1": {
+          "sprite": "Props/Sprites/hanging_objects/cobweb/1x1.png",
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1
+        },
+        "2x2": {
+          "sprite": "Props/Sprites/hanging_objects/cobweb/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "clinical_surgical_light": {
+      "name": "Операционный светильник",
+      "views": {
+        "2x2": {
+          "sprite": "Props/Sprites/hanging_objects/clinical_surgical_light/2x2.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    },
+    "kitchen_pendant": {
+      "name": "Подвесной светильник кухни",
+      "views": {
+        "front": {
+          "sprite": "Props/Sprites/hanging_objects/kitchen_pendant/front.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        },
+        "front_off": {
+          "sprite": "Props/Sprites/hanging_objects/kitchen_pendant/front_off.png",
+          "size": [
+            32,
+            32
+          ],
+          "footprint": [
+            2,
+            2
+          ],
+          "frames": 1
+        }
+      }
+    }
+  }
+}

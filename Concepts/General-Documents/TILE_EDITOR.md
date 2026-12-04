@@ -2,7 +2,7 @@
 
 ## Абстрактный редактор
 
-Откройте `output/mansion-map-editor.html` из папки проекта. Он загружает тайловый план обоих этажей из `assets/exploration/editor-plan.js`. Геометрия игровой карты и стартовый план берутся из `tools/exploration/sources/courtyard/abstract-plan.json`. Файл `plan-routes.json` в той же папке задаёт привязки дверей, лестниц, сюжетных проходов и перенесённых предметов.
+Откройте `Output/mansion-map-editor.html` из папки проекта. Он загружает тайловый план обоих этажей из `Assets/Mansion/Maps/editor-plan.js`. Геометрия игровой карты и стартовый план берутся из `Tools/Exploration/sources/courtyard/abstract-plan.json`. Файл `plan-routes.json` в той же папке задаёт привязки дверей, лестниц, сюжетных проходов и перенесённых предметов.
 
 Карандаш, заливка и прямоугольное выделение меняют план. **Скачать правки JSON** выгружает изменённые клетки и подписи обоих этажей с номером исходной ревизии. Этот файл можно передать для внесения правок в исходники. Координаты в выгрузке начинаются с нуля, а `padding` указывает отступ до тех же клеток в игровом `.tmj`. **Открыть файл** принимает правки текущей ревизии и полные снимки карты. Браузер сохраняет черновики для каждой ревизии.
 
@@ -39,11 +39,11 @@
 
 ## Где лежат карты и объекты
 
-Карты лежат в `assets/exploration/rooms`. В дистрибутиве редактора эта папка находится рядом с приложением. Рабочий файл первого этажа — `mansion_courtyard_320.tmj`, второго — `mansion_courtyard_attic_320.tmj`.
+Карты лежат в `Assets/Mansion/Maps`. В дистрибутиве редактора эта папка находится рядом с приложением. Рабочий файл первого этажа — `mansion_courtyard_320.tmj`, второго — `mansion_courtyard_attic_320.tmj`.
 
-В самом `.tmj` хранятся тайлы, координаты и свойства экземпляров мебели, их коллизии, двери, лестницы, точки входа и свет. Мебель из общего каталога `assets/exploration/sprites/catalog.json` лежит в `assets/exploration/sprites/objects/<id>`. В каталоге указаны размеры кадра и основания для каждого ракурса. Один спрайт можно использовать для нескольких экземпляров.
+В самом `.tmj` хранятся тайлы, координаты и свойства экземпляров мебели, их коллизии, двери, лестницы, точки входа и свет. Мебель из общего каталога `Assets/Mansion/Props/Sprites/catalog.json` лежит в `Assets/Mansion/Props/Sprites/objects/<id>`. В каталоге указаны размеры кадра и основания для каждого ракурса. Один спрайт можно использовать для нескольких экземпляров.
 
-[Учебная карта сада](../../assets/exploration/outdoor_garden/planters.tmj) показывает клумбу с розами и грядку в двух состояниях. При повороте основание меняется с 3 × 1 на 1 × 3 клетки вокруг центральной клетки. Для сохранения отдельной раскладки используйте **Cmd/Ctrl+Shift+S**.
+[Учебная карта сада](../../Assets/Mansion/Locations/Garden/planters.tmj) показывает клумбу с розами и грядку в двух состояниях. При повороте основание меняется с 3 × 1 на 1 × 3 клетки вокруг центральной клетки. Для сохранения отдельной раскладки используйте **Cmd/Ctrl+Shift+S**.
 
 ## Сохранение и черновики
 
@@ -55,17 +55,17 @@
 
 ## Общая карта с игрой
 
-Файл `location-assets.txt` рядом с приложением задаёт папку ресурсов. В нём одна строка с абсолютным путём или путём относительно самого файла. В `output/dist/Development/` игра и редактор читают один файл с путём к рабочей папке `assets/` проекта.
+Файл `location-assets.txt` рядом с приложением задаёт папку ресурсов. В нём одна строка с абсолютным путём или путём относительно самого файла. В `Output/Dist/Development/` игра и редактор читают один файл с путём к рабочей папке `Assets/` проекта.
 
-При обычном запуске игра открывает `exploration/rooms/mansion_courtyard_320.tmj` из этой папки. После **Cmd/Ctrl+S** открытая в игре карта перечитывается автоматически. Если сейчас идёт диалог, ремонт или переход между этажами, обновление ждёт его завершения. **F5** принудительно перечитывает текущую карту. Новая позиция NPC появляется при обновлении карты, а новая точка старта игрока применяется при следующем запуске. Для разовой проверки можно указать игре `--assets DIR` или запустить обе программы с переменной среды `VZ_ASSETS`.
+При обычном запуске игра открывает `Mansion/Maps/mansion_courtyard_320.tmj` из этой папки. После **Cmd/Ctrl+S** открытая в игре карта перечитывается автоматически. Если сейчас идёт диалог, ремонт или переход между этажами, обновление ждёт его завершения. **F5** принудительно перечитывает текущую карту. Новая позиция NPC появляется при обновлении карты, а новая точка старта игрока применяется при следующем запуске. Для разовой проверки можно указать игре `--assets DIR` или запустить обе программы с переменной среды `VZ_ASSETS`.
 
 Игра ищет карты по исходным именам. Если вы сохранили вариант под другим именем, для проверки в игре поместите его на место исходного `.tmj` в копии рабочего набора ресурсов, затем запустите игру с этой папкой. Для совместимости с атласами удобнее сохранять варианты рядом с исходной картой.
 
 Чтобы пересобрать план и игровые карты, выполните по порядку:
 
 ```sh
-python3 tools/exploration/build_courtyard.py
-python3 tools/exploration/build_hall_atrium.py
+python3 Tools/Exploration/build_courtyard.py
+python3 Tools/Exploration/build_hall_atrium.py
 ```
 
 ## Сборка
@@ -77,7 +77,7 @@ cmake --preset macos-release
 cmake --build --preset macos-release --target locked_tile_editor
 ```
 
-Готовая программа лежит в `output/build/macos-release/tools/location_editor/locked_tile_editor.app`.
+Готовая программа лежит в `Output/Build/macos-release/Tools/Location-Editor/locked_tile_editor.app`.
 
 На Windows выполните команды в **Developer PowerShell for Visual Studio** с установленными CMake и Ninja:
 
@@ -86,12 +86,12 @@ cmake --preset windows-release
 cmake --build --preset windows-release --target locked_tile_editor
 ```
 
-Готовая программа лежит в `output/build/windows-release/tools/location_editor/locked_tile_editor.exe`.
+Готовая программа лежит в `Output/Build/windows-release/Tools/Location-Editor/locked_tile_editor.exe`.
 
 Чтобы собрать отдельную папку с программой, шрифтом и картами:
 
 ```sh
-cmake --install output/build/macos-release --component tile_editor --prefix output/dist/Editor/MacOS
+cmake --install Output/Build/macos-release --component tile_editor --prefix Output/Dist/Editor/MacOS
 ```
 
-На Windows укажите `output/build/windows-release` и `--prefix output/dist/Editor/Windows`.
+На Windows укажите `Output/Build/windows-release` и `--prefix Output/Dist/Editor/Windows`.

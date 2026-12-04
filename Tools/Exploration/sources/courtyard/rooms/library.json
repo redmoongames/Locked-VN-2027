@@ -1,0 +1,44 @@
+{
+  "name": "Библиотека",
+  "floor": "archive",
+  "wall": "parlor",
+  "vignette": "weak",
+  "props": [
+    {"furniture": "archive_shelf", "cell": [5, 8], "facing": "side"},
+    {"furniture": "archive_shelf", "cell": [12, 8], "facing": "side"},
+    {"furniture": "guest_book", "cell": [5, 2]},
+    {"wall_object": "investigation_notes", "variant": "2x2", "cell": [5, 0]}
+  ],
+  "wall_paintings": [
+    {"id": "library_beach_kite", "cell": [0, -0.5], "width": 3, "at": [1.5, 2.85],
+     "artwork": "Props/Library-Art/kite.png", "title": "A Favorable Wind",
+     "text": "Hoshi launched the kite. Max swears the wind was on his side until then."},
+    {"id": "library_beach_seashell", "cell": [3, -0.5], "width": 2, "at": [4, 2.85],
+     "artwork": "Props/Library-Art/seashell.png", "title": "Seashell Radio",
+     "text": "Max calls from the other end of the beach. Alpina reports excellent reception."},
+    {"id": "library_beach_crab", "cell": [11.25, -0.5], "width": 2, "at": [12.25, 2.85],
+     "artwork": "Props/Library-Art/crab.png", "title": "A Change of Shoes",
+     "text": "Max lost a sandal. Hoshi found the new owner."},
+    {"id": "library_beach_sunblock", "cell": [13.75, -0.5], "width": 2, "at": [14.75, 2.85],
+     "artwork": "Props/Library-Art/sunblock.png", "title": "Five-Star Sunblock",
+     "text": "Mari applied one coat of sunscreen and gave herself a star."}
+  ],
+  "wall_calls": [
+    {"id": "library_radio", "name": "Рация в креплении", "cell": [16, 0],
+     "sprite": "Locations/Courtyard/library_radio.png", "ring_vfx": "Locations/Courtyard/library_radio_signal.png",
+     "ring_condition": "library_call_pending", "emitter": [23, 14, "#ffd19d"],
+     "empty": {"name": "Пустое крепление рации", "sprite": "Locations/Courtyard/library_radio_dock.png"}}
+  ],
+  "rugs": [],
+  "lights": [
+    [3.4, 3.8, "#d5b080", 52, 1.25],
+    [13.2, 3.8, "#d5b080", 52, 1.25],
+    [8.4, 4.35, "#c4badf", 52, 1.27],
+    [10, 11.1, "#be9273", 48, 1.12]
+  ],
+  "inspect": [
+    {"id": "archive_ledger", "at": [5.9, 3.65], "name": "Archive journal", "text": "The journal shows a plan of the back courtyard. Alpina circled her room in ink."},
+    {"id": "library_radio", "at": [17, 2.8], "name": "Answer and take the radio",
+     "action": "take_radio", "condition": "library_call_pending"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "reality": {
+    "prologue": {
+      "speaker": "Max",
+      "lines": [
+        "The last thing I remember is my phone lighting up on the table.",
+        "I reached for it. Then everything went quiet."
+      ],
+      "exit": "mansion"
+    },
+    "awakening": {
+      "speaker": "Nurse",
+      "lines": [
+        "Max? Can you hear me?",
+        ["Max", "Yes. I can hear you."],
+        "We’re at the hospital. I’ll let the doctor know you’re awake."
+      ],
+      "exit": "title"
+    },
+    "hospital_epilogue": {
+      "speaker": "Doctor",
+      "lines": ["He passed away this morning. He never woke up."],
+      "exit": "title"
+    }
+  }
+}

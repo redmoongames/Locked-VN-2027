@@ -1,0 +1,38 @@
+{
+  "name": "Операционная",
+  "floor": "clinical",
+  "wall": "clinical",
+  "vignette": "weak",
+  "props": [
+    {"furniture": "operating_table", "cell": [4, 2]},
+    {"furniture": "clinical_cabinet", "cell": [1, 2]},
+    {"furniture": "clinical_scrub_sink", "cell": [11, 2]},
+    {"furniture": "clinical_iv_stand", "cell": [3, 3]},
+    {"furniture": "clinical_trolley", "cell": [7, 4]},
+    {"floor_object": "clinical_mat", "cell": [6, 5]},
+    {"floor_object": "clinical_drain", "cell": [8, 5]},
+    {"wall_object": "clinical_xray_viewer", "variant": "3x2", "cell": [3, 0]},
+    {"wall_object": "clinical_chart", "variant": "1x1", "cell": [5, 0]},
+    {"wall_object": "clinical_oxygen_panel", "variant": "2x1", "cell": [6, 0]},
+    {"hanging_object": "clinical_surgical_light", "variant": "2x2", "cell": [4, 0.65]},
+    {"wall_object": "med_cage_sconce", "variant": "1x1", "cell": [16, 0], "editor_id": "phone_sconce"}
+  ],
+  "wall_calls": [
+    {"id": "operating_payphone", "name": "Настенный телефон", "cell": [15, 0],
+     "sprite": "Props/Sprites/wall_objects/med_dial_phone/2x2.png", "ring_vfx": "Locations/Courtyard/payphone_ring.png",
+     "ring_condition": "payphone_call_pending", "emitter": [23, 6, "#ffc0a2"]}
+  ],
+  "lights": [
+    [5, 3.6, "#b8d5ca", 63, 1.75],
+    [2, 1.15, "#aed3ce", 46, 1.4],
+    [11.5, 3.25, "#91bfaf", 40, 0.95],
+    [0.7, 6, "#c8bfaa", 29, 0.58]
+  ],
+  "inspect": [
+    {"id": "operating_payphone", "at": [16, 2.8], "name": "Pick up the phone",
+     "action": "answer_payphone", "condition": "payphone_call_pending", "speaker": "Alpina · phone",
+     "dialogue": ["Max? It’s Alpina. Follow the corridor to the library and pick up the radio. I’ll be listening."]},
+    {"id": "operating_table", "at": [5.25, 5.2], "name": "Operating table", "text": "The sheet on the table is rumpled. The lamp above it hums softly."},
+    {"id": "clinical_chart", "at": [5.45, 2.45], "name": "Patient chart", "text": "Only a gray eraser smudge remains on the name line."}
+  ]
+}

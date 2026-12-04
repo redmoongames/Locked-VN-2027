@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "coordinates": {
+    "origin": "top-left",
+    "units": "px at 1:1",
+    "canvas": [
+      960,
+      420
+    ],
+    "floorY": 402,
+    "singleFigureAxisX": 480,
+    "lineupAxesX": [
+      176,
+      480,
+      784
+    ],
+    "crop": {
+      "x": 240,
+      "y": 0,
+      "width": 480,
+      "height": 270,
+      "rightExclusive": 720,
+      "bottomExclusive": 270
+    },
+    "viewsDegrees": [
+      0,
+      90
+    ]
+  },
+  "commonHeadLevelsFromCrownY": {
+    "crown": 0,
+    "brows": 26,
+    "pupils": 36,
+    "ears": 40,
+    "noseTip": 46,
+    "mouthCenter": 51,
+    "chin": 58
+  },
+  "characters": {
+    "Alpina": {
+      "name": "Альпина",
+      "hairCrownY": 30,
+      "baldCrownY": 38,
+      "baldHeight": 364,
+      "gameHeightWithHair": 240,
+      "baldLevelsY": {
+        "pixel-art": {
+          "neckBase": 117,
+          "shoulders": 122,
+          "bust": 148,
+          "topHem": 162,
+          "waist": 174,
+          "elbows": 174,
+          "navel": 187,
+          "pelvisTop": 199,
+          "hipJoint": 221,
+          "wrists": 227,
+          "knees": 295,
+          "ankles": 377,
+          "floor": 402
+        },
+        "anime": {
+          "neckBase": 117,
+          "shoulders": 122,
+          "bust": 148,
+          "topHem": 162,
+          "waist": 174,
+          "elbows": 172,
+          "navel": 187,
+          "pelvisTop": 199,
+          "hipJoint": 221,
+          "wrists": 230,
+          "knees": 295,
+          "ankles": 377,
+          "floor": 402
+        },
+        "3d-wireframe": {
+          "neckBase": 111,
+          "shoulders": 127,
+          "bust": 149,
+          "topHem": 166,
+          "waist": 181,
+          "elbows": 175,
+          "navel": 191,
+          "pelvisTop": 205,
+          "hipJoint": 227,
+          "wrists": 234,
+          "knees": 298,
+          "ankles": 379,
+          "floor": 402
+        }
+      }
+    },
+    "Mari": {
+      "name": "Мари",
+      "hairCrownY": 40,
+      "baldCrownY": 53,
+      "baldHeight": 349,
+      "gameHeightWithHair": 230,
+      "baldLevelsY": {
+        "pixel-art": {
+          "neckBase": 123,
+          "shoulders": 128,
+          "bust": 149,
+          "topHem": 164,
+          "waist": 179,
+          "elbows": 181,
+          "navel": 185,
+          "pelvisTop": 197,
+          "hipJoint": 222,
+          "wrists": 229,
+          "knees": 301,
+          "ankles": 375,
+          "floor": 402
+        },
+        "anime": {
+          "neckBase": 123,
+          "shoulders": 128,
+          "bust": 149,
+          "topHem": 164,
+          "waist": 179,
+          "elbows": 173,
+          "navel": 185,
+          "pelvisTop": 197,
+          "hipJoint": 222,
+          "wrists": 220,
+          "knees": 301,
+          "ankles": 375,
+          "floor": 402
+        },
+        "3d-wireframe": {
+          "neckBase": 124,
+          "shoulders": 136,
+          "bust": 160,
+          "topHem": 173,
+          "waist": 189,
+          "elbows": 184,
+          "navel": 203,
+          "pelvisTop": 216,
+          "hipJoint": 238,
+          "wrists": 243,
+          "knees": 303,
+          "ankles": 378,
+          "floor": 402
+        }
+      }
+    },
+    "Hoshi": {
+      "name": "Хоши",
+      "hairCrownY": 60,
+      "baldCrownY": 82,
+      "baldHeight": 320,
+      "gameHeightWithHair": 210,
+      "baldLevelsY": {
+        "pixel-art": {
+          "neckBase": 153,
+          "shoulders": 157,
+          "bust": 177,
+          "topHem": 190,
+          "waist": 198,
+          "elbows": 192,
+          "navel": 210,
+          "pelvisTop": 221,
+          "hipJoint": 239,
+          "wrists": 238,
+          "knees": 309,
+          "ankles": 381,
+          "floor": 402
+        },
+        "anime": {
+          "neckBase": 153,
+          "shoulders": 157,
+          "bust": 177,
+          "topHem": 190,
+          "waist": 198,
+          "elbows": 199,
+          "navel": 210,
+          "pelvisTop": 221,
+          "hipJoint": 239,
+          "wrists": 247,
+          "knees": 309,
+          "ankles": 381,
+          "floor": 402
+        },
+        "3d-wireframe": {
+          "neckBase": 153,
+          "shoulders": 167,
+          "bust": 184,
+          "topHem": 201,
+          "waist": 211,
+          "elbows": 212,
+          "navel": 222,
+          "pelvisTop": 238,
+          "hipJoint": 257,
+          "wrists": 259,
+          "knees": 307,
+          "ankles": 380,
+          "floor": 402
+        }
+      }
+    }
+  },
+  "projectionHeadBoundsXInclusive": {
+    "pixel-art": {
+      "front": [
+        457,
+        504
+      ],
+      "leftProfile": [
+        452,
+        503
+      ]
+    },
+    "anime": {
+      "front": [
+        457,
+        504
+      ],
+      "leftProfile": [
+        452,
+        503
+      ]
+    },
+    "3d-wireframe": {
+      "front": [
+        456,
+        503
+      ],
+      "leftProfile": [
+        452,
+        503
+      ]
+    }
+  },
+  "landmarkLabels": {
+    "neckBase": "Основание шеи",
+    "shoulders": "Плечи",
+    "bust": "Грудь",
+    "topHem": "Низ топа",
+    "waist": "Талия",
+    "elbows": "Локти",
+    "navel": "Пупок",
+    "pelvisTop": "Верх таза",
+    "hipJoint": "Тазобедр. сустав",
+    "wrists": "Запястья",
+    "knees": "Колени",
+    "ankles": "Лодыжки",
+    "floor": "Пол"
+  }
+}

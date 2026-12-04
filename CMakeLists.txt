@@ -9,7 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(VZ_BUILD_TESTS "Build tests for the mansion" ON)
 option(VZ_WERROR "Treat warnings as errors" OFF)
 option(VZ_SOURCE_ASSET_FALLBACK "Load development assets directly from the source checkout" ON)
-set(VZ_RELEASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/output/dist" CACHE PATH "Directory for versioned game releases")
+set(VZ_RELEASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Output/Dist" CACHE PATH "Directory for versioned game releases")
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
@@ -58,28 +58,32 @@ if(NOT SDL3_FOUND OR NOT SDL3_ttf_FOUND)
 endif()
 
 add_library(vzcore STATIC
-  src/engine/app.cpp
-  src/engine/assets.cpp
-  src/engine/audio.cpp
-  src/engine/core.cpp
-  src/engine/localization.cpp
-  src/engine/text.cpp
-  src/engine/ui.cpp
-  src/exploration/courtyard_progress.cpp
-  src/exploration/exploration.cpp
-  src/exploration/game_menu.cpp
-  src/exploration/hoshi_farewell.cpp
-  src/exploration/hoshi_repairs.cpp
-  src/exploration/inventory.cpp
-  src/exploration/inventory_panel.cpp
-  src/exploration/pixel_ui.cpp
-  src/exploration/scene_lighting.cpp
+  Src/Engine/app.cpp
+  Src/Engine/assets.cpp
+  Src/Engine/audio.cpp
+  Src/Engine/core.cpp
+  Src/Engine/debug_console.cpp
+  Src/Engine/localization.cpp
+  Src/Engine/session_log.cpp
+  Src/Engine/text.cpp
+  Src/Engine/ui.cpp
+  Src/Exploration/courtyard_progress.cpp
+  Src/Exploration/exploration.cpp
+  Src/Exploration/game_menu.cpp
+  Src/Exploration/hoshi_farewell.cpp
+  Src/Exploration/hoshi_repairs.cpp
+  Src/Exploration/inventory.cpp
+  Src/Exploration/inventory_panel.cpp
+  Src/Exploration/novel_scene.cpp
+  Src/Exploration/pixel_ui.cpp
+  Src/Exploration/scene_lighting.cpp
+  Src/Exploration/story_dialogue.cpp
 )
-target_include_directories(vzcore PUBLIC src PRIVATE third_party)
+target_include_directories(vzcore PUBLIC Src PRIVATE Third-Party)
 target_link_libraries(vzcore PUBLIC SDL3::SDL3 SDL3_ttf::SDL3_ttf)
 if(VZ_SOURCE_ASSET_FALLBACK)
-  set_source_files_properties(src/engine/assets.cpp PROPERTIES
-    COMPILE_DEFINITIONS "VZ_SOURCE_ASSET_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/assets\"")
+  set_source_files_properties(Src/Engine/assets.cpp PROPERTIES
+    COMPILE_DEFINITIONS "VZ_SOURCE_ASSET_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/Assets\"")
 endif()
 
 if(APPLE)
@@ -93,12 +97,12 @@ else()
   target_link_libraries(vzcore PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
 endif()
 
-add_executable(locked src/main.cpp)
+add_executable(locked Src/main.cpp)
 target_link_libraries(locked PRIVATE vzcore)
 target_compile_definitions(locked PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:VZ_VERSION=\"${PROJECT_VERSION}\">")
 if(WIN32)
   enable_language(RC)
-  configure_file(packaging/windows/Version.rc.in "${CMAKE_CURRENT_BINARY_DIR}/locked-version.rc" @ONLY)
+  configure_file(Packaging/Windows/Version.rc.in "${CMAKE_CURRENT_BINARY_DIR}/locked-version.rc" @ONLY)
   target_sources(locked PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/locked-version.rc")
 endif()
 if(MSVC)
@@ -120,14 +124,14 @@ if(APPLE)
     set(bundle_minimum_macos "${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
   set(bundle_plist "${CMAKE_CURRENT_BINARY_DIR}/bundle-info/bundle.plist")
-  configure_file(packaging/macos/Info.plist "${bundle_plist}" @ONLY)
+  configure_file(Packaging/MacOS/Info.plist "${bundle_plist}" @ONLY)
   add_custom_target(bundle
     COMMAND ${CMAKE_COMMAND} -E rm -rf "${bundle_dir}"
     COMMAND ${CMAKE_COMMAND} -E make_directory
-            "${bundle_dir}/Contents/MacOS" "${bundle_dir}/Contents/Resources/assets"
+            "${bundle_dir}/Contents/MacOS" "${bundle_dir}/Contents/Resources/Assets"
     COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:locked>" "${bundle_dir}/Contents/MacOS/locked"
-    COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/assets/"
-            "${bundle_dir}/Contents/Resources/assets/"
+    COMMAND /usr/bin/rsync -a --exclude=.DS_Store "${CMAKE_CURRENT_SOURCE_DIR}/Assets/"
+            "${bundle_dir}/Contents/Resources/Assets/"
     COMMAND ${CMAKE_COMMAND} -E make_directory
             "${bundle_dir}/Contents/Resources/Concepts/General-Documents"
             "${bundle_dir}/Contents/Resources/Concepts/Quests/Story"
@@ -140,7 +144,7 @@ if(APPLE)
             "${bundle_dir}/Contents/Resources/Concepts/General-Documents/"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/Concepts/Quests/Story/STORY.txt"
             "${bundle_dir}/Contents/Resources/Concepts/Quests/Story/STORY.txt"
-    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/locked.icns"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/Packaging/MacOS/locked.icns"
             "${bundle_dir}/Contents/Resources/locked.icns"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
             "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE-ASSETS" "${bundle_dir}/Contents/Resources/"
@@ -166,7 +170,7 @@ if(APPLE)
             "-Drelease_dir=${VZ_RELEASE_DIR}/${PROJECT_VERSION}/MacOS"
             "-Drelease_name=Locked-VN-${PROJECT_VERSION}-macOS-${release_arch}"
             "-Dsource_app=${bundle_dir}"
-            -P "${CMAKE_CURRENT_SOURCE_DIR}/packaging/Release.cmake"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/Packaging/Release.cmake"
     DEPENDS bundle VERBATIM)
 else()
   set(release_platform "${CMAKE_SYSTEM_NAME}")
@@ -174,7 +178,7 @@ else()
   if(WIN32)
     install(FILES $<TARGET_RUNTIME_DLLS:locked> DESTINATION . COMPONENT game)
   endif()
-  install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION . COMPONENT game
+  install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Assets" DESTINATION . COMPONENT game
           PATTERN ".DS_Store" EXCLUDE)
   install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE" "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE-ASSETS"
           DESTINATION . COMPONENT game)
@@ -183,7 +187,7 @@ else()
             "-Drelease_dir=${VZ_RELEASE_DIR}/${PROJECT_VERSION}/${release_platform}"
             "-Drelease_name=Locked-VN-${PROJECT_VERSION}-${release_platform}-${CMAKE_SYSTEM_PROCESSOR}"
             "-Dbuild_dir=${CMAKE_CURRENT_BINARY_DIR}" "-Dconfiguration=$<CONFIG>"
-            -P "${CMAKE_CURRENT_SOURCE_DIR}/packaging/Release.cmake"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/Packaging/Release.cmake"
     DEPENDS locked VERBATIM)
 endif()
 
@@ -192,37 +196,37 @@ if(VZ_BUILD_TESTS)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
     add_test(NAME localization_catalogs
-      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_localization.py")
+      COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/Tools/check_localization.py")
   endif()
   foreach(test IN ITEMS camera mana_animation proximity_fade)
-    add_executable(vz_${test}_tests tests/test_${test}.cpp)
-    target_include_directories(vz_${test}_tests PRIVATE src)
+    add_executable(vz_${test}_tests Tests/test_${test}.cpp)
+    target_include_directories(vz_${test}_tests PRIVATE Src)
     add_test(NAME ${test} COMMAND vz_${test}_tests)
   endforeach()
 
-  add_executable(vz_scene_lighting_tests tests/test_scene_lighting.cpp)
+  add_executable(vz_scene_lighting_tests Tests/test_scene_lighting.cpp)
   target_link_libraries(vz_scene_lighting_tests PRIVATE vzcore)
   add_test(NAME scene_lighting COMMAND vz_scene_lighting_tests)
 
-  add_executable(vz_ui_localization_tests tests/test_ui_localization.cpp)
+  add_executable(vz_ui_localization_tests Tests/test_ui_localization.cpp)
   target_link_libraries(vz_ui_localization_tests PRIVATE vzcore)
   if(MSVC)
     target_compile_options(vz_ui_localization_tests PRIVATE /utf-8)
   endif()
   add_test(NAME ui_localization COMMAND vz_ui_localization_tests)
   set_tests_properties(ui_localization PROPERTIES
-    ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/assets;VZ_LANGUAGE_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-ui-language.txt;VZ_COURTYARD_REPAIR_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-ui-courtyard.json;SDL_VIDEODRIVER=dummy;SDL_RENDER_DRIVER=software"
+    ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/Assets;VZ_LANGUAGE_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-ui-language.txt;VZ_COURTYARD_REPAIR_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-ui-courtyard.json;SDL_VIDEODRIVER=dummy;SDL_RENDER_DRIVER=software"
     TIMEOUT 20)
 
-  add_executable(vz_game_menu_tests tests/test_game_menu.cpp)
-  target_include_directories(vz_game_menu_tests PRIVATE third_party)
+  add_executable(vz_game_menu_tests Tests/test_game_menu.cpp)
+  target_include_directories(vz_game_menu_tests PRIVATE Third-Party)
   target_link_libraries(vz_game_menu_tests PRIVATE vzcore)
   if(MSVC)
     target_compile_options(vz_game_menu_tests PRIVATE /utf-8)
   endif()
   add_test(NAME game_menu COMMAND vz_game_menu_tests "${CMAKE_CURRENT_BINARY_DIR}/test-menu")
   set_tests_properties(game_menu PROPERTIES
-    ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/assets;SDL_VIDEODRIVER=dummy;SDL_RENDER_DRIVER=software"
+    ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/Assets;SDL_VIDEODRIVER=dummy;SDL_RENDER_DRIVER=software"
     TIMEOUT 20)
 
   add_test(NAME mansion_start COMMAND locked --courtyard --frames 2)
@@ -238,15 +242,15 @@ if(VZ_BUILD_TESTS)
   add_test(NAME mansion_stairs COMMAND locked --stairs-test)
   set_tests_properties(main_menu_start mansion_start mansion_pixel_ui hoshi_room_start sprite_room mari_wing_repairs
                        mansion_walkthrough mansion_strike mansion_courtyard mansion_stairs mansion_story PROPERTIES
-    ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/assets;VZ_HOSHI_REPAIR_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-repairs.json;VZ_COURTYARD_REPAIR_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-courtyard.json;SDL_VIDEODRIVER=dummy;SDL_RENDER_DRIVER=software;SDL_AUDIODRIVER=dummy"
+    ENVIRONMENT "VZ_ASSETS=${CMAKE_CURRENT_SOURCE_DIR}/Assets;VZ_HOSHI_REPAIR_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-repairs.json;VZ_COURTYARD_REPAIR_SAVE=${CMAKE_CURRENT_BINARY_DIR}/test-courtyard.json;SDL_VIDEODRIVER=dummy;SDL_RENDER_DRIVER=software;SDL_AUDIODRIVER=dummy"
     TIMEOUT 60)
   set_tests_properties(mansion_courtyard PROPERTIES TIMEOUT 120)
   set_tests_properties(mansion_story PROPERTIES TIMEOUT 120)
 
-  set(exploration_assets "${CMAKE_CURRENT_SOURCE_DIR}/assets/exploration")
-  if(NOT EXISTS "${exploration_assets}/third_party/mana_seed/body.png"
-     OR NOT EXISTS "${exploration_assets}/characters/mari_idle.png"
-     OR NOT EXISTS "${exploration_assets}/characters/max_mana_strike.png")
+  set(mansion_assets "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Mansion")
+  if(NOT EXISTS "${mansion_assets}/Third-Party/Mana-Seed/body.png"
+     OR NOT EXISTS "${mansion_assets}/Characters/mari_idle.png"
+     OR NOT EXISTS "${mansion_assets}/Characters/max_mana_strike.png")
     message(STATUS "Local Mana Seed art pack missing; disabling tests that load exploration maps")
     set_tests_properties(ui_localization game_menu mansion_start mansion_pixel_ui hoshi_room_start sprite_room
                          mari_wing_repairs mansion_walkthrough mansion_strike mansion_courtyard
@@ -254,20 +258,20 @@ if(VZ_BUILD_TESTS)
   endif()
 endif()
 
-add_subdirectory(tools/location_editor)
+add_subdirectory(Tools/Location-Editor)
 
 if(APPLE)
   set(dev_dir "${VZ_RELEASE_DIR}/Development")
   set(dev_game "${dev_dir}/${bundle_display_name}.app")
   set(dev_editor "${dev_dir}/Детальный редактор.app")
-  file(RELATIVE_PATH dev_assets "${dev_dir}" "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+  file(RELATIVE_PATH dev_assets "${dev_dir}" "${CMAKE_CURRENT_SOURCE_DIR}/Assets")
   file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/bundle-info/location-assets.txt" CONTENT "${dev_assets}\n")
   add_custom_target(development_apps
     COMMAND ${CMAKE_COMMAND} -E rm -rf "${dev_game}" "${dev_editor}"
     COMMAND ${CMAKE_COMMAND} -E make_directory "${dev_game}/Contents/MacOS" "${dev_game}/Contents/Resources"
     COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:locked>" "${dev_game}/Contents/MacOS/locked"
     COMMAND ${CMAKE_COMMAND} -E copy "${bundle_plist}" "${dev_game}/Contents/Info.plist"
-    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/locked.icns"
+    COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/Packaging/MacOS/locked.icns"
             "${dev_game}/Contents/Resources/locked.icns"
     COMMAND /usr/bin/ditto "$<TARGET_BUNDLE_DIR:locked_tile_editor>" "${dev_editor}"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_BINARY_DIR}/bundle-info/location-assets.txt"

@@ -1,0 +1,1962 @@
+{
+  "tile_size_px": 16,
+  "terrain": "terrain.tsj",
+  "concepts": {
+    "cards": "Карточный салон",
+    "roses": "Журнал роз",
+    "screen": "За ширмой",
+    "archive": "Личный архив",
+    "repair": "Комната в ремонте"
+  },
+  "wall_objects": {
+    "blue_window": {
+      "name": "Окно с голубым стеклом",
+      "concepts": [
+        "cards",
+        "roses",
+        "screen",
+        "archive",
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/blue_window/front.png",
+          "size_px": [
+            48,
+            32
+          ],
+          "size_cells": [
+            3,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/blue_window/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ]
+        }
+      }
+    },
+    "brass_sconce": {
+      "name": "Латунное бра, зажжено",
+      "concepts": [
+        "cards",
+        "roses",
+        "screen",
+        "archive",
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/brass_sconce/front.png",
+          "size_px": [
+            16,
+            16
+          ],
+          "size_cells": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/brass_sconce/side.png",
+          "size_px": [
+            16,
+            16
+          ],
+          "size_cells": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ]
+        }
+      }
+    },
+    "brass_sconce_unlit": {
+      "name": "Латунное бра, погашено",
+      "concepts": [
+        "cards",
+        "roses",
+        "screen",
+        "archive",
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/brass_sconce_unlit/front.png",
+          "size_px": [
+            16,
+            16
+          ],
+          "size_cells": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/brass_sconce_unlit/side.png",
+          "size_px": [
+            16,
+            16
+          ],
+          "size_cells": [
+            1,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ]
+        }
+      }
+    },
+    "rose_herbarium": {
+      "name": "Гербарий роз под стеклом",
+      "concepts": [
+        "roses"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/rose_herbarium/front.png",
+          "size_px": [
+            32,
+            32
+          ],
+          "size_cells": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/rose_herbarium/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "rose_medallion": {
+      "name": "Медальон с розой",
+      "concepts": [
+        "cards",
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/rose_medallion/front.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/rose_medallion/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "oval_mirror": {
+      "name": "Овальное зеркало в латунной раме",
+      "concepts": [
+        "screen"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/oval_mirror/front.png",
+          "size_px": [
+            32,
+            32
+          ],
+          "size_cells": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/oval_mirror/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "book_shelf": {
+      "name": "Узкая полка с книгами",
+      "concepts": [
+        "roses",
+        "archive"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/book_shelf/front.png",
+          "size_px": [
+            48,
+            16
+          ],
+          "size_cells": [
+            3,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/book_shelf/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ]
+        }
+      }
+    },
+    "rose_notes": {
+      "name": "Заметки об уходе за розами",
+      "concepts": [
+        "roses",
+        "archive"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "wall_objects/rose_notes/front.png",
+          "size_px": [
+            32,
+            16
+          ],
+          "size_cells": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "wall_objects/rose_notes/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ]
+        }
+      }
+    }
+  },
+  "objects": {
+    "blue_bed": {
+      "name": "Резная двуспальная кровать",
+      "concepts": [
+        "cards",
+        "roses",
+        "screen",
+        "archive",
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/blue_bed/front.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "objects/blue_bed/side.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        }
+      },
+      "source": "Assets/Mansion/Props/Sprites/objects/mari_bed, frame 28"
+    },
+    "stone_raven": {
+      "name": "Каменный ворон на постаменте",
+      "concepts": [
+        "cards",
+        "roses",
+        "screen",
+        "archive",
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/stone_raven/front.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/stone_raven/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      },
+      "source": "Assets/Mansion/Props/Sprites/objects/mari_raven/without_key"
+    },
+    "stone_raven_key": {
+      "name": "Каменный ворон с ключом",
+      "concepts": [
+        "cards",
+        "roses",
+        "screen",
+        "archive",
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/stone_raven_key/front.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/stone_raven_key/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      },
+      "source": "Assets/Mansion/Props/Sprites/objects/mari_raven/with_key"
+    },
+    "card_table": {
+      "name": "Карточный стол с лампой и фишками",
+      "concepts": [
+        "cards"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/card_table/front.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/card_table/side.png",
+          "size_px": [
+            32,
+            80
+          ],
+          "size_cells": [
+            2,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            2,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "card_table_unfinished": {
+      "name": "Стол с незаконченной партией",
+      "concepts": [
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/card_table_unfinished/front.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/card_table_unfinished/side.png",
+          "size_px": [
+            32,
+            80
+          ],
+          "size_cells": [
+            2,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            2,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "chair_rose": {
+      "name": "Стул с бордовой обивкой",
+      "concepts": [
+        "cards",
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/chair_rose/front.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/chair_rose/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "chair_slate": {
+      "name": "Стул с синей обивкой",
+      "concepts": [
+        "cards",
+        "roses"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/chair_slate/front.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/chair_slate/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "card_cabinet": {
+      "name": "Шкафчик для колод",
+      "concepts": [
+        "cards",
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/card_cabinet/front.png",
+          "size_px": [
+            48,
+            48
+          ],
+          "size_cells": [
+            3,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            3,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/card_cabinet/side.png",
+          "size_px": [
+            16,
+            80
+          ],
+          "size_cells": [
+            1,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            1,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "nightstand": {
+      "name": "Прикроватная тумба",
+      "concepts": [
+        "cards",
+        "archive"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/nightstand/front.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/nightstand/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "botanical_desk": {
+      "name": "Стол с журналом роз и ножницами",
+      "concepts": [
+        "roses"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/botanical_desk/front.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/botanical_desk/side.png",
+          "size_px": [
+            32,
+            80
+          ],
+          "size_cells": [
+            2,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            2,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "plant_stand": {
+      "name": "Подставка для горшка и вазы",
+      "concepts": [
+        "roses"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/plant_stand/front.png",
+          "size_px": [
+            32,
+            64
+          ],
+          "size_cells": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            2,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/plant_stand/side.png",
+          "size_px": [
+            32,
+            64
+          ],
+          "size_cells": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            2,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "rose_vase_stand": {
+      "name": "Напольная ваза с розами",
+      "concepts": [
+        "cards",
+        "roses"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/rose_vase_stand/front.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/rose_vase_stand/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "stool": {
+      "name": "Круглый табурет",
+      "concepts": [
+        "roses",
+        "screen"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/stool/front.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "objects/stool/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        }
+      }
+    },
+    "folding_screen": {
+      "name": "Створчатая ширма",
+      "concepts": [
+        "screen"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/folding_screen/front.png",
+          "size_px": [
+            48,
+            48
+          ],
+          "size_cells": [
+            3,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            3,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/folding_screen/side.png",
+          "size_px": [
+            16,
+            80
+          ],
+          "size_cells": [
+            1,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            1,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "wardrobe": {
+      "name": "Высокий платяной шкаф",
+      "concepts": [
+        "screen"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/wardrobe/front.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/wardrobe/side.png",
+          "size_px": [
+            16,
+            96
+          ],
+          "size_cells": [
+            1,
+            6
+          ],
+          "anchor_px": [
+            0,
+            96
+          ],
+          "footprint_cells": [
+            1,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            48
+          ]
+        }
+      }
+    },
+    "vanity": {
+      "name": "Туалетный столик с флаконами",
+      "concepts": [
+        "screen"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/vanity/front.png",
+          "size_px": [
+            48,
+            64
+          ],
+          "size_cells": [
+            3,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            3,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/vanity/side.png",
+          "size_px": [
+            32,
+            80
+          ],
+          "size_cells": [
+            2,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            2,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "travel_trunk": {
+      "name": "Дорожный сундук с биркой",
+      "concepts": [
+        "screen"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/travel_trunk/front.png",
+          "size_px": [
+            32,
+            32
+          ],
+          "size_cells": [
+            2,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            2,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "objects/travel_trunk/side.png",
+          "size_px": [
+            16,
+            48
+          ],
+          "size_cells": [
+            1,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            1,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        }
+      }
+    },
+    "card_console": {
+      "name": "Узкая консоль с колодой",
+      "concepts": [
+        "screen"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/card_console/front.png",
+          "size_px": [
+            32,
+            48
+          ],
+          "size_cells": [
+            2,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            2,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/card_console/side.png",
+          "size_px": [
+            16,
+            64
+          ],
+          "size_cells": [
+            1,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            1,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "secretary": {
+      "name": "Секретер с письмами и лампой",
+      "concepts": [
+        "archive"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/secretary/front.png",
+          "size_px": [
+            64,
+            80
+          ],
+          "size_cells": [
+            4,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            4,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/secretary/side.png",
+          "size_px": [
+            32,
+            112
+          ],
+          "size_cells": [
+            2,
+            7
+          ],
+          "anchor_px": [
+            0,
+            112
+          ],
+          "footprint_cells": [
+            2,
+            4
+          ],
+          "footprint_origin_px": [
+            0,
+            48
+          ]
+        }
+      }
+    },
+    "bookcase": {
+      "name": "Книжный шкаф",
+      "concepts": [
+        "archive"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/bookcase/front.png",
+          "size_px": [
+            64,
+            64
+          ],
+          "size_cells": [
+            4,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            4,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            48
+          ]
+        },
+        "side": {
+          "sprite": "objects/bookcase/side.png",
+          "size_px": [
+            16,
+            112
+          ],
+          "size_cells": [
+            1,
+            7
+          ],
+          "anchor_px": [
+            0,
+            112
+          ],
+          "footprint_cells": [
+            1,
+            4
+          ],
+          "footprint_origin_px": [
+            0,
+            48
+          ]
+        }
+      }
+    },
+    "reading_chair": {
+      "name": "Кресло для чтения с пледом",
+      "concepts": [
+        "archive"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/reading_chair/front.png",
+          "size_px": [
+            32,
+            64
+          ],
+          "size_cells": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            2,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/reading_chair/side.png",
+          "size_px": [
+            32,
+            64
+          ],
+          "size_cells": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            2,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    },
+    "reading_table": {
+      "name": "Круглый столик с чашкой и книгой",
+      "concepts": [
+        "archive"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/reading_table/front.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        },
+        "side": {
+          "sprite": "objects/reading_table/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            1,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            16
+          ]
+        }
+      }
+    },
+    "covered_furniture": {
+      "name": "Стол под защитной тканью",
+      "concepts": [
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "objects/covered_furniture/front.png",
+          "size_px": [
+            32,
+            64
+          ],
+          "size_cells": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            2,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        },
+        "side": {
+          "sprite": "objects/covered_furniture/side.png",
+          "size_px": [
+            32,
+            64
+          ],
+          "size_cells": [
+            2,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            2,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            32
+          ]
+        }
+      }
+    }
+  },
+  "floor_objects": {
+    "wine_rug": {
+      "name": "Бордовый ковёр",
+      "concepts": [
+        "cards",
+        "screen"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/wine_rug/front.png",
+          "size_px": [
+            80,
+            64
+          ],
+          "size_cells": [
+            5,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            5,
+            4
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/wine_rug/side.png",
+          "size_px": [
+            64,
+            80
+          ],
+          "size_cells": [
+            4,
+            5
+          ],
+          "anchor_px": [
+            0,
+            80
+          ],
+          "footprint_cells": [
+            4,
+            5
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "blue_rug": {
+      "name": "Синий ковёр",
+      "concepts": [
+        "roses",
+        "archive"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/blue_rug/front.png",
+          "size_px": [
+            64,
+            64
+          ],
+          "size_cells": [
+            4,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            4,
+            4
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/blue_rug/side.png",
+          "size_px": [
+            64,
+            64
+          ],
+          "size_cells": [
+            4,
+            4
+          ],
+          "anchor_px": [
+            0,
+            64
+          ],
+          "footprint_cells": [
+            4,
+            4
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "damaged_boards": {
+      "name": "Повреждённые доски с провалом",
+      "concepts": [
+        "repair"
+      ],
+      "solid": true,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/damaged_boards/front.png",
+          "size_px": [
+            48,
+            32
+          ],
+          "size_cells": [
+            3,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            3,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/damaged_boards/side.png",
+          "size_px": [
+            32,
+            48
+          ],
+          "size_cells": [
+            2,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            2,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "repaired_boards": {
+      "name": "Залатанный участок пола",
+      "concepts": [
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/repaired_boards/front.png",
+          "size_px": [
+            48,
+            32
+          ],
+          "size_cells": [
+            3,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            3,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/repaired_boards/side.png",
+          "size_px": [
+            32,
+            48
+          ],
+          "size_cells": [
+            2,
+            3
+          ],
+          "anchor_px": [
+            0,
+            48
+          ],
+          "footprint_cells": [
+            2,
+            3
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "spare_planks": {
+      "name": "Запасные доски",
+      "concepts": [
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/spare_planks/front.png",
+          "size_px": [
+            32,
+            16
+          ],
+          "size_cells": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ],
+          "footprint_cells": [
+            2,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/spare_planks/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            1,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "rolled_rug": {
+      "name": "Свёрнутый ковёр",
+      "concepts": [
+        "repair"
+      ],
+      "solid": false,
+      "views": {
+        "front": {
+          "sprite": "floor_objects/rolled_rug/front.png",
+          "size_px": [
+            32,
+            16
+          ],
+          "size_cells": [
+            2,
+            1
+          ],
+          "anchor_px": [
+            0,
+            16
+          ],
+          "footprint_cells": [
+            2,
+            1
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        },
+        "side": {
+          "sprite": "floor_objects/rolled_rug/side.png",
+          "size_px": [
+            16,
+            32
+          ],
+          "size_cells": [
+            1,
+            2
+          ],
+          "anchor_px": [
+            0,
+            32
+          ],
+          "footprint_cells": [
+            1,
+            2
+          ],
+          "footprint_origin_px": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

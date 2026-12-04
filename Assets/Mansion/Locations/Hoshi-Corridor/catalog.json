@@ -1,0 +1,105 @@
+{
+  "wall_objects": {
+    "hoshi_gallery_photo": {
+      "name": "Фотографии Хоши",
+      "views": {
+        "window": {
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/window.png"
+        },
+        "cups": {
+          "size": [
+            16,
+            16
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/cups.png"
+        },
+        "lamp": {
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/lamp.png"
+        },
+        "folds": {
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/folds.png"
+        },
+        "crop": {
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/crop.png"
+        },
+        "flash": {
+          "size": [
+            32,
+            16
+          ],
+          "footprint": [
+            2,
+            1
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/flash.png"
+        },
+        "copies": {
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/copies.png"
+        },
+        "afterimage": {
+          "size": [
+            48,
+            32
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "frames": 1,
+          "sprite": "Locations/Hoshi-Corridor/wall_objects/afterimage.png"
+        }
+      }
+    }
+  }
+}

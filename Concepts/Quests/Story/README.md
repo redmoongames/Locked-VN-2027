@@ -6,4 +6,4 @@
 - [Тени Хоши и Мари](SHADOW_ROUTE.md) — ветка алтаря и возвращение в погасшее крыло.
 - Сценарные заметки — [Альпина](../../Characters/Character-Alpina/Story.md), [Хоши](../../Characters/Character-Hoshi/Story.md), [Мари](../../Characters/Character-Mari/Story.md), [Макс](../../Characters/Character-Max/Story.md), [Рэдмун-тян](../../Characters/Character-Redmoon-Chan/Story.md).
 
-Кампания загружает [игровые сценарные данные](../../../assets/story/courtyard.json) из `assets/story/`.
+Кампания загружает [сценарий особняка](../../../Assets/Mansion/Story/courtyard.json) и [сцены визуальной новеллы](../../../Assets/Visual-Novel/Scenes/reality.json).

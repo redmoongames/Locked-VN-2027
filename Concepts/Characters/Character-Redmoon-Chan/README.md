@@ -5,9 +5,9 @@
 ## Визуальные материалы
 
 - [Оригинал летнего плаката с эскимо](Arts/summer-poster.png)
-- [Пять вариантов композиции летнего плаката и ранние версии](Arts/Beach-Poster-Variants/)
-- [Спрайт на карте](../../../assets/exploration/characters/redmoon_idle.png) и [диалоговые позы](../../../assets/Visual-Novel/characters/redmoon/poses/)
-- [Игровая версия плаката в гостиной](../../../assets/exploration/library_art/redmoon_beach_270.png)
+- [Пять вариантов композиции летнего плаката и ранние версии](Outfits/beach-poster-variants-index.md)
+- [Спрайт на карте](../../../Assets/Mansion/Characters/redmoon_idle.png) и [диалоговые позы](../../../Assets/Visual-Novel/characters/redmoon/poses/)
+- [Игровая версия плаката в гостиной](../../../Assets/Mansion/Props/Library-Art/redmoon_beach_270.png)
 
 ## Сценарий
 
@@ -15,4 +15,4 @@
 
 ## Рабочие варианты
 
-[Дополнительные постеры, диалоговые листы и промпты](Arts/Working-Concepts/).
+[Дополнительные постеры, диалоговые листы и промпты](Arts/working-concepts-index.md).
