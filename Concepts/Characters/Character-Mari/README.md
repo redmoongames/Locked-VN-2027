@@ -60,7 +60,7 @@
 ## Материалы проекта
 
 - [Характер и роль в сюжете](Story.md)
-- [Палитра кожи](../../../assets/Visual-Novel/characters/mari/PALETTE.md) и [игровые позы по бёдра](../../../assets/Visual-Novel/characters/mari/poses/thigh-up/)
+- [Палитра кожи](../../../assets/Visual-Novel/characters/mari/PALETTE.md) и [игровые позы по бёдра](../../../assets/Visual-Novel/characters/mari/poses/)
 - [Полнофигурный спрайт в бирюзовом платье](../../../assets/Visual-Novel/Legacy/dialogue/mari.png) и [портреты для диалогов](../../../assets/Visual-Novel/Legacy/mari/game-portraits/)
 - Анимация покоя на карте хранится в `assets/exploration/characters/mari_idle.png` и собирается из локального арт-пака.
 

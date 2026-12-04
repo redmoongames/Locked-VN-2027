@@ -120,9 +120,15 @@ struct Layer { std::string name,type; bool visible=true; std::vector<unsigned> d
 struct Tileset { unsigned first=0,count=0,columns=0; int tw=0,th=0,margin=0,spacing=0; std::string image,palette; SDL_Texture* texture=nullptr; };
 
 std::string dialogueAssetPath(std::string path) {
- // Older Tiled maps and campaign scripts use the previous asset directory.
+ // Older Tiled maps and campaign scripts may use the previous root or crop folders.
  if (path.starts_with("art/characters/") || path.starts_with("art/Legacy/"))
   path.replace(0, std::string_view("art/").size(), "Visual-Novel/");
+ if (path.starts_with("Visual-Novel/characters/")) {
+  const auto separator = path.rfind('/');
+  const auto directory = std::string_view(path).substr(0, separator + 1);
+  if (directory.ends_with("/poses/thigh-up/") || directory.ends_with("/poses/full-body/"))
+   path[separator] = '-';
+ }
  return path;
 }
 
@@ -1375,9 +1381,9 @@ struct Exploration::Impl {
    return assets.texture(path);
  }
  SDL_Texture* dialoguePoseTexture(const std::string& path) {
-   constexpr std::string_view thigh = "Visual-Novel/characters/hoshi/poses/thigh-up/";
+   constexpr std::string_view thigh = "Visual-Novel/characters/hoshi/poses/thigh-up-";
    if (hoshiFullBody && !spriteRoomMode() && path.starts_with(thigh)) {
-     const auto fullBody = "Visual-Novel/characters/hoshi/poses/full-body/" + path.substr(thigh.size());
+     const auto fullBody = "Visual-Novel/characters/hoshi/poses/full-body-" + path.substr(thigh.size());
      if (auto* texture = dialogueTexture(fullBody)) return texture;
    }
    return dialogueTexture(path);
@@ -5598,9 +5604,9 @@ struct Exploration::Impl {
  }
  void drawSpriteRoomComparison(SDL_Renderer* renderer) {
   constexpr std::array poses{
-   std::pair{"Alpina", "Visual-Novel/characters/alpina/poses/thigh-up/n01-neutral.png"},
-   std::pair{"Mari", "Visual-Novel/characters/mari/poses/thigh-up/n01-neutral.png"},
-   std::pair{"Hoshi", "Visual-Novel/characters/hoshi/poses/thigh-up/n01-neutral.png"},
+   std::pair{"Alpina", "Visual-Novel/characters/alpina/poses/thigh-up-n01-neutral.png"},
+   std::pair{"Mari", "Visual-Novel/characters/mari/poses/thigh-up-n01-neutral.png"},
+   std::pair{"Hoshi", "Visual-Novel/characters/hoshi/poses/thigh-up-n01-neutral.png"},
   };
   const float baseline = float(canvasH) - 19.f;
   const float columnWidth = float(canvasW) / poses.size();
@@ -5821,7 +5827,7 @@ bool Exploration::self_test_sprite_room(const std::string& screenshots) {
    const bool firstUse = seen.insert(path).second;
    if (thighUp) {
     float width = 0, height = 0;
-    if (!firstUse || line.pose.find("/poses/thigh-up/") == std::string::npos ||
+    if (!firstUse || line.pose.find("/poses/thigh-up-") == std::string::npos ||
         !SDL_GetTextureSize(texture, &width, &height) || width > 224.f || height != expectedHeight->second)
      return fail(path + ": invalid thigh-up pose");
     if (p_->dialogueIndex > 0 && !capture(actor.name + "-" + std::to_string(p_->dialogueIndex + 1)))
@@ -7037,7 +7043,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   const auto& line = p_->dialogue[p_->dialogueIndex];
   const auto& path = line.pose.empty() ? p_->dialogueFullPortrait : line.pose;
   const std::string crop = p_->hoshiFullBody ? "full-body" : "thigh-up";
-  auto* expected = p_->dialogueTexture("Visual-Novel/characters/hoshi/poses/" + crop + "/" + name);
+  auto* expected = p_->dialogueTexture("Visual-Novel/characters/hoshi/poses/" + crop + "-" + name);
   float height = 0.f;
   return expected && p_->dialoguePoseTexture(path) == expected &&
          SDL_GetTextureSize(expected, nullptr, &height) && height == 250.f;

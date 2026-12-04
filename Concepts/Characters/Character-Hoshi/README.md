@@ -75,7 +75,7 @@
 ## Материалы проекта
 
 - [Характер и роль в сюжете](Story.md)
-- [Диалоговые позы по бёдра](../../../assets/Visual-Novel/characters/hoshi/poses/thigh-up/) и [в полный рост](../../../assets/Visual-Novel/characters/hoshi/poses/full-body/)
+- [Диалоговые позы по бёдра и в полный рост](../../../assets/Visual-Novel/characters/hoshi/poses/)
 - [Радиопортреты](../../../assets/Visual-Novel/characters/hoshi/portraits/) и [палитра игровых спрайтов](../../../assets/Visual-Novel/characters/hoshi/PALETTE.md)
 
 ## Дополнительные референсы

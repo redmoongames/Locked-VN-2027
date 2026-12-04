@@ -35,7 +35,7 @@
         "This is the third game I’ve appeared in.",
         {
           "text": "So I left three clones of myself as an Easter egg. I’m one of them.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a02-debug.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a02-debug.png"
         }
       ],
       "options_from": "redmoon_intro"
@@ -45,12 +45,12 @@
       "lines": [
         {
           "text": "This is the main character’s subconscious.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a02-debug.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a02-debug.png"
         },
         "He explores the mansion, and it’s up to him what he does with it.",
         {
           "text": "By the way, the mansion’s floor plan looks a little like a brain, with a left and a right hemisphere.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a02-debug.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a02-debug.png"
         }
       ],
       "options_from": "redmoon_intro"
@@ -61,7 +61,7 @@
         "This is the second version of Locked. The first came out in 2020 and had just one character.",
         {
           "text": "That happens to be my favorite character in the game.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a03-thanks.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a03-thanks.png"
         }
       ],
       "options_from": "redmoon_intro"
@@ -71,15 +71,15 @@
       "lines": [
         {
           "text": "Anything for my favorite fan.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a03-thanks.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a03-thanks.png"
         },
         {
           "text": "Here’s a poster of Hoshi at the beach. It’ll appear in one of the rooms in the mansion.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a03-thanks.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a03-thanks.png"
         },
         {
           "text": "Good luck finding that poster!",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a03-thanks.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a03-thanks.png"
         }
       ],
       "options_from": "redmoon_intro",
@@ -92,7 +92,7 @@
       "lines": [
         {
           "text": "Bye. I hope we meet again.",
-          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up/a03-thanks.png"
+          "pose": "Visual-Novel/characters/redmoon/poses/thigh-up-a03-thanks.png"
         }
       ]
     },

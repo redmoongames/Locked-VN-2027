@@ -17,7 +17,7 @@
 ## Визуальные материалы
 
 - [Лист шести диалоговых поз](Studies/dialogue-pose-sheet.png)
-- [Игровые позы по бёдра](../../../assets/Visual-Novel/characters/alpina/poses/thigh-up/) и [в полный рост](../../../assets/Visual-Novel/characters/alpina/poses/full-body/)
+- [Игровые позы по бёдра и в полный рост](../../../assets/Visual-Novel/characters/alpina/poses/)
 - [Радиопортреты](../../../assets/Visual-Novel/characters/alpina/portraits/) и [палитра](../../../assets/Visual-Novel/characters/alpina/PALETTE.md)
 
 ## Уличный наряд

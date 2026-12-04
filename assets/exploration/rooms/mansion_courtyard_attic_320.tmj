@@ -90252,7 +90252,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/a07-repair-bracket.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up-a07-repair-bracket.png"
             },
             {
               "name": "dialogue_opening",
@@ -90267,12 +90267,12 @@
             {
               "name": "dialogue_bed",
               "type": "string",
-              "value": "[{\"text\": \"I can sit on the bed now without it wobbling. The workbench still rocks. It won’t hold heavy tools.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/b04-test-bed.png\"}]"
+              "value": "[{\"text\": \"I can sit on the bed now without it wobbling. The workbench still rocks. It won’t hold heavy tools.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-b04-test-bed.png\"}]"
             },
             {
               "name": "dialogue_restored",
               "type": "string",
-              "value": "[{\"text\": \"You gave me a whole room back. Sit down if you’re tired. I’ll lay out my tools.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/b05-carry-parts.png\"}]"
+              "value": "[{\"text\": \"You gave me a whole room back. Sit down if you’re tired. I’ll lay out my tools.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-b05-carry-parts.png\"}]"
             },
             {
               "name": "dialogue_restored_idle",

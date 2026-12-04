@@ -118311,7 +118311,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/a05-lights-relief.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up-a05-lights-relief.png"
             },
             {
               "name": "dialogue_opening",
@@ -118321,7 +118321,7 @@
             {
               "name": "dialogue_landing",
               "type": "string",
-              "value": "[{\"text\": \"The light downstairs is on now. When you go up the west stairs, reach the switch on the upper landing.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
+              "value": "[{\"text\": \"The light downstairs is on now. When you go up the west stairs, reach the switch on the upper landing.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-a03-point-route.png\"}]"
             }
           ]
         },
@@ -118630,7 +118630,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Max? You smell like medicine. Did you come from the operating room?\", \"portrait\": \"\"}, {\"text\": \"I woke up by the table. Have you been here long?\", \"portrait\": \"\", \"speaker\": \"Max\"}, {\"text\": \"Since this morning. I left the medical wing keys in the kitchen when the light still worked. Now the cabinet blocks the passage.\", \"portrait\": \"\"}, {\"text\": \"The lever is on the other side. You can go around the house through the west cemetery to reach the Red Room.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
+              "value": "[{\"text\": \"Max? You smell like medicine. Did you come from the operating room?\", \"portrait\": \"\"}, {\"text\": \"I woke up by the table. Have you been here long?\", \"portrait\": \"\", \"speaker\": \"Max\"}, {\"text\": \"Since this morning. I left the medical wing keys in the kitchen when the light still worked. Now the cabinet blocks the passage.\", \"portrait\": \"\"}, {\"text\": \"The lever is on the other side. You can go around the house through the west cemetery to reach the Red Room.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-a03-point-route.png\"}]"
             },
             {
               "name": "display_name",
@@ -118655,22 +118655,22 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/a01-guarded-cuff.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up-a01-guarded-cuff.png"
             },
             {
               "name": "dialogue_radio_ready",
               "type": "string",
-              "value": "[{\"text\": \"Keep your radio on. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a02-pendant-request.png\"}]"
+              "value": "[{\"text\": \"Keep your radio on. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-a02-pendant-request.png\"}]"
             },
             {
               "name": "dialogue_spare_radio",
               "type": "string",
-              "value": "[{\"text\": \"No radio? Take my spare. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a02-pendant-request.png\"}]"
+              "value": "[{\"text\": \"No radio? Take my spare. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-a02-pendant-request.png\"}]"
             },
             {
               "name": "dialogue_waiting",
               "type": "string",
-              "value": "[{\"text\": \"Go around the house to the left, through the west cemetery. The lever is by the door on the kitchen side.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
+              "value": "[{\"text\": \"Go around the house to the left, through the west cemetery. The lever is by the door on the kitchen side.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up-a03-point-route.png\"}]"
             },
             {
               "name": "dialogue_dark",
@@ -118802,7 +118802,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/b06-offer-provisions.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up-b06-offer-provisions.png"
             },
             {
               "name": "dialogue_first",
@@ -120982,7 +120982,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "Visual-Novel/characters/redmoon/poses/thigh-up/a01-wave.png"
+              "value": "Visual-Novel/characters/redmoon/poses/thigh-up-a01-wave.png"
             }
           ]
         },

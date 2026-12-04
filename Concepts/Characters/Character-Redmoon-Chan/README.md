@@ -6,7 +6,7 @@
 
 - [Оригинал летнего плаката с эскимо](Arts/summer-poster.png)
 - [Пять вариантов композиции летнего плаката и ранние версии](Arts/Beach-Poster-Variants/)
-- [Спрайт на карте](../../../assets/exploration/characters/redmoon_idle.png) и [диалоговые позы](../../../assets/Visual-Novel/characters/redmoon/poses/thigh-up/)
+- [Спрайт на карте](../../../assets/exploration/characters/redmoon_idle.png) и [диалоговые позы](../../../assets/Visual-Novel/characters/redmoon/poses/)
 - [Игровая версия плаката в гостиной](../../../assets/exploration/library_art/redmoon_beach_270.png)
 
 ## Сценарий

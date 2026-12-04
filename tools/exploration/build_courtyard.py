@@ -1684,16 +1684,16 @@ class CourtyardMap:
             props["story_dialogue"] = actor["event"]
         if "scene" in actor:
             props["dialogue_scene"] = actor["scene"]
-            props["dialogue_full_portrait"] = f"Visual-Novel/characters/{actor['character']}/poses/thigh-up/{actor['pose']}.png"
+            props["dialogue_full_portrait"] = f"Visual-Novel/characters/{actor['character']}/poses/thigh-up-{actor['pose']}.png"
         if "lines" in actor or "variants" in actor:
             character = actor.get("character") or {
                 "npc_redhead": "hoshi", "npc_mari": "mari", "npc_alpina": "alpina"
             }[actor["template"]]
-            pose_root = f"Visual-Novel/characters/{character}/poses/thigh-up"
+            pose_prefix = f"Visual-Novel/characters/{character}/poses/thigh-up-"
             pose = actor.get("pose")
             if actor.get("lines") or pose:
                 props["dialogue_full_portrait"] = (
-                    f"{pose_root}/{pose}.png" if pose else f"Visual-Novel/Legacy/dialogue/{character}.png"
+                    f"{pose_prefix}{pose}.png" if pose else f"Visual-Novel/Legacy/dialogue/{character}.png"
                 )
             portraits = [""]
             if not pose:
@@ -1709,7 +1709,7 @@ class CourtyardMap:
                     if "speaker" in entry:
                         fields["speaker"] = entry["speaker"]
                     if "pose" in entry:
-                        fields["pose"] = f"{pose_root}/{entry['pose']}.png"
+                        fields["pose"] = f"{pose_prefix}{entry['pose']}.png"
                     script.append(fields)
                 props[name] = json.dumps(script, ensure_ascii=False)
         self.add("entities", identifier, px(x)-w//2,

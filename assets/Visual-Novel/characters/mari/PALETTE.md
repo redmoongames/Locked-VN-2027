@@ -6,4 +6,4 @@
 | --- | --- | --- |
 | `#FAAD92` | `#DF8462` | `#FBB39B` |
 
-Палитра используется в [диалоговых позах по бёдра](poses/thigh-up/) и [пиксельных позах в полный рост](../../../../Concepts/Characters/Character-Mari/Pixel-Art/Viewport-Poses/).
+Палитра используется в [диалоговых позах по бёдра](poses/) и [пиксельных позах в полный рост](../../../../Concepts/Characters/Character-Mari/Pixel-Art/Viewport-Poses/).

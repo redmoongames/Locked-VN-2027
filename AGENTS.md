@@ -6,7 +6,7 @@
 
 - `src/` — движок и логика игры. `tests/` — тесты. `tools/` — генераторы карт, редактор и инструменты сборки. `third_party/` — сторонние зависимости.
 - `assets/` — ресурсы, которые загружает игра, включая спрайты, карты, переводы, звук и сценарные данные в `assets/story/`.
-  - `assets/Visual-Novel/` — игровые диалоговые спрайты. Храни позы по бёдра и в полный рост в `characters/<имя>/poses/`, портреты — в `characters/<имя>/portraits/`.
+  - `assets/Visual-Novel/` — игровые диалоговые спрайты. Храни все позы персонажа в `characters/<имя>/poses/` с префиксом `thigh-up-` для кадров по бёдра или `full-body-` для кадров в полный рост. Портреты храни в `characters/<имя>/portraits/`.
 - [`Concepts/`](Concepts/README.md) — авторские материалы и документация проекта.
   - В [`Characters/Key-References/`](Concepts/Characters/Key-References/README.md) храни групповые эталоны в `Three-D-Wireframe/`, `Pixel-Art/` и `Anime-Style/`, общие палитры и материалы для сверки спрайтов. В [`Characters/Arts/`](Concepts/Characters/Arts/README.md) храни совместные иллюстрации и групповые художественные серии.
   - В `Characters/Character-<Name>/` храни карточку `README.md`, сценарные заметки `Story.md`, личные референсы и серии. Собирай концепты одежды в `Outfits/<Outfit>/` по стилям `Three-D-Wireframe/`, `Pixel-Art/` и `Anime-Style/`. Добавляй ссылки на серии, локации и игровые файлы в карточку персонажа.
