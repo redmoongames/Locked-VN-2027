@@ -1,0 +1,192 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комната Мари · тайлы и спрайты</title>
+<style>
+:root {color-scheme:dark; background:#171820; color:#f0e4d8; font:16px/1.5 system-ui,sans-serif}
+body {max-width:1280px; margin:auto; padding:32px clamp(14px,4vw,36px)}
+a {color:#ebc39f; text-underline-offset:.2em}
+a:focus-visible {outline:2px solid #e6bf9a; outline-offset:3px}
+h1,h2 {font:normal clamp(1.7rem,4vw,2.4rem)/1.15 Georgia,serif; margin:.2em 0}
+h3 {margin:0 0 .45rem; line-height:1.25; font-size:1.03rem}
+header,section {margin-bottom:1.4rem; padding-bottom:1.2rem; border-bottom:1px solid #4d3e4b}
+p {max-width:77ch; color:#d5c6c5}
+nav,.files {display:flex; gap:.3rem 1rem; flex-wrap:wrap; margin:.85rem 0}
+.catalog {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr)); gap:12px; margin-top:.8rem}
+article {background:#23222c; padding:13px; border:1px solid #4d3e4b; border-radius:7px}
+.views {display:grid; grid-template-columns:1fr 1fr; gap:9px}
+figure {margin:0; min-width:0}
+figure a {display:grid; place-items:center; background:#302835; min-height:180px; border-radius:4px}
+figure img {image-rendering:pixelated; display:block; object-fit:contain; height:auto; max-width:98%; max-height:172px}
+figcaption {font-size:.87rem; margin:.3em 0}
+figcaption small {display:block; color:#d5c6c5}
+article p {margin:.3rem 0 0; font-size:.8rem}
+.terrain img {width:min(100%,822px); height:auto; display:block; margin-top:1rem}
+</style>
+<header><h1>Комната Мари</h1>
+<p>Пак для пяти концептов второго этажа. 48 тайлов и 37 объектов, каждый в двух ракурсах. Сетка 16 × 16 px.</p>
+<p>Под каждым PNG указаны ширина и высота холста. У напольных объектов также указано основание, которое занимает предмет на карте.</p>
+<div class="files"><a href="../../../../output/mari-room-sprites/mari-room-sprites.zip">Скачать пак ZIP</a>
+<a href="../../../../assets/exploration/mari_room/catalog.json">Каталог JSON</a>
+<a href="../../../../assets/exploration/mari_room/terrain.tsj">Тайлсет Tiled</a></div>
+<nav aria-label="Разделы пака"><a href="#terrain">Тайлы</a>
+<a href="#wall_objects">Настенные объекты</a>
+<a href="#objects">Напольная мебель</a>
+<a href="#floor_objects">Предметы и декор на полу</a>
+</nav></header><main>
+<section class="terrain" id="terrain"><h2>Тайлы</h2>
+<a href="terrain-preview.png"><img src="terrain-preview.png" alt="Доски, обои, панели, обрамления, пороги и ковровые тайлы"></a></section>
+<section id="wall_objects"><h2>Настенные объекты</h2><div class="catalog">
+<article><h3>Окно с голубым стеклом</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/blue_window/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/blue_window/front.png" width="144" height="96" loading="lazy" alt="Окно с голубым стеклом · спереди"></a><figcaption>Спереди · 3 × 2 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/blue_window/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/blue_window/side.png" width="48" height="144" loading="lazy" alt="Окно с голубым стеклом · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.</figcaption></figure>
+</div><p>Все пять концептов</p></article>
+<article><h3>Латунное бра, зажжено</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/brass_sconce/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/brass_sconce/front.png" width="48" height="48" loading="lazy" alt="Латунное бра, зажжено · спереди"></a><figcaption>Спереди · 1 × 1 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/brass_sconce/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/brass_sconce/side.png" width="48" height="48" loading="lazy" alt="Латунное бра, зажжено · сбоку"></a><figcaption>Сбоку · 1 × 1 кл.</figcaption></figure>
+</div><p>Все пять концептов</p></article>
+<article><h3>Латунное бра, погашено</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/brass_sconce_unlit/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/brass_sconce_unlit/front.png" width="48" height="48" loading="lazy" alt="Латунное бра, погашено · спереди"></a><figcaption>Спереди · 1 × 1 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/brass_sconce_unlit/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/brass_sconce_unlit/side.png" width="48" height="48" loading="lazy" alt="Латунное бра, погашено · сбоку"></a><figcaption>Сбоку · 1 × 1 кл.</figcaption></figure>
+</div><p>Все пять концептов</p></article>
+<article><h3>Гербарий роз под стеклом</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/rose_herbarium/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/rose_herbarium/front.png" width="96" height="96" loading="lazy" alt="Гербарий роз под стеклом · спереди"></a><figcaption>Спереди · 2 × 2 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/rose_herbarium/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/rose_herbarium/side.png" width="48" height="96" loading="lazy" alt="Гербарий роз под стеклом · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.</figcaption></figure>
+</div><p>Журнал роз</p></article>
+<article><h3>Медальон с розой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/rose_medallion/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/rose_medallion/front.png" width="48" height="96" loading="lazy" alt="Медальон с розой · спереди"></a><figcaption>Спереди · 1 × 2 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/rose_medallion/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/rose_medallion/side.png" width="48" height="96" loading="lazy" alt="Медальон с розой · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.</figcaption></figure>
+</div><p>Карточный салон, Комната в ремонте</p></article>
+<article><h3>Овальное зеркало в латунной раме</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/oval_mirror/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/oval_mirror/front.png" width="96" height="96" loading="lazy" alt="Овальное зеркало в латунной раме · спереди"></a><figcaption>Спереди · 2 × 2 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/oval_mirror/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/oval_mirror/side.png" width="48" height="96" loading="lazy" alt="Овальное зеркало в латунной раме · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.</figcaption></figure>
+</div><p>За ширмой</p></article>
+<article><h3>Узкая полка с книгами</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/book_shelf/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/book_shelf/front.png" width="144" height="48" loading="lazy" alt="Узкая полка с книгами · спереди"></a><figcaption>Спереди · 3 × 1 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/book_shelf/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/book_shelf/side.png" width="48" height="144" loading="lazy" alt="Узкая полка с книгами · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.</figcaption></figure>
+</div><p>Журнал роз, Личный архив</p></article>
+<article><h3>Заметки об уходе за розами</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/rose_notes/front.png"><img src="../../../../assets/exploration/mari_room/wall_objects/rose_notes/front.png" width="96" height="48" loading="lazy" alt="Заметки об уходе за розами · спереди"></a><figcaption>Спереди · 2 × 1 кл.</figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/wall_objects/rose_notes/side.png"><img src="../../../../assets/exploration/mari_room/wall_objects/rose_notes/side.png" width="48" height="96" loading="lazy" alt="Заметки об уходе за розами · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.</figcaption></figure>
+</div><p>Журнал роз, Личный архив</p></article>
+</div></section>
+<section id="objects"><h2>Напольная мебель</h2><div class="catalog">
+<article><h3>Резная двуспальная кровать</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/blue_bed/front.png"><img src="../../../../assets/exploration/mari_room/objects/blue_bed/front.png" width="144" height="192" loading="lazy" alt="Резная двуспальная кровать · спереди"></a><figcaption>Спереди · 3 × 4 кл.<small>Основание 3 × 3 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/blue_bed/side.png"><img src="../../../../assets/exploration/mari_room/objects/blue_bed/side.png" width="144" height="192" loading="lazy" alt="Резная двуспальная кровать · сбоку"></a><figcaption>Сбоку · 3 × 4 кл.<small>Основание 3 × 3 кл.</small></figcaption></figure>
+</div><p>Все пять концептов</p></article>
+<article><h3>Каменный ворон на постаменте</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/stone_raven/front.png"><img src="../../../../assets/exploration/mari_room/objects/stone_raven/front.png" width="48" height="144" loading="lazy" alt="Каменный ворон на постаменте · спереди"></a><figcaption>Спереди · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/stone_raven/side.png"><img src="../../../../assets/exploration/mari_room/objects/stone_raven/side.png" width="48" height="144" loading="lazy" alt="Каменный ворон на постаменте · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Все пять концептов</p></article>
+<article><h3>Каменный ворон с ключом</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/stone_raven_key/front.png"><img src="../../../../assets/exploration/mari_room/objects/stone_raven_key/front.png" width="48" height="144" loading="lazy" alt="Каменный ворон с ключом · спереди"></a><figcaption>Спереди · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/stone_raven_key/side.png"><img src="../../../../assets/exploration/mari_room/objects/stone_raven_key/side.png" width="48" height="144" loading="lazy" alt="Каменный ворон с ключом · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Все пять концептов</p></article>
+<article><h3>Карточный стол с лампой и фишками</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_table/front.png"><img src="../../../../assets/exploration/mari_room/objects/card_table/front.png" width="144" height="192" loading="lazy" alt="Карточный стол с лампой и фишками · спереди"></a><figcaption>Спереди · 3 × 4 кл.<small>Основание 3 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_table/side.png"><img src="../../../../assets/exploration/mari_room/objects/card_table/side.png" width="96" height="240" loading="lazy" alt="Карточный стол с лампой и фишками · сбоку"></a><figcaption>Сбоку · 2 × 5 кл.<small>Основание 2 × 3 кл.</small></figcaption></figure>
+</div><p>Карточный салон</p></article>
+<article><h3>Стол с незаконченной партией</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_table_unfinished/front.png"><img src="../../../../assets/exploration/mari_room/objects/card_table_unfinished/front.png" width="144" height="192" loading="lazy" alt="Стол с незаконченной партией · спереди"></a><figcaption>Спереди · 3 × 4 кл.<small>Основание 3 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_table_unfinished/side.png"><img src="../../../../assets/exploration/mari_room/objects/card_table_unfinished/side.png" width="96" height="240" loading="lazy" alt="Стол с незаконченной партией · сбоку"></a><figcaption>Сбоку · 2 × 5 кл.<small>Основание 2 × 3 кл.</small></figcaption></figure>
+</div><p>Комната в ремонте</p></article>
+<article><h3>Стул с бордовой обивкой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/chair_rose/front.png"><img src="../../../../assets/exploration/mari_room/objects/chair_rose/front.png" width="48" height="144" loading="lazy" alt="Стул с бордовой обивкой · спереди"></a><figcaption>Спереди · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/chair_rose/side.png"><img src="../../../../assets/exploration/mari_room/objects/chair_rose/side.png" width="48" height="144" loading="lazy" alt="Стул с бордовой обивкой · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Карточный салон, Комната в ремонте</p></article>
+<article><h3>Стул с синей обивкой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/chair_slate/front.png"><img src="../../../../assets/exploration/mari_room/objects/chair_slate/front.png" width="48" height="144" loading="lazy" alt="Стул с синей обивкой · спереди"></a><figcaption>Спереди · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/chair_slate/side.png"><img src="../../../../assets/exploration/mari_room/objects/chair_slate/side.png" width="48" height="144" loading="lazy" alt="Стул с синей обивкой · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Карточный салон, Журнал роз</p></article>
+<article><h3>Шкафчик для колод</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_cabinet/front.png"><img src="../../../../assets/exploration/mari_room/objects/card_cabinet/front.png" width="144" height="144" loading="lazy" alt="Шкафчик для колод · спереди"></a><figcaption>Спереди · 3 × 3 кл.<small>Основание 3 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_cabinet/side.png"><img src="../../../../assets/exploration/mari_room/objects/card_cabinet/side.png" width="48" height="240" loading="lazy" alt="Шкафчик для колод · сбоку"></a><figcaption>Сбоку · 1 × 5 кл.<small>Основание 1 × 3 кл.</small></figcaption></figure>
+</div><p>Карточный салон, Комната в ремонте</p></article>
+<article><h3>Прикроватная тумба</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/nightstand/front.png"><img src="../../../../assets/exploration/mari_room/objects/nightstand/front.png" width="48" height="144" loading="lazy" alt="Прикроватная тумба · спереди"></a><figcaption>Спереди · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/nightstand/side.png"><img src="../../../../assets/exploration/mari_room/objects/nightstand/side.png" width="48" height="144" loading="lazy" alt="Прикроватная тумба · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Карточный салон, Личный архив</p></article>
+<article><h3>Стол с журналом роз и ножницами</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/botanical_desk/front.png"><img src="../../../../assets/exploration/mari_room/objects/botanical_desk/front.png" width="144" height="192" loading="lazy" alt="Стол с журналом роз и ножницами · спереди"></a><figcaption>Спереди · 3 × 4 кл.<small>Основание 3 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/botanical_desk/side.png"><img src="../../../../assets/exploration/mari_room/objects/botanical_desk/side.png" width="96" height="240" loading="lazy" alt="Стол с журналом роз и ножницами · сбоку"></a><figcaption>Сбоку · 2 × 5 кл.<small>Основание 2 × 3 кл.</small></figcaption></figure>
+</div><p>Журнал роз</p></article>
+<article><h3>Подставка для горшка и вазы</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/plant_stand/front.png"><img src="../../../../assets/exploration/mari_room/objects/plant_stand/front.png" width="96" height="192" loading="lazy" alt="Подставка для горшка и вазы · спереди"></a><figcaption>Спереди · 2 × 4 кл.<small>Основание 2 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/plant_stand/side.png"><img src="../../../../assets/exploration/mari_room/objects/plant_stand/side.png" width="96" height="192" loading="lazy" alt="Подставка для горшка и вазы · сбоку"></a><figcaption>Сбоку · 2 × 4 кл.<small>Основание 2 × 2 кл.</small></figcaption></figure>
+</div><p>Журнал роз</p></article>
+<article><h3>Напольная ваза с розами</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/rose_vase_stand/front.png"><img src="../../../../assets/exploration/mari_room/objects/rose_vase_stand/front.png" width="48" height="144" loading="lazy" alt="Напольная ваза с розами · спереди"></a><figcaption>Спереди · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/rose_vase_stand/side.png"><img src="../../../../assets/exploration/mari_room/objects/rose_vase_stand/side.png" width="48" height="144" loading="lazy" alt="Напольная ваза с розами · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Карточный салон, Журнал роз</p></article>
+<article><h3>Круглый табурет</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/stool/front.png"><img src="../../../../assets/exploration/mari_room/objects/stool/front.png" width="48" height="96" loading="lazy" alt="Круглый табурет · спереди"></a><figcaption>Спереди · 1 × 2 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/stool/side.png"><img src="../../../../assets/exploration/mari_room/objects/stool/side.png" width="48" height="96" loading="lazy" alt="Круглый табурет · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Журнал роз, За ширмой</p></article>
+<article><h3>Створчатая ширма</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/folding_screen/front.png"><img src="../../../../assets/exploration/mari_room/objects/folding_screen/front.png" width="144" height="144" loading="lazy" alt="Створчатая ширма · спереди"></a><figcaption>Спереди · 3 × 3 кл.<small>Основание 3 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/folding_screen/side.png"><img src="../../../../assets/exploration/mari_room/objects/folding_screen/side.png" width="48" height="240" loading="lazy" alt="Створчатая ширма · сбоку"></a><figcaption>Сбоку · 1 × 5 кл.<small>Основание 1 × 3 кл.</small></figcaption></figure>
+</div><p>За ширмой</p></article>
+<article><h3>Высокий платяной шкаф</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/wardrobe/front.png"><img src="../../../../assets/exploration/mari_room/objects/wardrobe/front.png" width="144" height="192" loading="lazy" alt="Высокий платяной шкаф · спереди"></a><figcaption>Спереди · 3 × 4 кл.<small>Основание 3 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/wardrobe/side.png"><img src="../../../../assets/exploration/mari_room/objects/wardrobe/side.png" width="48" height="288" loading="lazy" alt="Высокий платяной шкаф · сбоку"></a><figcaption>Сбоку · 1 × 6 кл.<small>Основание 1 × 3 кл.</small></figcaption></figure>
+</div><p>За ширмой</p></article>
+<article><h3>Туалетный столик с флаконами</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/vanity/front.png"><img src="../../../../assets/exploration/mari_room/objects/vanity/front.png" width="144" height="192" loading="lazy" alt="Туалетный столик с флаконами · спереди"></a><figcaption>Спереди · 3 × 4 кл.<small>Основание 3 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/vanity/side.png"><img src="../../../../assets/exploration/mari_room/objects/vanity/side.png" width="96" height="240" loading="lazy" alt="Туалетный столик с флаконами · сбоку"></a><figcaption>Сбоку · 2 × 5 кл.<small>Основание 2 × 3 кл.</small></figcaption></figure>
+</div><p>За ширмой</p></article>
+<article><h3>Дорожный сундук с биркой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/travel_trunk/front.png"><img src="../../../../assets/exploration/mari_room/objects/travel_trunk/front.png" width="96" height="96" loading="lazy" alt="Дорожный сундук с биркой · спереди"></a><figcaption>Спереди · 2 × 2 кл.<small>Основание 2 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/travel_trunk/side.png"><img src="../../../../assets/exploration/mari_room/objects/travel_trunk/side.png" width="48" height="144" loading="lazy" alt="Дорожный сундук с биркой · сбоку"></a><figcaption>Сбоку · 1 × 3 кл.<small>Основание 1 × 2 кл.</small></figcaption></figure>
+</div><p>За ширмой</p></article>
+<article><h3>Узкая консоль с колодой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_console/front.png"><img src="../../../../assets/exploration/mari_room/objects/card_console/front.png" width="96" height="144" loading="lazy" alt="Узкая консоль с колодой · спереди"></a><figcaption>Спереди · 2 × 3 кл.<small>Основание 2 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/card_console/side.png"><img src="../../../../assets/exploration/mari_room/objects/card_console/side.png" width="48" height="192" loading="lazy" alt="Узкая консоль с колодой · сбоку"></a><figcaption>Сбоку · 1 × 4 кл.<small>Основание 1 × 2 кл.</small></figcaption></figure>
+</div><p>За ширмой</p></article>
+<article><h3>Секретер с письмами и лампой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/secretary/front.png"><img src="../../../../assets/exploration/mari_room/objects/secretary/front.png" width="192" height="240" loading="lazy" alt="Секретер с письмами и лампой · спереди"></a><figcaption>Спереди · 4 × 5 кл.<small>Основание 4 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/secretary/side.png"><img src="../../../../assets/exploration/mari_room/objects/secretary/side.png" width="96" height="336" loading="lazy" alt="Секретер с письмами и лампой · сбоку"></a><figcaption>Сбоку · 2 × 7 кл.<small>Основание 2 × 4 кл.</small></figcaption></figure>
+</div><p>Личный архив</p></article>
+<article><h3>Книжный шкаф</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/bookcase/front.png"><img src="../../../../assets/exploration/mari_room/objects/bookcase/front.png" width="192" height="192" loading="lazy" alt="Книжный шкаф · спереди"></a><figcaption>Спереди · 4 × 4 кл.<small>Основание 4 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/bookcase/side.png"><img src="../../../../assets/exploration/mari_room/objects/bookcase/side.png" width="48" height="336" loading="lazy" alt="Книжный шкаф · сбоку"></a><figcaption>Сбоку · 1 × 7 кл.<small>Основание 1 × 4 кл.</small></figcaption></figure>
+</div><p>Личный архив</p></article>
+<article><h3>Кресло для чтения с пледом</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/reading_chair/front.png"><img src="../../../../assets/exploration/mari_room/objects/reading_chair/front.png" width="96" height="192" loading="lazy" alt="Кресло для чтения с пледом · спереди"></a><figcaption>Спереди · 2 × 4 кл.<small>Основание 2 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/reading_chair/side.png"><img src="../../../../assets/exploration/mari_room/objects/reading_chair/side.png" width="96" height="192" loading="lazy" alt="Кресло для чтения с пледом · сбоку"></a><figcaption>Сбоку · 2 × 4 кл.<small>Основание 2 × 2 кл.</small></figcaption></figure>
+</div><p>Личный архив</p></article>
+<article><h3>Круглый столик с чашкой и книгой</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/reading_table/front.png"><img src="../../../../assets/exploration/mari_room/objects/reading_table/front.png" width="48" height="96" loading="lazy" alt="Круглый столик с чашкой и книгой · спереди"></a><figcaption>Спереди · 1 × 2 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/reading_table/side.png"><img src="../../../../assets/exploration/mari_room/objects/reading_table/side.png" width="48" height="96" loading="lazy" alt="Круглый столик с чашкой и книгой · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.<small>Основание 1 × 1 кл.</small></figcaption></figure>
+</div><p>Личный архив</p></article>
+<article><h3>Стол под защитной тканью</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/objects/covered_furniture/front.png"><img src="../../../../assets/exploration/mari_room/objects/covered_furniture/front.png" width="96" height="192" loading="lazy" alt="Стол под защитной тканью · спереди"></a><figcaption>Спереди · 2 × 4 кл.<small>Основание 2 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/objects/covered_furniture/side.png"><img src="../../../../assets/exploration/mari_room/objects/covered_furniture/side.png" width="96" height="192" loading="lazy" alt="Стол под защитной тканью · сбоку"></a><figcaption>Сбоку · 2 × 4 кл.<small>Основание 2 × 2 кл.</small></figcaption></figure>
+</div><p>Комната в ремонте</p></article>
+</div></section>
+<section id="floor_objects"><h2>Предметы и декор на полу</h2><div class="catalog">
+<article><h3>Бордовый ковёр</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/wine_rug/front.png"><img src="../../../../assets/exploration/mari_room/floor_objects/wine_rug/front.png" width="240" height="192" loading="lazy" alt="Бордовый ковёр · спереди"></a><figcaption>Спереди · 5 × 4 кл.<small>Основание 5 × 4 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/wine_rug/side.png"><img src="../../../../assets/exploration/mari_room/floor_objects/wine_rug/side.png" width="192" height="240" loading="lazy" alt="Бордовый ковёр · сбоку"></a><figcaption>Сбоку · 4 × 5 кл.<small>Основание 4 × 5 кл.</small></figcaption></figure>
+</div><p>Карточный салон, За ширмой</p></article>
+<article><h3>Синий ковёр</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/blue_rug/front.png"><img src="../../../../assets/exploration/mari_room/floor_objects/blue_rug/front.png" width="192" height="192" loading="lazy" alt="Синий ковёр · спереди"></a><figcaption>Спереди · 4 × 4 кл.<small>Основание 4 × 4 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/blue_rug/side.png"><img src="../../../../assets/exploration/mari_room/floor_objects/blue_rug/side.png" width="192" height="192" loading="lazy" alt="Синий ковёр · сбоку"></a><figcaption>Сбоку · 4 × 4 кл.<small>Основание 4 × 4 кл.</small></figcaption></figure>
+</div><p>Журнал роз, Личный архив</p></article>
+<article><h3>Повреждённые доски с провалом</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/damaged_boards/front.png"><img src="../../../../assets/exploration/mari_room/floor_objects/damaged_boards/front.png" width="144" height="96" loading="lazy" alt="Повреждённые доски с провалом · спереди"></a><figcaption>Спереди · 3 × 2 кл.<small>Основание 3 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/damaged_boards/side.png"><img src="../../../../assets/exploration/mari_room/floor_objects/damaged_boards/side.png" width="96" height="144" loading="lazy" alt="Повреждённые доски с провалом · сбоку"></a><figcaption>Сбоку · 2 × 3 кл.<small>Основание 2 × 3 кл.</small></figcaption></figure>
+</div><p>Комната в ремонте</p></article>
+<article><h3>Залатанный участок пола</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/repaired_boards/front.png"><img src="../../../../assets/exploration/mari_room/floor_objects/repaired_boards/front.png" width="144" height="96" loading="lazy" alt="Залатанный участок пола · спереди"></a><figcaption>Спереди · 3 × 2 кл.<small>Основание 3 × 2 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/repaired_boards/side.png"><img src="../../../../assets/exploration/mari_room/floor_objects/repaired_boards/side.png" width="96" height="144" loading="lazy" alt="Залатанный участок пола · сбоку"></a><figcaption>Сбоку · 2 × 3 кл.<small>Основание 2 × 3 кл.</small></figcaption></figure>
+</div><p>Комната в ремонте</p></article>
+<article><h3>Запасные доски</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/spare_planks/front.png"><img src="../../../../assets/exploration/mari_room/floor_objects/spare_planks/front.png" width="96" height="48" loading="lazy" alt="Запасные доски · спереди"></a><figcaption>Спереди · 2 × 1 кл.<small>Основание 2 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/spare_planks/side.png"><img src="../../../../assets/exploration/mari_room/floor_objects/spare_planks/side.png" width="48" height="96" loading="lazy" alt="Запасные доски · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.<small>Основание 1 × 2 кл.</small></figcaption></figure>
+</div><p>Комната в ремонте</p></article>
+<article><h3>Свёрнутый ковёр</h3><div class="views">
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/rolled_rug/front.png"><img src="../../../../assets/exploration/mari_room/floor_objects/rolled_rug/front.png" width="96" height="48" loading="lazy" alt="Свёрнутый ковёр · спереди"></a><figcaption>Спереди · 2 × 1 кл.<small>Основание 2 × 1 кл.</small></figcaption></figure>
+<figure><a href="../../../../assets/exploration/mari_room/floor_objects/rolled_rug/side.png"><img src="../../../../assets/exploration/mari_room/floor_objects/rolled_rug/side.png" width="48" height="96" loading="lazy" alt="Свёрнутый ковёр · сбоку"></a><figcaption>Сбоку · 1 × 2 кл.<small>Основание 1 × 2 кл.</small></figcaption></figure>
+</div><p>Комната в ремонте</p></article>
+</div></section>
+</main></html>

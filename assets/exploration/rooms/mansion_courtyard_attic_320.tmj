@@ -90252,7 +90252,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/characters/hoshi/poses/thigh-up/a07-repair-bracket.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/a07-repair-bracket.png"
             },
             {
               "name": "dialogue_opening",
@@ -90267,12 +90267,12 @@
             {
               "name": "dialogue_bed",
               "type": "string",
-              "value": "[{\"text\": \"I can sit on the bed now without it wobbling. The workbench still rocks. It won’t hold heavy tools.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/b04-test-bed.png\"}]"
+              "value": "[{\"text\": \"I can sit on the bed now without it wobbling. The workbench still rocks. It won’t hold heavy tools.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/b04-test-bed.png\"}]"
             },
             {
               "name": "dialogue_restored",
               "type": "string",
-              "value": "[{\"text\": \"You gave me a whole room back. Sit down if you’re tired. I’ll lay out my tools.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/b05-carry-parts.png\"}]"
+              "value": "[{\"text\": \"You gave me a whole room back. Sit down if you’re tired. I’ll lay out my tools.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/b05-carry-parts.png\"}]"
             },
             {
               "name": "dialogue_restored_idle",
@@ -90510,7 +90510,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"The key with one notch opens any lock with the same mark. There’s one by the breaker room past the east stairs.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"Where should I go if I need to find you?\", \"portrait\": \"art/Legacy/mari/game-portraits/crossed-arms.png\", \"speaker\": \"Max\"}, {\"text\": \"I’ll go down to the counter in the foyer. Look for Alpina in the cottage beyond the east fence. From the front door, go around the house to the right.\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\"}, {\"text\": \"I left the key with the raven. Wait… Here. Try it on the breaker room door.\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\": \"The key with one notch opens any lock with the same mark. There’s one by the breaker room past the east stairs.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"Where should I go if I need to find you?\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/crossed-arms.png\", \"speaker\": \"Max\"}, {\"text\": \"I’ll go down to the counter in the foyer. Look for Alpina in the cottage beyond the east fence. From the front door, go around the house to the right.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}, {\"text\": \"I left the key with the raven. Wait… Here. Try it on the breaker room door.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}]"
             },
             {
               "name": "story_condition",
@@ -90525,17 +90525,17 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/Legacy/dialogue/mari.png"
+              "value": "Visual-Novel/Legacy/dialogue/mari.png"
             },
             {
               "name": "dialogue_opening",
               "type": "string",
-              "value": "[{\"text\": \"Max. Come closer. I hear footsteps behind the door even when the hall is empty.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\": \"Max. Come closer. I hear footsteps behind the door even when the hall is empty.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             },
             {
               "name": "dialogue_chase",
               "type": "string",
-              "value": "[{\"text\": \"When you ran down the hall, the glass in my cabinet started shaking. What was out there?\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"It was following the walls. I barely made the turn in time.\", \"portrait\": \"art/Legacy/mari/game-portraits/crossed-arms.png\", \"speaker\": \"Max\"}, {\"text\": \"The light holds here. Catch your breath. I have a key.\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\": \"When you ran down the hall, the glass in my cabinet started shaking. What was out there?\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"It was following the walls. I barely made the turn in time.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/crossed-arms.png\", \"speaker\": \"Max\"}, {\"text\": \"The light holds here. Catch your breath. I have a key.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}]"
             }
           ]
         },
@@ -90701,7 +90701,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/Legacy/dialogue/alpina.png"
+              "value": "Visual-Novel/Legacy/dialogue/alpina.png"
             },
             {
               "name": "dialogue_first",

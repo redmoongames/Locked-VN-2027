@@ -1,1 +1,0 @@
-../../../Character-Art/Alpina/Concepts/white-satin-bust-three-views.md

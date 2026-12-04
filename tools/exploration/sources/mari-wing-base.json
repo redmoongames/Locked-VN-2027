@@ -10419,7 +10419,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"I’m here. The stove barely heats up again, but the tea is still hot.\", \"portrait\": \"art/Legacy/hoshi/game-portraits/06-hesitate-to-speak.png\"}, {\"text\": \"My storeroom is to the left behind the counter. The darkroom is behind the dark curtain.\", \"portrait\": \"art/Legacy/hoshi/game-portraits/03-pendant-grip.png\"}, {\"text\": \"You can come in. Just leave the red light on.\", \"portrait\": \"art/Legacy/hoshi/game-portraits/05-tote-shield.png\"}]"
+              "value": "[{\"text\": \"I’m here. The stove barely heats up again, but the tea is still hot.\", \"portrait\": \"Visual-Novel/Legacy/hoshi/game-portraits/06-hesitate-to-speak.png\"}, {\"text\": \"My storeroom is to the left behind the counter. The darkroom is behind the dark curtain.\", \"portrait\": \"Visual-Novel/Legacy/hoshi/game-portraits/03-pendant-grip.png\"}, {\"text\": \"You can come in. Just leave the red light on.\", \"portrait\": \"Visual-Novel/Legacy/hoshi/game-portraits/05-tote-shield.png\"}]"
             },
             {
               "name": "display_name",
@@ -10512,7 +10512,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Come in. I moved the table here from the kitchen.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"Hoshi stayed there. She says it’s closer to her photos.\", \"portrait\": \"art/Legacy/mari/game-portraits/crossed-arms.png\"}, {\"text\": \"If you sit at the table, leave the deck for me.\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\": \"Come in. I moved the table here from the kitchen.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}, {\"text\": \"Hoshi stayed there. She says it’s closer to her photos.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/crossed-arms.png\"}, {\"text\": \"If you sit at the table, leave the deck for me.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}]"
             }
           ]
         },

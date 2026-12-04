@@ -1,1 +1,0 @@
-../../Character-Art/Shared/skin-palette-imagegen.md

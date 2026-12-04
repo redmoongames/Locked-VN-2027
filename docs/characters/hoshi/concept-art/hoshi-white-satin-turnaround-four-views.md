@@ -1,1 +1,0 @@
-../Аниме/hoshi-white-satin-turnaround-four-views.md

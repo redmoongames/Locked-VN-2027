@@ -5,7 +5,7 @@ from PIL import Image
 
 root=Path(__file__).resolve().parents[2]
 src=Path(__file__).with_name('sources')/'mari-dialogue-sheet.png'
-out=root/'assets/art/Legacy/mari/game-portraits'
+out=root/'assets/Visual-Novel/Legacy/mari/game-portraits'
 out.mkdir(parents=True,exist_ok=True)
 sheet=Image.open(src).convert('RGBA')
 assert sheet.size==(1536,1024)

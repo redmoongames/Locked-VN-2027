@@ -1,0 +1,13 @@
+{
+  "reference": "090-left-profile",
+  "frames": [
+    { "view": "000-front", "floor": 1169, "splits": [477, 785], "crowns": [54, 76, 180], "ankles": [318, 634, 947], "offsets": [-29, -15, -5] },
+    { "view": "045-front-left-three-quarter", "floor": 1175, "splits": [439, 811], "crowns": [78, 81, 198], "ankles": [321, 642, 974] },
+    { "view": "090-left-profile", "floor": 1170, "splits": [420, 798], "crowns": [54, 77, 178], "ankles": [332, 642, 956] },
+    { "view": "135-rear-left-three-quarter", "floor": 1194, "splits": [420, 784], "crowns": [55, 67, 158], "ankles": [304, 640, 992] },
+    { "view": "180-back", "floor": 1199, "splits": [440, 803], "crowns": [73, 78, 191], "ankles": [276, 646, 1008], "offsets": [-22, 0, 0] },
+    { "view": "225-rear-right-three-quarter", "floor": 1180, "splits": [424, 795], "crowns": [47, 56, 162], "ankles": [254, 636, 981] },
+    { "view": "270-right-profile", "floor": 1198, "splits": [420, 772], "crowns": [57, 74, 161], "ankles": [269, 646, 991], "offsets": [-12, 0, 0] },
+    { "view": "315-front-right-three-quarter", "floor": 1199, "splits": [442, 801], "crowns": [53, 62, 158], "ankles": [261, 635, 984], "offsets": [-21, 0, 0] }
+  ]
+}

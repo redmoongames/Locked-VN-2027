@@ -1684,16 +1684,16 @@ class CourtyardMap:
             props["story_dialogue"] = actor["event"]
         if "scene" in actor:
             props["dialogue_scene"] = actor["scene"]
-            props["dialogue_full_portrait"] = f"art/characters/{actor['character']}/poses/thigh-up/{actor['pose']}.png"
+            props["dialogue_full_portrait"] = f"Visual-Novel/characters/{actor['character']}/poses/thigh-up/{actor['pose']}.png"
         if "lines" in actor or "variants" in actor:
             character = actor.get("character") or {
                 "npc_redhead": "hoshi", "npc_mari": "mari", "npc_alpina": "alpina"
             }[actor["template"]]
-            pose_root = f"art/characters/{character}/poses/thigh-up"
+            pose_root = f"Visual-Novel/characters/{character}/poses/thigh-up"
             pose = actor.get("pose")
             if actor.get("lines") or pose:
                 props["dialogue_full_portrait"] = (
-                    f"{pose_root}/{pose}.png" if pose else f"art/Legacy/dialogue/{character}.png"
+                    f"{pose_root}/{pose}.png" if pose else f"Visual-Novel/Legacy/dialogue/{character}.png"
                 )
             portraits = [""]
             if not pose:

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кухня Хоши — пять концептов</title>
+<style>
+:root {color-scheme:dark;--page:#14171c;--panel:#20242b;--stroke:#383e48;--text:#eee7dc;--muted:#bbc2c8;--gold:#e7ad76}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--page);color:var(--text);font:16px/1.55 system-ui,sans-serif} a{color:var(--gold);text-underline-offset:.2em} a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{max-width:1120px;padding:48px 24px;margin:auto} h1,h2,p,figure{margin:0} h1{font-size:clamp(2rem,7vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:.14em 0 .30em} h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.kicker{color:var(--gold);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase} .intro{max-width:69ch;color:var(--muted)} nav{display:flex;flex-wrap:wrap;gap:8px;margin:21px 0 24px} nav a{display:block;font-size:.88rem;text-decoration:none;background:#242a32;border:1px solid var(--stroke);border-radius:8px;padding:6px 11px;color:var(--text)} nav span{color:var(--gold);font-variant-numeric:tabular-nums}
+.source-links{display:flex;flex-wrap:wrap;gap:9px 16px;font-size:.93rem;margin:14px 0 0} .source-links a{color:var(--muted)} article{scroll-margin-top:16px;background:var(--panel);border:1px solid var(--stroke);border-radius:13px;margin:28px 0;padding:20px} .card-title{display:flex;gap:12px;align-items:flex-start;margin-bottom:17px} .card-title span{color:var(--accent);font-weight:750;border-top:2px solid var(--accent);font-variant-numeric:tabular-nums} .card-title p{color:var(--muted);margin:4px 0 0}
+.visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:17px} .image-link{display:block;border-radius:6px;overflow:hidden;background:#101114} img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain} .pixel{image-rendering:pixelated} figcaption{font-size:.9rem;color:var(--muted);margin-top:5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;color:var(--muted);font-size:.91rem;padding:13px 0} .notes strong{color:var(--text)} details{border-top:1px solid var(--stroke);padding-top:10px} summary{color:var(--accent);cursor:pointer;width:fit-content} details p{color:var(--muted);font-size:.91rem;margin:7px 0} .table-wrap{overflow:auto} table{width:100%;text-align:left;border-collapse:collapse;font-size:.91rem} th,td{padding:.42em .6em;border-bottom:1px solid var(--stroke)} tbody th{font-weight:500} footer{color:var(--muted);font-size:.9rem}
+@media(max-width:600px){main{padding:25px 12px} article{padding:12px} .visuals,.notes{grid-template-columns:1fr} nav{gap:6px} table{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><main id="top">
+<header><p class="kicker">Взаперти · первый этаж</p><h1>Кухня Хоши</h1>
+<p class="intro">Пять вариантов на плане 15 × 14 клеток. На севере — Красная комната, на юге — столовая. На игровых макетах шкаф сдвинут, дверь в столовую открыта, три участка освещены.</p></header>
+<nav aria-label="Концепты"><a href="#concept-01"><span>01</span> Чай у конфорки</a><a href="#concept-02"><span>02</span> Служебная кухня</a><a href="#concept-03"><span>03</span> После протечки</a><a href="#concept-04"><span>04</span> Ночная кухня</a><a href="#concept-05"><span>05</span> Мелисса из парника</a></nav>
+<div class="source-links"><a href="00-base.png">Исходная кухня</a><a href="moodboard.png">Все концепты на одном листе</a><a href="comparison.png">Все игровые макеты</a><a href="layouts.json">Координаты JSON</a><a href="imagegen-prompts.txt">Промпты ImageGen</a></div>
+
+<article id="concept-01" style="--accent:#dda670">
+  <header class="card-title"><span>01</span><div><h2>Чай у конфорки</h2><p>Стол на двоих слева</p></div></header>
+  <div class="visuals">
+    <figure><a class="image-link" href="01-art.png" aria-label="Чай у конфорки · концепт-арт в полном размере"><img class="" src="01-art.png" alt="Чай у конфорки · концепт-арт" width="1254" height="1254" loading="lazy"></a><figcaption>Концепт-арт</figcaption></figure>
+    <figure><a class="image-link" href="01-layout.png" aria-label="Чай у конфорки · расстановка по карте в полном размере"><img class="pixel" src="01-layout.png" alt="Чай у конфорки · расстановка по карте" width="816" height="768" loading="lazy"></a><figcaption>Расстановка на карте 16 × 16 px</figcaption></figure>
+  </div>
+  <p>Небольшой стол с двумя табуретами собирает левую половину кухни. Термос на столешнице и рейка с чашками подсказывают, где заварить чай. Дерево и янтарный свет делают кухню уютной после восстановления.</p>
+  <div class="notes"><p><strong>Из каталога.</strong> Ящик с дровами 1 × 1 из каталога.</p><p><strong>Для отрисовки.</strong> Стол 2 × 2, табурет 1 × 1, рейка с чашками 3 × 1, термос.</p></div>
+  <details><summary>Координаты и размеры мебели</summary>
+    <p>Координаты левого верхнего угла основания от северо-западного угла кухни. Отсчёт с нуля, x вправо, y вниз.</p>
+    <div class="table-wrap"><table><thead><tr><th>Объект</th><th>Клетка x, y</th><th>Основание</th><th>Ракурс</th></tr></thead><tbody><tr><th scope="row">Стол на двоих</th><td>2, 8</td><td>2 × 2</td><td>спереди</td></tr><tr><th scope="row">Табурет</th><td>1, 9</td><td>1 × 1</td><td>спереди</td></tr><tr><th scope="row">Табурет</th><td>4, 9</td><td>1 × 1</td><td>спереди</td></tr><tr><th scope="row">Ящик с дровами</th><td>0, 7</td><td>1 × 1</td><td>спереди</td></tr></tbody></table></div>
+  </details>
+</article>
+<article id="concept-02" style="--accent:#cfccad">
+  <header class="card-title"><span>02</span><div><h2>Служебная кухня</h2><p>Разделочный остров справа</p></div></header>
+  <div class="visuals">
+    <figure><a class="image-link" href="02-art.png" aria-label="Служебная кухня · концепт-арт в полном размере"><img class="" src="02-art.png" alt="Служебная кухня · концепт-арт" width="1254" height="1254" loading="lazy"></a><figcaption>Концепт-арт</figcaption></figure>
+    <figure><a class="image-link" href="02-layout.png" aria-label="Служебная кухня · расстановка по карте в полном размере"><img class="pixel" src="02-layout.png" alt="Служебная кухня · расстановка по карте" width="816" height="768" loading="lazy"></a><figcaption>Расстановка на карте 16 × 16 px</figcaption></figure>
+  </div>
+  <p>Разделочный остров задаёт рабочий треугольник между мойкой, плитой и запасами. Слева стоят низкие ящики, справа — полка. Светлая эмаль и чёрный металл делают кухню похожей на рабочее помещение большого дома.</p>
+  <div class="notes"><p><strong>Из каталога.</strong> Разделочный стол 3 × 2 спереди, полка для припасов 1 × 2 сбоку, ящики 2 × 1 спереди.</p><p><strong>Для отрисовки.</strong> Рейка с половниками 3 × 1, светлый эмалированный фартук, кухонная версия ящиков.</p></div>
+  <details><summary>Координаты и размеры мебели</summary>
+    <p>Координаты левого верхнего угла основания от северо-западного угла кухни. Отсчёт с нуля, x вправо, y вниз.</p>
+    <div class="table-wrap"><table><thead><tr><th>Объект</th><th>Клетка x, y</th><th>Основание</th><th>Ракурс</th></tr></thead><tbody><tr><th scope="row">Разделочный стол</th><td>10, 7</td><td>3 × 2</td><td>спереди</td></tr><tr><th scope="row">Полка для припасов</th><td>13, 3</td><td>1 × 2</td><td>сбоку</td></tr><tr><th scope="row">Ящики для припасов</th><td>0, 9</td><td>2 × 1</td><td>спереди</td></tr></tbody></table></div>
+  </details>
+</article>
+<article id="concept-03" style="--accent:#9bbdb4">
+  <header class="card-title"><span>03</span><div><h2>После протечки</h2><p>Рабочая лавка у влажного угла</p></div></header>
+  <div class="visuals">
+    <figure><a class="image-link" href="03-art.png" aria-label="После протечки · концепт-арт в полном размере"><img class="" src="03-art.png" alt="После протечки · концепт-арт" width="1254" height="1254" loading="lazy"></a><figcaption>Концепт-арт</figcaption></figure>
+    <figure><a class="image-link" href="03-layout.png" aria-label="После протечки · расстановка по карте в полном размере"><img class="pixel" src="03-layout.png" alt="После протечки · расстановка по карте" width="816" height="768" loading="lazy"></a><figcaption>Расстановка на карте 16 × 16 px</figcaption></figure>
+  </div>
+  <p>Ремонтная лавка и таз занимают западную часть. Влага, сколы штукатурки и латка на трубе объясняют, почему этот угол разбирали. Мокрые следы лежат на полу, между рабочими точками проходит сухая полоса.</p>
+  <div class="notes"><p><strong>Из каталога.</strong> Эмалированный таз 1 × 1, влажные следы 2 × 1 и 1 × 2, корпус металлического шкафа 1 × 2.</p><p><strong>Для отрисовки.</strong> Ремонтная лавка 2 × 1, латка на трубе, повреждённый фартук и высохший вариант плитки.</p></div>
+  <details><summary>Координаты и размеры мебели</summary>
+    <p>Координаты левого верхнего угла основания от северо-западного угла кухни. Отсчёт с нуля, x вправо, y вниз.</p>
+    <div class="table-wrap"><table><thead><tr><th>Объект</th><th>Клетка x, y</th><th>Основание</th><th>Ракурс</th></tr></thead><tbody><tr><th scope="row">Ремонтная лавка</th><td>2, 8</td><td>2 × 1</td><td>спереди</td></tr><tr><th scope="row">Эмалированный таз</th><td>4, 9</td><td>1 × 1</td><td>спереди</td></tr><tr><th scope="row">Металлический шкаф</th><td>13, 7</td><td>1 × 2</td><td>сбоку</td></tr></tbody></table></div>
+  </details>
+</article>
+<article id="concept-04" style="--accent:#b9aad0">
+  <header class="card-title"><span>04</span><div><h2>Ночная кухня</h2><p>Свободный центр для Косы</p></div></header>
+  <div class="visuals">
+    <figure><a class="image-link" href="04-art.png" aria-label="Ночная кухня · концепт-арт в полном размере"><img class="" src="04-art.png" alt="Ночная кухня · концепт-арт" width="1254" height="1254" loading="lazy"></a><figcaption>Концепт-арт</figcaption></figure>
+    <figure><a class="image-link" href="04-layout.png" aria-label="Ночная кухня · расстановка по карте в полном размере"><img class="pixel" src="04-layout.png" alt="Ночная кухня · расстановка по карте" width="816" height="768" loading="lazy"></a><figcaption>Расстановка на карте 16 × 16 px</figcaption></figure>
+  </div>
+  <p>Тележка и застеклённый буфет уходят к стенам. В синеватой комнате хорошо читаются три отдельные точки света, а в центре остаётся место для движения и телеграфа атаки Косы.</p>
+  <div class="notes"><p><strong>Из каталога.</strong> Буфет 2 × 3 сбоку, основа тележки 1 × 1 из каталога.</p><p><strong>Для отрисовки.</strong> Кухонная тележка на базе готового спрайта, тёплые лампы в двух состояниях, акценты на тёмном кафеле.</p></div>
+  <details><summary>Координаты и размеры мебели</summary>
+    <p>Координаты левого верхнего угла основания от северо-западного угла кухни. Отсчёт с нуля, x вправо, y вниз.</p>
+    <div class="table-wrap"><table><thead><tr><th>Объект</th><th>Клетка x, y</th><th>Основание</th><th>Ракурс</th></tr></thead><tbody><tr><th scope="row">Кухонная тележка</th><td>0, 8</td><td>1 × 1</td><td>спереди</td></tr><tr><th scope="row">Застеклённый буфет</th><td>12, 7</td><td>2 × 3</td><td>сбоку</td></tr></tbody></table></div>
+  </details>
+</article>
+<article id="concept-05" style="--accent:#b6bf86">
+  <header class="card-title"><span>05</span><div><h2>Мелисса из парника</h2><p>Зона для сушки и разбора трав</p></div></header>
+  <div class="visuals">
+    <figure><a class="image-link" href="05-art.png" aria-label="Мелисса из парника · концепт-арт в полном размере"><img class="" src="05-art.png" alt="Мелисса из парника · концепт-арт" width="1254" height="1254" loading="lazy"></a><figcaption>Концепт-арт</figcaption></figure>
+    <figure><a class="image-link" href="05-layout.png" aria-label="Мелисса из парника · расстановка по карте в полном размере"><img class="pixel" src="05-layout.png" alt="Мелисса из парника · расстановка по карте" width="816" height="768" loading="lazy"></a><figcaption>Расстановка на карте 16 × 16 px</figcaption></figure>
+  </div>
+  <p>Справа появляется отдельный стол для разбора мелиссы и шкаф для припасов, на северной стене — сушилка. Поднос с зеленью на столе и термос у конфорки визуально связывают парник с приготовлением чая.</p>
+  <div class="notes"><p><strong>Из каталога.</strong> Шкаф 1 × 2 сбоку, ящики 2 × 1 спереди, сушилка 2 × 2 из каталога парника.</p><p><strong>Для отрисовки.</strong> Стол для разбора трав 2 × 2, поднос с мелиссой и термос с кадрами наполнения.</p></div>
+  <details><summary>Координаты и размеры мебели</summary>
+    <p>Координаты левого верхнего угла основания от северо-западного угла кухни. Отсчёт с нуля, x вправо, y вниз.</p>
+    <div class="table-wrap"><table><thead><tr><th>Объект</th><th>Клетка x, y</th><th>Основание</th><th>Ракурс</th></tr></thead><tbody><tr><th scope="row">Стол для трав</th><td>10, 7</td><td>2 × 2</td><td>спереди</td></tr><tr><th scope="row">Высокий шкаф с припасами</th><td>13, 4</td><td>1 × 2</td><td>сбоку</td></tr><tr><th scope="row">Ящики для припасов</th><td>1, 9</td><td>2 × 1</td><td>спереди</td></tr></tbody></table></div>
+  </details>
+</article>
+<footer><a href="#top">Наверх</a> · <a href="../../General-Documents/Bestiary/index.html#braid">Коса в бестиарии</a> · <a href="../README.md">Все локации</a></footer>
+</main></body></html>

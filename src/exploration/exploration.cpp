@@ -118,6 +118,14 @@ struct Object {
 };
 struct Layer { std::string name,type; bool visible=true; std::vector<unsigned> data; std::vector<Object> objects; };
 struct Tileset { unsigned first=0,count=0,columns=0; int tw=0,th=0,margin=0,spacing=0; std::string image,palette; SDL_Texture* texture=nullptr; };
+
+std::string dialogueAssetPath(std::string path) {
+ // Older Tiled maps and campaign scripts use the previous asset directory.
+ if (path.starts_with("art/characters/") || path.starts_with("art/Legacy/"))
+  path.replace(0, std::string_view("art/").size(), "Visual-Novel/");
+ return path;
+}
+
 struct DialogueLine { std::string text, portrait, speaker, pose; };
 struct DialogueChoice {
  std::string_view variant = "dialogue";
@@ -1367,16 +1375,16 @@ struct Exploration::Impl {
    return assets.texture(path);
  }
  SDL_Texture* dialoguePoseTexture(const std::string& path) {
-   constexpr std::string_view thigh = "art/characters/hoshi/poses/thigh-up/";
+   constexpr std::string_view thigh = "Visual-Novel/characters/hoshi/poses/thigh-up/";
    if (hoshiFullBody && !spriteRoomMode() && path.starts_with(thigh)) {
-     const auto fullBody = "art/characters/hoshi/poses/full-body/" + path.substr(thigh.size());
+     const auto fullBody = "Visual-Novel/characters/hoshi/poses/full-body/" + path.substr(thigh.size());
      if (auto* texture = dialogueTexture(fullBody)) return texture;
    }
    return dialogueTexture(path);
  }
  void beginDialogue(const Object& o) {
    if (beginCampaignTalk(o)) return;
-   auto fullPortrait = property(o, "dialogue_full_portrait", std::string());
+   auto fullPortrait = dialogueAssetPath(property(o, "dialogue_full_portrait", std::string()));
    if (const auto vendor = shopVendor(property(o, "shop_vendor", std::string())); fullPortrait.empty() && vendor) {
      openShop(*vendor);
      return;
@@ -1393,8 +1401,8 @@ struct Exploration::Impl {
        if (!script.is_array() || script.empty() || lines.size() + script.size() > 32)
          throw std::runtime_error("invalid dialogue lines");
        for (const auto& entry : script) {
-         DialogueLine line{entry.at("text").get<std::string>(), entry.value("portrait", std::string()),
-                           entry.value("speaker", std::string()), entry.value("pose", std::string())};
+         DialogueLine line{entry.at("text").get<std::string>(), dialogueAssetPath(entry.value("portrait", std::string())),
+                           entry.value("speaker", std::string()), dialogueAssetPath(entry.value("pose", std::string()))};
          if (line.text.empty()) throw std::runtime_error("empty dialogue line");
          if (fullPortrait.empty() && !dialogueTexture(line.portrait)) line.portrait.clear();
          lines.push_back(std::move(line));
@@ -1495,7 +1503,7 @@ struct Exploration::Impl {
   for (const auto& actor : entities->objects) {
    if (property(actor, "display_name", std::string()) != speaker) continue;
    const auto portrait = property(actor, "dialogue_full_portrait", std::string());
-   if (!portrait.empty()) return portrait;
+   if (!portrait.empty()) return dialogueAssetPath(portrait);
   }
   return {};
  }
@@ -1521,7 +1529,7 @@ struct Exploration::Impl {
    else if (line.is_array()) dialogue.push_back({line.at(1).get<std::string>(), {}, line.at(0).get<std::string>(), {}});
    else if (listMatches(line.value("all", json::array()), true) && listMatches(line.value("none", json::array()), false))
     dialogue.push_back({line.at("text").get<std::string>(), {}, line.value("speaker", speaker),
-                        line.value("pose", std::string())});
+                        dialogueAssetPath(line.value("pose", std::string()))});
   }
   dialogueIndex = 0;
   dialogueSpeaker = speaker;
@@ -2037,7 +2045,7 @@ struct Exploration::Impl {
        const auto& line = lines.at(0);
        const bool kitchen = trigger.name == "kitchen_radio";
        auto [entry, inserted] = radioScripts.emplace(trigger.name, RadioScript{property(trigger, "display_name", std::string(source_text("Hoshi · Radio"))),
-           line.at("text").get<std::string>(), line.value("portrait", std::string()),
+           line.at("text").get<std::string>(), dialogueAssetPath(line.value("portrait", std::string())),
            property(trigger, "radio_sound", std::string(kitchen ? "hoshi_kitchen_radio" : "radio_chirp")),
            property(trigger, "radio_seconds", kitchen ? 7.6f : 7.f), property(trigger, "radio_once", false)});
        if (inserted) for (std::size_t i = 1; i < lines.size(); ++i)
@@ -2050,7 +2058,7 @@ struct Exploration::Impl {
     auto lines = call.at("lines").get<std::vector<std::string>>();
     if (lines.empty()) continue;
     RadioScript script{call.at("speaker").get<std::string>(), lines.front(),
-                       "art/characters/alpina/portraits/c01-warning.png", "radio_chirp", 5.8f, true};
+                       "Visual-Novel/characters/alpina/portraits/c01-warning.png", "radio_chirp", 5.8f, true};
     script.followup.assign(lines.begin() + 1, lines.end());
     radioScripts.emplace(id, std::move(script));
    }
@@ -2226,7 +2234,7 @@ struct Exploration::Impl {
                        std::string_view posePath) {
    float w = 0, h = 0;
    const bool hasSize = SDL_GetTextureSize(portrait, &w, &h) && w > 0 && h > 0;
-   const bool characterPose = posePath.starts_with("art/characters/") && posePath.find("/poses/") != std::string_view::npos;
+   const bool characterPose = posePath.starts_with("Visual-Novel/characters/") && posePath.find("/poses/") != std::string_view::npos;
    const bool nativePose = hasSize && (characterPose || h == 250.f);
    const float textWidth = std::floor(canvasW * (nativePose ? .50f : .64f));
    const float stageWidth = canvasW - textWidth - 16.f;
@@ -5590,9 +5598,9 @@ struct Exploration::Impl {
  }
  void drawSpriteRoomComparison(SDL_Renderer* renderer) {
   constexpr std::array poses{
-   std::pair{"Alpina", "art/characters/alpina/poses/thigh-up/n01-neutral.png"},
-   std::pair{"Mari", "art/characters/mari/poses/thigh-up/n01-neutral.png"},
-   std::pair{"Hoshi", "art/characters/hoshi/poses/thigh-up/n01-neutral.png"},
+   std::pair{"Alpina", "Visual-Novel/characters/alpina/poses/thigh-up/n01-neutral.png"},
+   std::pair{"Mari", "Visual-Novel/characters/mari/poses/thigh-up/n01-neutral.png"},
+   std::pair{"Hoshi", "Visual-Novel/characters/hoshi/poses/thigh-up/n01-neutral.png"},
   };
   const float baseline = float(canvasH) - 19.f;
   const float columnWidth = float(canvasW) / poses.size();
@@ -7029,7 +7037,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   const auto& line = p_->dialogue[p_->dialogueIndex];
   const auto& path = line.pose.empty() ? p_->dialogueFullPortrait : line.pose;
   const std::string crop = p_->hoshiFullBody ? "full-body" : "thigh-up";
-  auto* expected = p_->dialogueTexture("art/characters/hoshi/poses/" + crop + "/" + name);
+  auto* expected = p_->dialogueTexture("Visual-Novel/characters/hoshi/poses/" + crop + "/" + name);
   float height = 0.f;
   return expected && p_->dialoguePoseTexture(path) == expected &&
          SDL_GetTextureSize(expected, nullptr, &height) && height == 250.f;
@@ -7037,7 +7045,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const auto radioPortraitIs = [&](const char* name) {
   if (!p_->radio) return false;
   const auto& portrait = p_->radioScripts.at(p_->radio->id).portrait;
-  const std::string path = std::string("art/characters/hoshi/portraits/") + name;
+  const std::string path = std::string("Visual-Novel/characters/hoshi/portraits/") + name;
   auto* texture = p_->dialogueTexture(portrait);
   float width = 0.f, height = 0.f;
   return portrait == path && texture && SDL_GetTextureSize(texture, &width, &height) &&

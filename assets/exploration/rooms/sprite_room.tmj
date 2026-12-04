@@ -565,7 +565,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Neutral\",\"pose\":\"art/characters/hoshi/poses/thigh-up/n01-neutral.png\"},{\"text\":\"Delighted\",\"pose\":\"art/characters/hoshi/poses/thigh-up/n02-delighted.png\"},{\"text\":\"Annoyed\",\"pose\":\"art/characters/hoshi/poses/thigh-up/n03-annoyed.png\"},{\"text\":\"Nervous\",\"pose\":\"art/characters/hoshi/poses/thigh-up/n04-nervous.png\"},{\"text\":\"Relieved\",\"pose\":\"art/characters/hoshi/poses/thigh-up/n05-relieved.png\"}]"
+              "value": "[{\"text\":\"Neutral\",\"pose\":\"Visual-Novel/characters/hoshi/poses/thigh-up/n01-neutral.png\"},{\"text\":\"Delighted\",\"pose\":\"Visual-Novel/characters/hoshi/poses/thigh-up/n02-delighted.png\"},{\"text\":\"Annoyed\",\"pose\":\"Visual-Novel/characters/hoshi/poses/thigh-up/n03-annoyed.png\"},{\"text\":\"Nervous\",\"pose\":\"Visual-Novel/characters/hoshi/poses/thigh-up/n04-nervous.png\"},{\"text\":\"Relieved\",\"pose\":\"Visual-Novel/characters/hoshi/poses/thigh-up/n05-relieved.png\"}]"
             },
             {
               "name": "dialogue_bottom_portrait",
@@ -648,7 +648,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Neutral\",\"pose\":\"art/characters/mari/poses/thigh-up/n01-neutral.png\"},{\"text\":\"Amused\",\"pose\":\"art/characters/mari/poses/thigh-up/n02-amused.png\"},{\"text\":\"Disdainful\",\"pose\":\"art/characters/mari/poses/thigh-up/n03-disdainful.png\"},{\"text\":\"Startled\",\"pose\":\"art/characters/mari/poses/thigh-up/n04-startled.png\"},{\"text\":\"Sad\",\"pose\":\"art/characters/mari/poses/thigh-up/n05-sad.png\"}]"
+              "value": "[{\"text\":\"Neutral\",\"pose\":\"Visual-Novel/characters/mari/poses/thigh-up/n01-neutral.png\"},{\"text\":\"Amused\",\"pose\":\"Visual-Novel/characters/mari/poses/thigh-up/n02-amused.png\"},{\"text\":\"Disdainful\",\"pose\":\"Visual-Novel/characters/mari/poses/thigh-up/n03-disdainful.png\"},{\"text\":\"Startled\",\"pose\":\"Visual-Novel/characters/mari/poses/thigh-up/n04-startled.png\"},{\"text\":\"Sad\",\"pose\":\"Visual-Novel/characters/mari/poses/thigh-up/n05-sad.png\"}]"
             },
             {
               "name": "dialogue_bottom_portrait",
@@ -746,7 +746,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Neutral\",\"pose\":\"art/characters/alpina/poses/thigh-up/n01-neutral.png\"},{\"text\":\"Skeptical\",\"pose\":\"art/characters/alpina/poses/thigh-up/n02-skeptical.png\"},{\"text\":\"Inviting\",\"pose\":\"art/characters/alpina/poses/thigh-up/n03-inviting.png\"},{\"text\":\"Stern warning\",\"pose\":\"art/characters/alpina/poses/thigh-up/n04-warning.png\"},{\"text\":\"Worried\",\"pose\":\"art/characters/alpina/poses/thigh-up/n05-worried.png\"}]"
+              "value": "[{\"text\":\"Neutral\",\"pose\":\"Visual-Novel/characters/alpina/poses/thigh-up/n01-neutral.png\"},{\"text\":\"Skeptical\",\"pose\":\"Visual-Novel/characters/alpina/poses/thigh-up/n02-skeptical.png\"},{\"text\":\"Inviting\",\"pose\":\"Visual-Novel/characters/alpina/poses/thigh-up/n03-inviting.png\"},{\"text\":\"Stern warning\",\"pose\":\"Visual-Novel/characters/alpina/poses/thigh-up/n04-warning.png\"},{\"text\":\"Worried\",\"pose\":\"Visual-Novel/characters/alpina/poses/thigh-up/n05-worried.png\"}]"
             }
           ]
         },
@@ -844,7 +844,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"A01 · It’s quieter by the door. Let’s talk here.\",\"pose\":\"art/characters/hoshi/poses/full-body/a01-guarded-cuff.png\"},{\"text\":\"A02 · Hold the pendant for me. I need both hands.\",\"pose\":\"art/characters/hoshi/poses/full-body/a02-pendant-request.png\"},{\"text\":\"A03 · Follow the wall. The stairs are around the corner.\",\"pose\":\"art/characters/hoshi/poses/full-body/a03-point-route.png\"},{\"text\":\"A04 · Turn down the radio. Someone’s walking outside the door.\",\"pose\":\"art/characters/hoshi/poses/full-body/a04-radio-warning.png\"},{\"text\":\"A05 · The light is back. At least we can see the steps now.\",\"pose\":\"art/characters/hoshi/poses/full-body/a05-lights-relief.png\"},{\"text\":\"A06 · The tea’s still warm. Hold the mug with both hands.\",\"pose\":\"art/characters/hoshi/poses/full-body/a06-offer-tea.png\"},{\"text\":\"A07 · The bracket is holding. Just tighten the screw.\",\"pose\":\"art/characters/hoshi/poses/full-body/a07-repair-bracket.png\"},{\"text\":\"A08 · Leave the envelope sealed. I’ll show you the photos myself.\",\"pose\":\"art/characters/hoshi/poses/full-body/a08-guard-photo-envelope.png\"},{\"text\":\"A09 · Oh. I thought the hallway was empty.\",\"pose\":\"art/characters/hoshi/poses/full-body/a09-startled-recoil.png\"},{\"text\":\"A10 · Give me a minute. I’ll decide what happens next.\",\"pose\":\"art/characters/hoshi/poses/full-body/a10-set-boundary.png\"},{\"text\":\"A11 · Do you remember what you said to me back then?\",\"pose\":\"art/characters/hoshi/poses/full-body/a11-ask-for-answer.png\"},{\"text\":\"A12 · I’ll go check if the door is locked.\",\"pose\":\"art/characters/hoshi/poses/full-body/a12-walk-away.png\"},{\"text\":\"B01 · The flashlight’s charged. There’s enough light if we go together.\",\"pose\":\"art/characters/hoshi/poses/full-body/b01-hold-lantern.png\"},{\"text\":\"B02 · Wait. Do you hear footsteps on the other side?\",\"pose\":\"art/characters/hoshi/poses/full-body/b02-listen-at-door.png\"},{\"text\":\"B03 · There’s a window behind this curtain. Help me pull it aside.\",\"pose\":\"art/characters/hoshi/poses/full-body/b03-part-curtain.png\"},{\"text\":\"B04 · The bed doesn’t wobble anymore. You can sit down.\",\"pose\":\"art/characters/hoshi/poses/full-body/b04-test-bed.png\"},{\"text\":\"B05 · I gathered the parts. Let’s take them to the workbench.\",\"pose\":\"art/characters/hoshi/poses/full-body/b05-carry-parts.png\"},{\"text\":\"B06 · Take some supplies. I don’t know how long we’ll be here.\",\"pose\":\"art/characters/hoshi/poses/full-body/b06-offer-provisions.png\"},{\"text\":\"B07 · The lemon balm still smells good. I thought it had dried out ages ago.\",\"pose\":\"art/characters/hoshi/poses/full-body/b07-check-lemon-balm.png\"},{\"text\":\"B08 · There’s one more frame on the film. Hold it up to the light.\",\"pose\":\"art/characters/hoshi/poses/full-body/b08-inspect-film.png\"},{\"text\":\"B09 · Who told you that? I want to hear everything.\",\"pose\":\"art/characters/hoshi/poses/full-body/b09-hear-rumours.png\"},{\"text\":\"B10 · I heard your apology. I need time.\",\"pose\":\"art/characters/hoshi/poses/full-body/b10-weigh-apology.png\"},{\"text\":\"B11 · I asked you to keep those photos to yourself.\",\"pose\":\"art/characters/hoshi/poses/full-body/b11-contained-anger.png\"},{\"text\":\"B12 · Okay. That was funny.\",\"pose\":\"art/characters/hoshi/poses/full-body/b12-quiet-laugh.png\"},{\"text\":\"I’ll bring this pose to the first fitting. For now, let’s see how it looks in the frame.\",\"pose\":\"art/Legacy/dialogue/hoshi.png\"}]"
+              "value": "[{\"text\":\"A01 · It’s quieter by the door. Let’s talk here.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a01-guarded-cuff.png\"},{\"text\":\"A02 · Hold the pendant for me. I need both hands.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a02-pendant-request.png\"},{\"text\":\"A03 · Follow the wall. The stairs are around the corner.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a03-point-route.png\"},{\"text\":\"A04 · Turn down the radio. Someone’s walking outside the door.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a04-radio-warning.png\"},{\"text\":\"A05 · The light is back. At least we can see the steps now.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a05-lights-relief.png\"},{\"text\":\"A06 · The tea’s still warm. Hold the mug with both hands.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a06-offer-tea.png\"},{\"text\":\"A07 · The bracket is holding. Just tighten the screw.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a07-repair-bracket.png\"},{\"text\":\"A08 · Leave the envelope sealed. I’ll show you the photos myself.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a08-guard-photo-envelope.png\"},{\"text\":\"A09 · Oh. I thought the hallway was empty.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a09-startled-recoil.png\"},{\"text\":\"A10 · Give me a minute. I’ll decide what happens next.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a10-set-boundary.png\"},{\"text\":\"A11 · Do you remember what you said to me back then?\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a11-ask-for-answer.png\"},{\"text\":\"A12 · I’ll go check if the door is locked.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/a12-walk-away.png\"},{\"text\":\"B01 · The flashlight’s charged. There’s enough light if we go together.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b01-hold-lantern.png\"},{\"text\":\"B02 · Wait. Do you hear footsteps on the other side?\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b02-listen-at-door.png\"},{\"text\":\"B03 · There’s a window behind this curtain. Help me pull it aside.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b03-part-curtain.png\"},{\"text\":\"B04 · The bed doesn’t wobble anymore. You can sit down.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b04-test-bed.png\"},{\"text\":\"B05 · I gathered the parts. Let’s take them to the workbench.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b05-carry-parts.png\"},{\"text\":\"B06 · Take some supplies. I don’t know how long we’ll be here.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b06-offer-provisions.png\"},{\"text\":\"B07 · The lemon balm still smells good. I thought it had dried out ages ago.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b07-check-lemon-balm.png\"},{\"text\":\"B08 · There’s one more frame on the film. Hold it up to the light.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b08-inspect-film.png\"},{\"text\":\"B09 · Who told you that? I want to hear everything.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b09-hear-rumours.png\"},{\"text\":\"B10 · I heard your apology. I need time.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b10-weigh-apology.png\"},{\"text\":\"B11 · I asked you to keep those photos to yourself.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b11-contained-anger.png\"},{\"text\":\"B12 · Okay. That was funny.\",\"pose\":\"Visual-Novel/characters/hoshi/poses/full-body/b12-quiet-laugh.png\"},{\"text\":\"I’ll bring this pose to the first fitting. For now, let’s see how it looks in the frame.\",\"pose\":\"Visual-Novel/Legacy/dialogue/hoshi.png\"}]"
             }
           ]
         },
@@ -922,7 +922,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Come in. I just laid out the cards.\",\"pose\":\"art/Legacy/dialogue/mari.png\"},{\"text\":\"Look for the card with the bent corner. I haven’t touched the others.\",\"pose\":\"art/Legacy/dialogue/mari.png\"}]"
+              "value": "[{\"text\":\"Come in. I just laid out the cards.\",\"pose\":\"Visual-Novel/Legacy/dialogue/mari.png\"},{\"text\":\"Look for the card with the bent corner. I haven’t touched the others.\",\"pose\":\"Visual-Novel/Legacy/dialogue/mari.png\"}]"
             }
           ]
         },
@@ -1000,7 +1000,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Pick a card. Wait before you turn it over.\",\"portrait\":\"art/Legacy/mari/game-portraits/cards.png\"},{\"text\":\"I need to know what you saw in the hallway.\",\"portrait\":\"art/Legacy/mari/game-portraits/crossed-arms.png\"},{\"text\":\"October sixteenth. I’ve seen that date somewhere before.\",\"portrait\":\"art/Legacy/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\":\"Pick a card. Wait before you turn it over.\",\"portrait\":\"Visual-Novel/Legacy/mari/game-portraits/cards.png\"},{\"text\":\"I need to know what you saw in the hallway.\",\"portrait\":\"Visual-Novel/Legacy/mari/game-portraits/crossed-arms.png\"},{\"text\":\"October sixteenth. I’ve seen that date somewhere before.\",\"portrait\":\"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}]"
             },
             {
               "name": "dialogue_bottom_portrait",
@@ -1098,7 +1098,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"A01 · I’m listening. Start where the lights went out.\",\"pose\":\"art/characters/alpina/poses/full-body/a01-calm-attention.png\"},{\"text\":\"A02 · Come in. We can talk quietly here.\",\"pose\":\"art/characters/alpina/poses/full-body/a02-quiet-invitation.png\"},{\"text\":\"A03 · Hear that click? Wait. It’ll happen again.\",\"pose\":\"art/characters/alpina/poses/full-body/a03-lets-you-listen.png\"},{\"text\":\"A04 · Compare the photos. The door’s slightly open in the second one.\",\"pose\":\"art/characters/alpina/poses/full-body/a04-compares-photographs.png\"},{\"text\":\"A05 · Here’s the key. It has one notch.\",\"pose\":\"art/characters/alpina/poses/full-body/a05-hands-over-key.png\"},{\"text\":\"A06 · Stop the recording. I don’t remember that voice.\",\"pose\":\"art/characters/alpina/poses/full-body/a06-uneasy-after-playback.png\"},{\"text\":\"I found another photo. It was taken before the lights went out.\",\"pose\":\"art/Legacy/dialogue/alpina.png\"}]"
+              "value": "[{\"text\":\"A01 · I’m listening. Start where the lights went out.\",\"pose\":\"Visual-Novel/characters/alpina/poses/full-body/a01-calm-attention.png\"},{\"text\":\"A02 · Come in. We can talk quietly here.\",\"pose\":\"Visual-Novel/characters/alpina/poses/full-body/a02-quiet-invitation.png\"},{\"text\":\"A03 · Hear that click? Wait. It’ll happen again.\",\"pose\":\"Visual-Novel/characters/alpina/poses/full-body/a03-lets-you-listen.png\"},{\"text\":\"A04 · Compare the photos. The door’s slightly open in the second one.\",\"pose\":\"Visual-Novel/characters/alpina/poses/full-body/a04-compares-photographs.png\"},{\"text\":\"A05 · Here’s the key. It has one notch.\",\"pose\":\"Visual-Novel/characters/alpina/poses/full-body/a05-hands-over-key.png\"},{\"text\":\"A06 · Stop the recording. I don’t remember that voice.\",\"pose\":\"Visual-Novel/characters/alpina/poses/full-body/a06-uneasy-after-playback.png\"},{\"text\":\"I found another photo. It was taken before the lights went out.\",\"pose\":\"Visual-Novel/Legacy/dialogue/alpina.png\"}]"
             }
           ]
         }
@@ -1148,7 +1148,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Stop. Stay out of the kitchen while it’s dark.\",\"portrait\":\"art/characters/hoshi/portraits/c01-urgent-warning.png\"}]"
+              "value": "[{\"text\":\"Stop. Stay out of the kitchen while it’s dark.\",\"portrait\":\"Visual-Novel/characters/hoshi/portraits/c01-urgent-warning.png\"}]"
             }
           ]
         },
@@ -1186,7 +1186,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Yes, I can hear you. Keep your voice down.\",\"portrait\":\"art/characters/hoshi/portraits/c02-quiet-reply.png\"}]"
+              "value": "[{\"text\":\"Yes, I can hear you. Keep your voice down.\",\"portrait\":\"Visual-Novel/characters/hoshi/portraits/c02-quiet-reply.png\"}]"
             }
           ]
         },
@@ -1224,7 +1224,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Are you still there? Something’s moving in here.\",\"portrait\":\"art/characters/hoshi/portraits/c03-radio-anxiety.png\"}]"
+              "value": "[{\"text\":\"Are you still there? Something’s moving in here.\",\"portrait\":\"Visual-Novel/characters/hoshi/portraits/c03-radio-anxiety.png\"}]"
             }
           ]
         },
@@ -1262,7 +1262,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"The light came on. I can see the door now.\",\"portrait\":\"art/characters/hoshi/portraits/c04-relief.png\"}]"
+              "value": "[{\"text\":\"The light came on. I can see the door now.\",\"portrait\":\"Visual-Novel/characters/hoshi/portraits/c04-relief.png\"}]"
             }
           ]
         },
@@ -1300,7 +1300,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"I kept the card. Come by when you’re free.\",\"portrait\":\"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\":\"I kept the card. Come by when you’re free.\",\"portrait\":\"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             }
           ]
         },
@@ -1338,7 +1338,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Do you hear footsteps by the stairs?\",\"portrait\":\"art/Legacy/mari/game-portraits/crossed-arms.png\"}]"
+              "value": "[{\"text\":\"Do you hear footsteps by the stairs?\",\"portrait\":\"Visual-Novel/Legacy/mari/game-portraits/crossed-arms.png\"}]"
             }
           ]
         },
@@ -1376,7 +1376,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"I’m checking the dates. Give me a minute.\",\"portrait\":\"art/Legacy/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\":\"I’m checking the dates. Give me a minute.\",\"portrait\":\"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}]"
             }
           ]
         },
@@ -1414,7 +1414,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Leave the second panel alone until the first one lights up.\",\"portrait\":\"art/characters/alpina/portraits/c01-warning.png\"}]"
+              "value": "[{\"text\":\"Leave the second panel alone until the first one lights up.\",\"portrait\":\"Visual-Novel/characters/alpina/portraits/c01-warning.png\"}]"
             }
           ]
         },
@@ -1452,7 +1452,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Are you sure you saw a light in the window?\",\"portrait\":\"art/characters/alpina/portraits/c02-skeptical-reply.png\"}]"
+              "value": "[{\"text\":\"Are you sure you saw a light in the window?\",\"portrait\":\"Visual-Novel/characters/alpina/portraits/c02-skeptical-reply.png\"}]"
             }
           ]
         },
@@ -1490,7 +1490,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"Max, come in. Where are you?\",\"portrait\":\"art/characters/alpina/portraits/c03-radio-question.png\"}]"
+              "value": "[{\"text\":\"Max, come in. Where are you?\",\"portrait\":\"Visual-Novel/characters/alpina/portraits/c03-radio-question.png\"}]"
             }
           ]
         },
@@ -1528,7 +1528,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\":\"I’m still here. Just give me a moment to pull myself together.\",\"portrait\":\"art/characters/alpina/portraits/c04-uneasy-pause.png\"}]"
+              "value": "[{\"text\":\"I’m still here. Just give me a moment to pull myself together.\",\"portrait\":\"Visual-Novel/characters/alpina/portraits/c04-uneasy-pause.png\"}]"
             }
           ]
         }

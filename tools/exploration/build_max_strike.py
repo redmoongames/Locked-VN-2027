@@ -225,7 +225,9 @@ def main():
     effects_dir.mkdir(parents=True, exist_ok=True)
     save_atlas(ART / "characters/max_mana_strike.png", characters)
     save_atlas(effects_dir / "max_strike.png", effects)
-    save_preview(ROOT / "docs/previews/max_strike.gif", characters, effects, [idle[d] for d in directions])
+    preview = ROOT / ".chatgpt/Max-Strike/max-strike.gif"
+    preview.parent.mkdir(parents=True, exist_ok=True)
+    save_preview(preview, characters, effects, [idle[d] for d in directions])
 
 
 if __name__ == "__main__":

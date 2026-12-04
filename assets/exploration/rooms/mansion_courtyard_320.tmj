@@ -118311,7 +118311,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/characters/hoshi/poses/thigh-up/a05-lights-relief.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/a05-lights-relief.png"
             },
             {
               "name": "dialogue_opening",
@@ -118321,7 +118321,7 @@
             {
               "name": "dialogue_landing",
               "type": "string",
-              "value": "[{\"text\": \"The light downstairs is on now. When you go up the west stairs, reach the switch on the upper landing.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
+              "value": "[{\"text\": \"The light downstairs is on now. When you go up the west stairs, reach the switch on the upper landing.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
             }
           ]
         },
@@ -118630,7 +118630,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Max? You smell like medicine. Did you come from the operating room?\", \"portrait\": \"\"}, {\"text\": \"I woke up by the table. Have you been here long?\", \"portrait\": \"\", \"speaker\": \"Max\"}, {\"text\": \"Since this morning. I left the medical wing keys in the kitchen when the light still worked. Now the cabinet blocks the passage.\", \"portrait\": \"\"}, {\"text\": \"The lever is on the other side. You can go around the house through the west cemetery to reach the Red Room.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
+              "value": "[{\"text\": \"Max? You smell like medicine. Did you come from the operating room?\", \"portrait\": \"\"}, {\"text\": \"I woke up by the table. Have you been here long?\", \"portrait\": \"\", \"speaker\": \"Max\"}, {\"text\": \"Since this morning. I left the medical wing keys in the kitchen when the light still worked. Now the cabinet blocks the passage.\", \"portrait\": \"\"}, {\"text\": \"The lever is on the other side. You can go around the house through the west cemetery to reach the Red Room.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
             },
             {
               "name": "display_name",
@@ -118655,22 +118655,22 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/characters/hoshi/poses/thigh-up/a01-guarded-cuff.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/a01-guarded-cuff.png"
             },
             {
               "name": "dialogue_radio_ready",
               "type": "string",
-              "value": "[{\"text\": \"Keep your radio on. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/a02-pendant-request.png\"}]"
+              "value": "[{\"text\": \"Keep your radio on. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a02-pendant-request.png\"}]"
             },
             {
               "name": "dialogue_spare_radio",
               "type": "string",
-              "value": "[{\"text\": \"No radio? Take my spare. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/a02-pendant-request.png\"}]"
+              "value": "[{\"text\": \"No radio? Take my spare. I’ll call you if the bookcase moves.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a02-pendant-request.png\"}]"
             },
             {
               "name": "dialogue_waiting",
               "type": "string",
-              "value": "[{\"text\": \"Go around the house to the left, through the west cemetery. The lever is by the door on the kitchen side.\", \"portrait\": \"\", \"pose\": \"art/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
+              "value": "[{\"text\": \"Go around the house to the left, through the west cemetery. The lever is by the door on the kitchen side.\", \"portrait\": \"\", \"pose\": \"Visual-Novel/characters/hoshi/poses/thigh-up/a03-point-route.png\"}]"
             },
             {
               "name": "dialogue_dark",
@@ -118802,7 +118802,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/characters/hoshi/poses/thigh-up/b06-offer-provisions.png"
+              "value": "Visual-Novel/characters/hoshi/poses/thigh-up/b06-offer-provisions.png"
             },
             {
               "name": "dialogue_first",
@@ -118990,7 +118990,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"It’s easier to find me here now. You can hear the whole house from the upstairs hall.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\": \"It’s easier to find me here now. You can hear the whole house from the upstairs hall.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             },
             {
               "name": "story_condition",
@@ -119005,32 +119005,32 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/Legacy/dialogue/mari.png"
+              "value": "Visual-Novel/Legacy/dialogue/mari.png"
             },
             {
               "name": "dialogue_first",
               "type": "string",
-              "value": "[{\"text\": \"You made it. I have something you can take if you decide to head back down.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\": \"You made it. I have something you can take if you decide to head back down.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             },
             {
               "name": "dialogue_cards",
               "type": "string",
-              "value": "[{\"text\": \"I made a note on the card. When you open the greenhouse, check the journal by the worktable.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\": \"I made a note on the card. When you open the greenhouse, check the journal by the worktable.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             },
             {
               "name": "dialogue_roses",
               "type": "string",
-              "value": "[{\"text\": \"October sixteenth. If you go upstairs, look at the back of the queen of spades.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\": \"October sixteenth. If you go upstairs, look at the back of the queen of spades.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             },
             {
               "name": "dialogue_clues",
               "type": "string",
-              "value": "[{\"text\": \"The queen of spades and the journal have the same date. October sixteenth. What happened then?\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\", \"speaker\": \"Max\"}, {\"text\": \"I cut a rose and put the card on the table. In the morning the flower was back on the bush.\", \"portrait\": \"art/Legacy/mari/game-portraits/crossed-arms.png\"}, {\"text\": \"Is that why you wrote down the date twice?\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\", \"speaker\": \"Max\"}, {\"text\": \"I wanted to see what would stay. The ink stayed.\", \"portrait\": \"art/Legacy/mari/game-portraits/thinking.png\"}]"
+              "value": "[{\"text\": \"The queen of spades and the journal have the same date. October sixteenth. What happened then?\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\", \"speaker\": \"Max\"}, {\"text\": \"I cut a rose and put the card on the table. In the morning the flower was back on the bush.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/crossed-arms.png\"}, {\"text\": \"Is that why you wrote down the date twice?\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/thinking.png\", \"speaker\": \"Max\"}, {\"text\": \"I wanted to see what would stay. The ink stayed.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/thinking.png\"}]"
             },
             {
               "name": "dialogue_bed",
               "type": "string",
-              "value": "[{\"text\": \"I saw you fixed the bed in the living room. I left a blanket there. If you get back late, it’s yours.\", \"portrait\": \"art/Legacy/mari/game-portraits/cards.png\"}]"
+              "value": "[{\"text\": \"I saw you fixed the bed in the living room. I left a blanket there. If you get back late, it’s yours.\", \"portrait\": \"Visual-Novel/Legacy/mari/game-portraits/cards.png\"}]"
             }
           ]
         },
@@ -120190,7 +120190,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/Legacy/dialogue/alpina.png"
+              "value": "Visual-Novel/Legacy/dialogue/alpina.png"
             },
             {
               "name": "dialogue_locked",
@@ -120982,7 +120982,7 @@
             {
               "name": "dialogue_full_portrait",
               "type": "string",
-              "value": "art/characters/redmoon/poses/thigh-up/a01-wave.png"
+              "value": "Visual-Novel/characters/redmoon/poses/thigh-up/a01-wave.png"
             }
           ]
         },
@@ -122233,7 +122233,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Max? It’s Alpina. I’ll help you get out of the mansion. Take the radio with you. The way out is through the hall.\", \"portrait\": \"art/characters/alpina/portraits/c03-radio-question.png\"}]"
+              "value": "[{\"text\": \"Max? It’s Alpina. I’ll help you get out of the mansion. Take the radio with you. The way out is through the hall.\", \"portrait\": \"Visual-Novel/characters/alpina/portraits/c03-radio-question.png\"}]"
             },
             {
               "name": "radio_sound",
@@ -122270,7 +122270,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"The hall door is open. Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance.\", \"portrait\": \"art/characters/alpina/portraits/c01-warning.png\"}]"
+              "value": "[{\"text\": \"The hall door is open. Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance.\", \"portrait\": \"Visual-Novel/characters/alpina/portraits/c01-warning.png\"}]"
             },
             {
               "name": "radio_sound",
@@ -122307,7 +122307,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"The right light by the front door is on. Switch on panel 2 by the dining room to light the left one and open the door.\", \"portrait\": \"art/characters/alpina/portraits/c02-skeptical-reply.png\"}]"
+              "value": "[{\"text\": \"The right light by the front door is on. Switch on panel 2 by the dining room to light the left one and open the door.\", \"portrait\": \"Visual-Novel/characters/alpina/portraits/c02-skeptical-reply.png\"}]"
             },
             {
               "name": "radio_sound",
@@ -122344,7 +122344,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"Max, the passage is clear. But there are strange shadows in the kitchen. I can’t get through. Can you light the kitchen?\", \"portrait\": \"art/characters/hoshi/portraits/c03-radio-anxiety.png\"}]"
+              "value": "[{\"text\": \"Max, the passage is clear. But there are strange shadows in the kitchen. I can’t get through. Can you light the kitchen?\", \"portrait\": \"Visual-Novel/characters/hoshi/portraits/c03-radio-anxiety.png\"}]"
             },
             {
               "name": "radio_sound",
@@ -122381,7 +122381,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"The light reached the dining room. I unlocked the medical center and the basement hatch in the operating room.\", \"portrait\": \"art/characters/hoshi/portraits/c04-relief.png\"}]"
+              "value": "[{\"text\": \"The light reached the dining room. I unlocked the medical center and the basement hatch in the operating room.\", \"portrait\": \"Visual-Novel/characters/hoshi/portraits/c04-relief.png\"}]"
             },
             {
               "name": "radio_sound",
@@ -122418,7 +122418,7 @@
             {
               "name": "dialogue",
               "type": "string",
-              "value": "[{\"text\": \"I made it upstairs. The workshop door is ajar. If you’re going to see Mari, stop by.\", \"portrait\": \"art/characters/hoshi/portraits/c02-quiet-reply.png\"}]"
+              "value": "[{\"text\": \"I made it upstairs. The workshop door is ajar. If you’re going to see Mari, stop by.\", \"portrait\": \"Visual-Novel/characters/hoshi/portraits/c02-quiet-reply.png\"}]"
             },
             {
               "name": "radio_sound",

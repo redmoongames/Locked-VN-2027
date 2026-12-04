@@ -1,1 +1,0 @@
-../../Character-Art/Hoshi/Poses/pose-generation.md

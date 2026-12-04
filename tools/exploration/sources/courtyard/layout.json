@@ -258,12 +258,12 @@
         "park": [33.25, 80.69]
       },
       "radio_messages": {
-        "alpina_contact": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c03-radio-question.png", "seconds": 9.0, "once": true, "text": "Max? It’s Alpina. I’ll help you get out of the mansion. Take the radio with you. The way out is through the hall."},
-        "alpina_power": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c01-warning.png", "seconds": 11.0, "once": true, "text": "The hall door is open. Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance."},
-        "alpina_second_panel": {"speaker": "Alpina · radio", "portrait": "art/characters/alpina/portraits/c02-skeptical-reply.png", "seconds": 8.0, "once": true, "text": "The right light by the front door is on. Switch on panel 2 by the dining room to light the left one and open the door."},
-        "kitchen_radio": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c03-radio-anxiety.png", "sound": "hoshi_kitchen_radio", "seconds": 7.6, "text": "Max, the passage is clear. But there are strange shadows in the kitchen. I can’t get through. Can you light the kitchen?"},
-        "kitchen_ready": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c04-relief.png", "text": "The light reached the dining room. I unlocked the medical center and the basement hatch in the operating room."},
-        "hoshi_moved": {"speaker": "Hoshi · Radio", "portrait": "art/characters/hoshi/portraits/c02-quiet-reply.png", "text": "I made it upstairs. The workshop door is ajar. If you’re going to see Mari, stop by."}
+        "alpina_contact": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c03-radio-question.png", "seconds": 9.0, "once": true, "text": "Max? It’s Alpina. I’ll help you get out of the mansion. Take the radio with you. The way out is through the hall."},
+        "alpina_power": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c01-warning.png", "seconds": 11.0, "once": true, "text": "The hall door is open. Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance."},
+        "alpina_second_panel": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c02-skeptical-reply.png", "seconds": 8.0, "once": true, "text": "The right light by the front door is on. Switch on panel 2 by the dining room to light the left one and open the door."},
+        "kitchen_radio": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c03-radio-anxiety.png", "sound": "hoshi_kitchen_radio", "seconds": 7.6, "text": "Max, the passage is clear. But there are strange shadows in the kitchen. I can’t get through. Can you light the kitchen?"},
+        "kitchen_ready": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c04-relief.png", "text": "The light reached the dining room. I unlocked the medical center and the basement hatch in the operating room."},
+        "hoshi_moved": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c02-quiet-reply.png", "text": "I made it upstairs. The workshop door is ajar. If you’re going to see Mari, stop by."}
       },
       "stairs": [
         {"name": "To the basement", "at": [68, 51, 7, 5], "sprite": "courtyard/stair_medical_down.png", "direction": -1, "target": "mansion_basement_320", "spawn": "from_hall", "axis": "x"},

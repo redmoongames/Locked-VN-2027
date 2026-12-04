@@ -1,1 +1,0 @@
-../../../Character-Art/Alpina/Anime/Poses/41-60/prompts.md

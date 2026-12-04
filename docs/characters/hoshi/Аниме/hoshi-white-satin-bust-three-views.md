@@ -1,1 +1,0 @@
-../../../Character-Art/Hoshi/Costumes/Satin-References/hoshi-white-satin-bust-three-views.md

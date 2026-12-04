@@ -8,12 +8,12 @@
 
 [Размеры персонажей и линия среза](../README.md#размеры-персонажей) — эталон для новых спрайтов.
 
-[Карточки персонажей и референс-листы](../docs/characters/README.md)
+[Карточки персонажей и референс-листы](../Concepts/Characters/README.md)
 
 [Артбук «Взаперти»](bonus/locked-artbook.pdf) входит в ресурсы игры и открывается из главного меню.
 
 ```text
-art/
+Visual-Novel/
   characters/
     hoshi/
       PALETTE.md
@@ -36,8 +36,8 @@ art/
 
 | Персонаж | Высота силуэта | Нейтральная поза |
 | --- | ---: | --- |
-| Альпина | 240 px | [PNG](art/characters/alpina/poses/thigh-up/n01-neutral.png) |
-| Мари | 230 px | [PNG](art/characters/mari/poses/thigh-up/n01-neutral.png) |
-| Хоши | 210 px | [PNG](art/characters/hoshi/poses/thigh-up/n01-neutral.png) |
+| Альпина | 240 px | [PNG](Visual-Novel/characters/alpina/poses/thigh-up/n01-neutral.png) |
+| Мари | 230 px | [PNG](Visual-Novel/characters/mari/poses/thigh-up/n01-neutral.png) |
+| Хоши | 210 px | [PNG](Visual-Novel/characters/hoshi/poses/thigh-up/n01-neutral.png) |
 
-Файлы из локального образца Mana Seed и производные спрайты хранятся по правилам, указанным в [документации сборки](../docs/BUILD.md). Условия использования образца хранятся вместе с ним. Оригинальные ресурсы Redmoon Games распространяются по [CC0](../LICENSE-ASSETS).
+Файлы из локального образца Mana Seed и производные спрайты хранятся по правилам, указанным в [документации сборки](../Concepts/General-Documents/BUILD.md). Условия использования образца хранятся вместе с ним. Оригинальные ресурсы Redmoon Games распространяются по [CC0](../LICENSE-ASSETS).

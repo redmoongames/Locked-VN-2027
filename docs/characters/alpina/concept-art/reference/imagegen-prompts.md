@@ -1,1 +1,0 @@
-../../../../Character-Art/Alpina/Anime/White-Satin-Turnaround/imagegen-prompts.md
