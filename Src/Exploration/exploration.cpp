@@ -476,6 +476,10 @@ struct Exploration::Impl {
  bool edge(const bool* k, SDL_Scancode s){return k[s]&&!keys[s];}
  std::string key(const Object& o){return map.name+":"+o.name;}
  bool courtyardMode() const { return groundRoom == courtyardRoom; }
+ const std::string& checkpointFloor(std::string_view spawn) const {
+  static const std::string upper = courtyardUpstairs;
+  return courtyardMode() && spawn == "start" ? upper : groundRoom;
+ }
  bool spriteRoomMode() const { return groundRoom == spriteRoom; }
  bool combatMap() const { return dungeonDepth || map.combatArea.has_value() || !map.encounters.empty(); }
  bool playerUpgrade(std::string_view id) const { return courtyardMode() && repairs.courtyard_unlocked(id); }
@@ -1191,7 +1195,7 @@ struct Exploration::Impl {
     if (!deeper) dungeonHealth = maxDungeonHealth();
     dungeonGrace = combatMap() ? .48f : 0.f;
    }
-   if (map.name == courtyardRoom || spriteRoomMode()) loadRadioScripts();
+   if (map.name == courtyardRoom || map.name == courtyardUpstairs || spriteRoomMode()) loadRadioScripts();
    if (spriteRoomMode()) {
     radio.reset();
     pendingRadio.clear();
@@ -1867,8 +1871,8 @@ struct Exploration::Impl {
     }
    }
   } else if (map.name == courtyardUpstairs) {
-   station("artifact_hoshi", source_text("Hoshi’s Polaroid"), "start", 42, 2);
-   station("hoshi_note", source_text("Read the note about the canceled photo shoot"), "start", 20, -23);
+   station("artifact_hoshi", source_text("Hoshi’s Polaroid"), "hoshi_room", 42, 2);
+   station("hoshi_note", source_text("Read the note about the canceled photo shoot"), "hoshi_room", 20, -23);
    station("artifact_mari", source_text("Mari’s voice recorder"), "upper_east_landing", 0, -13);
    station("mari_bed_station", source_text("Restore Mari’s bed"), "upper_east_landing", 27, -20);
    station("mari_music_station", source_text("Restore the recording area"), "upper_east_landing", -29, -23);
@@ -1892,9 +1896,9 @@ struct Exploration::Impl {
  }
  SDL_FRect campaignWing(bool hoshi) const {
   if (map.name == courtyardRoom)
-   return hoshi ? SDL_FRect{464, 1104, 240, 176} : SDL_FRect{1184, 1000, 300, 184};
+   return hoshi ? SDL_FRect{400, 1216, 272, 160} : SDL_FRect{1184, 1000, 300, 184};
   if (map.name == courtyardUpstairs && !hoshi)
-   return {1150, 855, 324, 196};
+   return {1248, 1152, 256, 288};
   return {0, 0, 0, 0};
  }
  bool inHoshiRoom(SDL_FPoint point) const {
@@ -2084,7 +2088,7 @@ struct Exploration::Impl {
    }
  }
  float libraryRadioGain() const {
-   if (map.name != courtyardRoom || !libraryRadioAt || courtyard().tookLibraryRadio || stairTransition ||
+   if (!libraryRadioAt || courtyard().tookLibraryRadio || stairTransition ||
        languageMenu || !dialogue.empty() || shop || artwork) return 0.f;
    const float distance = std::hypot(x - libraryRadioAt->x, y - libraryRadioAt->y);
    const float proximity = std::clamp(1.f - distance / (30.f * map.tile), 0.f, 1.f);
@@ -2173,10 +2177,8 @@ struct Exploration::Impl {
      }
      radio.reset();
    }
-   if (map.name == courtyardRoom) {
-     queueRadio("alpina_contact");
-     if (cabinetSlide <= 0.f) queueRadio("kitchen_radio");
-   }
+   if (map.name == courtyardRoom || map.name == courtyardUpstairs) queueRadio("alpina_contact");
+   if (map.name == courtyardRoom && cabinetSlide <= 0.f) queueRadio("kitchen_radio");
    if (campaignMode()) for (const auto* id : {"after_hoshi", "after_mari", "third_call", "deep_call"}) queueRadio(id);
    std::erase_if(pendingRadio, [&](const std::string& id) { return !radioCurrent(id); });
    if (pendingRadio.empty()) return;
@@ -3533,15 +3535,16 @@ struct Exploration::Impl {
    const bool lostMemory = dungeonDepth && repairs.memory_orbs() > 0;
    if (courtyardMode()) {
     const auto spawn = campaignCheckpoint();
-    message = spawn == "from_basement" ? source_text("Max woke up in the operating room.") :
+    message = spawn == "from_basement" ? source_text("Max woke up in the foyer.") :
               spawn == "kitchen" ? source_text("Max woke up in the kitchen.") :
-              spawn == "dining" ? source_text("Max woke up in the dining room.") : source_text("Max woke up by the library.");
+              spawn == "dining" ? source_text("Max woke up in the dining room.") :
+              source_text("Max woke up in the operating room.");
     if (lostMemory) {
      message = localizedFormat(source_text("{0} All memory orbs were lost."), {localized(message)});
      repairs.set_memory_orbs(0);
      saveProgress(message, 0.f);
     }
-    stairTransition = StairTransition{groundRoom, spawn};
+    stairTransition = StairTransition{checkpointFloor(spawn), spawn};
    } else if (map.combatArea) {
     message = source_text("Max woke up in the courtyard.");
     messageTime = 0.f;
@@ -4224,6 +4227,8 @@ struct Exploration::Impl {
   return flight.offset(x - stair.x, property(stair, "direction", 0) < 0);
  }
  bool stairLocked(const Object& stair) {
+  const auto condition = property(stair, "story_condition", std::string());
+  if (!storyCondition(condition)) return true;
   const auto room = property(stair, "restored_room", std::string());
   if (!room.empty()) return !roomRestored(room);
   return dungeonDepth && property(stair,"dungeon_descent",false) && enemiesRemaining()>0;
@@ -4326,7 +4331,7 @@ struct Exploration::Impl {
   // Leave one collision step between the threshold and a wall above the player's feet.
   const float entryMargin = horizontal ? 10.f : std::max(10.f, map.footH + movementSubstep);
   const auto flight = stairFlight(stair);
-  const bool blockAtApproach = flight && stairLocked(*stair);
+  const bool blockAtApproach = (flight || stair->props.contains("story_condition")) && stairLocked(*stair);
   const bool leftEnd = (direction < 0) != blockAtApproach;
   const float exitMargin = flight && !blockAtApproach ? flight->landing : (leftEnd ? entryMargin : 10.f);
   const float threshold = leftEnd ? start + exitMargin : start + length - exitMargin;
@@ -4340,8 +4345,9 @@ struct Exploration::Impl {
    }
    if (stairLocked(*stair)) {
     position = threshold - direction*.1f;
-    if (stair->props.contains("restored_room")) {
-     message = source_text("Light the room with the stairs first.");
+    if (stair->props.contains("restored_room") || stair->props.contains("story_condition")) {
+     message = stair->props.contains("story_condition") ? source_text("Answer and take the radio")
+                                                       : source_text("Light the room with the stairs first.");
      messageTime = 2.5f;
     }
     return;
@@ -4683,7 +4689,8 @@ struct Exploration::Impl {
     const std::string name = stairFlight(stair) ? (backward ? source_text("Up to the upper floor") : source_text("Down to the ground floor"))
                              : courtyardMode() && property(*stair, "target_room", std::string()) == mansionRoom
                                  ? source_text("Up to the operating room") : stair->name;
-    label = stairLocked(*stair) ? std::string(localized(stair->props.contains("restored_room") ?
+    label = stairLocked(*stair) ? std::string(localized(stair->props.contains("story_condition") ?
+        source_text("Answer and take the radio") : stair->props.contains("restored_room") ?
         source_text("Light the room first") : source_text("The gate opens after the fight"))) : std::string(controls) + std::string(localized(name));
    }
    if (!label.empty()) {
@@ -4776,7 +4783,7 @@ struct Exploration::Impl {
   return repairs.memory_orbs() >= HoshiRepairs::max_memory_orbs ? 0 : HoshiRepairs::max_memory_orbs;
  }
  void finishProgressReset() {
-  if (!load(groundRoom, "start")) return;
+  if (!load(checkpointFloor("start"), "start")) return;
   radio.reset();
   pendingRadio.clear();
   deliveredRadioCalls.clear();
@@ -5771,8 +5778,10 @@ bool Exploration::init(const std::string& spawn, MansionLayout layout) {
  p_->groundRoom = layout == MansionLayout::Courtyard ? courtyardRoom : mansionRoom;
  p_->repairs.load(save_path(layout), p_->courtyardMode());
  p_->repairsLoaded = true;
- const bool upstairsHall = p_->courtyardMode() && spawn == "upper_landing";
- return p_->canvas && p_->load(upstairsHall ? "mansion_courtyard_attic_320" : p_->groundRoom, spawn);
+ const bool upstairs = p_->courtyardMode() && (spawn == "start" || spawn == "upper_landing" ||
+     spawn == "operating_room" || spawn == "preop" || spawn == "medical_center");
+ return p_->canvas && p_->load(upstairs ? courtyardUpstairs : p_->groundRoom,
+                               spawn == "ground_start" ? "start" : spawn);
 }
 bool Exploration::init_sprite_room() {
  p_->groundRoom = spriteRoom;
@@ -5892,8 +5901,15 @@ bool Exploration::start_campaign(MansionLayout layout, const fs::path& save, boo
    if (!p_->commitCourtyard(std::move(next))) return false;
   }
  }
- const auto spawn = p_->courtyardMode() ? (newGame ? "start" : "") : "mari_wing_entrance";
- if (!p_->canvas || !p_->load(p_->groundRoom, spawn)) return false;
+ if (!p_->canvas) return false;
+ if (!p_->courtyardMode()) {
+  if (!p_->load(p_->groundRoom, "mari_wing_entrance")) return false;
+ } else if (newGame) {
+  if (!p_->load(courtyardUpstairs, "start")) return false;
+ } else {
+  if (!p_->load(p_->groundRoom, "")) return false;
+  if (p_->campaignCheckpoint() == "start" && !p_->load(courtyardUpstairs, "start")) return false;
+ }
  return !newGame || p_->repairs.save();
 }
 bool Exploration::init_preview(MansionLayout layout) {
@@ -6095,102 +6111,65 @@ struct TestRepairSave {
 
 bool Exploration::self_test_stairs(const std::string& screenshots) {
  const TestRepairSave save;
- if (p_->map.name != courtyardRoom || save.directory.empty()) return false;
- p_->repairs.load(save.directory / "campaign.json", true);
- constexpr auto upperFloor = "mansion_courtyard_attic_320";
- constexpr float dt = 1.f / 30.f;
- std::array<bool, SDL_SCANCODE_COUNT> keys{};
- if (!p_->load(courtyardRoom, "from_attic_west")) return false;
- const auto* locked = p_->stairAt(14.f);
- if (!locked || !p_->stairLocked(*locked)) return false;
- keys[SDL_SCANCODE_A] = true;
- for (int i = 0; i < 20 && !p_->stairTransition; ++i) p_->update(dt, keys.data());
- keys[SDL_SCANCODE_A] = false;
- if (p_->stairTransition || p_->x < locked->x + locked->w - 10.f || p_->messageTime <= 0.f) return false;
- auto progress = p_->courtyard();
- progress.litSections.insert("west_stairs_landing");
- if (!p_->commitCourtyard(std::move(progress))) return false;
- p_->message.clear();
- p_->messageTime = 0.f;
+ if (save.directory.empty() || !start_campaign(MansionLayout::Courtyard, save.directory / "stairs.json", true) ||
+     p_->map.name != courtyardUpstairs || p_->blocked(p_->x, p_->y)) return false;
+ const auto* start = p_->layer("spawns");
+ const auto point = std::find_if(start->objects.begin(), start->objects.end(),
+                                 [](const Object& o) { return o.name == "start"; });
+ if (point == start->objects.end() || p_->x != point->x || p_->y != point->y) return false;
 
- const auto flight = [&](const char* clip, const char* destination, const char* arrival, bool reverse) {
-  const auto* stair = p_->stairAt(14.f);
-  const auto profile = p_->stairFlight(stair);
-  if (!profile || p_->stairLocked(*stair) || p_->blocked(p_->x, p_->y)) return false;
-  const int direction = property(*stair, "direction", 0);
-  const auto forward = direction < 0 ? SDL_SCANCODE_A : SDL_SCANCODE_D;
-  const auto backward = direction < 0 ? SDL_SCANCODE_D : SDL_SCANCODE_A;
-  const auto directory = fs::path(screenshots) / clip;
-  if (!screenshots.empty()) fs::create_directories(directory);
-  int frame = 1000;
-  const auto capture = [&] {
-   if (screenshots.empty()) return true;
-   p_->app.begin_frame();
-   draw();
-   auto* renderer = p_->app.renderer();
-   auto* target = SDL_GetRenderTarget(renderer);
-   SDL_SetRenderTarget(renderer, p_->canvas);
-   std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> image(
-       SDL_RenderReadPixels(renderer, nullptr), SDL_DestroySurface);
-   SDL_SetRenderTarget(renderer, target);
-   if (!image) return false;
-   std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> rgba(
-       SDL_ConvertSurface(image.get(), SDL_PIXELFORMAT_RGBA32), SDL_DestroySurface);
-   return rgba && stbi_write_png((directory / (std::to_string(frame++) + ".png")).string().c_str(),
-                                 rgba->w, rgba->h, 4, rgba->pixels, rgba->pitch);
-  };
-  p_->floorNotice = 0.f;
-  for (int i = 0; i < 10; ++i) if (!capture()) return false;
-  const float baseY = p_->y;
-  const float rise = float(profile->steps * profile->stepHeight);
-  float height = 0.f;
-  for (int i = 0; i < 100 && !p_->stairTransition; ++i) {
-   keys[forward] = true;
-   p_->update(dt, keys.data());
-   const float next = p_->stairSurfaceOffset(*stair, *profile);
-   if (p_->y != baseY || p_->blocked(p_->x, p_->y) || (next-height)*direction < 0.f ||
-       !capture()) return false;
-   height = next;
-   if (reverse && std::abs(height) >= rise/2.f) {
-    keys[forward] = false;
-    const float stoppedX = p_->x;
-    if (!p_->blocked(stoppedX, stair->y + p_->map.footH) ||
-        !p_->blocked(stoppedX, stair->y + stair->h)) return false;
-    for (int pause = 0; pause < 5; ++pause) {
-     p_->update(dt, keys.data());
-     if (p_->moving || p_->x != stoppedX || !capture()) return false;
-    }
-    keys[backward] = true;
-    for (int step = 0; step < 8; ++step) {
-     p_->update(dt, keys.data());
-     if (p_->stairTransition || !capture()) return false;
-    }
-    keys[backward] = false;
-    if ((stoppedX-p_->x)*direction < profile->pitch() ||
-        std::abs(p_->stairSurfaceOffset(*stair, *profile)) >= std::abs(height)) return false;
-    height = p_->stairSurfaceOffset(*stair, *profile);
-    reverse = false;
-   }
+ const auto staircase = [&](std::string_view destination) -> const Object* {
+  const Object* result = nullptr;
+  for (const auto& stair : p_->layer("triggers")->objects) {
+   if (stair.type != "stairs" || property(stair, "target_room", std::string()) != destination) continue;
+   if (result) return nullptr;
+   result = &stair;
   }
-  keys[forward] = false;
-  if (!p_->stairTransition || !p_->stairTransition->walk || height != direction*rise) return false;
-  for (int i = 0; p_->stairTransition && i < 30; ++i) {
-   p_->update(dt, keys.data());
-   if (p_->blocked(p_->x, p_->y) || !capture()) return false;
-  }
-  if (p_->stairTransition || p_->map.name != destination || p_->dir != (direction < 0 ? 2 : 3)) return false;
-  const auto& spawns = p_->layer("spawns")->objects;
-  const auto spawn = std::find_if(spawns.begin(), spawns.end(), [&](const Object& o) { return o.name == arrival; });
-  if (spawn == spawns.end() || p_->x != spawn->x || p_->y != spawn->y || p_->stairAt(0.f)) return false;
-  for (int i = 0; i < 14; ++i) if (!capture()) return false;
-  return true;
+  return result;
  };
- if (p_->load(courtyardRoom, "from_attic") && flight("walnut-up", upperFloor, "from_living", false) &&
-     flight("walnut-down", courtyardRoom, "from_attic", false) &&
-     p_->load(courtyardRoom, "from_attic_west") && flight("stone-up", upperFloor, "from_west", false) &&
-     flight("stone-down", courtyardRoom, "from_attic_west", true)) return true;
- std::cerr << "Stair test failed at " << p_->map.name << " (" << p_->x << ", " << p_->y << ")\n";
- return false;
+ std::array<bool, SDL_SCANCODE_COUNT> keys{};
+ const auto approach = [&](SDL_Scancode key) {
+  keys[key] = true;
+  for (int step = 0; step < 100 && !p_->stairTransition; ++step) p_->update(.03f, keys.data());
+  keys[key] = false;
+ };
+ const auto capture = [&](const char* frame) {
+  if (screenshots.empty()) return true;
+  fs::create_directories(screenshots);
+  p_->app.begin_frame();
+  draw();
+  p_->app.end_frame();
+  return p_->app.screenshot((fs::path(screenshots) / frame).string());
+ };
+ if (!p_->load(courtyardUpstairs, "from_hall")) return false;
+ const auto* down = staircase(courtyardRoom);
+ if (!down || p_->horizontalStair(*down) || !p_->stairLocked(*down) || !capture("upper-landing.png")) return false;
+ approach(SDL_SCANCODE_S);
+ if (p_->stairTransition || p_->map.name != courtyardUpstairs) return false;
+
+ auto progress = p_->courtyard();
+ progress.tookLibraryRadio = true;
+ if (!p_->commitCourtyard(std::move(progress)) || !p_->load(courtyardUpstairs, "from_hall")) return false;
+ const auto traverse = [&](SDL_Scancode key, const char* destination, const char* arrival) {
+  const auto* stair = staircase(destination);
+  if (!stair || p_->horizontalStair(*stair) || p_->stairLocked(*stair) || p_->blocked(p_->x, p_->y)) return false;
+  approach(key);
+  if (!p_->stairTransition || p_->stairTransition->room != destination || p_->stairTransition->spawn != arrival)
+   return false;
+  for (int step = 0; step < 40 && p_->stairTransition; ++step) p_->update(.03f, keys.data());
+  if (p_->stairTransition || p_->map.name != destination || p_->blocked(p_->x, p_->y)) return false;
+  const auto& spawns = p_->layer("spawns")->objects;
+  return std::any_of(spawns.begin(), spawns.end(), [&](const Object& o) {
+   return o.name == arrival && p_->x == o.x && p_->y == o.y;
+  });
+ };
+ if (!traverse(SDL_SCANCODE_S, courtyardRoom, "from_attic") || !capture("ground-landing.png") ||
+     !traverse(SDL_SCANCODE_W, courtyardUpstairs, "from_hall")) {
+  std::cerr << "Central stair test failed at " << p_->map.name << '\n';
+  return false;
+ }
+ std::cout << "Upper-floor start and the central stairs in both directions passed.\n";
+ return true;
 }
 
 bool Exploration::self_test_story() {
@@ -6269,7 +6248,7 @@ bool Exploration::self_test_story() {
   return fail("save the answered phone while leaving the library call available");
  if (!use("library_radio") || !p_->campaignDialogue || !p_->campaignDialogue->radio ||
      !finish({"radio_question"}) || !p_->plot("questioned_alpina")) return fail("radio answer");
- if (!talk("npc_redhead") || !finish() || !p_->courtyard().metHoshi) return fail("unexpected meeting");
+ if (!p_->load(courtyardRoom, "dining") || !talk("npc_redhead") || !finish() || !p_->courtyard().metHoshi) return fail("unexpected meeting");
  if (!use("panel_1") || !use("panel_2") || p_->courtyard().power != MansionPower::BothPanels)
   return fail("existing switches and front door");
  if (!talk("npc_alpina") || !finish({"hut_refuse"}) || !p_->plot("altar_open") || !p_->plot("refused_hut"))
@@ -6283,7 +6262,7 @@ bool Exploration::self_test_story() {
  next.cabinetMoved = true;
  next.litSections = {"kitchen_preparation", "kitchen_center", "kitchen_passage", "west_stairs_landing",
                      "upper_west_stairs_landing", "hoshi_workbench", "hoshi_bed"};
- if (!p_->commitCourtyard(next) || !p_->load(courtyardUpstairs, "start")) return fail("upstairs");
+ if (!p_->commitCourtyard(next) || !p_->load(courtyardUpstairs, "hoshi_room")) return fail("upstairs");
  p_->update(.03f, keys.data());
  if (p_->hoshiFarewell) return fail("leave Hoshi's room intact before the sacrifice");
  if (!talk("hoshi_upstairs") || !finish({"hoshi_refuse"}) || !p_->plot("plan_hoshi") ||
@@ -6312,7 +6291,7 @@ bool Exploration::self_test_story() {
   if (!p_->commitCourtyard(bothDates) || !use("altar") || !finish({vow, ending}) ||
       p_->campaignEnding() != ending) return fail("romantic ending");
  }
- if (!p_->commitCourtyard(bothDates) || !p_->load(courtyardUpstairs, "start") ||
+ if (!p_->commitCourtyard(bothDates) || !p_->load(courtyardUpstairs, "hoshi_room") ||
      !use("artifact_hoshi") || !finish({"take_hoshi"}) ||
      !use("artifact_mari") || !finish({"take_mari"}) ||
      !p_->load(courtyardRoom, "altar")) return fail("bring both artifacts to the altar");
@@ -6408,31 +6387,33 @@ bool Exploration::self_test_story() {
  for (const bool stairs : {true, false}) {
   if (!p_->commitCourtyard(pendingFarewell)) return fail("restore the offered-but-unvisited save");
   if (stairs) {
-   if (!p_->load(courtyardRoom, "from_attic_west")) return fail("approach the west staircase");
+   if (!p_->load(courtyardRoom, "from_attic")) return fail("approach the central staircase");
    const auto& triggers = p_->layer("triggers")->objects;
-   const auto west = std::find_if(triggers.begin(), triggers.end(), [](const Object& o) { return o.name == "Stairs up"; });
-   if (west == triggers.end()) return fail("find the west staircase");
-   p_->x = west->x + 25.f;
-   p_->y = west->y + west->h / 2.f;
-   keys[SDL_SCANCODE_A] = true;
-   for (int step = 0; step < 20 && !p_->stairTransition; ++step) tick(1);
-   keys[SDL_SCANCODE_A] = false;
+   const auto stair = std::find_if(triggers.begin(), triggers.end(), [](const Object& o) {
+    return o.name == "Up to the upper floor";
+   });
+   if (stair == triggers.end()) return fail("find the central staircase");
+   p_->x = stair->x + stair->w / 2;
+   p_->y = stair->y + 23.f;
+   keys[SDL_SCANCODE_W] = true;
+   for (int step = 0; step < 25 && !p_->stairTransition; ++step) tick(1);
+   keys[SDL_SCANCODE_W] = false;
    if (!p_->stairTransition || p_->hoshiFarewell) return fail("wait for the stair transition");
    tick(40);
-  } else {
-   if (!p_->load(courtyardUpstairs, "upper_gallery")) return fail("approach Hoshi's room from the corridor");
-   p_->x = 504.f;
-   p_->y = 796.f;
-   if (!p_->campaignWalkable({p_->x, p_->y})) return fail("stand in the workshop doorway");
-   tick(1);
-   if (p_->hoshiFarewell) return fail("leave the corridor outside the farewell trigger");
-   keys[SDL_SCANCODE_S] = true;
-   tick(5);
-   keys[SDL_SCANCODE_S] = false;
+   if (p_->map.name != courtyardUpstairs || p_->hoshiFarewell) return fail("arrive at the upstairs hall");
   }
+  if (!p_->load(courtyardUpstairs, "upper_gallery")) return fail("approach Hoshi's room from the corridor");
+  p_->x = 504.f;
+  p_->y = 796.f;
+  if (!p_->campaignWalkable({p_->x, p_->y})) return fail("stand in the workshop doorway");
+  tick(1);
+  if (p_->hoshiFarewell) return fail("leave the corridor outside the farewell trigger");
+  keys[SDL_SCANCODE_S] = true;
+  tick(5);
+  keys[SDL_SCANCODE_S] = false;
   if (!p_->hoshiFarewell || p_->stairTransition || !p_->hoshiFarewell->artReady || !roomState(false) ||
       find("haunt_hoshi") || roomShadows() || p_->campaignDialogue->node != "hoshi_farewell_open")
-   return fail(stairs ? "begin the layered farewell after climbing the west stairs" :
+   return fail(stairs ? "begin the layered farewell after climbing the central stairs" :
                         "begin the layered farewell while walking in from the corridor");
   draw();
   press(SDL_SCANCODE_ESCAPE);
@@ -6510,7 +6491,7 @@ bool Exploration::self_test_story() {
 
 bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const TestRepairSave save;
- if (p_->map.name != courtyardRoom || save.directory.empty()) return false;
+ if (!p_->courtyardMode() || save.directory.empty()) return false;
  const auto campaignSave = save.directory / "campaign.json";
 
  using Point = std::pair<int, int>;
@@ -6699,12 +6680,13 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return fail("refuse to light the entryway sconce without memory");
  p_->repairs.set_memory_orbs(int(roomLights.size()));
  for (std::size_t i = 0; i < roomLights.size(); ++i) {
+  if (i == 1 && !p_->load(courtyardRoom, "darkroom")) return fail("enter the darkroom to test its fixtures");
   const auto* station = find("entities", roomLights[i]);
   const auto* light = find("lights", roomLights[i]);
   if (!station || !light || p_->mapLightBrightness(*light) != 0.f || !action(roomLights[i]) ||
       !p_->courtyard().litSections.contains(roomLights[i]) || p_->mapLightBrightness(*light) <= 0.f ||
       p_->repairs.memory_orbs() != int(roomLights.size() - i - 1) || p_->inspectionTarget() == station)
-   return fail("light each entryway or darkroom fixture independently for one memory orb");
+   return fail(std::string("light the fixture independently for one memory orb: ") + roomLights[i]);
  }
  if (p_->repairs.load(lightSave, true) != SaveStatus::Ready || !p_->load(courtyardRoom, "darkroom") ||
      p_->repairs.memory_orbs() != 0 || !p_->roomRestored("veranda") || !p_->roomRestored("darkroom"))
@@ -6715,26 +6697,18 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (!p_->load("mansion_courtyard_attic_320", "start")) return fail("load Hoshi's room");
  if (find("entities", "darkroom_hatch") || find("spawns", "from_darkroom"))
   return fail("remove the workshop hatch and its upstairs arrival point");
- if (!p_->load(courtyardRoom, "start")) return fail("load the courtyard start");
+ if (!p_->load(courtyardUpstairs, "start")) return fail("load the upstairs operating room");
  if (find("entities", "attic_hatch") || find("spawns", "from_hatch"))
   return fail("remove the darkroom hatch and its downstairs arrival point");
  std::cout << "Entryway and darkroom: light controls, memory costs, save reload and hatch removal passed." << std::endl;
  const float tile = float(p_->map.tile);
- const auto* front = find("entities", "front");
  const auto* operatingRoom = find("spawns", "operating_room");
  const auto* operatingTable = find("props_depth", "Операционный стол");
- if (!front || !operatingRoom || !operatingTable || p_->x != operatingRoom->x ||
+ if (!operatingRoom || !operatingTable || p_->x != operatingRoom->x ||
      p_->y != operatingRoom->y || p_->blocked(p_->x, p_->y))
   return fail("start beside the table in the operating room");
- for (const auto* id : {"mari_bartender", "bar_shop", "bar_shop_south", "hoshi_merchant", "dining_shop"}) {
-  const auto* merchant = find("entities", id);
-  if (!merchant || p_->objectActive(*merchant)) return fail("hide shops before their story milestones");
- }
- const float frontX = front->x + front->w/2;
- const auto* basementHatch = find("triggers", "To the basement");
- if (!doorState("operating_anteroom", false) || !doorState("living_wardrobe", false) ||
-     !basementHatch || !p_->stairLocked(*basementHatch) || reach("preop", false) || reach("living", false))
-  return fail("keep the two operating room doors and the basement hatch closed at the start");
+ if (!doorState("operating_anteroom", false) || reach("preop", false))
+  return fail("keep the operating room isolated at the start");
  if (!action("operating_payphone") || p_->dialogue.empty()) return fail("reach and answer the operating room phone");
  while (!p_->dialogue.empty()) press(SDL_SCANCODE_RETURN);
  if (!doorState("operating_anteroom", true) || !reach("preop", false))
@@ -6742,6 +6716,15 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (!reach("library", false)) return fail("reach the library from the operating room after the call");
  if (!p_->load(courtyardRoom, "hall") || !reach("electrical", false) || !reach("electrical_2", false))
   return fail("reach both electrical rooms from the hall");
+ const auto* front = find("entities", "front");
+ if (!front) return fail("find the ground-floor front door");
+ const float frontX = front->x + front->w/2;
+ const auto* basementHatch = find("triggers", "To the basement");
+ if (!basementHatch || !p_->stairLocked(*basementHatch)) return fail("keep the basement hatch closed at the start");
+ for (const auto* id : {"mari_bartender", "bar_shop", "bar_shop_south", "hoshi_merchant", "dining_shop"}) {
+  const auto* merchant = find("entities", id);
+  if (!merchant || p_->objectActive(*merchant)) return fail("hide shops before their story milestones");
+ }
  const auto cablePowered = [&](std::string_view condition) {
   const auto& fixtures = p_->layer("atmosphere")->objects;
   const auto cable = std::find_if(fixtures.begin(), fixtures.end(), [&](const auto& fixture) {
@@ -6805,8 +6788,6 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return fail("play the second panel animation when switching on");
  if (!entranceLights(true, true, "entrance-panels-on"))
   return fail("light both lamps and the threshold and open the entrance after panel 2");
- if (!doorState("hall_library", false))
-  return fail("keep the hall door locked without the radio even after powering both panels");
  p_->resetCamera();
  if (!p_->resetProgress() || p_->progressResetDelay <= 0.f)
   return fail("delay the checkpoint return while the lever is visible");
@@ -6818,7 +6799,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  const auto* start = find("spawns", "start");
  if (!start || p_->x != start->x || p_->y != start->y || p_->powerLeverPosition[1] != 0.f)
   return fail("return to the starting checkpoint with the panel off");
- if (!entranceLights(false, false, "entrance-panels-reset"))
+ if (!p_->load(courtyardRoom, "hall") || !entranceLights(false, false, "entrance-panels-reset"))
   return fail("restore both red lights after the power reset");
  std::cout << "Electrical panels: activation and reset animations passed.\n";
  constexpr std::array cemeteryEnemies{"west_crawler_north", "west_crawler_south"};
@@ -6832,7 +6813,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
    return fail("place the first-floor crawlers on clear ground in the west cemetery");
  }
  const int cemeteryHealth = p_->dungeonHealth;
- if (!reach("west_path", true, true) || !reach("veranda", true, true) || p_->dungeonHealth != cemeteryHealth ||
+ if (!reach("west_path", true, true) || !reach("darkroom", true, true) || p_->dungeonHealth != cemeteryHealth ||
      !p_->load(courtyardRoom, "start"))
   return fail("walk from the dining room through the west cemetery without fighting or taking damage");
  for (const auto& object : p_->layer("entities")->objects) {
@@ -6915,7 +6896,8 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   p_->dungeonHealth = 1;
   p_->dungeonGrace = 0.f;
   p_->damageInCombat(1);
-  if (!p_->stairTransition || p_->stairTransition->spawn != checkpoint || !wait()) return false;
+  if (!p_->stairTransition || p_->stairTransition->spawn != checkpoint || !wait() ||
+      p_->map.name != p_->checkpointFloor(checkpoint)) return false;
   const auto* point = find("spawns", checkpoint);
   return point && p_->x == point->x && p_->y == point->y && !p_->blocked(p_->x,p_->y);
  };
@@ -6941,40 +6923,10 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
      !doorState("operating_anteroom", true) || !reach("start"))
   return fail("keep the operating room door open after reloading the save");
  const float radioAtSpawn = p_->libraryRadioGain();
- const auto* libraryDoor = find("entities", "hall_library");
+ const auto* central = find("triggers", "Down to the ground floor");
  const auto* dock = find("props_depth", "Рация в креплении");
- if (!libraryDoor || !property(*libraryDoor, "electronic_indicator", false) ||
-     !dock || !p_->objectActive(*dock) || radioAtSpawn <= 0.f ||
-     !doorState("hall_library", false) || !action("hall_library", "n") ||
-     p_->message.find("radio") == std::string::npos || p_->radio)
-  return fail("hear the radio from the start and find the locked library door without a handheld radio");
- const SDL_FPoint hallDoorFocus{libraryDoor->x + libraryDoor->w / 2.f, libraryDoor->y + libraryDoor->h / 2.f};
- if (!captureFrame("hall-door-locked", hallDoorFocus)) return fail("capture the red hall door indicator");
- int squarePaintings = 0, widePaintings = 0;
- for (const auto& target : p_->layer("entities")->objects) {
-  if (!target.name.starts_with("library_beach_")) continue;
-  const auto* frame = find("props_depth", property(target, "title", std::string()));
-  if (target.type != "artwork" || !frame || frame->h != 2 * p_->map.tile ||
-      (frame->w != 2 * p_->map.tile && frame->w != 3 * p_->map.tile))
-   return fail("mount each beach painting in a 2×2 or 3×2 frame");
-  if (!action(target.name) || !p_->artwork || !has_open_panel() ||
-      p_->artwork->title != property(target, "title", std::string()) ||
-      p_->artwork->caption != property(target, "message", std::string())) {
-   std::cerr << "Could not view painting " << target.name << '\n';
-   return fail("walk up to and open every beach painting with E");
-  }
-  const SDL_FPoint feet{p_->x, p_->y};
-  press(SDL_SCANCODE_D);
-  if (p_->x != feet.x || p_->y != feet.y)
-   return fail("pause player movement while viewing a painting");
-  if (frame->w == 2 * p_->map.tile) ++squarePaintings;
-  else ++widePaintings;
-  if ((target.name == "library_beach_crab" || target.name == "library_beach_kite") &&
-      !captureFrame(target.name.c_str())) return fail("capture the painting and its caption");
-  press(frame->w == 2 * p_->map.tile ? SDL_SCANCODE_ESCAPE : SDL_SCANCODE_E);
-  if (p_->artwork || has_open_panel()) return fail("close the painting with Escape or E");
- }
- if (squarePaintings != 3 || widePaintings != 1) return fail("hang three square paintings and one wide painting");
+ if (!central || !p_->stairLocked(*central) || !dock || !p_->objectActive(*dock) || p_->radio)
+  return fail("keep the central stairs closed while the radio is in its dock");
  if (!p_->libraryRadioAt || !seek([&] {
        return std::hypot(p_->x - p_->libraryRadioAt->x, p_->y - p_->libraryRadioAt->y) < 14.f;
       }, true) || p_->libraryRadioGain() <= radioAtSpawn)
@@ -6987,25 +6939,18 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return fail("silence both call stations after the calls");
  if (!p_->radio || p_->radio->id != "alpina_contact" || !p_->dialogue.empty() || !captureFrame("alpina-first-call"))
   return fail("answer Alpina on the radio without opening a dialogue");
- if (!doorState("hall_library", true) || !doorState("front", false) ||
-     p_->courtyard().power != MansionPower::Off || !captureFrame("hall-door-unlocked", hallDoorFocus))
-  return fail("unlock the hall door with the radio while the front door and both panels remain off");
+ if (p_->stairLocked(*central) || p_->courtyard().power != MansionPower::Off)
+  return fail("open the central staircase after taking the radio");
  p_->radio.reset();
  p_->repairs.load(campaignSave, true);
- if (!p_->courtyard().tookLibraryRadio || !p_->load(courtyardRoom, "start") || !doorState("hall_library", true))
-  return fail("save the portable radio and keep the hall door unlocked");
+ if (!p_->courtyard().tookLibraryRadio || !p_->load(courtyardUpstairs, "start"))
+  return fail("save the portable radio and return to the upstairs checkpoint");
  p_->update(.03f, keys.data());
  if (!p_->radio || p_->radio->id != "alpina_contact" || p_->libraryRadioGain() != 0.f)
   return fail("resume the interrupted introduction after reloading");
- libraryDoor = find("entities", "hall_library");
- if (!libraryDoor || !seek([&] {
-       const float x = std::clamp(p_->x, libraryDoor->x, libraryDoor->x + libraryDoor->w);
-       return p_->y <= libraryDoor->y && std::hypot(p_->x - x, p_->y - libraryDoor->y) < 16.f &&
-              p_->clearInspectionPath(x, libraryDoor->y);
-      }, true)) return fail("walk from the operating room to the open hall door");
- p_->update(.03f, keys.data());
- if (std::find(p_->pendingRadio.begin(), p_->pendingRadio.end(), "alpina_power") == p_->pendingRadio.end())
-  return fail("request Alpina's directions automatically while the first call is still showing");
+ if (!stair("Down to the ground floor", courtyardRoom, "from_attic") || !action("front", "n") ||
+     std::find(p_->pendingRadio.begin(), p_->pendingRadio.end(), "alpina_power") == p_->pendingRadio.end())
+  return fail("walk from the operating room to the hall and ask about the entrance");
  p_->updateRadio(p_->radio->remaining + .01f);
  if (!p_->radio || p_->radio->id != "alpina_power" || !p_->courtyard().completedScenes.contains("alpina_contact") ||
      !captureFrame("alpina-power-call"))
@@ -7067,14 +7012,15 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (!action("panel_1") || p_->courtyard().power != MansionPower::FirstPanel ||
      !p_->storyCondition("first_power") || !p_->radio || p_->radio->id != "alpina_second_panel" ||
      !p_->ghostPackProfile() || !p_->ghostPackProfile()->retreat || !hallHasNoLights() ||
-     !doorState("hall_library", true) || !doorState("front", false) || !dieAt("hall", "start"))
+     !doorState("front", false) || !dieAt("hall", "start"))
   return fail("power the cable and keep the first checkpoint until the second panel");
  p_->repairs.load(campaignSave, true);
- if (p_->courtyard().power != MansionPower::FirstPanel) return fail("reload the first panel before powering the second");
+ if (p_->courtyard().power != MansionPower::FirstPanel || !p_->load(courtyardRoom, "from_attic"))
+  return fail("reload the first panel and return to the ground floor");
  if (!action("panel_2") || p_->courtyard().power != MansionPower::BothPanels ||
      !p_->ghostPackProfile() || p_->ghostPackProfile()->retreat || !hallHasNoLights())
   return fail("reach and power the second panel after reloading");
- if (!doorState("front", true) || !doorState("hall_library", true) || !doorState("hall_electrical_2", false))
+ if (!doorState("front", true) || !doorState("hall_electrical_2", false))
   return fail("open the front door and seal the hall-side door after powering the second panel");
  if (!reach("dining")) {
   std::cerr << "Panel room route failed at " << p_->x << ',' << p_->y << '\n';
@@ -7140,7 +7086,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (p_->courtyard().metHoshi || !p_->dialogue.empty()) return fail("cancel Hoshi's request without accepting it");
  if (!p_->load(courtyardRoom, "kitchen") || !action("cabinet_lever") || p_->courtyard().cabinetMoved ||
      !p_->load(courtyardRoom, "dining")) return fail("reject the kitchen lever before the Hoshi scene");
- if (!doorState("dining_kitchen", false) || !doorState("start_medical", false) ||
+ if (!doorState("dining_kitchen", false) ||
      !action("dining_kitchen") || p_->message.find("grooves") == std::string::npos ||
      !talkTo("npc_redhead") || !p_->courtyard().metHoshi || !startTalk("npc_redhead") ||
      !sceneContains("The lever is by the door") || sceneContains("Keep your radio on"))
@@ -7153,8 +7099,8 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return captureFrame(("cabinet-" + std::to_string(100 + frame)).c_str(), cabinetFocus);
  };
  if (!captureCabinet(0)) return fail("capture the cabinet covering the doorway");
- if (!reach("veranda") ||
-     !reach("darkroom") || !action("cabinet_lever") || !p_->courtyard().cabinetMoved)
+ if (!reach("west_path") || !reach("darkroom") ||
+     !action("cabinet_lever") || !p_->courtyard().cabinetMoved)
   return fail("take Hoshi's request and reach the lever through the outside route");
  constexpr int cabinetFrames = 26;
  constexpr float frameTime = cabinetSlideTime / cabinetFrames;
@@ -7246,17 +7192,15 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  p_->repairs.load(campaignSave, true);
  if (!p_->load(courtyardRoom, "dining") || !p_->courtyard().litSections.contains("kitchen_center") ||
      p_->repairs.memory_orbs() != 3 || !action("kitchen_preparation") || !action("kitchen_passage") ||
-     !p_->roomRestored("kitchen") || p_->campaignCheckpoint() != "kitchen" || doorLockFrame("start_medical") != 1 ||
+     !p_->roomRestored("kitchen") || p_->campaignCheckpoint() != "kitchen" ||
      !p_->radio || p_->radio->id != "kitchen_ready" || !radioPortraitIs("c04-relief.png") || !talkTo("hoshi_kitchen") ||
      p_->objectActive(*find("entities", "npc_redhead")) || p_->radio)
   return fail("resume partial restoration and move Hoshi to the finished kitchen");
  if (!action("brew") || p_->message.find("level 2 key") == std::string::npos)
   return fail("explain the greenhouse key before offering to collect herbs");
- const auto* westStair = find("triggers", "Stairs up");
- if (!westStair || !p_->stairLocked(*westStair) || !action("west_stairs_landing") ||
-     p_->stairLocked(*westStair) || p_->repairs.memory_orbs() != 0 || !dieAt("west_path", "kitchen"))
-  return fail("restore the west stair room and use the new checkpoint");
- if (!doorState("start_medical", true) || !stair("To the basement", "mansion_basement_320", "from_hall"))
+ if (!action("west_stairs_landing") || p_->repairs.memory_orbs() != 0 || !dieAt("west_path", "kitchen"))
+  return fail("light the central landing and use the new checkpoint");
+ if (!stair("To the basement", "mansion_basement_320", "from_hall"))
   return fail("reach the basement without a star after restoring the kitchen");
  p_->x = 160.f;
  p_->y = (arenaTop + arenaBottom) / 2.f;
@@ -7271,7 +7215,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return fail("keep the first-level door closed before meeting Mari");
  p_->repairs.set_memory_orbs(3);
  constexpr auto upperFloor = "mansion_courtyard_attic_320";
- if (!stair("Stairs up", upperFloor, "from_west") || p_->hoshiUpstairs() ||
+ if (!stair("Up to the upper floor", upperFloor, "from_hall") || p_->hoshiUpstairs() ||
      !action("upper_west_stairs_landing") || !p_->hoshiUpstairs() ||
      !p_->radio || p_->radio->id != "hoshi_moved" || !radioPortraitIs("c02-quiet-reply.png") ||
      !action("hoshi_workbench") || !startTalk("hoshi_upstairs") || !sceneContains("tools"))
@@ -7289,16 +7233,16 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  finishTalk();
 
  const auto enterChase = [&] {
-  const auto* gallery = find("spawns", "upper_gallery");
-  if (!gallery || !p_->map.darkness) return false;
+  if (!p_->map.darkness) return false;
   const auto& bounds = p_->map.darkness->bounds;
-  const float x = bounds.x + 5.5f * tile, y = bounds.y + bounds.h + 12.f;
+  const float x = bounds.x + 4.5f * tile, y = bounds.y + bounds.h + 12.f;
   if (!seek([&] { return std::hypot(p_->x-x, p_->y-y) < 3.f; }, true)) return false;
+  const float inside = bounds.y + bounds.h - 1.5f * tile;
   keys[SDL_SCANCODE_W] = true;
-  for (int step = 0; step < 80 && p_->y > gallery->y && !p_->stairTransition; ++step)
+  for (int step = 0; step < 80 && p_->y > inside && !p_->stairTransition; ++step)
    p_->update(.025f, keys.data());
   keys[SDL_SCANCODE_W] = false;
-  return p_->darknessChase && p_->y <= gallery->y && !p_->stairTransition;
+  return p_->darknessChase && p_->y <= inside && !p_->stairTransition;
  };
  if (!enterChase()) return fail("start the darkness when entering the corridor from Hoshi's side");
  const float frontAtEntry = p_->darknessFront();
@@ -7337,6 +7281,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (lateLane.emergence != 1.f || lateLane.frame == nextPose.frame || p_->darknessChase->pulsePhase <= latePhase ||
      std::hypot(shake.x, shake.y) < .1f)
   return fail("add more animated tendrils, a pulse and camera shake near the exit");
+ p_->move(0.f, lateLane.tip.y + p_->map.footH * .5f - p_->y);
  for (int step = 0; step < 100 && !p_->stairTransition; ++step) p_->update(.025f, keys.data());
  if (!p_->stairTransition || p_->darknessFront() >= p_->x ||
      !captureFrame("upper-darkness-caught") || !wait() || p_->darknessChase || !enterChase())
@@ -7364,14 +7309,14 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   return fail("outrun the darkness at normal speed and receive Mari's first-level key");
  if (!action("mari_upstairs_cards") || !p_->courtyard().readClues.contains("mari_upstairs_cards"))
   return fail("remember the card table clue from Mari's upstairs room");
- if (!stair("To the living room", courtyardRoom, "from_attic")) return fail("descend the east stair into the living room");
+ if (!stair("Down to the ground floor", courtyardRoom, "from_attic")) return fail("descend the central staircase into the hall");
  if (!openLevelDoor("living_electrical")) return fail("open the first-level living room door from the north side");
  const int chainFrames = find("entities", "living_electrical")->lock->frames;
  p_->updateDoorLocks(DoorLock::frameSeconds * chainFrames);
  if (doorLockFrame("living_electrical") != chainFrames) return fail("clear the broken chain after its animation");
  if (!reach("hall")) return fail("walk from the electrical room into the hall");
- if (!action("corridor_west_darkroom") || !doorState("corridor_west_darkroom", false))
-  return fail("keep the armory closed with only Mari's key");
+ if (!openLevelDoor("corridor_west_darkroom") || !openLevelDoor("corridor_west_north"))
+  return fail("open the west workshop door with Mari's first-level key");
  if (!reach("yard")) return fail("walk from the hall out of the front door");
  if (!action("greenhouse_yard") || !doorState("greenhouse_yard", false) || doorLockFrame("greenhouse_yard") != 0)
   return fail("keep the greenhouse door closed with only Mari's key");
@@ -7386,7 +7331,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
      p_->courtyard().alpinaQuest != AlpinaQuest::ReachTenthFloor)
   return fail("accept Alpina's quest only after the scene completes");
  if (!stair("To the basement", "mansion_basement_320", "from_hall"))
-  return fail("start Alpina's expedition from the operating room");
+  return fail("start Alpina's expedition from the hatch in the hall");
  for (std::uint64_t depth = 1; depth < alpinaTargetDepth; ++depth) {
   if (p_->dungeonDepth != depth || p_->courtyard().alpinaQuest != AlpinaQuest::ReachTenthFloor)
    return fail("keep Alpina's objective pending on floors one through nine");
@@ -7439,7 +7384,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  }
  if (!doorState("living_electrical", true) || doorLockFrame("living_electrical") != chainFrames ||
      !openLevelDoor("greenhouse_yard") || !openLevelDoor("living_wardrobe") || !openLevelDoor("alpina_north") ||
-     !openLevelDoor("corridor_darkroom") || !openLevelDoor("corridor_west_darkroom"))
+     !openLevelDoor("corridor_darkroom") || !openLevelDoor("corridor_west_darkroom") || !openLevelDoor("north_library"))
   return fail("open the first-floor doors with their keys");
  for (const auto* spawn : {"yard", "hall", "library", "upper_corridor", "upper_corridor_west", "rear_yard",
                            "cemetery", "cemetery_south", "cemetery_east", "cemetery_west", "alpina_ritual",
@@ -7448,6 +7393,31 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
                            "greenhouse", "living", "wardrobe", "veranda"}) {
   if (!reach(spawn)) return fail("cannot reach open room or yard: " + std::string(spawn));
  }
+ int squarePaintings = 0, widePaintings = 0;
+ for (const auto& target : p_->layer("entities")->objects) {
+  if (!target.name.starts_with("library_beach_")) continue;
+  const auto* frame = find("props_depth", property(target, "title", std::string()));
+  if (target.type != "artwork" || !frame || frame->h != 2 * p_->map.tile ||
+      (frame->w != 2 * p_->map.tile && frame->w != 3 * p_->map.tile))
+   return fail("mount each beach painting in a 2×2 or 3×2 frame");
+  if (!action(target.name) || !p_->artwork || !has_open_panel() ||
+      p_->artwork->title != property(target, "title", std::string()) ||
+      p_->artwork->caption != property(target, "message", std::string())) {
+   std::cerr << "Could not view painting " << target.name << '\n';
+   return fail("walk up to and open every beach painting with E");
+  }
+  const SDL_FPoint feet{p_->x, p_->y};
+  press(SDL_SCANCODE_D);
+  if (p_->x != feet.x || p_->y != feet.y)
+   return fail("pause player movement while viewing a painting");
+  if (frame->w == 2 * p_->map.tile) ++squarePaintings;
+  else ++widePaintings;
+  if ((target.name == "library_beach_crab" || target.name == "library_beach_kite") &&
+      !captureFrame(target.name.c_str())) return fail("capture the painting and its caption");
+  press(frame->w == 2 * p_->map.tile ? SDL_SCANCODE_ESCAPE : SDL_SCANCODE_E);
+  if (p_->artwork || has_open_panel()) return fail("close the painting with Escape or E");
+ }
+ if (squarePaintings != 3 || widePaintings != 1) return fail("hang three square paintings and one wide painting");
  const auto* redmoonPoster = find("entities", "redmoon_summer_poster");
  const auto* redmoonFrame = find("props_depth", "Redmoon-chan at the Beach");
  float posterWidth = 0.f, posterHeight = 0.f;
@@ -7521,8 +7491,8 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
 
  if (!exerciseDoor("bar_service_gate", false))
   return fail("open, cross, close and reopen the bar service gate");
- if (!stair("Upstairs from the living room", "mansion_courtyard_attic_320", "from_living"))
-  return fail("reach the second floor from the living room");
+ if (!stair("Up to the upper floor", courtyardUpstairs, "from_hall"))
+  return fail("reach the second floor by the central staircase");
  const auto* beachPoster = find("props_depth", "hoshi_beach_poster");
  if (!beachPoster || !p_->objectActive(*beachPoster) ||
      !p_->assets.texture("Mansion/" + property(*beachPoster, "sprite", std::string())))
@@ -7539,20 +7509,19 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  }
  const auto* mari = find("entities", "npc_mari");
  if (!mari || p_->objectActive(*mari)) return fail("move Mari from the east wing to the bar after her dialogue");
- if (!stair("To the living room", courtyardRoom, "from_attic"))
-  return fail("return to the living room by the second-floor stairs");
- if (!stair("Stairs up", "mansion_courtyard_attic_320", "from_west") ||
-     !stair("To the west wing", courtyardRoom, "from_attic_west"))
-  return fail("use the west-wing stairs in both directions");
+ if (!stair("Down to the ground floor", courtyardRoom, "from_attic"))
+  return fail("return to the hall by the central staircase");
+ if (!stair("Up to the upper floor", courtyardUpstairs, "from_hall") ||
+     !stair("Down to the ground floor", courtyardRoom, "from_attic"))
+  return fail("use the central staircase in both directions");
  if (!action("mari_rose_journal") || !p_->courtyard().readClues.contains("mari_rose_journal") ||
      !action("herbs") || !p_->courtyard().hasHerbs || !action("brew") || !p_->courtyard().hasTea)
   return fail("harvest and tea");
  if (!p_->courtyard().introduced || p_->objectActive(*find("entities", "hoshi_kitchen")))
   return fail("keep Hoshi upstairs after visiting the restored kitchen again");
  if (!action("hoshi_kitchen_note")) return fail("find where Hoshi moved when returning to the kitchen");
- if (!find("entities", "cellar_stair_room") || find("entities", "darkroom_max") ||
-     find("props_depth", "darkroom_max"))
-  return fail("the western stair room connects to the workshop through its north door");
+ if (!doorState("hall_west_stairs", true) || !reach("dining") || !reach("west_stairs"))
+  return fail("walk from the kitchen through the dining room to the central stairs");
  if (!memoryTrip(MemoryDropKind::Medium, true) || !p_->courtyard().herbsReady || p_->repairs.memory_stars() != 0)
   return fail("first dungeon trip, tea and herb regrowth");
  const auto openVendor = [&](std::string_view station, ShopVendor vendor) {
@@ -7612,7 +7581,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
 
  p_->hallRandom.seed(42027);
  const auto enterCourtyardFloor = [&] {
-  return p_->load("mansion_courtyard_attic_320", "start") && p_->load(courtyardRoom, "start");
+  return p_->load(courtyardUpstairs, "start") && p_->load(courtyardRoom, "yard");
  };
  if (!enterCourtyardFloor() || !p_->ghostPackProfile() || p_->ghostPackProfile()->retreat ||
      p_->map.combatArea->packs.empty())
@@ -7632,7 +7601,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   const auto [first, last] = packActors(i);
   const auto count = livingInPack(i);
   if (!pack.anchor || count < 2 || count > pack.capacity || first->combat->kind != EnemyKind::Crawler)
-   return fail("placing a melee-led group in each sector");
+   return fail("placing a melee-led group in sector " + std::to_string(i + 1));
   if (pack.ambush && (first + count - 1)->combat->kind != EnemyKind::Lurker)
    return fail("placing a lurker in the ambush sectors");
   for (auto ghost = first; ghost != last && ghost->visible; ++ghost) {
@@ -7674,7 +7643,7 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  }
  if (!rerolled) return fail("rerolling group positions on floor return");
  if (!p_->load("mansion_courtyard_attic_320", "start") || !p_->load(courtyardRoom, "from_attic"))
-  return fail("returning to the living room by the attic stairs");
+  return fail("returning to the hall by the central staircase");
  for (const auto& actor : p_->layer("entities")->objects) {
   if (!actor.combat || !actor.visible || actor.encounter || room_miniboss(actor.combat->kind)) continue;
   const auto feet = p_->characterFeet(actor);
@@ -7745,10 +7714,13 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (!p_->stairTransition || p_->stairTransition->spawn != "kitchen" || !wait() ||
      p_->message != "Max woke up in the kitchen." || p_->repairs.memory_orbs() != 2)
   return fail("returning to the restored kitchen after defeat in the hall");
- for (const auto* spawn : {"living", "alpina", "wardrobe"}) {
-  if (!p_->load(courtyardRoom, spawn) || p_->vignette.opacity != weakVignette.opacity ||
+ const std::pair<const char*, const char*> litRooms[] = {
+  {courtyardRoom, "living"}, {courtyardRoom, "alpina"}, {courtyardUpstairs, "medical_center"},
+ };
+ for (const auto& [floor, spawn] : litRooms) {
+  if (!p_->load(floor, spawn) || p_->vignette.opacity != weakVignette.opacity ||
       p_->vignette.pulseAmplitude != 0.f)
-   return fail("using a steady weak vignette in the occupied rooms");
+   return fail(std::string("using a steady weak vignette in ") + spawn);
  }
  if (!p_->load(courtyardRoom, "greenhouse") || p_->vignette.opacity != mediumVignette.opacity ||
      p_->vignette.pulseAmplitude != 0.f)
@@ -7846,8 +7818,8 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
  if (!screenshots.empty()) {
   fs::create_directories(screenshots);
   constexpr std::array rooms{
-    "yard", "hall", "bar", "library", "rear_yard", "cemetery", "operating_room", "alpina", "gallery", "kitchen", "greenhouse",
-    "darkroom", "dining", "west_stairs", "storage", "living", "wardrobe", "toilet"
+    "yard", "hall", "bar", "library", "rear_yard", "cemetery", "alpina", "gallery", "kitchen", "greenhouse",
+    "darkroom", "dining", "west_stairs", "storage", "living", "toilet"
   };
   const auto capture = [&](const char* map, const char* spawn, const char* label) {
    if (!p_->load(map, spawn) || p_->blocked(p_->x, p_->y)) return false;
@@ -7856,9 +7828,11 @@ bool Exploration::self_test_courtyard(const std::string& screenshots) {
   };
   for (const auto* spawn : rooms)
    if (!capture(courtyardRoom, spawn, spawn)) return fail(spawn);
-  if (!capture("mansion_courtyard_attic_320", "start", "workshop") ||
-      !capture("mansion_courtyard_attic_320", "upper_gallery", "upper_gallery") ||
-      !capture("mansion_courtyard_attic_320", "upper_landing", "upper_landing")) return fail("supporting rooms");
+  if (!capture(courtyardUpstairs, "operating_room", "operating_room") ||
+      !capture(courtyardUpstairs, "medical_center", "wardrobe") ||
+      !capture(courtyardUpstairs, "hoshi_room", "workshop") ||
+      !capture(courtyardUpstairs, "upper_gallery", "upper_gallery") ||
+      !capture(courtyardUpstairs, "upper_landing", "upper_landing")) return fail("supporting rooms");
  }
  std::cout << "Courtyard walkthrough: power, dialogue, radio, restoration, checkpoints, routes, combat, tea and upgrades passed.\n";
  return true;

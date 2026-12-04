@@ -4,62 +4,59 @@
 
 ## Основные референсы
 
-- **03C — основной вариант силуэта Альпины в профиль.** Бёдра и голени сохраняют форму 03, ягодицы чуть объёмнее. [Лист сравнения, крайняя фигура справа](<References/(default)-alpina-profile-03c-comparison.png>) · [Групповой профиль с Мари и Хоши](<../Arts/(default)-wireframe-lineup-090-alpina-03c.png>).
-- [Оглавление референсов](References/README.md) · [Повороты 360°](Arts/turnarounds.md) · [Референсы белого сатинового комплекта](Costume-Default/README.md).
+- **03C — основной вариант силуэта Альпины в профиль.** Бёдра и голени сохраняют форму 03, ягодицы чуть объёмнее. [Лист сравнения, крайняя фигура справа](<Arts/(default)-alpina-profile-03c-comparison.png>) · [Групповой профиль с Мари и Хоши](<../Arts/(default)-wireframe-lineup-090-alpina-03c.png>).
+- [Оглавление референсов](Arts/references-index.md) · [Повороты 360°](Arts/turnarounds.md) · [Референсы белого сатинового комплекта](Costume-Default/README.md).
 
 ## Исходные аниме-листы
 
-- [Ранний портрет по грудь](References/alpina-portrait-render.png) показывает лицо и тёплый персиковый тон кожи, а также прежнюю укладку с широким серебряным каффом.
-- [Лист в полный рост, пять ракурсов](References/alpina-full-body-five-views.png) в белом сатиновом комплекте. Слева направо — анфас, передние три четверти, левый профиль, задние три четверти и вид со спины. [Лист в трёх ракурсах](References/alpina-full-body-render.png).
-- [Промпты пятиракурсного листа](References/alpina-full-body-five-views.md) · [Промпты портрета и листа в трёх ракурсах](Outfits/white-satin-anime-style-turnaround-imagegen-prompts.md).
-- [Голова без волос в пяти ракурсах](References/alpina-bald-head-five-views.png) · [Промпты и опорные изображения](Outfits/white-satin-anime-style-turnaround-head-turnaround-imagegen-prompts.md).
+- [Ранний портрет по грудь](Arts/alpina-portrait-render.png) показывает лицо и тёплый персиковый тон кожи, а также прежнюю укладку с широким серебряным каффом.
+- [Лист в полный рост, пять ракурсов](Arts/alpina-full-body-five-views.png) в белом сатиновом комплекте. Слева направо — анфас, передние три четверти, левый профиль, задние три четверти и вид со спины. [Лист в трёх ракурсах](Arts/alpina-full-body-render.png).
+- [Голова без волос в пяти ракурсах](Arts/alpina-bald-head-five-views.png).
 
 ## Визуальные материалы
 
-- [Лист шести диалоговых поз](Studies/dialogue-pose-sheet.png)
+- [Лист шести диалоговых поз](Arts/dialogue-pose-sheet.png)
 - [Игровые позы по бёдра и в полный рост](../../../Assets/Visual-Novel/characters/alpina/poses/)
 - [Радиопортреты](../../../Assets/Visual-Novel/characters/alpina/portraits/) и [палитра](../../../Assets/Visual-Novel/characters/alpina/PALETTE.md)
 
 ## Уличный наряд
 
-[Все костюмы Альпины](Outfits/README.md)
+[Все костюмы Альпины](Arts/costumes-index.md)
 
-Утверждённый наряд для уличных сцен. Короткое графитовое двубортное пальто с широкими лацканами и чёрным ремнём, сине-серый шарф, бордовые перчатки, зауженные графитовые брюки и высокие чёрные сапоги. [Концепт в полный рост](<Outfits/(outdoor)-anime-full-body.png>)
+Утверждённый наряд для уличных сцен. Короткое графитовое двубортное пальто с широкими лацканами и чёрным ремнём, сине-серый шарф, бордовые перчатки, зауженные графитовые брюки и высокие чёрные сапоги. [Концепт в полный рост](<Arts/(outdoor)-anime-full-body.png>)
 
 ### Уличный наряд 2
 
-Короткая коричневая дублёнка на молнии со светлой овчиной на воротнике и манжетах, бордовый вязаный шарф с бахромой, графитовые брюки и коричневые ботинки на шнуровке. [Концепт в полный рост](<Outfits/(outdoor-2)-anime-full-body.png>)
+Короткая коричневая дублёнка на молнии со светлой овчиной на воротнике и манжетах, бордовый вязаный шарф с бахромой, графитовые брюки и коричневые ботинки на шнуровке. [Концепт в полный рост](<Arts/(outdoor-2)-anime-full-body.png>)
 
 ## Наряд для хижины
 
-Утверждённый наряд для сцены у хижины. Приталенный графитовый жилет, винный топ с квадратным вырезом и длинными рукавами, графитовая юбка с запахом и серебристой пряжкой, полупрозрачные тёмные колготки и чёрные остроносые туфли. [Концепт в полный рост](<Outfits/(cabin)-anime-full-body.png>)
+Утверждённый наряд для сцены у хижины. Приталенный графитовый жилет, винный топ с квадратным вырезом и длинными рукавами, графитовая юбка с запахом и серебристой пряжкой, полупрозрачные тёмные колготки и чёрные остроносые туфли. [Концепт в полный рост](<Arts/(cabin)-anime-full-body.png>)
 
 ## Наряд для Алтаря
 
-Утверждённый наряд для сцены у Алтаря. Светлый льняной кафтан с запахом и открытым левым плечом, два одинаковых узких рукава, оливковый плетёный пояс с кольцом и деревянными бусинами, белые ажурные колготки в ромб и сине-серые ботинки. [Концепт в полный рост](<Outfits/(altar)-anime-full-body.png>)
+Утверждённый наряд для сцены у Алтаря. Светлый льняной кафтан с запахом и открытым левым плечом, два одинаковых узких рукава, оливковый плетёный пояс с кольцом и деревянными бусинами, белые ажурные колготки в ромб и сине-серые ботинки. [Концепт в полный рост](<Arts/(altar)-anime-full-body.png>)
 
 ## Серии концепт-арта
 
 - [Праздничный бархатный костюм](../Arts/holiday-velvet.md) в винном бархате, с удлинённой юбкой и графитовыми сапогами.
 - [Кошачий костюм](../Arts/cat-costume.md) с прямым каре Альпины, чёрными ушками и белым жабо. Пиксель-арт, аниме и 3D-wireframe.
 - [Кошка-марионетка](../Arts/cat-marionette.md) с прямой графитовой юбкой и матовым поясом. Аниме и пиксель-арт.
-- [Прямое каре с закрытыми ушами](<Outfits/(default)-alpina-wireframe-covered-ears.png>) в анфас и три четверти. Мягкие контуры плеч и рук без выраженного мышечного рельефа.
+- [Прямое каре с закрытыми ушами](<Arts/(default)-alpina-wireframe-covered-ears.png>) в анфас и три четверти. Мягкие контуры плеч и рук без выраженного мышечного рельефа.
 
-- Строгие [прямые стрижки](Studies/hair-variations.md), [пять длин прямого каре с чёлкой](Studies/hair-variations.md#прямая-чёлка--пять-длин) и [варианты по японским и корейским мотивам](Studies/hair-variations.md#японские-и-корейские-мотивы) на wireframe-листах в трёх ракурсах.
 - [Общие wireframe-листы Альпины, Мари и Хоши](../Arts/three-d-wireframe.md) и [групповой ростовой поворот](../Arts/wireframe-full-body-turnaround.md).
 - [Ростовые анфас и профиль с общей разметкой](../Arts/wireframe-front-profile-alignment.md) с каре и без волос.
-- [Ростовой wireframe-лист](<Outfits/(default)-alpina-wireframe-90-135-180.png>) показывает левый профиль, вид сзади в три четверти и вид со спины.
+- [Ростовой wireframe-лист](<Arts/(default)-alpina-wireframe-90-135-180.png>) показывает левый профиль, вид сзади в три четверти и вид со спины.
 - [Пиксельный поворот в белом сатиновом комплекте](Arts/white-satin-pixel-art.md) с каре и без волос. Лист с каре задаёт тон кожи, форму головы и причёску для следующих спрайтов.
 - [Ростовые пиксельные повороты Альпины «Полнее» с пятью размерами груди](Arts/body-build-turnarounds.md) с переключением в общем просмотрщике.
 - [Новый анатомический концепт «Полнее» в восьми высокодетализированных 3D-ракурсах](Arts/white-satin-three-d-wireframe.md).
-- [Ранний портрет в трёх ракурсах](Outfits/white-satin-bust-three-views-fuller.png) и [промпты ImageGen](Outfits/white-satin-bust-three-views.md).
-- [Ранний лист в полный рост с видами со спины](Outfits/white-satin-turnaround-four-views.png) и [промпт ImageGen](Outfits/white-satin-turnaround-four-views.md).
-- [Детализированный лист шести диалоговых поз](Studies/dialogue-pose-sheet-hq.png).
-- [Референс-лист с тремя ракурсами и портретом](Outfits/turnaround-bralette-and-briefs.png), [сравнение силуэтов](Studies/bust-silhouette-variants.png) и [отдельный лист варианта 09](Outfits/turnaround-bralette-and-briefs-09.png).
-- [Десять вариантов телосложения](Studies/body-build-turnarounds-index.md) и [общий лист сравнения](Studies/body-build-comparison.png).
-- [Кадрирование Альпины на холсте 960 × 420 px](References/alpina-pixel-framing.md).
-- [Двадцать поз в полный рост](Poses/alpina-20-poses-overview.png), [отдельные PNG](Poses/poses-01-20-png-index.md) и [ZIP](Poses/alpina-20-poses-png.zip).
-- [Позы 21–40](Poses/poses-21-40-png-index.md), [светлый вариант костюма](Outfits/white-satin-laced-set-05.png) и [листы игровых спрайтов](Pixel-Art/sprite-sheets-index.md).
+- [Ранний портрет в трёх ракурсах](Arts/white-satin-bust-three-views-fuller.png).
+- [Ранний лист в полный рост с видами со спины](Arts/white-satin-turnaround-four-views.png).
+- [Детализированный лист шести диалоговых поз](Arts/dialogue-pose-sheet-hq.png).
+- [Референс-лист с тремя ракурсами и портретом](Arts/turnaround-bralette-and-briefs.png) и [отдельный лист варианта 09](Arts/turnaround-bralette-and-briefs-09.png).
+- [Кадрирование Альпины на холсте 960 × 420 px](Arts/alpina-pixel-framing.md).
+- [Двадцать поз в полный рост](Arts/alpina-20-poses-overview.png) и [отдельные PNG](Arts/poses-01-20-png-index.md).
+- [Позы 21–40](Arts/poses-21-40-png-index.md), [светлый вариант костюма](Arts/white-satin-laced-set-05.png) и [листы игровых спрайтов](Arts/sprite-sheets-index.md).
 - Библиотечная картина [«Ракушка на связи»](../../../Assets/Mansion/Props/Library-Art/seashell.png).
 
 ## Сценарий
@@ -70,4 +67,4 @@
 
 - [Ростовые повороты и иллюстрации 3D-wireframe](Arts/turnarounds.md).
 - [Домик Альпины, интерьер, экстерьер и лист спрайтов](../../Locations/Alpina-Cabin/)
-- [Позы 41–60](Poses/poses-41-60-index.md) и [промпты диалоговых листов](Pixel-Art/sprite-sheets-imagegen-prompts.txt)
+- [Позы 41–60](Arts/poses-41-60-index.md)

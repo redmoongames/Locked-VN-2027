@@ -1,0 +1,16 @@
+# White-Satin · Anime-Style
+
+- [(default)-mari-wireframe-90-135-180.png](<(default)-mari-wireframe-90-135-180.png>)
+- [mari-anime-full-body-five-views.png](<mari-anime-full-body-five-views.png>)
+- [mari-anime-full-body-three-views.png](<mari-anime-full-body-three-views.png>)
+- [mari-anime-portrait-three-views-open-eyes.png](<mari-anime-portrait-three-views-open-eyes.png>)
+- [white-satin-bust-three-views-balanced-skin-palette-45-balanced-eyes.png](<white-satin-bust-three-views-balanced-skin-palette-45-balanced-eyes.png>)
+- [white-satin-bust-three-views-balanced-skin-palette.png](<mari-white-satin-bust-three-views-balanced-skin-palette.png>)
+- [white-satin-bust-three-views-balanced.png](<mari-white-satin-bust-three-views-balanced.png>)
+- [white-satin-bust-three-views-profile-corrected.png](<white-satin-bust-three-views-profile-corrected.png>)
+- [white-satin-bust-three-views.png](<white-satin-bust-three-views.png>)
+- [white-satin-turnaround-four-views-athletic.png](<white-satin-turnaround-four-views-athletic.png>)
+- [white-satin-turnaround-four-views-balanced-skin-palette.png](<mari-white-satin-turnaround-four-views-balanced-skin-palette.png>)
+- [white-satin-turnaround-four-views-balanced.png](<white-satin-turnaround-four-views-balanced.png>)
+- [white-satin-turnaround-four-views.png](<white-satin-turnaround-four-views.png>)
+- [white-satin-turnaround.png](<white-satin-turnaround.png>)

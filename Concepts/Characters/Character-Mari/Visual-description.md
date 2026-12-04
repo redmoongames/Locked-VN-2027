@@ -4,31 +4,31 @@
 
 ## Основная причёска
 
-Вариант 09 используется для новых изображений Мари. Хвост собран высоко на затылке, спадает крупной S-волной и заканчивается прядями разной длины. У лица остаётся одна свободная волнистая прядь. [Анфас, профиль и три четверти](<Studies/(default)-mari-hair-09-high-wavy-ponytail.png>) · [Сравнение с Альпиной и Хоши](../Arts/three-d-wireframe.md#групповые-листы-по-пояс-с-причёсками-мари)
+Вариант 09 используется для новых изображений Мари. Хвост собран высоко на затылке, спадает крупной S-волной и заканчивается прядями разной длины. У лица остаётся одна свободная волнистая прядь. [Анфас, профиль и три четверти](<Arts/(default)-mari-hair-09-high-wavy-ponytail.png>) · [Сравнение с Альпиной и Хоши](../Arts/three-d-wireframe.md#групповые-листы-по-пояс-с-причёсками-мари)
 
 ## Основной референс-лист
 
-[Мари в белом сатине, пять ракурсов в полный рост](References/mari-anime-full-body-five-views.png). Слева направо — анфас, передние три четверти, левый профиль, задние три четверти и вид со спины. Лист задаёт пропорции, крой белого комплекта и пластику нейтральной стойки. [Лист в трёх ракурсах](References/mari-anime-full-body-three-views.png).
+[Мари в белом сатине, пять ракурсов в полный рост](Arts/mari-anime-full-body-five-views.png). Слева направо — анфас, передние три четверти, левый профиль, задние три четверти и вид со спины. Лист задаёт пропорции, крой белого комплекта и пластику нейтральной стойки. [Лист в трёх ракурсах](Arts/mari-anime-full-body-three-views.png).
 
-Основная форма ягодиц Мари — **вариант 04 с листа пяти профилей**. Для новых ростовых изображений сверяй выступ ягодиц и переход к задней поверхности бедра по четвёртой фигуре слева. [Лист пяти профилей](<Studies/(default)-mari-glute-profile-01-05.png>).
+Основная форма ягодиц Мари — **вариант 04 с листа пяти профилей**. Для новых ростовых изображений сверяй выступ ягодиц и переход к задней поверхности бедра по четвёртой фигуре слева. [Лист пяти профилей](<Arts/(default)-mari-glute-profile-01-05.png>).
 
-Основной пиксельный референс — **подтянутая Мари, вариант 02**. Рост без волос — **349 px** от пола до макушки. [Анфас на прозрачном фоне](Arts/mari-body-build-turnarounds-master-frames-toned-with-hair-01-front-000.png) · [Ростовой поворот 360°](<360/(default)-mari-body-build-02-360-transparent.gif>).
+Основной пиксельный референс — **подтянутая Мари, вариант 02**. Рост без волос — **349 px** от пола до макушки. [Анфас на прозрачном фоне](Costume-Default/mari-body-build-turnarounds-02-with-hair-01-front-000.png) · [Ростовой поворот 360°](<360/(default)-mari-body-build-02-360-transparent.gif>).
 
 [Подтянутая Мари в Т-позе](Arts/pixel-t-pose.md) · прозрачные повороты с волосами и без.
 
-[Оглавление референсов](References/README.md) · [Повороты 360°](Arts/turnarounds.md) · [Пиксельные повороты с волосами и без](Costume-Default/README.md).
+[Оглавление референсов](Arts/references-index.md) · [Повороты 360°](Arts/turnarounds.md) · [Пиксельные повороты с волосами и без](Costume-Default/README.md).
 
 ## Основной референс по грудь
 
-[Аниме-лист Мари по грудь, три ракурса](References/mari-anime-portrait-three-views-open-eyes.png) задаёт лицо и раскрытие глаз для новых иллюстраций и спрайтов. В нейтральном выражении глаза Мари раскрыты шире, чем у Альпины, и уже, чем у Хоши.
+[Аниме-лист Мари по грудь, три ракурса](Arts/mari-anime-portrait-three-views-open-eyes.png) задаёт лицо и раскрытие глаз для новых иллюстраций и спрайтов. В нейтральном выражении глаза Мари раскрыты шире, чем у Альпины, и уже, чем у Хоши.
 
 ## Референсы других костюмов
 
-[Все костюмы Мари](Outfits/README.md)
+[Все костюмы Мари](Arts/costumes-index.md)
 
-- [Вечернее бархатное платье](References/mari-velvet-evening-dress.png) цвета тёмной вишни, с одним длинным рукавом и остроносыми туфлями.
-- [Бирюзовый комплект](References/mari-teal-top-and-shorts.png) с коротким топом и шортами, босиком.
-- [Тёмно-бирюзовое сценическое платье](References/mari-teal-stage-dress.png) в пол, с тонкими бретелями и драпировкой у бедра.
+- [Вечернее бархатное платье](Arts/mari-velvet-evening-dress.png) цвета тёмной вишни, с одним длинным рукавом и остроносыми туфлями.
+- [Бирюзовый комплект](Arts/mari-teal-top-and-shorts.png) с коротким топом и шортами, босиком.
+- [Тёмно-бирюзовое сценическое платье](Arts/mari-teal-stage-dress.png) в пол, с тонкими бретелями и драпировкой у бедра.
 
 На каждом листе есть анфас, вид в три четверти, вид со спины и крупный портрет. Листы служат референсами для новых иллюстраций.
 
@@ -41,23 +41,21 @@
 ## Серии концепт-арта
 
 - [Праздничный бархатный костюм](../Arts/holiday-velvet.md) в рубиновом бархате, с высоким хвостом и жемчужными акцентами.
-- Упрощённая повседневная причёска и новые [сценические укладки](Studies/hair-variations.md#сценические-укладки) на wireframe-листах в трёх ракурсах.
-- [Wireframe-листы телосложения Мари](Studies/wireframe-studies.md) с пятью ступенями атлетичности и пятью вариантами формы ягодичных мышц.
 - [Общие wireframe-листы Альпины, Мари и Хоши](../Arts/three-d-wireframe.md) и [групповой ростовой поворот с высоким волнистым хвостом](../Arts/wireframe-full-body-turnaround.md).
 - [Ростовые анфас и профиль с общей разметкой](../Arts/wireframe-front-profile-alignment.md) с высоким хвостом и без волос.
-- [Ростовой wireframe-лист](<Outfits/(default)-mari-wireframe-90-135-180.png>) показывает левый профиль, вид сзади в три четверти и вид со спины.
+- [Ростовой wireframe-лист](<Arts/(default)-mari-wireframe-90-135-180.png>) показывает левый профиль, вид сзади в три четверти и вид со спины.
 - [Пять пиксельных ростовых поворотов от текущей Мари до бодибилдера](Arts/body-build-turnarounds.md) с волосами и без.
-- [20 пиксельных поз Мари на листах с Хоши по краям](Pixel-Art/viewport-poses-index.md). Боковые фигуры Хоши используют [вариант 05](../Character-Hoshi/Pixel-Art/hoshi-leg-width-05.png). [Обзор поз](Pixel-Art/viewport-poses-overview.png) и [промпты](Pixel-Art/viewport-poses-imagegen-prompts.txt).
-- [Поиски гардероба](Outfits/wardrobe-studies-anime-style-index.md) — вечерние, домашние и ночные варианты из чата о референс-листе.
+- [20 пиксельных поз Мари на листах с Хоши по краям](Arts/viewport-poses-index.md). Боковые фигуры Хоши используют [вариант 05](../Character-Hoshi/Arts/hoshi-leg-width-05.png).
+- [Поиски гардероба](Arts/wardrobe-studies-anime-style-index.md) — вечерние, домашние и ночные варианты из чата о референс-листе.
 - [Концепты комнаты с планами](../../Locations/Mari-Room/) и [варианты оранжереи](../../Locations/Mari-Greenhouse/).
-- [Кадрирование Мари на холсте 960 × 420 px](References/mari-pixel-framing.md).
-- Кино и Голливуд. [Образы 01–20](Outfits/hollywood-01-20-index.md) и [обзор](Outfits/hollywood-01-20-overview.jpg), [образы 21–40](Outfits/hollywood-21-40-index.md) и [обзор](Outfits/hollywood-21-40-overview.jpg).
-- [Позы 01–20](Poses/mari-20-poses-a4.pdf) и [отдельные PNG](Poses/poses-01-20-png-index.md).
-- [Позы 21–40](Poses/mari-poses-21-40-a4.pdf) и [отдельные PNG](Poses/poses-21-40-png-index.md).
-- Позы 41–60 в белом сатиновом комплекте. [Обзор A4](Poses/mari-poses-41-60-a4.pdf), [отдельные PNG](Poses/poses-41-60-png-index.md), [архив PNG](Poses/mari-poses-41-60-png.zip) и [правила генерации](Poses/poses-41-60-prompts.md).
-- Позы 61–80 в белом сатиновом комплекте. [Обзор A4](Poses/mari-poses-61-80-a4.pdf), [отдельные PNG](Poses/poses-61-80-png-index.md), [архив PNG](Poses/mari-poses-61-80-png.zip) и [промпты](Poses/poses-61-80-prompts.md).
-- Позы 81–100 в белом сатиновом комплекте. [Обзор A4](Poses/mari-poses-81-100-a4.pdf), [отдельные PNG](Poses/poses-81-100-png-index.md), [архив PNG](Poses/mari-poses-81-100-png.zip) и [промпты](Poses/poses-81-100-prompts.md).
-- [Пляжная серия](Arts/beach-art-index.md), [варианты купальника](Outfits/README.md#варианты-купальника) и [разбор сидячей позы](Arts/mari-pose.html).
+- [Кадрирование Мари на холсте 960 × 420 px](Arts/mari-pixel-framing.md).
+- Кино и Голливуд. [Образы 01–20](Arts/hollywood-01-20-index.md) и [образы 21–40](Arts/hollywood-21-40-index.md).
+- [Позы 01–20](Arts/poses-01-20-png-index.md).
+- [Позы 21–40](Arts/poses-21-40-png-index.md).
+- Позы 41–60 в белом сатиновом комплекте. [отдельные PNG](Arts/poses-41-60-png-index.md).
+- Позы 61–80 в белом сатиновом комплекте. [отдельные PNG](Arts/poses-61-80-png-index.md).
+- Позы 81–100 в белом сатиновом комплекте. [отдельные PNG](Arts/poses-81-100-png-index.md).
+- [Пляжная серия](Arts/beach-art-index.md), [варианты купальника](Arts/costumes-index.md#варианты-купальника) и [разбор сидячей позы](Arts/mari-pose.html).
 - Библиотечная картина [«Крем на пять звёзд»](../../../Assets/Mansion/Props/Library-Art/sunblock.png).
 
 ## Материалы проекта
@@ -69,5 +67,5 @@
 
 ## Дополнительные референсы
 
-- [Галерея концептов комнаты](../../Locations/Mari-Room/index.html) · [Листы мебели и тайлов](../../Locations/Mari-Room/Sprite-Studies/index.html)
-- [Галерея концептов оранжереи](../../Locations/Mari-Greenhouse/index.html) · [Эскизы спрайтов оранжереи](../../Locations/Mari-Greenhouse/Sprite-Studies/) · [Сводный лист прототипов](../../Locations/Mari-Greenhouse/Prototype-Overview/overview.png)
+- [Галерея концептов комнаты](../../Locations/Mari-Room/index.html)
+- [Галерея концептов оранжереи](../../Locations/Mari-Greenhouse/index.html)

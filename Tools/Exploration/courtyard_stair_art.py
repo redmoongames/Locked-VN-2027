@@ -161,3 +161,27 @@ def stair_sprites():
         for ascending in (True, False):
             sprites.update(zip(sprite_paths(material, ascending), flight(material, ascending)))
     return sprites
+
+
+def central_stair(columns, rows, ascending):
+    """Draw the central ashlar stair in its north–south orientation."""
+    w, h = columns * 16, rows * 16
+    image = Image.new("RGBA", (w, h))
+    draw = ImageDraw.Draw(image)
+    tread, nosing, riser, dark, rail, trim = MATERIALS["stone"]
+    draw.rectangle((0, 0, w - 1, h - 1), fill=dark)
+    for y in range(0, h, 8):
+        i = y // 8
+        shade_step = i % 3 * 3 - (0 if ascending else i * 2)
+        draw.rectangle((7, y, w - 8, y + 6), fill=shade(tread, shade_step))
+        draw.line((7, y + 6, w - 8, y + 6), fill=shade(riser, shade_step))
+        draw.line((7, y + 7, w - 8, y + 7), fill=shade(nosing, shade_step - 14))
+        joint = w // 3 + (i % 3) * 13
+        draw.line((joint, y + 1, joint, y + 5), fill=shade(tread, shade_step - 12))
+    for x in (2, w - 5):
+        draw.rectangle((x, 0, x + 3, h - 1), fill=rail)
+        draw.line((x, 0, x, h - 1), fill=trim)
+        for y in range(3, h, 16):
+            draw.rectangle((x - 1, y - 2, x + 4, y + 2), fill=dark)
+            draw.line((x - 1, y - 2, x + 4, y - 2), fill=trim)
+    return image

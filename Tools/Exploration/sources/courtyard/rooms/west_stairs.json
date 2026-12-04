@@ -1,16 +1,31 @@
 {
-  "name": "Западная лестница",
-  "floor": "archive",
-  "props": [
-    {"furniture": "card_index", "cell": [12, 3]}
-  ],
+  "name": "Центральная лестница",
+  "floor": "hall",
+  "props": [],
   "restoration": [
-    {"id": "west_stairs_landing", "at": [0, 0, 15, 8], "station": [11.0, 4.15],
-     "name": "Light the room with the stairs", "cost": 1, "requires": "kitchen_restored", "text": "Light the kitchen for Hoshi first.",
-     "light": [10.5, 4.2, "#e7c39f", 64, 1.8]}
-  ],
-  "lights": [
-    [8.75, 3.8, "#c8af97", 45, 1.13],
-    [10.5, 8.2, "#aaa4bd", 38, 0.9]
+    {
+      "id": "west_stairs_landing",
+      "at": [
+        0,
+        5,
+        7,
+        5
+      ],
+      "station": [
+        7.5,
+        8.2
+      ],
+      "name": "Light the room with the stairs",
+      "cost": 1,
+      "requires": "kitchen_restored",
+      "text": "Light the kitchen for Hoshi first.",
+      "light": [
+        7.5,
+        8.2,
+        "#e7c39f",
+        64,
+        1.8
+      ]
+    }
   ]
 }

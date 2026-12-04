@@ -1,6 +1,6 @@
 # Beach-Art
 
-- [Пять вариантов купальника](../Outfits/README.md#варианты-купальника)
+- [Пять вариантов купальника](costumes-index.md#варианты-купальника)
 - [mari-beach.png](<mari-beach.png>)
 - [mari-feet-01-sand-level.png](<mari-feet-01-sand-level.png>)
 - [mari-feet-02-sea-foam.png](<mari-feet-02-sea-foam.png>)

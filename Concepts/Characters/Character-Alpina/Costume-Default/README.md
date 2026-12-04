@@ -5,7 +5,7 @@
 | Поворот в полный рост с разметкой | [GIF 360°](<../360/(default)-alpina-pixel-full-body-360.gif>) | [GIF 360°](<../360/(default-bald)-alpina-pixel-full-body-360.gif>) |
 | Поворот в полный рост на прозрачном фоне | [GIF 360°](<../360/(default)-alpina-pixel-full-body-360-transparent.gif>) | [GIF 360°](<../360/(default-bald)-alpina-pixel-full-body-360-transparent.gif>) |
 | Поворот портрета | [GIF 360°](<../360/(default)-alpina-pixel-portrait-360.gif>) | [GIF 360°](<../360/(default-bald)-alpina-pixel-portrait-360.gif>) |
-| Ростовой лист с Хоши и Мари | [PNG](<../References/(default)-alpina-pixel-group-sheet.png>) | [PNG](<../References/(default-bald)-alpina-pixel-group-sheet.png>) |
+| Ростовой лист с Хоши и Мари | [PNG](<../Arts/(default)-alpina-pixel-group-sheet.png>) | [PNG](<../Arts/(default-bald)-alpina-pixel-group-sheet.png>) |
 
 [Ростовой поворот с палитрой · GIF 360°](<../360/(default-colors)-alpina-pixel-full-body-360.gif>). На каждом кадре подписаны цвета топа, трусов, бретелей и окантовки, крестиков и серебряного каффа. Образцы указаны в sRGB.
 
@@ -21,4 +21,4 @@
 
 Все GIF зациклены и содержат восемь кадров с шагом 45° от анфаса. Портреты 160 × 144 px вырезаны из этих же кадров при масштабе 1:1, с одинаковым кропом. Ростовые кадры имеют размер 960 × 420 px. Повороты, опорные PNG и групповые листы собраны из кадров с уточнённой альфа-маской и восстановленными светлыми деталями. На шаблоне видны игровая рамка 480 × 270 px, срез на `y = 270` и линия пола `y = 402`. На групповом листе Хоши слева, Альпина в центре, Мари справа. [Масштаб и кадрирование](../../../../README.md#размеры-персонажей)
 
-[Пиксельные листы на восемь ракурсов](../Arts/white-satin-pixel-art.md) · [Промпты исходных пиксельных листов](../References/alpina-outfits-default-imagegen-prompts.md) · [Оглавление Альпины](../References/README.md)
+[Пиксельные листы на восемь ракурсов](../Arts/white-satin-pixel-art.md) · [Оглавление Альпины](../Arts/references-index.md)

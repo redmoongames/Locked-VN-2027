@@ -3,12 +3,76 @@
   "floor": "parlor",
   "wall": "bedroom",
   "props": [
-    {"furniture": "single_bed", "cell": [12, 2]},
-    {"furniture": "guest_book", "cell": [5, 2]},
-    {"furniture": "waiting_bench", "cell": [15, 5]}
+    {
+      "furniture": "single_bed",
+      "cell": [
+        12,
+        2
+      ]
+    },
+    {
+      "furniture": "guest_book",
+      "cell": [
+        5,
+        2
+      ]
+    },
+    {
+      "furniture": "waiting_bench",
+      "cell": [
+        15,
+        5
+      ]
+    }
   ],
   "lights": [
-    [5, 3.6, "#a5a4c4", 52, 1.14],
-    [13.2, 4.2, "#bc9f94", 49, 1.1]
+    [
+      5,
+      3.6,
+      "#a5a4c4",
+      52,
+      1.14
+    ],
+    [
+      13.2,
+      4.2,
+      "#bc9f94",
+      49,
+      1.1
+    ]
+  ],
+  "wall_calls": [
+    {
+      "id": "library_radio",
+      "name": "Рация в креплении",
+      "cell": [
+        16,
+        0
+      ],
+      "sprite": "Locations/Courtyard/library_radio.png",
+      "ring_vfx": "Locations/Courtyard/library_radio_signal.png",
+      "ring_condition": "library_call_pending",
+      "emitter": [
+        23,
+        14,
+        "#ffd19d"
+      ],
+      "empty": {
+        "name": "Пустое крепление рации",
+        "sprite": "Locations/Courtyard/library_radio_dock.png"
+      }
+    }
+  ],
+  "inspect": [
+    {
+      "id": "library_radio",
+      "at": [
+        17,
+        2.8
+      ],
+      "name": "Answer and take the radio",
+      "action": "take_radio",
+      "condition": "library_call_pending"
+    }
   ]
 }

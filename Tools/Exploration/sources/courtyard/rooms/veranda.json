@@ -1,6 +1,6 @@
 {
-  "name": "Прихожая",
-  "floor": "hall",
+  "name": "Комната Макса",
+  "floor": "archive",
   "wall": "parlor",
   "props": [
     {"furniture": "waiting_bench", "cell": [2, 4]},

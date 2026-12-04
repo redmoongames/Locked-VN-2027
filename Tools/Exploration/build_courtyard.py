@@ -1080,8 +1080,10 @@ class CourtyardMap:
         walls = {color: role for role, (color, _) in map_editing.WALL_TYPES.items()}
         locks = {color: kind for kind, color in map_editing.DOOR_COLORS.items()}
         circuits = {cable["panel"]: power_cable_cells(cable["bends"]) for cable in routes.get("power_cables", ())}
-        cable_points = {point for route in circuits.values() for point in route}
-        if len(cable_points) != sum(len(route) for route in circuits.values()):
+        branches = [power_cable_cells(bends) for bends in routes.get("power_cable_branches", ())]
+        cable_routes = [*circuits.values(), *branches]
+        cable_points = {point for route in cable_routes for point in route}
+        if len(cable_points) != sum(len(route) for route in cable_routes):
             raise ValueError(f"{floor['mapId']}: the cable routes overlap")
         cable_color = "#46d4cf"
         # A cable can be drawn over the tile that belongs to a door or its lintel.
@@ -1100,13 +1102,14 @@ class CourtyardMap:
                     length += 1
             footprint = set(cells((x, y, length, 2)))
             uncovered = footprint - cable_points
-            if (color not in locks or length not in (2, 3, 4) or not uncovered <= door_points or
+            valid_lengths = (2, 3, 4, 5) if locks.get(color) == "story" else (2, 3, 4)
+            if (color not in locks or length not in valid_lengths or not uncovered <= door_points or
                     any(shades[p] != color for p in uncovered) or
                     any(shades[p] != cable_color for p in footprint & cable_points)):
                 raise ValueError(f"Door {name} has no matching rectangle in the edited plan")
             door_points -= footprint
             inherited = original_doors.get(name, {})
-            door = {key: inherited[key] for key in ("style", "art", "gate", "prompt", "message")
+            door = {key: inherited[key] for key in ("style", "art", "gate", "prompt", "message", "interaction_distance")
                     if key in inherited}
             door.update(id=name, at=["h", x, y], length=length, lock_level=locks[color], plan_type=locks[color])
             if route.get("condition"):
@@ -1130,6 +1133,17 @@ class CourtyardMap:
         openings = set(map(tuple, routes.get("openings", ())))
         previous_walls = self.wall_types
         previous_cells = self.wall_cells
+        previous_owner = self.owner
+        room_geometry = routes.get("room_geometry", {})
+        content_rooms = {name: parts for name, parts in room_geometry.items() if parts}
+        if room_geometry:
+            self.owner = {point: name for point, name in previous_owner.items() if name not in room_geometry}
+            for name, parts in content_rooms.items():
+                for bounds in parts:
+                    self.owner.update(dict.fromkeys(cells(bounds), name))
+            self.plan["rooms"] = {name: parts for name, parts in self.plan["rooms"].items()
+                                  if name not in room_geometry}
+            self.plan["rooms"].update(content_rooms)
         ground = self.layers["floor"]["data"]
         self.wall_types, self.wall_cells = {}, {}
         occupied = set()
@@ -1177,9 +1191,9 @@ class CourtyardMap:
                 continue
             occupied.add((x, y))
             style = materials.get(color)
-            owner = self.owner.get((x, y))
             if style:
-                if not ground[idx] or owner not in self.suite.rooms or self.suite.rooms[owner]["floor"] != style:
+                owner = self.suite.rooms.get(previous_owner.get((x, y)), {})
+                if not ground[idx] or owner.get("floor") != style:
                     self.tile("floor", x, y, self.floor_gid(style, x, y))
             elif color in terrain:
                 style = terrain[color]
@@ -1190,8 +1204,9 @@ class CourtyardMap:
                 else:
                     gid = self.floor_gid(style, x, y)
                 self.tile("floor", x, y, gid)
-            elif not ground[idx]:
-                self.tile("floor", x, y, self.floor_gid("hall", x, y))
+            elif not ground[idx] or self.owner.get((x, y)) != previous_owner.get((x, y)):
+                owner = self.suite.rooms.get(self.owner.get((x, y)), {})
+                self.tile("floor", x, y, self.floor_gid(owner.get("floor", "hall"), x, y))
 
         self.layers["collision"]["objects"][:] = [obj for obj in self.layers["collision"]["objects"]
                                                    if obj["type"] != "wall"]
@@ -1205,14 +1220,22 @@ class CourtyardMap:
         ]
         for door in doors:
             self.emit_door(door)
+        self.room_content(content_rooms, clip_rugs=True)
         for panel, route in circuits.items():
             self.power_cable(route, panel)
+        for route in branches:
+            self.power_cable(route)
+        if cabinet := routes.get("cabinet"):
+            door = next(door for door in doors if door["id"] == cabinet["door"])
+            self.kitchen_cabinet(cabinet, door)
         if circuits:
             front = next(door for door in doors if door["id"] == "front")
             for panel, route in circuits.items():
                 self.entrance_indicator(front, panel, route[-1])
             self.entrance_threshold(front)
         self.apply_plan_placements(routes.get("placements", []))
+        if room_geometry:
+            self.room_atmosphere()
         room["nextobjectid"] = self.next_object
         next(prop for prop in room["properties"] if prop["name"] == map_editing.WALL_MOUNTS_PROPERTY)["value"] = "".join(
             "1" if self.wall_types.get((x-PAD, y-PAD)) == "wall_mountable" and (x-PAD, y-PAD) in self.wall_cells else "0"
@@ -1460,8 +1483,8 @@ class CourtyardMap:
         self.add("lights", identifier, left+emitter_x, top+emitter_y, kind="light",
                  color=color, radius=3*TILE, radius_y=3*TILE, intensity=1.55, shadow_origin_y=px(floor_y)+3)
 
-    def room_content(self):
-        for room, parts in self.plan["rooms"].items():
+    def room_content(self, rooms, clip_rugs=False):
+        for room, parts in rooms.items():
             spec = self.suite.rooms[room]
             origin_x, origin_y = parts[0][:2]
             vacated_after = spec.get("vacated_after")
@@ -1507,6 +1530,8 @@ class CourtyardMap:
             for rx, ry, w, h in spec.get("rugs", []):
                 for y in range(h):
                     for x in range(w):
+                        if clip_rugs and (origin_x + rx + x, origin_y + ry + y) in self.wall_cells:
+                            continue
                         row = 2072 if y == 0 else 2088 if y == h-1 else 2080
                         gid = row if x == 0 else row+2 if x == w-1 else row+1
                         if row == 2080 and 0 < x < w-1:
@@ -1755,7 +1780,9 @@ class CourtyardMap:
     def power_cable(self, route, panel=None):
         condition = "entrance_power" if panel == 2 else "first_power"
         for index, (x, y) in enumerate(route):
-            if (x, y) in self.wall_cells or self.owner.get((x, y)) in (None, "#yard"):
+            tile_index = (y + PAD) * self.width + x + PAD
+            if ((x, y) in self.wall_cells or self.owner.get((x, y)) in (None, "#yard")
+                    or not self.layers["floor"]["data"][tile_index]):
                 raise ValueError(f"Power cable crosses a wall or leaves the house at {(x, y)}")
             adjacent = route[max(0, index-1):index] + route[index+1:index+2]
             terminal = len(adjacent) == 1
@@ -1812,7 +1839,8 @@ class CourtyardMap:
             self.add("triggers", "darkness_chase", px(x), px(y), w*TILE, h*TILE, "darkness_corridor",
                      entry_end=px(chase["entry_end"]), escape_x=px(chase["escape_x"]), retry_spawn=chase["retry_spawn"])
         if cabinet := self.plan.get("cabinet"):
-            self.kitchen_cabinet(cabinet)
+            door = next(door for door in self.plan["doors"] if door["id"] == cabinet["door"])
+            self.kitchen_cabinet(cabinet, door)
         for notice_id, notice in self.plan.get("radio_messages", {}).items():
             portrait = notice["portrait"]
             if not (ROOT / "Assets" / portrait).is_file():
@@ -1823,16 +1851,15 @@ class CourtyardMap:
                      radio_sound=notice.get("sound", "radio_chirp"), radio_seconds=notice.get("seconds", 7.0),
                      radio_once=notice.get("once", False))
 
-    def kitchen_cabinet(self, cabinet):
+    def kitchen_cabinet(self, cabinet, door):
         x, y = map(px, cabinet["at"])
         parked_x, parked_y = map(px, cabinet["park"])
-        door = next(door for door in self.plan["doors"] if door["id"] == cabinet["door"])
         axis, door_x, door_y = door["at"]
         width, height = (4*TILE, 4*TILE)
         door_left, door_right = px(door_x), px(door_x + door["length"])
         if (axis != "h" or not door.get("open_passage") or y != parked_y
                 or not parked_x+width//2 < door_left
-                or not x-width//2 < door_left < door_right < x+width//2):
+                or not x-width//2 <= door_left < door_right <= x+width//2):
             raise ValueError("The sliding cabinet must cover its doorway and park fully to its left")
         sprite, marks, trace = ("Locations/Courtyard/kitchen_cabinet.png", "Locations/Courtyard/kitchen_cabinet_floor.png",
                                 "Locations/Courtyard/kitchen_cabinet_wall.png")
@@ -1947,6 +1974,8 @@ class CourtyardMap:
             extras = {}
             if "restored_room" in stair:
                 extras["restored_room"] = stair["restored_room"]
+            if "condition" in stair:
+                extras["story_condition"] = stair["condition"]
             if stair.get("hatch"):
                 sprite = self.suite.sized_picture("stair_medical_down", (width, height))
                 self.add("props_depth", stair["name"], left, top, width, height,
@@ -1954,7 +1983,16 @@ class CourtyardMap:
                 self.add("triggers", stair["name"], left, top, width, height, "stairs", direction=direction,
                          axis=axis, target_room=stair["target"], target_spawn=stair["spawn"], **extras)
                 continue
-            if material := stair.get("flight"):
+            if stair.get("central"):
+                sprite = f"{stair_art.ROOT}/central_{'up' if direction < 0 else 'down'}.png"
+                self.suite.generated_sprites[sprite] = stair_art.central_stair(w, h, direction < 0)
+                self.add("props_depth", stair["name"], left, top, width, height, "sprite",
+                         sprite=sprite, depth_offset=-height-1)
+                for edge in (left, left+width):
+                    self.add("collision", "Перила лестницы", edge-1, top, 2, height)
+                end = top if direction < 0 else top+height-2
+                self.add("collision", "Торец лестничного марша", left, end, width, 2)
+            elif material := stair.get("flight"):
                 if axis != "x" or (width, height) != (stair_art.WIDTH, stair_art.HEIGHT):
                     raise ValueError(f"{stair['name']}: unexpected stair footprint")
                 base, rail = stair_art.sprite_paths(material, direction < 0)
@@ -1987,12 +2025,22 @@ class CourtyardMap:
                      axis=axis, target_room=stair["target"], target_spawn=stair["spawn"],
                      courtyard_intro=stair.get("intro", False), **extras)
 
-    def build(self):
+    def room_atmosphere(self):
+        for room, parts in self.plan["rooms"].items():
+            spec = self.suite.rooms[room]
+            if "vignette" in spec:
+                for bounds in parts:
+                    self.vignette(spec["name"], bounds, spec["vignette"])
+        self.ghost_spawns()
+        self.unique_ghosts()
+
+    def build(self, routes=None):
         self.doors()
         self.floors()
         self.walls()
         self.collisions()
-        self.room_content()
+        deferred_rooms = routes.get("room_geometry", {}) if routes else {}
+        self.room_content({room: parts for room, parts in self.plan["rooms"].items() if room not in deferred_rooms})
         for bends in self.plan.get("power_cable_branches", []):
             self.power_cable(power_cable_cells(bends))
         self.campaign_fixtures()
@@ -2002,19 +2050,15 @@ class CourtyardMap:
         self.stairs()
         if "yard" in self.plan:
             self.yard_features(self.plan["yard"])
-        for room, parts in self.plan["rooms"].items():
-            spec = self.suite.rooms[room]
-            if "vignette" in spec:
-                for bounds in parts:
-                    self.vignette(spec["name"], bounds, spec["vignette"])
-        self.ghost_spawns()
-        self.unique_ghosts()
+        if not deferred_rooms:
+            self.room_atmosphere()
         self.player["floor_name"] = self.plan["title"]
         tilesets = [{"firstgid": 1, "source": "../Locations/Courtyard/terrain.tsj"}]
         if self.cemetery_terrain:
             tilesets.append({"firstgid": CEMETERY_TERRAIN, "source": "../Props/Sprites/tiles/cemetery/terrain.tsj"})
+        room_names = self.plan["rooms"].keys() | deferred_rooms.keys()
         if any("clinical" in (self.suite.rooms[room]["floor"], self.suite.rooms[room].get("wall"))
-               for room in self.plan["rooms"]):
+               for room in room_names):
             tilesets.append({"firstgid": CLINICAL_TERRAIN, "source": "../Props/Sprites/tiles/clinical/terrain.tsj"})
         if any(self.suite.rooms[room].get(key) in ELECTRICAL_OFFSETS
                for room in self.plan["rooms"] for key in ("floor", "wall")):
@@ -2083,14 +2127,26 @@ class Suite:
             for stair in plan.get("stairs", []):
                 stair.update(routes.get("stairs", {}).get(stair["name"], {}))
             plan["spawns"].update(routes.get("spawns", {}))
+            if "cabinet" in routes:
+                plan.pop("cabinet", None)
+            if "power_cable_branches" in routes:
+                plan.pop("power_cable_branches", None)
         ground_id, upper_id = "mansion_courtyard_320", "mansion_courtyard_attic_320"
-        ground, upper = self.plans[ground_id], self.plans[upper_id]
-        ascending = {(tuple(stair["at"]), stair.get("axis", "y"), stair["direction"], stair["flight"])
-                     for stair in ground["stairs"] if stair["target"] == upper_id}
-        descending = {(tuple(stair["at"]), stair.get("axis", "y"), -stair["direction"], stair["flight"])
-                      for stair in upper["stairs"] if stair["target"] == ground_id}
-        if len(ascending) != 2 or ascending != descending:
-            raise ValueError("The stair flights that connect both floors must occupy identical cells")
+        self.plans[upper_id]["radio_messages"] = self.plans[ground_id]["radio_messages"]
+        for origin_id, target_id in ((ground_id, upper_id), (upper_id, ground_id)):
+            origin, target = self.plans[origin_id], self.plans[target_id]
+            for stair in origin["stairs"]:
+                if stair["target"] != target_id:
+                    continue
+                if stair["spawn"] not in target["spawns"]:
+                    raise ValueError(f"{stair['name']}: unknown landing on {target_id}")
+                returns = [other for other in target["stairs"] if other["target"] == origin_id
+                           and other.get("flight") == stair.get("flight")
+                           and other.get("central") == stair.get("central")
+                           and other.get("axis", "y") == stair.get("axis", "y")
+                           and other["direction"] == -stair["direction"]]
+                if len(returns) != 1:
+                    raise ValueError(f"{stair['name']}: expected a return flight on {target_id}")
         self.unique_ghosts = read(SOURCE / "unique_ghosts.json")
         self.pictures["open_v"] = side_doorway("door", opened=True)
         self.pictures["entrance_threshold_off"] = entrance_threshold_art(False)
@@ -2184,12 +2240,12 @@ class Suite:
         snapshot = SOURCE / "abstract-plan.json"
         edited_floors = map_editing.load_plan_snapshot(snapshot)
         for name, plan in self.plans.items():
+            routes = self.plan_routes.get(name)
             builder = CourtyardMap(plan, self, atlas, self.old_map)
-            room = builder.build()
+            room = builder.build(routes)
             source = ASSETS / "Maps" / f"{name}.tmj"
             maps[name] = (source, room)
-            playable_doors = builder.apply_plan_tiles(edited_floors[name], self.plan_routes[name], room) \
-                if name in self.plan_routes else None
+            playable_doors = builder.apply_plan_tiles(edited_floors[name], routes, room) if routes else None
             map_editing.apply_details(source.with_suffix(".details.json"), room)
             if name in map_editing.MAPS:
                 plan = map_editing.abstract_floor(name, builder, room, PAD)

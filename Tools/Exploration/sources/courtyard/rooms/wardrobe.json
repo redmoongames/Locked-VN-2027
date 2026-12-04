@@ -1,35 +1,94 @@
 {
   "name": "Медицинский центр",
-  "floor": "kitchen",
+  "floor": "clinical",
   "props": [
     {
       "furniture": "med_recovery_bed",
       "editor_id": "f991254494d7f8bca988",
-      "cell": [8, 2]
+      "cell": [
+        2,
+        3
+      ]
     },
     {
       "furniture": "med_recovery_bed",
       "editor_id": "f1a7f2bebf5e034b8974",
-      "cell": [8, 7]
+      "cell": [
+        10,
+        3
+      ]
     },
     {
       "furniture": "counter",
-      "cell": [3, 8]
+      "cell": [
+        5,
+        7
+      ]
     },
     {
       "furniture": "card_index",
-      "cell": [0, 8]
+      "cell": [
+        14,
+        7
+      ]
     },
-    {"furniture": "clinical_iv_stand", "cell": [5, 4], "editor_id": "bed_iv"},
-    {"furniture": "med_bedside_table", "cell": [6, 4], "editor_id": "bedside_table"},
-    {"wall_object": "med_bed_services", "variant": "2x1", "cell": [2, 0], "editor_id": "bed_services"},
+    {
+      "furniture": "clinical_iv_stand",
+      "cell": [
+        1,
+        4
+      ],
+      "editor_id": "bed_iv"
+    },
+    {
+      "furniture": "med_bedside_table",
+      "cell": [
+        4,
+        4
+      ],
+      "editor_id": "bedside_table"
+    },
+    {
+      "wall_object": "med_bed_services",
+      "variant": "2x1",
+      "cell": [
+        3,
+        0
+      ],
+      "editor_id": "bed_services"
+    },
     {
       "wall_object": "mirror",
       "variant": "2x2_intact",
-      "cell": [1.5, 10]
+      "cell": [
+        12,
+        0
+      ]
     }
   ],
-  "lights": [[7.35, 4.4, "#b2ccc7", 65, 1.38], [8, 4.3, "#dec29b", 66, 1.45], [7.2, -1.3, "#a3abbc", 42, 0.92]],
+  "lights": [
+    [
+      7.35,
+      4.4,
+      "#b2ccc7",
+      65,
+      1.38
+    ],
+    [
+      8,
+      4.3,
+      "#dec29b",
+      66,
+      1.45
+    ],
+    [
+      7.2,
+      -1.3,
+      "#a3abbc",
+      42,
+      0.92
+    ]
+  ],
   "wall": "clinical",
   "vignette": "weak"
 }

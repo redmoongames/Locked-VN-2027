@@ -2,53 +2,232 @@
   "name": "Комната Мари",
   "floor": "mari_room",
   "props": [
-    {"floor_object": "mari_room_wine_rug", "cell": [6, 5]},
-    {"floor_object": "mari_room_blue_rug", "cell": [17, 3]},
-    {"furniture": "mari_room_card_cabinet", "cell": [8, 2]},
-    {"furniture": "mari_room_card_table", "cell": [7, 6]},
-    {"furniture": "mari_room_chair_rose", "cell": [6, 7], "facing": "side"},
-    {"furniture": "mari_room_chair_slate", "cell": [9, 5]},
-    {"furniture": "mari_room_rose_vase_stand", "cell": [1, 4]},
-    {"furniture": "mari_room_blue_bed", "cell": [18, 3]},
-    {"furniture": "mari_room_nightstand", "cell": [21, 3]},
-    {"furniture": "mari_room_reading_chair", "cell": [20, 8], "facing": "side"},
-    {"furniture": "mari_room_reading_table", "cell": [19, 9]},
-    {"wall_object": "mari_room_brass_sconce", "variant": "front", "cell": [7, 0.4]},
-    {"wall_object": "mari_room_rose_herbarium", "variant": "front", "cell": [13, 0]},
-    {"wall_object": "mari_room_brass_sconce", "variant": "front", "cell": [20, 0.4]},
-    {"wall_object": "mari_room_blue_window", "variant": "side", "cell": [35, 6]},
-    {"name": "Каменный ворон", "asset": "Props/Sprites/objects/mari_raven/with_key/front.png",
-     "overlay_sprite": "Props/Sprites/objects/mari_raven/eyes/front.png", "at": [16.4, 4.35], "feet": [0.65, 0.6],
-     "condition": "mari_upstairs"},
-    {"name": "Каменный ворон без ключа", "asset": "Props/Sprites/objects/mari_raven/without_key/front.png",
-     "overlay_sprite": "Props/Sprites/objects/mari_raven/eyes/front.png", "at": [16.4, 4.35], "condition": "mari_at_bar"}
+    {
+      "floor_object": "mari_room_wine_rug",
+      "cell": [
+        1,
+        6
+      ]
+    },
+    {
+      "floor_object": "mari_room_blue_rug",
+      "cell": [
+        12,
+        6
+      ]
+    },
+    {
+      "furniture": "mari_room_card_cabinet",
+      "cell": [
+        3,
+        3
+      ]
+    },
+    {
+      "furniture": "mari_room_card_table",
+      "cell": [
+        4,
+        6
+      ]
+    },
+    {
+      "furniture": "mari_room_chair_rose",
+      "cell": [
+        3,
+        7
+      ],
+      "facing": "side"
+    },
+    {
+      "furniture": "mari_room_chair_slate",
+      "cell": [
+        6,
+        5
+      ]
+    },
+    {
+      "furniture": "mari_room_rose_vase_stand",
+      "cell": [
+        1,
+        4
+      ]
+    },
+    {
+      "furniture": "mari_room_blue_bed",
+      "cell": [
+        13,
+        6
+      ]
+    },
+    {
+      "furniture": "mari_room_nightstand",
+      "cell": [
+        16,
+        6
+      ]
+    },
+    {
+      "furniture": "mari_room_reading_chair",
+      "cell": [
+        14,
+        10
+      ],
+      "facing": "side"
+    },
+    {
+      "furniture": "mari_room_reading_table",
+      "cell": [
+        12,
+        10
+      ]
+    },
+    {
+      "wall_object": "mari_room_brass_sconce",
+      "variant": "front",
+      "cell": [
+        2,
+        -8
+      ]
+    },
+    {
+      "wall_object": "mari_room_rose_herbarium",
+      "variant": "front",
+      "cell": [
+        4,
+        -8
+      ]
+    },
+    {
+      "wall_object": "mari_room_brass_sconce",
+      "variant": "front",
+      "cell": [
+        15,
+        -8
+      ]
+    },
+    {
+      "wall_object": "mari_room_blue_window",
+      "variant": "side",
+      "cell": [
+        18,
+        -4
+      ]
+    },
+    {
+      "name": "Каменный ворон",
+      "asset": "Props/Sprites/objects/mari_raven/with_key/front.png",
+      "overlay_sprite": "Props/Sprites/objects/mari_raven/eyes/front.png",
+      "at": [
+        10.4,
+        4.35
+      ],
+      "feet": [
+        0.65,
+        0.6
+      ],
+      "condition": "mari_upstairs"
+    },
+    {
+      "name": "Каменный ворон без ключа",
+      "asset": "Props/Sprites/objects/mari_raven/without_key/front.png",
+      "overlay_sprite": "Props/Sprites/objects/mari_raven/eyes/front.png",
+      "at": [
+        10.4,
+        4.35
+      ],
+      "condition": "mari_at_bar"
+    }
   ],
   "lights": [
-    [7.6, 1.6, "#e4ad85", 49, 0.93],
-    [8.6, 6.5, "#f1bc8d", 62, 1.3],
-    [20.4, 2.2, "#dcb193", 47, 0.97],
-    [21.3, 9.1, "#95b8d5", 62, 1.24],
-    [13, 13.5, "#c2a983", 61, 1.0]
+    [
+      7.6,
+      1.6,
+      "#e4ad85",
+      49,
+      0.93
+    ],
+    [
+      8.6,
+      6.5,
+      "#f1bc8d",
+      62,
+      1.3
+    ],
+    [
+      20.4,
+      2.2,
+      "#dcb193",
+      47,
+      0.97
+    ],
+    [
+      21.3,
+      9.1,
+      "#95b8d5",
+      62,
+      1.24
+    ],
+    [
+      13,
+      13.5,
+      "#c2a983",
+      61,
+      1.0
+    ]
   ],
   "inspect": [
-    {"id": "mari_upstairs_cards", "at": [8.5, 8.15], "name": "Mari’s card table",
-     "clue": true, "text": "“October 16” is written neatly on the back of the queen of spades. The ink covers an old stain."},
-    {"id": "mari_room_note", "at": [10.4, 8.5], "name": "Mari’s note", "condition": "mari_at_bar",
-     "text": "If you’re looking for me, I’m at the foyer counter. Leave the deck on the table. Mari."}
+    {
+      "id": "mari_upstairs_cards",
+      "at": [
+        5.5,
+        8.15
+      ],
+      "name": "Mari’s card table",
+      "clue": true,
+      "text": "“October 16” is written neatly on the back of the queen of spades. The ink covers an old stain."
+    },
+    {
+      "id": "mari_room_note",
+      "at": [
+        7.4,
+        8.5
+      ],
+      "name": "Mari’s note",
+      "condition": "mari_at_bar",
+      "text": "If you’re looking for me, I’m at the foyer counter. Leave the deck on the table. Mari."
+    }
   ],
   "actors": [
-    {"template": "npc_mari", "at": [10.4, 8.5], "event": "mari_key", "condition": "mari_upstairs",
-     "lines": [
-       "The key with one notch opens any lock with the same mark. There’s one by the breaker room past the east stairs.",
-       {"speaker": "Max", "text": "Where should I go if I need to find you?"},
-       "I’ll go down to the counter in the foyer. Look for Alpina in the cottage beyond the east fence. From the front door, go around the house to the right.",
-       "I left the key with the raven. Wait… Here. Try it on the breaker room door."
-     ],
-     "variants": {
-       "dialogue_opening": ["Max. Come closer. I hear footsteps behind the door even when the hall is empty."],
-       "dialogue_chase": ["When you ran down the hall, the glass in my cabinet started shaking. What was out there?",
-                          {"speaker": "Max", "text": "It was following the walls. I barely made the turn in time."},
-                          "The light holds here. Catch your breath. I have a key."]
-     }}
+    {
+      "template": "npc_mari",
+      "at": [
+        7.4,
+        8.5
+      ],
+      "event": "mari_key",
+      "condition": "mari_upstairs",
+      "lines": [
+        "The key with one notch opens any lock with the same mark. There’s one by the breaker room past the east stairs.",
+        {
+          "speaker": "Max",
+          "text": "Where should I go if I need to find you?"
+        },
+        "I’ll go down to the counter in the foyer. Look for Alpina in the cottage beyond the east fence. From the front door, go around the house to the right.",
+        "I left the key with the raven. Wait… Here. Try it on the breaker room door."
+      ],
+      "variants": {
+        "dialogue_opening": [
+          "Max. Come closer. I hear footsteps behind the door even when the hall is empty."
+        ],
+        "dialogue_chase": [
+          "When you ran down the hall, the glass in my cabinet started shaking. What was out there?",
+          {
+            "speaker": "Max",
+            "text": "It was following the walls. I barely made the turn in time."
+          },
+          "The light holds here. Catch your breath. I have a key."
+        ]
+      }
+    }
   ]
 }

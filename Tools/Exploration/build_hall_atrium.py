@@ -18,7 +18,7 @@ PACK = Path("Architecture/hall_atrium")
 GROUND = "mansion_courtyard_320.tmj"
 UPPER = "mansion_courtyard_attic_320.tmj"
 TILE = 16
-OPEN_LEFT, OPEN_TOP, OPEN_RIGHT, RAIL_FOOT = 816, 831, 1072, 1167
+OPEN_LEFT, OPEN_TOP, OPEN_RIGHT, RAIL_FOOT = 896, 832, 1104, 1167
 DROP = 40
 PIERS = (808, 936, 1030, 1080)
 ARCADES = (984, 1143)
@@ -238,7 +238,7 @@ def raster_hall(exploration, ground, box):
     return scene
 
 
-def projection(exploration, ground):
+def projection(exploration, ground, upper):
     floor = raster_hall(exploration, ground, (OPEN_LEFT, OPEN_TOP-DROP, OPEN_RIGHT, RAIL_FOOT-DROP))
     width, height = floor.size
     red, green, blue, alpha = ImageEnhance.Brightness(floor).enhance(.76).split()
@@ -283,6 +283,16 @@ def projection(exploration, ground):
             place(arch(left,right,row))
     for x,y in CHANDELIERS:
         place(chandelier(x,y+DROP))
+    upper_layers = layers(upper)
+    floor_tiles, wall_tiles = (upper_layers[name]["data"] for name in ("floor", "walls"))
+    alpha = floor.getchannel("A")
+    mask = ImageDraw.Draw(alpha)
+    for y in range(OPEN_TOP, RAIL_FOOT, TILE):
+        for x in range(OPEN_LEFT, OPEN_RIGHT, TILE):
+            i = (y//TILE)*upper["width"] + x//TILE
+            if floor_tiles[i] or wall_tiles[i]:
+                rectangle(mask, x-OPEN_LEFT, y-OPEN_TOP, x-OPEN_LEFT+TILE-1, y-OPEN_TOP+TILE-1, 0)
+    floor.putalpha(alpha)
     return Art("projection",OPEN_LEFT,OPEN_TOP,floor)
 
 
@@ -322,17 +332,17 @@ def wall_at(map_data, px, py):
 
 
 def validate_plan(ground, upper):
-    if any((m["width"],m["height"],m["tilewidth"],m["tileheight"]) != (116,120,16,16)
-           for m in (ground,upper)):
-        raise ValueError("The atrium expects the imported 116 × 120 Map 16 plan")
+    if any(m["tilewidth"] != TILE or m["tileheight"] != TILE or
+           m["width"]*TILE < OPEN_RIGHT or m["height"]*TILE <= RAIL_FOOT for m in (ground,upper)):
+        raise ValueError("The atrium must fit inside both 16 × 16 tile maps")
     floor = layers(ground)["floor"]["data"]
     attic = layers(upper)
     boundary = next(o for o in attic["spawns"]["objects"] if o["name"]=="upper_landing")
     if not (OPEN_LEFT < boundary["x"] < OPEN_RIGHT and RAIL_FOOT < boundary["y"] <= RAIL_FOOT+20):
         raise ValueError("The upstairs landing no longer borders the mapped atrium")
-    for y in range(OPEN_TOP+1, 1119, TILE):
-        if any(attic["floor"]["data"][(y//TILE)*upper["width"]+x//TILE] for x in range(OPEN_LEFT,OPEN_RIGHT,TILE)):
-            raise ValueError("The upstairs opening overlaps an existing floor tile")
+    if not any(not attic["floor"]["data"][(y//TILE)*upper["width"]+x//TILE]
+               for y in range(OPEN_TOP, RAIL_FOOT, TILE) for x in range(OPEN_LEFT, OPEN_RIGHT, TILE)):
+        raise ValueError("The upstairs opening has no exposed area")
     obstacles = []
     for obj in layers(ground)["collision"]["objects"]:
         props = properties(obj)
@@ -373,11 +383,11 @@ def build(exploration):
                               (x-7,y-7,14,12))
     map_editing.apply_details((rooms / GROUND).with_suffix(".details.json"), ground, atrium=True)
 
-    sprite(upper_object, "projection", "Холл этажом ниже", projection(exploration,ground), depth_offset=-500)
+    sprite(upper_object, "projection", "Холл этажом ниже", projection(exploration,ground,upper), depth_offset=-500)
     sprite(upper_object, "railing", "Перила галереи", railing(), depth_offset=-1)
     upper_object("triggers", "camera", "Вид на двухэтажный холл", "camera_focus",
                  (OPEN_LEFT+8,RAIL_FOOT,OPEN_RIGHT-OPEN_LEFT-16,20), anchor_y=1071)
-    return {Maps/GROUND: ground,Maps/UPPER:upper}, images
+    return {rooms / GROUND: ground, rooms / UPPER: upper}, images
 
 
 def main():

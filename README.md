@@ -12,11 +12,11 @@
 
 ## Размеры персонажей
 
-[Ключевые размеры персонажей](Concepts/Characters/Arts/Key-References.md#ключевые-размеры) содержат ростовые ориентиры, исходные листы кадрирования и игровые кропы. [Оглавление ключевых листов](Concepts/Characters/Arts/Key-References.md#комплект-ключевых-листов) связывает пропорции и палитры трёх стилей.
+[Ключевые размеры персонажей](Concepts/Characters/Arts/Key-References.md#ключевые-размеры) содержат ростовые ориентиры, исходные листы кадрирования и игровые кропы. В оглавлении собраны [листы пропорций трёх стилей](Concepts/Characters/Arts/Key-References.md#комплект-ключевых-листов) и ссылки на [индивидуальные палитры](Concepts/Characters/Arts/Key-References.md#палитры-персонажей).
 
-Эталон для новых спрайтов — [три фигуры в белых комплектах на холсте 960 × 420 px](Concepts/Characters/Key-References/pixel-colors-hair-000-front.png). Синяя рамка показывает игровой экран **480 × 270 px** в масштабе **1:1** для трёх фигур. Красная линия на `y = 270` задаёт общий срез по бёдра. Высота в игровом кадре измеряется от этого среза до макушки.
+На [схеме игрового экрана](Concepts/Characters/Key-References/pixel-game-screen-size.png) показаны сетка, оси персонажей и три фигуры в белых комплектах на холсте 960 × 420 px. Синяя рамка показывает игровой экран **480 × 270 px** в масштабе **1:1**. Красная линия на `y = 270` задаёт общий срез по бёдра. Высота в игровом кадре измеряется от этого среза до макушки.
 
-Листы с одной героиней слева, в центре и справа — [Мари](Concepts/Characters/Arts/white-outfits-viewport-guide-mari-skin-palette.png) · [Хоши](Concepts/Characters/Character-Hoshi/References/08-pixel-template-hoshi.png) · [Альпина](Concepts/Characters/Arts/white-outfits-viewport-guide-alpina-skin-palette.png).
+Листы с одной героиней слева, в центре и справа — [Мари](Concepts/Characters/Arts/white-outfits-viewport-guide-mari-skin-palette.png) · [Хоши](Concepts/Characters/Character-Hoshi/Arts/08-pixel-template-hoshi.png) · [Альпина](Concepts/Characters/Arts/white-outfits-viewport-guide-alpina-skin-palette.png).
 
 | Персонаж | Телосложение в подборщике | Высота от среза до макушки | Отступ макушки сверху | Полный рост на эталоне |
 | --- | --- | ---: | ---: | ---: |
@@ -32,7 +32,7 @@
 
 **Актуальная карта — «Взаперти — дом со двором».** Макс начинает у стола в операционной. В библиотеке звонит настенная рация. Дверь в холл закрыта до восстановления питания, а к щиткам можно пройти через задний двор. Обычный запуск `locked` открывает главное меню.
 
-![Комнаты особняка «Дом со двором»](Concepts/Locations/Courtyard/Previews/courtyard-rooms.png)
+![Комнаты особняка «Дом со двором»](Concepts/Locations/Courtyard/courtyard-rooms.png)
 
 | Клавиши | Действие |
 | --- | --- |

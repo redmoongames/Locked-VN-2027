@@ -11,7 +11,6 @@
 - [hoshi-satin-04-light-gray.png](<hoshi-satin-04-light-gray.png>)
 - [hoshi-satin-05-white.png](<hoshi-satin-05-white.png>)
 - [hoshi-satin-rose.png](<hoshi-satin-rose.png>)
-- [hoshi-stitching-comparison.png](<hoshi-stitching-comparison.png>)
 - [hoshi-white-satin-bust-three-views-skin-palette.png](<hoshi-white-satin-bust-three-views-skin-palette.png>)
 - [hoshi-white-satin-bust-three-views.md](<hoshi-white-satin-bust-three-views.md>)
 - [hoshi-white-satin-bust-three-views.png](<hoshi-white-satin-bust-three-views.png>)

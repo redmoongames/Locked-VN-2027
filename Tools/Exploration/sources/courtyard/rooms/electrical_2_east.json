@@ -4,13 +4,13 @@
   "vignette": "weak",
   "lights": [[2.5, 2.7, "#7ca9af", 52, 1.15]],
   "inspect": [
-    {"id": "panel_2", "at": [2.5, 2.55], "name": "Turn on breaker 2", "action": "panel_2"}
+    {"id": "panel_2", "at": [1.6, 2.55], "name": "Turn on breaker 2", "action": "panel_2"}
   ],
   "props": [
-    {"wall_object": "electrical_panel_2", "variant": "front", "cell": [1.5, 0], "power_panel": 2},
-    {"wall_object": "electrical_vent", "variant": "front", "cell": [4.5, 0.4]},
-    {"furniture": "electrical_transformer", "cell": [3, 5]},
-    {"floor_object": "electrical_coil", "cell": [0, 3]},
-    {"floor_object": "electrical_grate", "cell": [3, 8]}
+    {"wall_object": "electrical_panel_2", "variant": "front", "cell": [0, 0], "power_panel": 2},
+    {"wall_object": "electrical_vent", "variant": "front", "cell": [2.5, 0.4]},
+    {"furniture": "electrical_transformer", "cell": [-17, 10]},
+    {"floor_object": "electrical_coil", "cell": [-19, 10]},
+    {"floor_object": "electrical_grate", "cell": [3, 12]}
   ]
 }

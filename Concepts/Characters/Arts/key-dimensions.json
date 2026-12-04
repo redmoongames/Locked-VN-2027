@@ -14,6 +14,11 @@
       480,
       784
     ],
+    "pixelLineupAxesX": [
+      304,
+      480,
+      656
+    ],
     "crop": {
       "x": 240,
       "y": 0,
@@ -75,18 +80,19 @@
           "floor": 402
         },
         "3d-wireframe": {
-          "neckBase": 111,
-          "shoulders": 127,
-          "bust": 149,
-          "topHem": 166,
-          "waist": 181,
-          "elbows": 175,
-          "navel": 191,
-          "pelvisTop": 205,
-          "hipJoint": 227,
-          "wrists": 234,
-          "knees": 298,
-          "ankles": 379,
+          "neckBase": 99,
+          "shoulders": 106,
+          "bust": 129,
+          "topHem": 150,
+          "elbows": 169,
+          "waist": 170,
+          "navel": 178,
+          "pelvisTop": 187,
+          "hipJoint": 202,
+          "wrists": 224,
+          "fingertips": 252,
+          "knees": 295,
+          "ankles": 383,
           "floor": 402
         }
       }
@@ -130,17 +136,18 @@
         },
         "3d-wireframe": {
           "neckBase": 124,
-          "shoulders": 136,
-          "bust": 160,
-          "topHem": 173,
-          "waist": 189,
-          "elbows": 184,
-          "navel": 203,
-          "pelvisTop": 216,
-          "hipJoint": 238,
-          "wrists": 243,
-          "knees": 303,
-          "ankles": 378,
+          "shoulders": 131,
+          "bust": 152,
+          "topHem": 170,
+          "elbows": 186,
+          "waist": 191,
+          "navel": 196,
+          "pelvisTop": 209,
+          "hipJoint": 223,
+          "wrists": 238,
+          "fingertips": 264,
+          "knees": 301,
+          "ankles": 384,
           "floor": 402
         }
       }
@@ -183,18 +190,19 @@
           "floor": 402
         },
         "3d-wireframe": {
-          "neckBase": 153,
-          "shoulders": 167,
-          "bust": 184,
-          "topHem": 201,
-          "waist": 211,
-          "elbows": 212,
-          "navel": 222,
-          "pelvisTop": 238,
-          "hipJoint": 257,
-          "wrists": 259,
-          "knees": 307,
-          "ankles": 380,
+          "neckBase": 151,
+          "shoulders": 158,
+          "bust": 176,
+          "topHem": 193,
+          "elbows": 205,
+          "waist": 210,
+          "navel": 215,
+          "pelvisTop": 223,
+          "hipJoint": 236,
+          "wrists": 251,
+          "fingertips": 272,
+          "knees": 310,
+          "ankles": 384,
           "floor": 402
         }
       }
@@ -246,5 +254,540 @@
     "knees": "Колени",
     "ankles": "Лодыжки",
     "floor": "Пол"
+  },
+  "wireframeGameCalibration": {
+    "canvas": [
+      960,
+      420
+    ],
+    "floorY": 402,
+    "headHeight": 52,
+    "pose": "a-pose",
+    "headWidth": 44,
+    "headDepth": 47,
+    "viewsDegrees": [
+      0,
+      90,
+      180
+    ],
+    "characters": {
+      "Alpina": {
+        "heightInHeads": 7,
+        "baldHeight": 364,
+        "baldCrownY": 38,
+        "views": {
+          "000": {
+            "hairCrownY": 31,
+            "headLandmarksY": {
+              "brows": 64,
+              "pupils": 70,
+              "ears": 72,
+              "noseTip": 79,
+              "mouthCenter": 83,
+              "chin": 90
+            },
+            "bodyLandmarksY": {
+              "neckBase": 99,
+              "shoulders": 106,
+              "bust": 129,
+              "topHem": 150,
+              "elbows": 169,
+              "waist": 170,
+              "navel": 178,
+              "pelvisTop": 187,
+              "hipJoint": 202,
+              "wrists": 224,
+              "fingertips": 252,
+              "knees": 295,
+              "ankles": 383,
+              "floor": 402
+            }
+          },
+          "090": {
+            "hairCrownY": 33,
+            "headLandmarksY": {
+              "brows": 63,
+              "pupils": 71,
+              "ears": 72,
+              "noseTip": 76,
+              "mouthCenter": 82,
+              "chin": 90
+            },
+            "bodyLandmarksY": {
+              "neckBase": 103,
+              "shoulders": 111,
+              "bust": 136,
+              "topHem": 148,
+              "elbows": 166,
+              "waist": 171,
+              "navel": 176,
+              "pelvisTop": 186,
+              "hipJoint": 206,
+              "wrists": 230,
+              "fingertips": 251,
+              "knees": 290,
+              "ankles": 383,
+              "floor": 402
+            }
+          },
+          "180": {
+            "hairCrownY": 32,
+            "headLandmarksY": {
+              "ears": 70,
+              "nape": 83
+            },
+            "bodyLandmarksY": {
+              "neckBase": 100,
+              "shoulders": 106,
+              "bust": 129,
+              "topHem": 150,
+              "elbows": 164,
+              "waist": 173,
+              "pelvisTop": 185,
+              "hipJoint": 203,
+              "wrists": 226,
+              "fingertips": 251,
+              "knees": 297,
+              "ankles": 383,
+              "floor": 402
+            }
+          }
+        }
+      },
+      "Mari": {
+        "heightInHeads": 6.5,
+        "baldHeight": 338,
+        "baldCrownY": 64,
+        "views": {
+          "000": {
+            "hairCrownY": 53,
+            "headLandmarksY": {
+              "brows": 89,
+              "pupils": 95,
+              "ears": 98,
+              "noseTip": 105,
+              "mouthCenter": 109,
+              "chin": 116
+            },
+            "bodyLandmarksY": {
+              "neckBase": 124,
+              "shoulders": 131,
+              "bust": 152,
+              "topHem": 170,
+              "elbows": 186,
+              "waist": 191,
+              "navel": 196,
+              "pelvisTop": 209,
+              "hipJoint": 223,
+              "wrists": 238,
+              "fingertips": 264,
+              "knees": 301,
+              "ankles": 384,
+              "floor": 402
+            }
+          },
+          "090": {
+            "hairCrownY": 50,
+            "headLandmarksY": {
+              "brows": 89,
+              "pupils": 96,
+              "ears": 98,
+              "noseTip": 102,
+              "mouthCenter": 108,
+              "chin": 116
+            },
+            "bodyLandmarksY": {
+              "neckBase": 125,
+              "shoulders": 135,
+              "bust": 155,
+              "topHem": 170,
+              "elbows": 184,
+              "waist": 191,
+              "navel": 197,
+              "pelvisTop": 207,
+              "hipJoint": 226,
+              "wrists": 242,
+              "fingertips": 261,
+              "knees": 296,
+              "ankles": 384,
+              "floor": 402
+            }
+          },
+          "180": {
+            "hairCrownY": 50,
+            "headLandmarksY": {
+              "ears": 96,
+              "nape": 109
+            },
+            "bodyLandmarksY": {
+              "neckBase": 125,
+              "shoulders": 131,
+              "bust": 153,
+              "topHem": 170,
+              "elbows": 184,
+              "waist": 192,
+              "pelvisTop": 207,
+              "hipJoint": 226,
+              "wrists": 240,
+              "fingertips": 264,
+              "knees": 303,
+              "ankles": 384,
+              "floor": 402
+            }
+          }
+        }
+      },
+      "Hoshi": {
+        "heightInHeads": 6,
+        "baldHeight": 312,
+        "baldCrownY": 90,
+        "views": {
+          "000": {
+            "hairCrownY": 70,
+            "headLandmarksY": {
+              "brows": 114,
+              "pupils": 121,
+              "ears": 124,
+              "noseTip": 131,
+              "mouthCenter": 135,
+              "chin": 142
+            },
+            "bodyLandmarksY": {
+              "neckBase": 151,
+              "shoulders": 158,
+              "bust": 176,
+              "topHem": 193,
+              "elbows": 205,
+              "waist": 210,
+              "navel": 215,
+              "pelvisTop": 223,
+              "hipJoint": 236,
+              "wrists": 251,
+              "fingertips": 272,
+              "knees": 310,
+              "ankles": 384,
+              "floor": 402
+            }
+          },
+          "090": {
+            "hairCrownY": 70,
+            "headLandmarksY": {
+              "brows": 112,
+              "pupils": 122,
+              "ears": 124,
+              "noseTip": 128,
+              "mouthCenter": 134,
+              "chin": 142
+            },
+            "bodyLandmarksY": {
+              "neckBase": 151,
+              "shoulders": 160,
+              "bust": 179,
+              "topHem": 193,
+              "elbows": 204,
+              "waist": 211,
+              "navel": 215,
+              "pelvisTop": 225,
+              "hipJoint": 238,
+              "wrists": 250,
+              "fingertips": 268,
+              "knees": 301,
+              "ankles": 384,
+              "floor": 402
+            }
+          },
+          "180": {
+            "hairCrownY": 70,
+            "headLandmarksY": {
+              "ears": 122,
+              "nape": 135
+            },
+            "bodyLandmarksY": {
+              "neckBase": 150,
+              "shoulders": 157,
+              "bust": 176,
+              "topHem": 191,
+              "elbows": 203,
+              "waist": 209,
+              "pelvisTop": 221,
+              "hipJoint": 239,
+              "wrists": 253,
+              "fingertips": 273,
+              "knees": 310,
+              "ankles": 384,
+              "floor": 402
+            }
+          }
+        }
+      }
+    }
+  },
+  "wireframeKeyReferences": {
+    "canvas": [
+      1239,
+      1062
+    ],
+    "aspectRatio": [
+      7,
+      6
+    ],
+    "coordinateOrigin": "bottom-left",
+    "units": "px",
+    "floorY": 16,
+    "pose": "a-pose",
+    "turnAxis": "pelvisCenter",
+    "viewsDegrees": [
+      0,
+      90,
+      180
+    ],
+    "characters": {
+      "Alpina": {
+        "axisX": 226,
+        "baldHeight": 986,
+        "baldCrownY": 1002,
+        "views": {
+          "000": {
+            "hairCrownY": 1022,
+            "baldSilhouetteWidth": 349,
+            "baldSilhouetteBoundsXInclusive": [
+              52,
+              400
+            ],
+            "headLandmarksY": {
+              "crown": 1002,
+              "pupils": 915,
+              "chin": 861
+            },
+            "bodyLandmarksY": {
+              "neckBase": 840,
+              "shoulders": 815,
+              "bust": 752,
+              "elbows": 659,
+              "waist": 653,
+              "pelvisTop": 600,
+              "hipJoint": 535,
+              "wrists": 516,
+              "knees": 312,
+              "ankles": 69
+            }
+          },
+          "090": {
+            "hairCrownY": 1016,
+            "baldSilhouetteWidth": 176,
+            "baldSilhouetteBoundsXInclusive": [
+              125,
+              300
+            ],
+            "headLandmarksY": {
+              "crown": 1002,
+              "pupils": 917,
+              "chin": 861
+            },
+            "bodyLandmarksY": {
+              "neckBase": 833,
+              "shoulders": 807,
+              "bust": 745,
+              "elbows": 644,
+              "waist": 634,
+              "pelvisTop": 591,
+              "hipJoint": 535,
+              "wrists": 501,
+              "knees": 314,
+              "ankles": 72
+            }
+          },
+          "180": {
+            "hairCrownY": 1018,
+            "baldSilhouetteWidth": 350,
+            "baldSilhouetteBoundsXInclusive": [
+              51,
+              400
+            ],
+            "headLandmarksY": {
+              "crown": 1002,
+              "ears": 912,
+              "nape": 878
+            },
+            "bodyLandmarksY": {
+              "neckBase": 843,
+              "shoulders": 814,
+              "bust": 757,
+              "elbows": 660,
+              "waist": 659,
+              "pelvisTop": 601,
+              "hipJoint": 530,
+              "wrists": 517,
+              "knees": 312,
+              "ankles": 67
+            }
+          }
+        }
+      },
+      "Mari": {
+        "axisX": 638,
+        "baldHeight": 946,
+        "baldCrownY": 962,
+        "views": {
+          "000": {
+            "hairCrownY": 993,
+            "baldSilhouetteWidth": 321,
+            "baldSilhouetteBoundsXInclusive": [
+              480,
+              800
+            ],
+            "headLandmarksY": {
+              "crown": 962,
+              "pupils": 874,
+              "chin": 818
+            },
+            "bodyLandmarksY": {
+              "neckBase": 795,
+              "shoulders": 769,
+              "bust": 712,
+              "elbows": 627,
+              "waist": 628,
+              "pelvisTop": 572,
+              "hipJoint": 512,
+              "wrists": 491,
+              "knees": 301,
+              "ankles": 66
+            }
+          },
+          "090": {
+            "hairCrownY": 999,
+            "baldSilhouetteWidth": 175,
+            "baldSilhouetteBoundsXInclusive": [
+              537,
+              711
+            ],
+            "headLandmarksY": {
+              "crown": 962,
+              "pupils": 876,
+              "chin": 819
+            },
+            "bodyLandmarksY": {
+              "neckBase": 793,
+              "shoulders": 766,
+              "bust": 704,
+              "elbows": 605,
+              "waist": 599,
+              "pelvisTop": 558,
+              "hipJoint": 505,
+              "wrists": 481,
+              "knees": 298,
+              "ankles": 68
+            }
+          },
+          "180": {
+            "hairCrownY": 1000,
+            "baldSilhouetteWidth": 329,
+            "baldSilhouetteBoundsXInclusive": [
+              475,
+              803
+            ],
+            "headLandmarksY": {
+              "crown": 962,
+              "ears": 873,
+              "nape": 835
+            },
+            "bodyLandmarksY": {
+              "neckBase": 800,
+              "shoulders": 769,
+              "bust": 718,
+              "elbows": 628,
+              "waist": 630,
+              "pelvisTop": 576,
+              "hipJoint": 504,
+              "wrists": 491,
+              "knees": 304,
+              "ankles": 67
+            }
+          }
+        }
+      },
+      "Hoshi": {
+        "axisX": 1032,
+        "baldHeight": 867,
+        "baldCrownY": 883,
+        "views": {
+          "000": {
+            "hairCrownY": 935,
+            "baldSilhouetteWidth": 292,
+            "baldSilhouetteBoundsXInclusive": [
+              886,
+              1177
+            ],
+            "headLandmarksY": {
+              "crown": 883,
+              "pupils": 800,
+              "chin": 745
+            },
+            "bodyLandmarksY": {
+              "neckBase": 721,
+              "shoulders": 699,
+              "bust": 648,
+              "elbows": 569,
+              "waist": 580,
+              "pelvisTop": 525,
+              "hipJoint": 466,
+              "wrists": 460,
+              "knees": 284,
+              "ankles": 61
+            }
+          },
+          "090": {
+            "hairCrownY": 935,
+            "baldSilhouetteWidth": 139,
+            "baldSilhouetteBoundsXInclusive": [
+              953,
+              1091
+            ],
+            "headLandmarksY": {
+              "crown": 883,
+              "pupils": 798,
+              "chin": 745
+            },
+            "bodyLandmarksY": {
+              "neckBase": 725,
+              "shoulders": 703,
+              "bust": 641,
+              "elbows": 578,
+              "waist": 571,
+              "pelvisTop": 529,
+              "hipJoint": 482,
+              "wrists": 456,
+              "knees": 288,
+              "ankles": 65
+            }
+          },
+          "180": {
+            "hairCrownY": 935,
+            "baldSilhouetteWidth": 310,
+            "baldSilhouetteBoundsXInclusive": [
+              878,
+              1187
+            ],
+            "headLandmarksY": {
+              "crown": 883,
+              "ears": 788,
+              "nape": 758
+            },
+            "bodyLandmarksY": {
+              "neckBase": 726,
+              "shoulders": 701,
+              "bust": 654,
+              "elbows": 569,
+              "waist": 569,
+              "pelvisTop": 523,
+              "hipJoint": 466,
+              "wrists": 453,
+              "knees": 284,
+              "ankles": 62
+            }
+          }
+        }
+      }
+    }
   }
 }

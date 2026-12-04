@@ -77,6 +77,12 @@
   .view[data-cursor="grabbing"], .view[data-cursor="grabbing"] .map-label { cursor: grabbing; }
   canvas, .labels { display: block; position: absolute; inset: 0; }
   .labels { pointer-events: none; overflow: hidden; }
+  .tile-coordinates {
+    position: absolute; z-index: 1; pointer-events: none; white-space: nowrap;
+    padding: 3px 6px; border: 1px solid #87978b; border-radius: 4px;
+    background: #19221e; color: #f2f5ee; font: 600 12px/1.2 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
   .map-label {
     position: absolute; transform-origin: center; padding: 1px 3px; margin: 0;
     background: transparent; border: 1px solid transparent; border-radius: 3px;
@@ -189,6 +195,7 @@
       <div class="view" id="view" tabindex="0" aria-label="Полотно карты" data-cursor="hand">
         <canvas id="canvas" aria-hidden="true"></canvas>
         <div class="labels" id="labels" data-hand="true" aria-label="Подписи карты"></div>
+        <span class="tile-coordinates" id="tile-coordinates" aria-hidden="true" hidden></span>
       </div>
       <footer class="status">
         <span id="status" role="status">Дом со двором</span>
@@ -1127,8 +1134,7 @@
         "angle": 0
       }
     ]
-  },
-  "guideOffsetX": 4.0
+  }
 }
 </script>
 <script src="../Assets/Mansion/Maps/editor-plan.js"></script>
@@ -1180,29 +1186,54 @@
   const paletteRGB = palette.map(([value]) => ({value, channels: rgb(value)}));
   const paletteColors = new Set(palette.map(([value]) => value));
   const colorNames = new Map(palette);
+  const hallOrigin = {x: 60, y: 61};
+  const originColor = "#e42f42";
   const floorButtons = [$("floor-1"), $("floor-2")];
   const view = $("view");
   const canvas = $("canvas");
   const overlay = $("labels");
+  const tileCoordinates = $("tile-coordinates");
   const context = canvas.getContext("2d");
   const surface = document.createElement("canvas");
   const pixelContext = surface.getContext("2d");
   const labelNodes = new Map();
   const camera = {x: 0, y: 0, zoom: 1, fit: 1, width: 0, height: 0};
-  const floors = plan.floors.map((layout, index) => ({
-    number: index + 1,
-    title: floorButtons[index].textContent,
-    background: index === 0 ? "#bed6b9" : "#000000",
-    past: [],
-    future: [],
-    layout,
-    project: {
-      width: layout.width,
-      height: layout.height,
-      pixels: [...layout.pixels],
-      labels: layout.labels.map(label => ({...label})),
-    },
-  }));
+  function extendLayout(layout, background) {
+    const {width: sourceWidth, height, regionTypes} = layout;
+    const width = Math.max(sourceWidth, 2 * hallOrigin.x + 1);
+    if (width === sourceWidth) return layout;
+    const pixels = [], regions = [];
+    const regionId = layout.floor === 1 ? "#yard" : "";
+    const region = regionTypes.findIndex(entry => entry.id === regionId);
+    const extraPixels = Array(width - sourceWidth).fill(background);
+    const extraRegions = Array(width - sourceWidth).fill(Math.max(0, region));
+    for (let y = 0; y < height; y++) {
+      const start = y * sourceWidth, end = start + sourceWidth;
+      pixels.push(...layout.pixels.slice(start, end), ...extraPixels);
+      regions.push(...layout.regions.slice(start, end), ...extraRegions);
+    }
+    return {...layout, width, pixels, regions};
+  }
+
+  const floors = plan.floors.map((source, index) => {
+    const background = index === 0 ? outsideFloor[0][0] : "#000000";
+    const layout = extendLayout(source, background);
+    return {
+      number: index + 1,
+      title: floorButtons[index].textContent,
+      background,
+      past: [],
+      future: [],
+      source,
+      layout,
+      project: {
+        width: layout.width,
+        height: layout.height,
+        pixels: [...layout.pixels],
+        labels: layout.labels.map(label => ({...label})),
+      },
+    };
+  });
   let active = floors[0];
   let tool = "hand";
   let color = palette[0][0];
@@ -1214,6 +1245,7 @@
   let selection = null;
   let editing = null;
   let gesture = null;
+  let pointer = null;
   let hover = null;
   let frame = 0;
   let {width: mapWidth, height: mapHeight} = active.project;
@@ -1227,6 +1259,8 @@
   const packedFloor = floor => ({floor: floor.number, ...snapshot(floor)});
   const packed = () => ({format, version: 3, floors: floors.map(packedFloor)});
   const message = value => { $("status").textContent = value; };
+  const hasPlanEdits = edits => edits.floors.some((floor, index) =>
+    floor.width !== floors[index].source.width || floor.cells.length || floor.labels);
 
   function collectEdits() {
     return {format: editsFormat, version: 1, baseRevision: plan.revision, coordinateBase: 0,
@@ -1285,9 +1319,12 @@
     const {width, height} = value || {};
     const matchesLegacy = width === initial.legacy.width && height === initial.legacy.height;
     const matchesCurrent = width === floor.layout.width && height === floor.layout.height;
+    const matchesSource = width === floor.source.width && height === floor.source.height;
+    const matchesOriginalWidth = width === initial.width && height === initial.height &&
+      width <= floor.layout.width && height === floor.layout.height;
     const matchesPrevious = previousSizes.some(([w, h]) =>
       (width === w && height === h) || (width === evenSize(w) && height === evenSize(h)));
-    if ((!matchesLegacy && !matchesPrevious && !matchesCurrent) ||
+    if ((!matchesLegacy && !matchesPrevious && !matchesCurrent && !matchesSource && !matchesOriginalWidth) ||
         !Array.isArray(value.pixels) || value.pixels.length !== width * height ||
         !value.pixels.every(pixel => typeof pixel === "string" && /^#[a-f\d]{6}$/i.test(pixel)) ||
         !Array.isArray(value.labels) || value.labels.length > 200) {
@@ -1295,7 +1332,9 @@
     }
     const ids = new Set(value.labels.map(label => label?.id));
     const keepIds = ids.size === value.labels.length && [...ids].every(id => Number.isSafeInteger(id) && id >= 0);
-    const columns = matchesCurrent ? width : evenSize(width), rows = matchesCurrent ? height : evenSize(height);
+    const matchesLayout = matchesCurrent || matchesSource || matchesOriginalWidth;
+    const columns = matchesLayout ? floor.layout.width : evenSize(width);
+    const rows = matchesLayout ? floor.layout.height : evenSize(height);
     const pixels = Array.from({length: columns * rows}, (_, index) => {
       const x = index % columns;
       const y = Math.floor(index / columns);
@@ -1304,7 +1343,7 @@
       const hex = value.pixels[sourceIndex].toLowerCase();
       const valueForMigration = legacy && matchesLegacy && hex === legacyPixels[sourceIndex]
         ? legacyRecolored[sourceIndex] : hex;
-      return migrateColor(valueForMigration, floor, matchesCurrent ? sourceIndex : -1);
+      return migrateColor(valueForMigration, floor, matchesLayout ? index : -1);
     });
     return {
       width: columns, height: rows, pixels,
@@ -1345,9 +1384,10 @@
       throw new Error("Правки относятся к другой ревизии или формату карты. Передайте этот JSON вместе с задачей.");
     }
     return floors.map(floor => {
-      const {layout} = floor;
+      const {layout, source} = floor;
       const entry = value.floors.find(candidate => candidate?.mapId === layout.mapId);
-      if (!entry || entry.width !== layout.width || entry.height !== layout.height || !Array.isArray(entry.cells)) {
+      if (!entry || (entry.width !== source.width && entry.width !== layout.width) ||
+          entry.height !== layout.height || !Array.isArray(entry.cells)) {
         throw new Error("Повреждены правки этажа.");
       }
       const pixels = [...layout.pixels];
@@ -1355,7 +1395,7 @@
       for (const {x, y, before, after} of entry.cells) {
         const i = y * layout.width + x;
         if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 ||
-            x >= layout.width || y >= layout.height || seen.has(i) ||
+            x >= entry.width || y >= entry.height || seen.has(i) ||
             pixels[i] !== before || !(paletteColors.has(after) || legacyZones.has(after) || legacyFloorColors.has(after) ||
               legacyColors.has(after) || legacyWallColors.has(after))) {
           throw new Error("В правках найдена повреждённая или повторная клетка.");
@@ -1372,7 +1412,7 @@
     try {
       localStorage.setItem(storageKey(floor), JSON.stringify(packedFloor(floor)));
       const edits = collectEdits();
-      if (edits.floors.some(entry => entry.cells.length || entry.labels)) {
+      if (hasPlanEdits(edits)) {
         localStorage.setItem(draftsKey, JSON.stringify({saved: Date.now(), edits}));
       } else {
         localStorage.removeItem(draftsKey);
@@ -1435,17 +1475,47 @@
       hover = null;
       fit();
     }
-    showCell();
     project.pixels.forEach((value, i) => {
       pixelContext.fillStyle = value;
       pixelContext.fillRect(i % mapWidth, Math.floor(i / mapWidth), 1, 1);
     });
   }
 
-  function showCell(cell = null) {
+  function coordinateOrigin() {
+    return mapWidth === active.layout.width && mapHeight === active.layout.height ? hallOrigin : null;
+  }
+
+  function showCell() {
+    const cell = pointer && tile(pointer);
+    hover = cell && inside(cell) ? cell : null;
     const size = `${mapWidth} × ${mapHeight}`;
-    const name = cell && colorNames.get(active.project.pixels[cell.y * mapWidth + cell.x]);
-    $("cell-info").textContent = cell ? `${cell.x + 1}, ${cell.y + 1}  ·  ${name || size}` : size;
+    tileCoordinates.hidden = !hover;
+    if (!hover) {
+      $("cell-info").textContent = size;
+      return;
+    }
+    const origin = coordinateOrigin() ?? {x: 0, y: 0};
+    const coords = `(${hover.x - origin.x}, ${hover.y - origin.y})`;
+    const name = colorNames.get(active.project.pixels[hover.y * mapWidth + hover.x]);
+    $("cell-info").textContent = name ? `${coords}  ·  ${name}` : coords;
+    tileCoordinates.textContent = coords;
+    const left = pointer.x + 12 + tileCoordinates.offsetWidth <= camera.width
+      ? pointer.x + 12 : pointer.x - 12 - tileCoordinates.offsetWidth;
+    const top = pointer.y + 16 + tileCoordinates.offsetHeight <= camera.height
+      ? pointer.y + 16 : pointer.y - 12 - tileCoordinates.offsetHeight;
+    tileCoordinates.style.left = `${Math.max(0, left)}px`;
+    tileCoordinates.style.top = `${Math.max(0, top)}px`;
+  }
+
+  function drawOrigin(context, x, y, scale) {
+    const origin = coordinateOrigin();
+    if (active.number !== 1 || !origin) return;
+    context.fillStyle = originColor;
+    const left = x + origin.x * scale, top = y + origin.y * scale;
+    context.fillRect(left, top, scale, scale);
+    context.strokeStyle = "#fff5ef";
+    context.lineWidth = Math.min(1, scale / 3);
+    context.strokeRect(left, top, scale, scale);
   }
 
   function recordChange(floor, before, selections) {
@@ -1515,6 +1585,8 @@
   function render() {
     frame = 0;
     if (!camera.width || !camera.height) return;
+    showCell();
+    updateCursor();
     const ratio = window.devicePixelRatio || 1;
     const width = Math.round(camera.width * ratio);
     const height = Math.round(camera.height * ratio);
@@ -1553,9 +1625,9 @@
       context.stroke();
     }
     if (showGuides) {
-      const guideOffsetX = mapWidth === initial.width ? initial.guideOffsetX : 1;
-      const verticalAxis = x + (mapWidth / 2 + guideOffsetX) * zoom;
-      const horizontalAxis = y + h / 2;
+      const origin = coordinateOrigin();
+      const verticalAxis = x + (origin ? origin.x + .5 : mapWidth / 2 + 1) * zoom;
+      const horizontalAxis = y + (origin ? origin.y + .5 : mapHeight / 2) * zoom;
       context.save();
       context.setLineDash([6, 4]);
       context.beginPath();
@@ -1571,6 +1643,7 @@
       context.stroke();
       context.restore();
     }
+    drawOrigin(context, x, y, zoom);
     context.strokeStyle = "#83958b";
     context.lineWidth = 1 / ratio;
     context.strokeRect(x, y, w, h);
@@ -1837,9 +1910,8 @@
   });
   view.addEventListener("pointermove", event => {
     const point = screen(event);
+    pointer = event.pointerType === "touch" ? null : point;
     const cell = tile(point);
-    hover = inside(cell) ? cell : null;
-    showCell(hover);
     if (gesture?.pointerId === event.pointerId) {
       if (gesture.kind === "pan") {
         camera.x = gesture.x + point.x - gesture.point.x;
@@ -1858,7 +1930,6 @@
         updateSelectionGesture(point, cell);
       }
     }
-    updateCursor();
     schedule();
   });
   function finishGesture(event) {
@@ -1886,7 +1957,7 @@
   view.addEventListener("pointerup", finishGesture);
   view.addEventListener("pointercancel", finishGesture);
   view.addEventListener("lostpointercapture", finishGesture);
-  view.addEventListener("pointerleave", () => { hover = null; showCell(); updateCursor(); schedule(); });
+  view.addEventListener("pointerleave", () => { pointer = null; schedule(); });
   view.addEventListener("dblclick", event => {
     const hit = event.target.closest(".map-label");
     if (tool === "hand" && !space && hit && !isEditingText(event.target)) editLabel(Number(hit.dataset.id));
@@ -2013,20 +2084,23 @@
     try {
       const edits = collectEdits();
       const count = edits.floors.reduce((sum, floor) => sum + floor.cells.length, 0);
-      if (!count && !edits.floors.some(floor => floor.labels)) {
-        message("В плане пока нет правок.");
-        return;
-      }
-      downloadJSON(edits, `mansion-plan-edits-${plan.revision}.json`);
+      downloadJSON(edits, `mansion-plan-edits-${plan.revision}`);
       message(`Правки скачаны · изменено клеток ${count} · ревизия ${plan.revision}`);
     } catch (error) { message(error.message); }
   };
+  let lastJsonSave = 0;
   function downloadJSON(value, name) {
-    download(new Blob([JSON.stringify(value)], {type: "application/json"}), name);
+    lastJsonSave = Math.max(Date.now(), lastJsonSave + 1);
+    const time = new Date(lastJsonSave);
+    const pad = (part, size = 2) => String(part).padStart(size, "0");
+    const date = [time.getFullYear(), pad(time.getMonth() + 1), pad(time.getDate())].join("-");
+    const clock = [pad(time.getHours()), pad(time.getMinutes()), pad(time.getSeconds()),
+      pad(time.getMilliseconds(), 3)].join("-");
+    download(new Blob([JSON.stringify(value)], {type: "application/json"}), `${name}-${date}_${clock}.json`);
   }
   $("snapshot").onclick = () => {
     endEditing(true);
-    downloadJSON(packed(), "mansion-map.json");
+    downloadJSON(packed(), "mansion-map");
     message("Снимок обоих этажей скачан");
   };
   try {
@@ -2039,13 +2113,13 @@
       $("previous-draft").onclick = () => {
         if (drafts.length) {
           const {edits} = drafts[0];
-          downloadJSON(edits, `mansion-plan-edits-${edits.baseRevision}.json`);
+          downloadJSON(edits, `mansion-plan-edits-${edits.baseRevision}`);
         } else {
           downloadJSON({format, version: 3, floors: floors.map((floor, index) => oldFloors[index] ?? {
             floor: floor.number, width: initial.width, height: initial.height,
             pixels: unpackRows((index === 0 ? initial : initial.upper).rows, i => initial.palette[i][0]),
             labels: (index === 0 ? initial : initial.upper).labels,
-          })}, "mansion-map-previous-draft.json");
+          })}, "mansion-map-previous-draft");
         }
       };
     }
@@ -2060,6 +2134,7 @@
     const out = image.getContext("2d");
     out.imageSmoothingEnabled = false;
     out.drawImage(surface, 0, 0, image.width, image.height);
+    drawOrigin(out, 0, 0, scale);
     if (showText) {
       out.font = "600 24px system-ui, sans-serif";
       out.textAlign = "center";

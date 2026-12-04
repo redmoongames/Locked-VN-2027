@@ -21,7 +21,6 @@
 - [19-hollow.png](<19-hollow.png>)
 - [20-paper-shadow.png](<20-paper-shadow.png>)
 - [overview.jpg](<ghost-and-shadow-overview.jpg>)
-- [prompts.txt](<ghost-and-shadow-prompts.txt>)
 
 ## Variants
 

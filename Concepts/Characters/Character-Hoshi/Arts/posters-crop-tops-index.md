@@ -7,5 +7,3 @@
 - [posters-crop-tops-05-camera-coral-tie.png](<posters-crop-tops-05-camera-coral-tie.png>)
 - [posters-crop-tops-lemonade-broad-locks.png](<posters-crop-tops-lemonade-broad-locks.png>)
 - [posters-crop-tops-lemonade-short-hair.png](<posters-crop-tops-lemonade-short-hair.png>)
-- [imagegen-prompts.txt](<posters-crop-tops-imagegen-prompts.txt>)
-- [preview.png](<posters-crop-tops-preview.png>)

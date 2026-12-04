@@ -36,7 +36,7 @@ void usage() {
       "  --mari-wing   start the previous mansion map\n"
       "  --courtyard-test  verify routes and upgrades (--shot DIR saves room captures)\n"
       "  --story-test  verify the campaign choices, projects and endings\n"
-      "  --stairs-test  verify both stair flights (--shot DIR saves each traversal)\n"
+      "  --stairs-test  verify the central stairs in both directions (--shot DIR saves landings)\n"
       "  --hoshi-room   jump to Hoshi's room in the previous mansion\n"
       "  --hoshi-full-body  use Hoshi's full-body dialogue poses\n"
       "  --sprite-room  open the character and radio preview room\n"

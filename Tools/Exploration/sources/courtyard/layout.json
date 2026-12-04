@@ -14,7 +14,7 @@
         "electrical_2": [[42, 74, 6, 8]],
         "greenhouse": [[67, 76, 27, 10], [67, 86, 22, 6]],
         "library": [[51, 34, 20, 8], [56, 42, 9, 6]],
-        "alpina": [[83, 16, 22, 9], [93, 25, 8, 5]],
+        "alpina": [[90, 16, 22, 9], [100, 25, 8, 5]],
         "archive": [[78, 48, 24, 8], [78, 56, 12, 2], [78, 58, 12, 1]],
         "archive_anteroom": [[65, 42, 30, 6]],
         "upper_corridor": [[40, 42, 16, 6]],
@@ -32,13 +32,11 @@
         "toilet": {"max_count": 1, "chance": 15},
         "electrical": {"max_count": 1, "chance": 25},
         "greenhouse": {"max_count": 1, "chance": 35},
-        "archive": {"max_count": 0, "chance": 0},
         "kitchen": {"max_count": 0, "chance": 0},
-        "wardrobe": {"max_count": 0, "chance": 0},
         "alpina": {"max_count": 0, "chance": 0}
       },
       "yard": {
-        "bounds": [[0, 0, 112, 116]],
+        "bounds": [[0, 0, 121, 116]],
         "plan_labels": [
           {"text": "Северное\nКладбище", "at": [35.73146267571603, 25.308952396952964]},
           {"text": "Altar", "at": [59.56040189972958, 24.255082026032447]},
@@ -57,8 +55,8 @@
           {"at": [97, 37], "size": 5}
         ],
         "altar": {
-          "at": [59.5, 22.85],
-          "ring": [[58, 16], [59, 16], [60, 16], [56, 17], [57, 17], [61, 17], [62, 17], [55, 18], [63, 18], [54, 19], [64, 19], [54, 20], [64, 20], [53, 21], [65, 21], [53, 22], [56, 22], [59, 22], [62, 22], [65, 22], [53, 23], [65, 23], [54, 24], [64, 24], [54, 25], [64, 25], [55, 26], [63, 26], [56, 27], [57, 27], [61, 27], [62, 27], [58, 28], [59, 28], [60, 28], [27, 18], [26, 19], [27, 19], [28, 19], [27, 20]]
+          "at": [60.5, 19.5],
+          "ring": [[59, 13], [60, 13], [61, 13], [57, 14], [58, 14], [62, 14], [63, 14], [56, 15], [64, 15], [55, 16], [65, 16], [55, 17], [65, 17], [54, 18], [66, 18], [54, 19], [57, 19], [60, 19], [63, 19], [66, 19], [54, 20], [66, 20], [55, 21], [65, 21], [55, 22], [65, 22], [56, 23], [64, 23], [57, 24], [58, 24], [62, 24], [63, 24], [59, 25], [60, 25], [61, 25]]
         },
         "actors": [
           {
@@ -82,7 +80,7 @@
           {"furniture": "cemetery_grave_1x3", "cell": [26, 30]},
           {"furniture": "cemetery_grave_2x2", "cell": [26, 35]},
           {"furniture": "cemetery_grave_2x3", "cell": [41, 30]},
-          {"furniture": "cemetery_grave_1x1", "cell": [43, 33]},
+          {"furniture": "cemetery_grave_1x1", "cell": [42, 33]},
           {"furniture": "cemetery_stone_bench", "cell": [26, 26]},
           {"furniture": "cemetery_flower_urn", "cell": [34, 31]},
           {"furniture": "cemetery_flower_urn", "cell": [37, 31]},
@@ -99,13 +97,13 @@
           {"furniture": "cemetery_grave_1x1", "cell": [34, 27]},
           {"furniture": "cemetery_grave_earth", "cell": [44, 28], "facing": "side"},
           {"furniture": "cemetery_grave_1x3", "cell": [92, 97], "facing": "side"},
-          {"furniture": "cemetery_grave_2x2", "cell": [93, 91], "facing": "side"},
+          {"furniture": "cemetery_grave_2x2", "cell": [93, 94], "facing": "side"},
           {"furniture": "cemetery_grave_1x2", "cell": [69, 94]},
           {"furniture": "cemetery_grave_1x2", "cell": [80, 94], "facing": "side"},
           {"furniture": "cemetery_flower_urn", "cell": [93, 90]},
           {"furniture": "cemetery_flower_urn", "cell": [93, 89]},
           {"furniture": "cemetery_lantern", "cell": [81, 95]},
-          {"furniture": "cemetery_grave_2x3", "cell": [93, 93], "facing": "side"},
+          {"furniture": "cemetery_grave_2x3", "cell": [90, 94], "facing": "side"},
           {"furniture": "cemetery_monument", "cell": [94, 88], "facing": "side"},
           {"furniture": "cemetery_grave_1x1", "cell": [93, 88]},
           {"furniture": "cemetery_lantern", "cell": [92, 98], "facing": "side"},
@@ -113,28 +111,28 @@
           {"furniture": "cemetery_grave_earth", "cell": [72, 96]},
           {"furniture": "cemetery_stone_bench", "cell": [77, 95], "facing": "side"},
           {"furniture": "cemetery_grave_2x2", "cell": [83, 97]},
-          {"asset": "Props/Sprites/objects/outdoor_chest/front.png", "at": [28.2, 60.2], "feet": [1.7, 0.7], "editor_id": "4a0cab2a2352c280bc43"},
+          {"asset": "Props/Sprites/objects/outdoor_chest/front.png", "at": [24.5, 63.5], "feet": [1.7, 0.7], "editor_id": "4a0cab2a2352c280bc43"},
           {"furniture": "cemetery_grave_1x3", "cell": [90, 58]},
           {"furniture": "cemetery_grave_1x1", "cell": [91, 58], "facing": "side"},
           {"furniture": "cemetery_grave_1x2", "cell": [95, 63]},
-          {"furniture": "cemetery_grave_2x2", "cell": [94, 68]},
+          {"furniture": "cemetery_grave_2x2", "cell": [95, 68]},
           {"furniture": "cemetery_grave_2x3", "cell": [95, 74], "facing": "side"},
-          {"furniture": "cemetery_grave_earth", "cell": [94, 77]},
-          {"furniture": "cemetery_stone_bench", "cell": [96, 78]},
+          {"furniture": "cemetery_grave_earth", "cell": [99, 77]},
+          {"furniture": "cemetery_stone_bench", "cell": [100, 78]},
           {"furniture": "cemetery_lantern", "cell": [92, 58], "facing": "side"},
           {"furniture": "cemetery_lantern", "cell": [94, 75]},
           {"furniture": "cemetery_grave_1x3", "cell": [94, 84]},
-          {"furniture": "cemetery_grave_1x2", "cell": [98, 89]},
+          {"furniture": "cemetery_grave_1x2", "cell": [99, 89]},
           {"furniture": "cemetery_grave_1x1", "cell": [96, 94]},
-          {"furniture": "cemetery_grave_2x3", "cell": [93, 58], "facing": "side"},
-          {"furniture": "cemetery_monument", "cell": [96, 58]},
-          {"furniture": "cemetery_grave_1x1", "cell": [98, 60]},
+          {"furniture": "cemetery_grave_2x3", "cell": [95, 61], "facing": "side"},
+          {"furniture": "cemetery_monument", "cell": [98, 61]},
+          {"furniture": "cemetery_grave_1x1", "cell": [100, 61]},
           {"furniture": "cemetery_lantern", "cell": [96, 67]},
-          {"furniture": "cemetery_grave_2x2", "cell": [97, 84]},
+          {"furniture": "cemetery_grave_2x2", "cell": [99, 84]},
           {"furniture": "cemetery_grave_earth", "cell": [97, 87]},
           {"furniture": "cemetery_grave_1x2", "cell": [94, 90], "facing": "side"},
-          {"furniture": "cemetery_lantern", "cell": [97, 93], "facing": "side"},
-          {"furniture": "cemetery_grave_1x3", "cell": [19, 60]},
+          {"furniture": "cemetery_lantern", "cell": [97, 94], "facing": "side"},
+          {"furniture": "cemetery_grave_1x3", "cell": [17, 61]},
           {"furniture": "cemetery_grave_1x2", "cell": [17, 65], "facing": "side"},
           {"furniture": "cemetery_grave_1x2", "cell": [19, 80]},
           {"furniture": "cemetery_grave_2x2", "cell": [19, 86]},
@@ -143,7 +141,7 @@
           {"furniture": "cemetery_lantern", "cell": [15, 67]},
           {"furniture": "cemetery_monument", "cell": [14, 70], "facing": "side"},
           {"furniture": "cemetery_grave_1x3", "cell": [11, 72], "facing": "side"},
-          {"furniture": "cemetery_grave_earth", "cell": [22, 73]},
+          {"furniture": "cemetery_grave_earth", "cell": [20, 72]},
           {"furniture": "cemetery_lantern", "cell": [19, 78], "facing": "side"},
           {"furniture": "cemetery_grave_1x1", "cell": [12, 82]},
           {"furniture": "cemetery_grave_2x3", "cell": [16, 84], "facing": "side"},
@@ -158,9 +156,9 @@
           {"asset": "Locations/Courtyard/old_tree.png", "at": [82.0, 102.8], "feet": [1, 1], "editor_id": "33c311d72f177df3684c"}
         ],
         "lights": [[17.75, 12.5, "#f5b5a1", 85, 2.45], [36, 28.6, "#a9b5c6", 61, 1.16], [26.95, 32.7, "#7b9da4", 50, 0.92], [41.1, 30.7, "#7b9da4", 50, 0.92], [37.5, 35, "#d5a878", 38, 1.14], [42.5, 36, "#d5a878", 38, 1.14], [78, 90.5, "#a9b5c6", 55, 1.05], [81.5, 94, "#d5a878", 35, 1.08], [91.5, 49, "#d5a878", 35, 1.08], [92.5, 74, "#d5a878", 35, 1.08], [27.5, 19.5, "#c28d8d", 63, 1.08], [21.4, 73.7, "#a9b5c6", 48, 1.04], [76.5, 87.5, "#a9b5c6", 47, 1.01], [67.5, 92, "#d5a878", 38, 1.08], [97.0, 56.5, "#a9b5c6", 47, 1.04], [96.5, 66, "#d5a878", 39, 1.12], [97.5, 92, "#d5a878", 39, 1.1], [15.5, 66, "#d5a878", 43, 1.12], [15.0, 69.6, "#a9b5c6", 43, 1.01], [19.5, 77, "#d5a878", 43, 1.14]],
-        "fences": [["h", 10, 10, 101], ["v", 10, 11, 40], ["v", 10, 52, 28], ["v", 10, 82, 22], ["v", 100, 11, 4], ["v", 110, 11, 93], ["v", 84, 27, 14], ["h", 10, 51, 7], ["v", 35, 94, 10], ["h", 10, 104, 48], ["h", 62, 104, 49]],
+        "fences": [["h", 7, 10, 110], ["v", 7, 11, 69], ["v", 7, 82, 22], ["v", 116, 11, 93], ["v", 91, 27, 14], ["h", 8, 51, 6], ["v", 34, 94, 10], ["h", 112, 20, 4], ["h", 7, 104, 51], ["h", 62, 104, 55]],
         "gate": [58, 104],
-        "side_gate": [10, 80]
+        "side_gate": [7, 80]
       },
       "doors": [
         {"id": "front", "at": ["h", 58, 74], "rooms": ["hall", "#yard"], "story_condition": "entrance_power", "length": 4},
@@ -168,7 +166,7 @@
         {"id": "greenhouse_living", "at": ["h", 75, 76], "rooms": ["living", "greenhouse"], "length": 3, "lock_level": 2},
         {"id": "living_wardrobe", "at": ["h", 70, 59], "rooms": ["wardrobe", "living"], "length": 3, "lock_level": 2, "gate": "hall_mari"},
         {"id": "hall_library", "at": ["h", 58, 48], "rooms": ["library", "hall"], "story_condition": "carrying_radio", "length": 4, "style": "electronic", "prompt": "Check the door to the hall"},
-        {"id": "yard_alpina", "at": ["h", 95, 30], "rooms": ["alpina", "#yard"], "length": 3, "open_passage": true},
+        {"id": "yard_alpina", "at": ["h", 102, 30], "rooms": ["alpina", "#yard"], "length": 3, "open_passage": true},
         {"id": "corridor_darkroom", "at": ["h", 42, 48], "rooms": ["upper_corridor", "darkroom"], "length": 4, "lock_level": 1},
         {"id": "north_library", "at": ["h", 58, 34], "rooms": ["#yard", "library"], "open_passage": true, "length": 4},
         {"id": "library_archive", "at": ["v", 65, 44], "rooms": ["library", "archive_anteroom"], "open_passage": true, "length": 3},
@@ -180,7 +178,7 @@
         {"id": "hall_electrical", "at": ["v", 67, 70], "rooms": ["hall", "electrical"], "open_passage": true},
         {"id": "hall_electrical_2", "at": ["h", 43, 74], "rooms": ["hall", "electrical_2"], "story_condition": "before_full_power", "length": 3},
         {"id": "greenhouse_yard", "at": ["h", 75, 92], "rooms": ["greenhouse", "#yard"], "length": 3, "lock_level": 2},
-        {"id": "alpina_north", "at": ["h", 95, 16], "rooms": ["#yard", "alpina"], "length": 3, "starts_open": true},
+        {"id": "alpina_north", "at": ["h", 102, 16], "rooms": ["#yard", "alpina"], "length": 3, "starts_open": true},
         {"id": "corridor_west_darkroom", "at": ["h", 33, 48], "rooms": ["upper_corridor_west", "darkroom"], "length": 3, "lock_level": 2},
         {"id": "living_electrical", "at": ["h", 68, 65], "rooms": ["living", "electrical"], "length": 2, "lock_level": 1},
         {"id": "hall_west_stairs", "at": ["h", 43, 68], "rooms": ["west_stairs", "hall"], "length": 3, "lock_level": 1},
@@ -239,16 +237,16 @@
           "active_before_hoshi": true,
           "monsters": [
             {"id": "west_crawler_north", "kind": "crawler", "at": [14.5, 65.5]},
-            {"id": "west_crawler_south", "kind": "crawler", "at": [22.5, 79.5]}
+            {"id": "west_crawler_south", "kind": "crawler", "at": [21.5, 79.5]}
           ]
         },
         {
           "id": "kitchen_shadows",
           "title": "Kitchen shadows",
-          "at": [27, 64, 15, 14],
+          "at": [23, 74, 17, 6],
           "monsters": [
-            {"id": "kitchen_crawler", "kind": "crawler", "at": [31.25, 73.5]},
-            {"id": "kitchen_wisp", "kind": "wisp", "at": [37.75, 75.5]}
+            {"id": "kitchen_crawler", "kind": "crawler", "at": [30.25, 77.5]},
+            {"id": "kitchen_wisp", "kind": "wisp", "at": [37.75, 78.5]}
           ]
         }
       ],
@@ -259,23 +257,22 @@
       },
       "radio_messages": {
         "alpina_contact": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c03-radio-question.png", "seconds": 9.0, "once": true, "text": "Max? It’s Alpina. I’ll help you get out of the mansion. Take the radio with you. The way out is through the hall."},
-        "alpina_power": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c01-warning.png", "seconds": 11.0, "once": true, "text": "The hall door is open. Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance."},
+        "alpina_power": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c01-warning.png", "seconds": 11.0, "once": true, "text": "Go to panel 1, then switch on panel 2 by the dining room. That will open the front entrance."},
         "alpina_second_panel": {"speaker": "Alpina · radio", "portrait": "Visual-Novel/characters/alpina/portraits/c02-skeptical-reply.png", "seconds": 8.0, "once": true, "text": "The right light by the front door is on. Switch on panel 2 by the dining room to light the left one and open the door."},
         "kitchen_radio": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c03-radio-anxiety.png", "sound": "hoshi_kitchen_radio", "seconds": 7.6, "text": "Max, the passage is clear. But there are strange shadows in the kitchen. I can’t get through. Can you light the kitchen?"},
-        "kitchen_ready": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c04-relief.png", "text": "The light reached the dining room. I unlocked the medical center and the basement hatch in the operating room."},
+        "kitchen_ready": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c04-relief.png", "text": "The light reached the dining room. I unlocked the basement hatch in the hall."},
         "hoshi_moved": {"speaker": "Hoshi · Radio", "portrait": "Visual-Novel/characters/hoshi/portraits/c02-quiet-reply.png", "text": "I made it upstairs. The workshop door is ajar. If you’re going to see Mari, stop by."}
       },
       "stairs": [
         {"name": "To the basement", "at": [68, 51, 7, 5], "sprite": "Locations/Courtyard/stair_medical_down.png", "direction": -1, "target": "mansion_basement_320", "spawn": "from_hall", "axis": "x"},
-        {"name": "Upstairs from the living room", "at": [75, 70, 7, 5], "flight": "walnut", "direction": -1, "target": "mansion_courtyard_attic_320", "spawn": "from_living", "axis": "x"},
-        {"name": "Stairs up", "at": [35, 58, 7, 5], "flight": "stone", "direction": -1, "target": "mansion_courtyard_attic_320", "spawn": "from_west", "axis": "x", "restored_room": "west_stairs"}
+        {"name": "Up to the upper floor", "at": [57, 48, 7, 7], "central": true, "direction": -1, "target": "mansion_courtyard_attic_320", "spawn": "from_hall", "axis": "y"}
       ],
-      "size": [112, 116],
+      "size": [121, 116],
       "power_cable_branches": [[[27, 74], [37, 74], [37, 78]]]
     },
     "mansion_courtyard_attic_320": {
       "title": "Courtyard house · Upper floor",
-      "size": [112, 116],
+      "size": [121, 116],
       "rooms": {
         "workshop": [[18, 48, 31, 10], [30, 58, 19, 6], [27, 64, 22, 4], [27, 68, 12, 10]],
         "upper_gallery": [[24, 42, 71, 6]],
@@ -288,9 +285,9 @@
       },
       "windows": [["v", 94, 65, 3], ["h", 34, 94, 3]],
       "darkness_chase": {
-        "at": [24, 42, 71, 6],
-        "entry_end": 31.25,
-        "escape_x": 89.5,
+        "at": [44, 34, 33, 8],
+        "entry_end": 49,
+        "escape_x": 71.5,
         "retry_spawn": "from_west"
       },
       "doors": [
@@ -319,8 +316,7 @@
         "upper_south_corridor": [46.8, 71.6]
       },
       "stairs": [
-        {"name": "To the living room", "at": [75, 70, 7, 5], "flight": "walnut", "direction": 1, "target": "mansion_courtyard_320", "spawn": "from_attic", "axis": "x"},
-        {"name": "To the west wing", "at": [35, 58, 7, 5], "flight": "stone", "direction": 1, "axis": "x", "target": "mansion_courtyard_320", "spawn": "from_attic_west"}
+        {"name": "Down to the ground floor", "at": [57, 47, 7, 8], "central": true, "direction": 1, "target": "mansion_courtyard_320", "spawn": "from_attic", "axis": "y", "condition": "carrying_radio"}
       ]
     }
   }

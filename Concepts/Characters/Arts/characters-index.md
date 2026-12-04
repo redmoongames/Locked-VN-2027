@@ -4,7 +4,7 @@
 
 [Ростовой поворот Альпины, Хоши и Мари на 360°](character-turnaround.html) со свободным перемещением по горизонтали, регулировкой скорости, ручным поворотом и общей галочкой для волос. Для Альпины «Полнее» доступны [пять размеров груди](../Character-Alpina/Arts/body-build-turnarounds.md).
 
-[Пиксельный анфас Альпины, Мари и Хоши с игровой рамкой](../Key-References/pixel-colors-hair-000-front.png) в масштабе 1:1.
+[Схема игрового экрана 480 × 270 px](../Key-References/pixel-game-screen-size.png) с сеткой и положением Альпины, Мари и Хоши в масштабе 1:1.
 
 [Общие ростовые wireframe-листы](three-d-wireframe.md) и [групповой поворот](wireframe-full-body-turnaround.md).
 

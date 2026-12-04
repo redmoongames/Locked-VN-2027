@@ -3,8 +3,8 @@
   "vignette": "weak",
   "floor": "parlor",
   "props": [
-    {"asset": "Props/Sprites/objects/card_table/front.png", "at": [7.25, 6.25], "feet": [2, 1.1], "editor_id": "1bb45bc012b1c70bcdc7"},
-    {"asset": "Props/Sprites/objects/chair/side.png", "at": [9.1, 7.1], "feet": [0.66, 0.66], "editor_id": "00494f0ca6c487a93c9c"},
+    {"asset": "Props/Sprites/objects/card_table/front.png", "at": [12.5, 4.5], "feet": [2, 1.1], "editor_id": "1bb45bc012b1c70bcdc7"},
+    {"asset": "Props/Sprites/objects/chair/side.png", "at": [14.5, 5.3], "feet": [0.66, 0.66], "editor_id": "00494f0ca6c487a93c9c"},
     {"furniture": "rolltop", "cell": [10, 3]},
     {"asset": "Props/Sprites/objects/screen/front.png", "at": [20.9, 6.6], "feet": [1.6, 0.6], "editor_id": "681f65d996476adbfc7d"},
     {"furniture": "mari_bed", "cell": [16, 4], "repair": "mari_bed"},
@@ -26,7 +26,7 @@
     [8.5, 11.8, "#8eabc2", 55, 0.86]
   ],
   "inspect": [
-    {"id": "mari_cards", "at": [7.25, 7.1], "name": "Mari’s deck", "clue": true,
+    {"id": "mari_cards", "at": [12.5, 5.4], "name": "Mari’s deck", "clue": true,
      "text": "“October 16” is written on the back of the queen of spades. Below the date is the outline of a dried petal."},
     {"id": "mari_bed", "at": [17.9, 7.75], "name": "Mari’s bed", "repair": "mari_bed"}
   ]

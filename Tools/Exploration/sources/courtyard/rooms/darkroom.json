@@ -4,29 +4,29 @@
   "props": [
     {"hanging_object": "photo_line", "variant": "6x1_double", "cell": [0.4, 2.45]},
     {"hanging_object": "photo_line", "variant": "2x1", "cell": [1.8, 4.85]},
-    {"hanging_object": "photo_line", "variant": "3x1", "cell": [0.5, 9.85]},
+    {"hanging_object": "photo_line", "variant": "3x1", "cell": [0.5, 6.85]},
     {"hanging_object": "photo_line", "variant": "6x1", "cell": [0, 5.85]},
     {"furniture": "photo_bench", "cell": [7, 2]},
     {"furniture": "darkroom_enlarger", "cell": [1, 2]},
     {"floor_object": "darkroom_loose_prints", "cell": [1, 6]},
-    {"floor_object": "darkroom_rubber_mat", "cell": [0, 8]},
+    {"floor_object": "darkroom_rubber_mat", "cell": [2, 6]},
     {"floor_object": "darkroom_chemical_spill", "cell": [5, 5]},
     {"hanging_object": "safelight", "variant": "2x1", "cell": [7, 3], "unlit_variant": "2x1_unlit", "lit_section": "darkroom_safelight"},
     {"asset": "Props/Sprites/objects/photo_box/side.png", "at": [2.75, 6.6], "feet": [0.7, 0.6], "editor_id": "dcf0a24918149c5a0bf5"},
-    {"furniture": "archive_shelf", "cell": [14, 3]},
+    {"furniture": "archive_shelf", "cell": [13, 3]},
     {"furniture": "card_index", "cell": [17, 3]},
-    {"wall_object": "mirror", "variant": "1x2_intact", "cell": [16, 0]},
-    {"wall_object": "sconce", "variant": "lit", "cell": [17, 0], "unlit_variant": "broken", "lit_section": "darkroom_mirror_light"}
+    {"wall_object": "mirror", "variant": "1x2_intact", "cell": [12, 0]},
+    {"wall_object": "sconce", "variant": "lit", "cell": [13, 0], "unlit_variant": "broken", "lit_section": "darkroom_mirror_light"}
   ],
   "restoration": [
     {"id": "darkroom_safelight", "at": [0, 2, 12, 5], "station": [8.65, 4.45],
      "name": "Turn on the darkroom safelight", "cost": 1, "fixture": "lamp_switch",
      "light": [8, 3.85, "#e46873", 78, 2.4]},
-    {"id": "darkroom_mirror_light", "at": [12, 2, 6, 5], "station": [17.5, 4.45],
+    {"id": "darkroom_mirror_light", "at": [12, 2, 6, 5], "station": [13.5, 4.45],
      "name": "Light the sconce by the mirror", "cost": 1, "fixture": "lamp_switch",
-     "light": [17.5, 2.4, "#edc69c", 65, 2.2]}
+     "light": [13.5, 2.4, "#edc69c", 65, 2.2]}
   ],
-  "lights": [[3.3, 5.4, "#956f80", 48, 0.65], [1.5, 11.3, "#725d8a", 43, 0.9], [18, 4.3, "#b7a191", 48, 0.62]],
+  "lights": [[3.3, 5.4, "#956f80", 48, 0.65], [1.5, 7.3, "#725d8a", 43, 0.9], [16, 4.3, "#b7a191", 48, 0.62]],
   "inspect": [
     {"id": "negatives", "at": [3.35, 3.65], "name": "Negatives", "text": "The photograph shows the kitchen door. A sliver of light spills out."}
   ],

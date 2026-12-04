@@ -1,8 +1,7 @@
 # Альпина «Полнее» · 3D-концепт без волос
 
-[Крупно, с линиями головы и шеи](<(default-bald)-alpina-landmark-comparison.png>) · [Ростовое сравнение всех восьми ракурсов](<(default-bald)-alpina-full-body-comparison.png>) · [Промпты ImageGen](white-satin-three-d-wireframe-without-hair-imagegen-prompts.md)
 
-[Обновлённый концепт с более узкими бёдрами](<../Outfits/(default-bald)-alpina-slimmer-hips-three-views.png>)
+[Обновлённый концепт с более узкими бёдрами](<(default-bald)-alpina-slimmer-hips-3d-three-views.png>)
 
 Лысая голова подготовлена в стилистике предыдущего высокодетализированного концепта. Корпус, одежда и постановка тела взяты из [серии с волосами](white-satin-three-d-wireframe.md). Переход шеи в плечи состыкован с исходным корпусом. Эталон пиксель-арта — [нижний ряд мастер-листа последней генерации](<(default)-body-build-turnarounds-regenerated-size-03-alpina-fuller-bust-03-eight-views.png>).
 

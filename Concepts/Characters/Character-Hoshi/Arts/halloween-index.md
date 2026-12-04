@@ -60,5 +60,3 @@
 - [halloween-58-midnight-jellyfish.png](<halloween-58-midnight-jellyfish.png>)
 - [halloween-59-fallen-leaf-spirit.png](<halloween-59-fallen-leaf-spirit.png>)
 - [halloween-60-origami-ghost.png](<halloween-60-origami-ghost.png>)
-- [imagegen-prompts-41-60.txt](<halloween-imagegen-prompts-41-60.txt>)
-- [imagegen-prompts.txt](<halloween-imagegen-prompts.txt>)
